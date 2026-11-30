@@ -8,6 +8,7 @@ import { ErrorHandling } from './sections/ErrorHandling.tsx'
 import { FitMatrix } from './sections/FitMatrix.tsx'
 import { LangMap } from './sections/LangMap.tsx'
 import { MemoryChart } from './sections/MemoryChart.tsx'
+import { MemoryModels } from './sections/MemoryModels.tsx'
 import { Timeline } from './sections/Timeline.tsx'
 import { Traits } from './sections/Traits.tsx'
 import { TypeSafety } from './sections/TypeSafety.tsx'
@@ -69,11 +70,15 @@ export default function App() {
         <Concurrency active={active} onActive={setActive} />
       </Section>
 
-      <Section n="08" title="Memory at scale" lead="How much memory a runtime needs to keep many concurrent tasks waiting, from one to a million. A cheap task means a server can hold more open connections. Lines are hand-picked default runtimes; colour is the memory model.">
+      <Section n="08" title="Memory management" lead="Who frees memory, and when. Step through the same few lines under each model to see references come and go, and what goes wrong when it fails.">
+        <MemoryModels active={active} onActive={setActive} />
+      </Section>
+
+      <Section n="09" title="Memory at scale" lead="How much memory a runtime needs to keep many concurrent tasks waiting, from one to a million. A cheap task means a server can hold more open connections. Lines are hand-picked default runtimes; colour is the memory model.">
         <MemoryChart active={active} onActive={setActive} />
       </Section>
 
-      <Section n="09" title="Age and attention" lead="When each language first shipped against the stars on its main repo. Old languages keep their code in mailing lists and mirrors, so stars favour the young.">
+      <Section n="10" title="Age and attention" lead="When each language first shipped against the stars on its main repo. Old languages keep their code in mailing lists and mirrors, so stars favour the young.">
         <Timeline active={active} onActive={setActive} />
       </Section>
     </main>
