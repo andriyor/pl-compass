@@ -5,6 +5,7 @@ import { markerFor, recommend, type Answers } from './recommend.ts'
 import { Chooser } from './sections/Chooser.tsx'
 import { Concurrency } from './sections/Concurrency.tsx'
 import { ErrorHandling } from './sections/ErrorHandling.tsx'
+import { Execution } from './sections/Execution.tsx'
 import { FitMatrix } from './sections/FitMatrix.tsx'
 import { LangMap } from './sections/LangMap.tsx'
 import { MemoryChart } from './sections/MemoryChart.tsx'
@@ -78,7 +79,11 @@ export default function App() {
         <MemoryChart active={active} onActive={setActive} />
       </Section>
 
-      <Section n="10" title="Age and attention" lead="When each language first shipped against the stars on its main repo. Old languages keep their code in mailing lists and mirrors, so stars favour the young.">
+      <Section n="10" title="Interpreter, JIT, AOT" lead="How source code becomes something the CPU runs, and when that happens: before you ship or while the program runs. The map’s speed axis follows from this.">
+        <Execution active={active} onActive={setActive} />
+      </Section>
+
+      <Section n="11" title="Age and attention" lead="When each language first shipped against the stars on its main repo. Old languages keep their code in mailing lists and mirrors, so stars favour the young.">
         <Timeline active={active} onActive={setActive} />
       </Section>
     </main>

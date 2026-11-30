@@ -13,7 +13,8 @@ A visual guide to choosing a programming language by the job, not by the hype. I
 7. **Concurrency.** The same three tasks scheduled as OS threads, on an event loop, as green threads (goroutines, virtual threads) and as async/await on a worker pool, on an animated timeline, with a code sample and a comparison table.
 8. **Memory management.** Step through a few lines of C, Java, Rust and Swift with a stack-and-heap diagram to see when memory is freed under manual management, garbage collection, ownership and reference counting, and what goes wrong in each: use-after-free, waiting for the GC, moves and borrows, reference cycles.
 9. **Memory at scale.** Memory needed to keep 1 to 1,000,000 idle concurrent tasks waiting, for Rust, C#, Go, Java, Node and Python, from [hez2010's 2024 benchmark](https://hez2010.github.io/async-runtimes-benchmarks-2024/take2.html). Hover a line for the per-task cost.
-10. **Age and attention.** First release year against GitHub stars of each language's main repo.
+10. **Interpreter, JIT, AOT.** An animated pipeline from source to CPU, split into build time and run time, for interpreted, JIT, ahead-of-time and compile-to-JS languages, plus an illustrative warm-up chart showing JIT tiers and deoptimization.
+11. **Age and attention.** First release year against GitHub stars of each language's main repo.
 
 The map positions and fit scores are hand-tuned for teaching, not benchmarks. Stars are of the linked compiler, runtime or spec repo, so they don't measure popularity.
 

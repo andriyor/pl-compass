@@ -76,7 +76,7 @@ export function TypeSafety({ active, onActive }: { active: LangId; onActive: (id
                           onMouseEnter={() => onActive(id)}
                           onFocus={() => onActive(id)}
                           onClick={() => onActive(id)}
-                          className={`flex items-center gap-1.5 rounded-full py-1 pr-2.5 pl-2 text-xs transition ${on ? 'bg-ink text-page' : 'bg-surface/80 text-ink-2 ring-1 ring-white/10 hover:text-ink'} ${g.maturity === 'stable' ? '' : 'opacity-60'}`}
+                          className={`flex items-center gap-1.5 rounded-full py-1 pr-2.5 pl-2 text-xs transition ${on ? 'bg-surface text-ink ring-2 ring-ink' : 'bg-surface/80 text-ink-2 ring-1 ring-white/10 hover:text-ink'} ${g.maturity === 'stable' ? '' : 'opacity-60'}`}
                         >
                           <LangIcon id={id} size={13} />
                           {g.name}
