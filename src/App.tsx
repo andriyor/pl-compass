@@ -10,6 +10,7 @@ import { FitMatrix } from './sections/FitMatrix.tsx'
 import { LangMap } from './sections/LangMap.tsx'
 import { MemoryChart } from './sections/MemoryChart.tsx'
 import { MemoryModels } from './sections/MemoryModels.tsx'
+import { Paradigms } from './sections/Paradigms.tsx'
 import { Timeline } from './sections/Timeline.tsx'
 import { Traits } from './sections/Traits.tsx'
 import { TypeInference } from './sections/TypeInference.tsx'
@@ -60,35 +61,39 @@ export default function App() {
         <Traits active={active} onActive={setActive} />
       </Section>
 
-      <Section n="05" title="Type safety" lead="When type errors are caught, and whether the language quietly converts one type into another. The safest corner is static and strong, ideally with null safety on top. Hover a language to see what &quot;1&quot; + 1 does in it.">
+      <Section n="05" title="Paradigms" lead="Three ways to organise the same code: as steps, as objects, or as functions over values. Watch one small task solved each way, then see where each language sits between them.">
+        <Paradigms active={active} onActive={setActive} />
+      </Section>
+
+      <Section n="06" title="Type safety" lead="When type errors are caught, and whether the language quietly converts one type into another. The safest corner is static and strong, ideally with null safety on top. Hover a language to see what &quot;1&quot; + 1 does in it.">
         <TypeSafety active={active} onActive={setActive} />
       </Section>
 
-      <Section n="06" title="Type inference" lead="How much of the typing the compiler does for you. Step through each example to watch types appear as the checker works them out, and see which code they were deduced from.">
+      <Section n="07" title="Type inference" lead="How much of the typing the compiler does for you. Step through each example to watch types appear as the checker works them out, and see which code they were deduced from.">
         <TypeInference active={active} onActive={setActive} />
       </Section>
 
-      <Section n="07" title="Error handling" lead="Four ways a failure deep in the code reaches the place that can deal with it. Pick a model to watch the error travel up the call stack.">
+      <Section n="08" title="Error handling" lead="Four ways a failure deep in the code reaches the place that can deal with it. Pick a model to watch the error travel up the call stack.">
         <ErrorHandling active={active} onActive={setActive} />
       </Section>
 
-      <Section n="08" title="Concurrency" lead="Four ways to keep many tasks going at once. The same three tasks run under each model; watch which thread runs what, and what happens while a task waits on I/O.">
+      <Section n="09" title="Concurrency" lead="Four ways to keep many tasks going at once. The same three tasks run under each model; watch which thread runs what, and what happens while a task waits on I/O.">
         <Concurrency active={active} onActive={setActive} />
       </Section>
 
-      <Section n="09" title="Memory management" lead="Who frees memory, and when. Step through the same few lines under each model to see references come and go, and what goes wrong when it fails.">
+      <Section n="10" title="Memory management" lead="Who frees memory, and when. Step through the same few lines under each model to see references come and go, and what goes wrong when it fails.">
         <MemoryModels active={active} onActive={setActive} />
       </Section>
 
-      <Section n="10" title="Memory at scale" lead="How much memory a runtime needs to keep many concurrent tasks waiting, from one to a million. A cheap task means a server can hold more open connections. Lines are hand-picked default runtimes; colour is the memory model.">
+      <Section n="11" title="Memory at scale" lead="How much memory a runtime needs to keep many concurrent tasks waiting, from one to a million. A cheap task means a server can hold more open connections. Lines are hand-picked default runtimes; colour is the memory model.">
         <MemoryChart active={active} onActive={setActive} />
       </Section>
 
-      <Section n="11" title="Interpreter, JIT, AOT" lead="How source code becomes something the CPU runs, and when that happens: before you ship or while the program runs. The map’s speed axis follows from this.">
+      <Section n="12" title="Interpreter, JIT, AOT" lead="How source code becomes something the CPU runs, and when that happens: before you ship or while the program runs. The map’s speed axis follows from this.">
         <Execution active={active} onActive={setActive} />
       </Section>
 
-      <Section n="12" title="Age and attention" lead="When each language first shipped against the stars on its main repo. Old languages keep their code in mailing lists and mirrors, so stars favour the young.">
+      <Section n="13" title="Age and attention" lead="When each language first shipped against the stars on its main repo. Old languages keep their code in mailing lists and mirrors, so stars favour the young.">
         <Timeline active={active} onActive={setActive} />
       </Section>
     </main>
