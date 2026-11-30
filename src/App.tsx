@@ -45,6 +45,8 @@ export default function App() {
         </ul>
       </header>
 
+      <Group title="Choose a language" />
+
       <Section n="01" title="The map" lead="Runtime speed left to right, ease of learning bottom to top. Colour is how the language manages memory, the trade-off behind most of the spread.">
         <LangMap marker={markerFor(scores)} active={active} onActive={setActive} />
       </Section>
@@ -57,12 +59,14 @@ export default function App() {
         <FitMatrix domain={answers.build} active={active} onActive={setActive} />
       </Section>
 
-      <Section n="04" title="Traits side by side" lead="The columns from the old Airtable comparison: memory, types, how code runs, concurrency, errors, null safety and packages.">
-        <Traits active={active} onActive={setActive} />
+      <Group title="Understand the concepts" />
+
+      <Section n="04" title="Paradigms" lead="Three ways to organise the same code: as steps, as objects, or as functions over values. Watch one small task solved each way, then see where each language sits between them.">
+        <Paradigms active={active} onActive={setActive} />
       </Section>
 
-      <Section n="05" title="Paradigms" lead="Three ways to organise the same code: as steps, as objects, or as functions over values. Watch one small task solved each way, then see where each language sits between them.">
-        <Paradigms active={active} onActive={setActive} />
+      <Section n="05" title="Interpreter, JIT, AOT" lead="How source code becomes something the CPU runs, and when that happens: before you ship or while the program runs. The map’s speed axis follows from this.">
+        <Execution active={active} onActive={setActive} />
       </Section>
 
       <Section n="06" title="Type safety" lead="When type errors are caught, and whether the language quietly converts one type into another. The safest corner is static and strong, ideally with null safety on top. Hover a language to see what &quot;1&quot; + 1 does in it.">
@@ -77,20 +81,22 @@ export default function App() {
         <ErrorHandling active={active} onActive={setActive} />
       </Section>
 
-      <Section n="09" title="Concurrency" lead="Four ways to keep many tasks going at once. The same three tasks run under each model; watch which thread runs what, and what happens while a task waits on I/O.">
-        <Concurrency active={active} onActive={setActive} />
+      <Section n="09" title="Memory management" lead="Who frees memory, and when. Step through the same few lines under each model to see references come and go, and what goes wrong when it fails.">
+        <MemoryModels active={active} onActive={setActive} />
       </Section>
 
-      <Section n="10" title="Memory management" lead="Who frees memory, and when. Step through the same few lines under each model to see references come and go, and what goes wrong when it fails.">
-        <MemoryModels active={active} onActive={setActive} />
+      <Section n="10" title="Concurrency" lead="Four ways to keep many tasks going at once. The same three tasks run under each model; watch which thread runs what, and what happens while a task waits on I/O.">
+        <Concurrency active={active} onActive={setActive} />
       </Section>
 
       <Section n="11" title="Memory at scale" lead="How much memory a runtime needs to keep many concurrent tasks waiting, from one to a million. A cheap task means a server can hold more open connections. Lines are hand-picked default runtimes; colour is the memory model.">
         <MemoryChart active={active} onActive={setActive} />
       </Section>
 
-      <Section n="12" title="Interpreter, JIT, AOT" lead="How source code becomes something the CPU runs, and when that happens: before you ship or while the program runs. The map’s speed axis follows from this.">
-        <Execution active={active} onActive={setActive} />
+      <Group title="Reference" />
+
+      <Section n="12" title="Traits side by side" lead="Everything above in one table: memory, types, how code runs, concurrency, errors, null safety and packages. These are the columns of the old Airtable comparison.">
+        <Traits active={active} onActive={setActive} />
       </Section>
 
       <Section n="13" title="Age and attention" lead="When each language first shipped against the stars on its main repo. Old languages keep their code in mailing lists and mirrors, so stars favour the young.">
@@ -98,6 +104,10 @@ export default function App() {
       </Section>
     </main>
   )
+}
+
+function Group({ title }: { title: string }) {
+  return <p className="mt-16 pb-4 text-xs font-medium tracking-[0.2em] text-ink-2 uppercase">{title}</p>
 }
 
 function Section({ n, title, lead, children }: { n: string; title: string; lead: string; children: ReactNode }) {
