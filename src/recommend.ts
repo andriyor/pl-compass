@@ -1,4 +1,4 @@
-import { DOMAINS, LANG_IDS, LANGS, type Domain, type LangId } from './languages.ts'
+import { DOMAINS, LANG_IDS, LANGS, noteText, type Domain, type LangId } from './languages.ts'
 
 export type Answers = {
   build: Domain
@@ -25,7 +25,10 @@ export function recommend(a: Answers): Score[] {
     }
 
     const fit = l.fit[a.build]
-    add([-20, 0, 20, 40][fit], `${FIT_WORD[fit]} ${DOMAINS[a.build].replace(/^./, (c) => c.toLowerCase())}`)
+    const note = l.fitNote?.[a.build]
+    const fitWhy = `${FIT_WORD[fit]} ${DOMAINS[a.build].replace(/^./, (c) => c.toLowerCase())}${note ? ` (${noteText(note)})` : ''}`
+    if (fit === 1) s.why.push('· ' + fitWhy) // neutral weight, but the reason still explains the score
+    else add([-20, 0, 20, 40][fit], fitWhy)
 
     if (a.priority === 'ship') add(Math.round((l.ease - 0.5) * 40), l.ease >= 0.5 ? 'quick to write and learn' : 'slow to get productive in')
     if (a.priority === 'speed') add(Math.round((l.perf - 0.5) * 40), l.perf >= 0.5 ? 'fast at runtime' : 'slow for CPU-bound work')

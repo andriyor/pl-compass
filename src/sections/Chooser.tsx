@@ -1,4 +1,5 @@
 import { LangIcon } from '../LangIcon.tsx'
+import { ViaNote } from '../ViaNote.tsx'
 import { DOMAIN_IDS, DOMAINS, LANGS, swatch } from '../languages.ts'
 import type { Answers, Score } from '../recommend.ts'
 
@@ -43,6 +44,7 @@ const SHOWN = 8
 
 export function Chooser({ answers, scores, onChange, onPick }: { answers: Answers; scores: Score[]; onChange: (a: Answers) => void; onPick: (id: Score['id']) => void }) {
   const [first] = scores
+  const topNote = LANGS[first.id].fitNote?.[answers.build]
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
@@ -75,6 +77,7 @@ export function Chooser({ answers, scores, onChange, onPick }: { answers: Answer
           <LangIcon id={first.id} size={28} />
           {LANGS[first.id].name}
         </p>
+        {topNote && <ViaNote note={topNote} className="mt-3" />}
 
         <ul className="mt-6 space-y-2.5" aria-label="Fit score per language">
           {scores.slice(0, SHOWN).map((s) => (
@@ -89,6 +92,7 @@ export function Chooser({ answers, scores, onChange, onPick }: { answers: Answer
                 </span>
                 <span className="text-right tabular-nums text-ink">{s.score}</span>
               </button>
+              {s.id !== first.id && LANGS[s.id].fitNote?.[answers.build] && <ViaNote note={LANGS[s.id].fitNote![answers.build]!} className="mt-1.5 ml-[1.375rem]" />}
             </li>
           ))}
         </ul>

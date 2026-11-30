@@ -1,5 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { DOMAIN_IDS } from './languages.ts'
 import { markerFor, recommend, type Answers } from './recommend.ts'
 
 const base: Answers = { build: 'back', priority: 'ship', typing: 'any', goal: 'job', knows: 'none' }
@@ -14,8 +15,12 @@ test('systems with safety first → Rust', () => {
 test('data / ML → Python', () => {
   assert.deepEqual(ids({ build: 'data' }), ['python'])
 })
-test('mobile → Kotlin and Swift on top', () => {
-  assert.deepEqual(ids({ build: 'mobile', typing: 'static' }, 2).sort(), ['kotlin', 'swift'])
+test('mobile depends on the platform', () => {
+  assert.deepEqual(ids({ build: 'ios' }), ['swift'])
+  assert.deepEqual(ids({ build: 'android' }), ['kotlin'])
+  const kotlinOnIos = recommend({ ...base, build: 'ios' }).find((s) => s.id === 'kotlin')!
+  assert.ok(kotlinOnIos.why.some((w) => w.includes('Kotlin Multiplatform')))
+  assert.ok(['ts', 'kotlin'].includes(ids({ build: 'cross', typing: 'static' })[0]))
 })
 test('fast CLI → Rust, Go or Zig', () => {
   assert.ok(['rust', 'go', 'zig'].includes(ids({ build: 'cli', priority: 'speed' })[0]))
@@ -26,7 +31,7 @@ test('learning goal skips what you know', () => {
   assert.notEqual(top, 'ts')
 })
 test('experimental and joke languages never win', () => {
-  for (const build of ['front', 'back', 'cli', 'systems', 'mobile', 'data'] as const)
+  for (const build of DOMAIN_IDS)
     for (const priority of ['ship', 'speed', 'safety'] as const)
       assert.ok(!['carbon', 'rockstar'].includes(ids({ build, priority })[0]))
 })
