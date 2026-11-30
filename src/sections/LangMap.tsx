@@ -16,10 +16,9 @@ const LABEL: Partial<Record<LangId, { dx: number; dy: number; anchor: 'start' | 
   cpp: { dx: -14, dy: 4, anchor: 'end' },
   zig: { dx: -14, dy: 4, anchor: 'end' },
   rust: { dx: -14, dy: 4, anchor: 'end' },
-  carbon: { dx: -14, dy: 4, anchor: 'end' },
   ts: { dx: 14, dy: 12, anchor: 'start' },
   js: { dx: 14, dy: 0, anchor: 'start' },
-  rescript: { dx: 14, dy: 4, anchor: 'start' },
+  haskell: { dx: -14, dy: 4, anchor: 'end' },
   java: { dx: -14, dy: 4, anchor: 'end' },
   kotlin: { dx: 14, dy: 4, anchor: 'start' },
   csharp: { dx: 14, dy: 10, anchor: 'start' },
@@ -99,9 +98,9 @@ export function LangMap({ marker, active, onActive }: { marker: { x: number; y: 
                 onFocus={() => onActive(id)}
                 onClick={() => onActive(id)}
                 className="cursor-pointer outline-none transition-opacity duration-200"
-                opacity={dim ? 0.18 : g.maturity === 'stable' ? 1 : 0.6}
+                opacity={dim ? 0.18 : 1}
               >
-                <circle cx={X(g.perf)} cy={Y(g.ease)} r={on ? 11 : 8} fill={fill} fillOpacity={on ? 1 : 0.85} stroke={on ? '#f0efec' : MEMORY[g.memory].color} strokeWidth={on ? 2.5 : 1.5} strokeDasharray={g.maturity === 'stable' ? undefined : '3 2'} className="transition-all duration-200" />
+                <circle cx={X(g.perf)} cy={Y(g.ease)} r={on ? 11 : 8} fill={fill} fillOpacity={on ? 1 : 0.85} stroke={on ? '#f0efec' : MEMORY[g.memory].color} strokeWidth={on ? 2.5 : 1.5} className="transition-all duration-200" />
                 <LangIcon id={id} size={14} x={X(g.perf) + lab.dx + (lab.anchor === 'end' ? -14 : 0)} y={Y(g.ease) + lab.dy - 11} className="pointer-events-none" />
                 <text
                   x={X(g.perf) + lab.dx + (lab.anchor === 'end' ? -18 : 18)}
@@ -148,9 +147,6 @@ export function LangMap({ marker, active, onActive }: { marker: { x: number; y: 
             </div>
           ))}
         </dl>
-        {l.maturity !== 'stable' && (
-          <p className="mt-4 border-l-2 border-axis pl-3 text-sm text-ink-2">{l.maturity === 'experimental' ? 'Experimental: no stable release yet.' : 'Esoteric: made for fun.'}</p>
-        )}
         <a href={l.repo} target="_blank" rel="noopener noreferrer" className="mt-5 inline-block text-sm text-ink-2 underline decoration-axis underline-offset-2 hover:decoration-ink-2">
           {l.repo.replace('https://', '')}
         </a>

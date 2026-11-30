@@ -55,12 +55,8 @@ export function recommend(a: Answers): Score[] {
     if (a.goal !== 'learn') {
       if (known) add(15, 'you already know it')
       if (a.knows === 'js' && id === 'ts') add(10, 'same runtime and npm, plus types')
-      if (a.knows === 'js' && id === 'rescript') add(5, 'compiles to JS and uses npm')
       if (a.knows === 'python' && id === 'julia') add(5, 'syntax feels close to Python')
     }
-
-    if (l.maturity === 'experimental') add(-40, 'experimental, no stable release')
-    if (l.maturity === 'esoteric') add(-60, 'a joke language')
 
     return { ...s, score: Math.max(0, Math.min(100, s.score)) }
   })

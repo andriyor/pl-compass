@@ -9,8 +9,8 @@ const MODELS: Record<Model, { title: string; tagline: string; langs: LangId[]; n
   interp: {
     title: 'Interpreter',
     tagline: 'You ship the source. At run time it’s turned into bytecode and a loop reads and executes one instruction at a time. Starts instantly, runs slowest.',
-    langs: ['python', 'php', 'rockstar'],
-    note: 'CPython 3.13 ships an experimental JIT, PHP 8 has an optional one, and PyPy is a JIT-compiled Python.',
+    langs: ['python', 'php', 'ruby'],
+    note: 'CPython 3.13 ships an experimental JIT, PHP 8 and Ruby (YJIT) have optional ones, and PyPy is a JIT-compiled Python.',
     line: 'interp',
     stages: [
       { label: 'app.py', sub: 'source', at: 'build', kind: 'code' },
@@ -22,8 +22,8 @@ const MODELS: Record<Model, { title: string; tagline: string; langs: LangId[]; n
   jit: {
     title: 'JIT',
     tagline: 'Starts by interpreting, watches which code runs often, then compiles that hot code to machine code while the program runs, using what it learned about real types and values.',
-    langs: ['js', 'java', 'csharp', 'kotlin', 'julia'],
-    note: 'Julia compiles each function on its first call, so first calls are slow (“time to first plot”). Java and C# can also compile ahead of time: GraalVM native-image, .NET NativeAOT.',
+    langs: ['js', 'java', 'csharp', 'kotlin', 'elixir', 'julia'],
+    note: 'Julia compiles each function on its first call, so first calls are slow (“time to first plot”). Java and C# can also compile ahead of time: GraalVM native-image, .NET NativeAOT. Elixir’s BEAM VM has had a JIT since OTP 24.',
     line: 'jit',
     stages: [
       { label: 'App.java', sub: 'source', at: 'build', kind: 'code' },
@@ -37,8 +37,8 @@ const MODELS: Record<Model, { title: string; tagline: string; langs: LangId[]; n
   aot: {
     title: 'AOT (native)',
     tagline: 'A compiler turns the whole program into machine code before it ships. The binary runs straight on the CPU: instant start, full speed, but one build per platform.',
-    langs: ['c', 'cpp', 'rust', 'go', 'zig', 'swift', 'objc'],
-    note: 'Go and Swift binaries include a small runtime (GC, ARC); C, Rust and Zig need none.',
+    langs: ['c', 'cpp', 'rust', 'go', 'zig', 'swift', 'objc', 'haskell', 'dart'],
+    note: 'Go, Swift and Haskell binaries include a small runtime (GC, ARC); C, Rust and Zig need none. Dart runs on a JIT during development (hot reload) and ships AOT-compiled.',
     line: 'aot',
     stages: [
       { label: 'main.rs', sub: 'source', at: 'build', kind: 'code' },
@@ -50,7 +50,7 @@ const MODELS: Record<Model, { title: string; tagline: string; langs: LangId[]; n
   tojs: {
     title: 'Compile to JS',
     tagline: 'A build step checks the types and erases them, leaving plain JavaScript. From there it runs exactly like JS, on a JIT, so the types cost nothing at run time and protect nothing either.',
-    langs: ['ts', 'rescript'],
+    langs: ['ts'],
     note: 'Node 23.6+ can run .ts files directly by stripping the types itself, with no type checking.',
     line: 'jit',
     stages: [

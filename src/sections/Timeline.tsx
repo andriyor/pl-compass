@@ -16,8 +16,8 @@ const Y = (stars: number) => M.t + (1 - (Math.log10(stars) - S0) / (S1 - S0)) * 
 // Label side per language, tuned so neighbours don't collide (default: right of the dot).
 const LABEL: Partial<Record<LangId, { side: 'left' | 'right' | 'below'; dy?: number }>> = {
   go: { side: 'left' }, ts: { side: 'left', dy: 16 }, java: { side: 'left' }, js: { side: 'left', dy: 12 },
-  kotlin: { side: 'left' }, carbon: { side: 'left' }, zig: { side: 'left' },
-  php: { side: 'right', dy: -10 }, rescript: { side: 'right', dy: -8 }, rockstar: { side: 'right', dy: 12 },
+  kotlin: { side: 'left' }, zig: { side: 'left' }, elixir: { side: 'left' }, dart: { side: 'right', dy: 8 },
+  php: { side: 'right', dy: -10 }, ruby: { side: 'right', dy: 24 }, haskell: { side: 'right' },
 }
 
 export function Timeline({ active, onActive }: { active: LangId; onActive: (id: LangId) => void }) {
@@ -62,7 +62,7 @@ export function Timeline({ active, onActive }: { active: LangId; onActive: (id: 
         })}
       </svg>
       <p className="px-2 pt-1 pb-2 text-xs text-muted">
-        Stars of the linked compiler, runtime or spec repo on 2026-11-30, not popularity: JavaScript’s spec repo and C’s GCC mirror get few stars, and Zig counts only its new Codeberg home.
+        Stars of the linked compiler, runtime or spec repo on 2026-11-30, not popularity: JavaScript’s spec repo, C’s GCC mirror and Haskell’s GHC mirror get few stars, and Zig counts only its new Codeberg home.
       </p>
     </div>
   )

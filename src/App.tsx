@@ -29,7 +29,7 @@ export default function App() {
           not by the <span className="text-manual">hype</span>.
         </h1>
         <p className="mt-5 max-w-2xl text-lg text-ink-2">
-          Eighteen languages on one map: how fast they run, how hard they are to learn, how they manage memory and what they are good for. Answer five questions to see which one fits.
+          Nineteen languages on one map: how fast they run, how hard they are to learn, how they manage memory and what they are good for. Answer five questions to see which one fits.
         </p>
         <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-3 text-sm text-muted">
           {LANG_IDS.map((id) => (
@@ -43,7 +43,7 @@ export default function App() {
         </ul>
       </header>
 
-      <Section n="01" title="The map" lead="Runtime speed left to right, ease of learning bottom to top. Colour is how the language manages memory, the trade-off behind most of the spread. Dashed dots are experimental or joke languages.">
+      <Section n="01" title="The map" lead="Runtime speed left to right, ease of learning bottom to top. Colour is how the language manages memory, the trade-off behind most of the spread.">
         <LangMap marker={markerFor(scores)} active={active} onActive={setActive} />
       </Section>
 

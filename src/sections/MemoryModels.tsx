@@ -158,7 +158,7 @@ export function MemoryModels({ active, onActive }: { active: LangId; onActive: (
     setModel(m)
     setStepAt(0)
   }
-  const langs = LANG_IDS.filter((id) => LANGS[id].memory === model && LANGS[id].maturity === 'stable')
+  const langs = LANG_IDS.filter((id) => LANGS[id].memory === model)
 
   return (
     <div className="space-y-6">

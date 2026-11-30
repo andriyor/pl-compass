@@ -8,7 +8,7 @@ const MODELS: Record<Model, { title: string; tagline: string; langs: LangId[]; n
   exceptions: {
     title: 'Exceptions',
     tagline: 'Throw anywhere; the runtime unwinds the stack until some caller catches it. The frames in between never see the error.',
-    langs: ['js', 'ts', 'python', 'java', 'kotlin', 'csharp', 'cpp', 'php', 'julia'],
+    langs: ['js', 'ts', 'python', 'java', 'kotlin', 'csharp', 'cpp', 'php', 'ruby', 'dart', 'julia'],
     note: 'Java’s checked exceptions must be declared with throws in the signature, close to the next model.',
     code: {
       lang: 'Python',
@@ -43,8 +43,8 @@ do {
   values: {
     title: 'Error values',
     tagline: 'The error is an ordinary return value. Each caller checks it and passes it up by hand, or forgets to.',
-    langs: ['go', 'c', 'objc'],
-    note: 'C uses return codes and errno; Objective-C returns NO and fills an NSError out-parameter.',
+    langs: ['go', 'elixir', 'c', 'objc'],
+    note: 'Elixir returns {:ok, value} or {:error, reason} and pattern-matches on it; for the unexpected it lets the process crash and a supervisor restarts it. C uses return codes and errno; Objective-C returns NO and fills an NSError out-parameter.',
     code: {
       lang: 'Go',
       text: `func loadConfig() (Config, error) {
@@ -59,8 +59,8 @@ do {
   result: {
     title: 'Result types',
     tagline: 'The return type holds either a value or an error, and the compiler won’t let you use the value without dealing with the error. ? passes it up in one character.',
-    langs: ['rust', 'zig', 'rescript'],
-    note: 'Zig calls them error unions (!T) and passes them up with try.',
+    langs: ['rust', 'zig', 'haskell'],
+    note: 'Zig calls them error unions (!T) and passes them up with try. Haskell uses Maybe and Either.',
     code: {
       lang: 'Rust',
       text: `fn load_config() -> Result<Config, Error> {

@@ -21,8 +21,8 @@ const MODELS: Record<Model, {
   threads: {
     title: 'OS threads',
     tagline: 'One operating-system thread per task. The OS switches between them and runs them on all cores. A thread waiting on I/O sits blocked, still holding its stack.',
-    langs: ['c', 'cpp', 'zig', 'objc', 'php'],
-    note: 'PHP-FPM runs one process per request, the same idea with processes. Java and C# can also do this, but newer code uses the models to the right.',
+    langs: ['c', 'cpp', 'zig', 'objc', 'ruby', 'php'],
+    note: 'Ruby threads share one global lock (GVL), so only one runs Ruby code at a time. PHP-FPM runs one process per request, the same idea with processes. Java and C# can also do this, but newer code uses the models to the right.',
     lanes: ['thread 1', 'thread 2', 'thread 3'],
     blocks: [
       { task: 'A', kind: 'run', lane: 0, from: 0, to: 2 }, { task: 'A', kind: 'wait', lane: 0, from: 2, to: 5 }, { task: 'A', kind: 'run', lane: 0, from: 5, to: 6 },
@@ -43,8 +43,8 @@ for (auto& t : threads) t.join();`,
   loop: {
     title: 'Event loop',
     tagline: 'One thread runs everything. A task gives up the thread at each await while the OS does the I/O. Waiting is cheap, but only one core computes, and one slow loop freezes everyone.',
-    langs: ['js', 'ts', 'python', 'rescript'],
-    note: 'Use more cores by running several processes (Node cluster, worker threads, Python multiprocessing).',
+    langs: ['js', 'ts', 'python', 'dart'],
+    note: 'Use more cores with several processes or isolated workers: Node cluster and worker threads, Python multiprocessing, Dart isolates.',
     lanes: ['main thread', 'I/O · A', 'I/O · B', 'I/O · C'],
     blocks: [
       { task: 'A', kind: 'run', lane: 0, from: 0, to: 2 }, { task: 'A', kind: 'wait', lane: 1, from: 2, to: 5 }, { task: 'A', kind: 'ready', lane: 1, from: 5, to: 6 }, { task: 'A', kind: 'run', lane: 0, from: 6, to: 7 },
@@ -64,8 +64,8 @@ const pages = await Promise.all(
   green: {
     title: 'Green threads',
     tagline: 'Thousands of cheap threads managed by the language runtime, spread over a few OS threads. Code blocks like with threads; the runtime parks the waiting task and runs another.',
-    langs: ['go', 'java', 'julia'],
-    note: 'Go calls them goroutines (2 KiB stack each), Java 21+ virtual threads, Julia tasks.',
+    langs: ['go', 'java', 'elixir', 'haskell', 'julia'],
+    note: 'Go calls them goroutines (2 KiB stack each), Java 21+ virtual threads. Elixir’s processes share no memory and talk only by messages (actors). Haskell and Julia have lightweight threads too.',
     lanes: ['OS thread 1', 'OS thread 2', 'parked · A', 'parked · B', 'parked · C'],
     blocks: [
       { task: 'A', kind: 'run', lane: 0, from: 0, to: 2 }, { task: 'A', kind: 'wait', lane: 2, from: 2, to: 5 }, { task: 'A', kind: 'run', lane: 0, from: 5, to: 6 },

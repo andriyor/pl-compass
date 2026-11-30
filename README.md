@@ -1,6 +1,6 @@
 # PL Compass
 
-A visual guide to choosing a programming language by the job, not by the hype. It covers 18 languages, from JavaScript, TypeScript and Python to Go, Rust, Zig, C, C++, the JVM and Apple languages, plus Carbon, ReScript and Rockstar.
+A visual guide to choosing a programming language by the job, not by the hype. It covers 19 languages: JavaScript, TypeScript, Python, PHP, Ruby and Julia; Go, Java, Kotlin, C# and Dart; Elixir and Haskell; Swift and Objective-C; and C, C++, Rust and Zig.
 
 ## What's on the page
 
@@ -29,7 +29,7 @@ pnpm build
 
 ## Built with
 
-React, Vite, Tailwind CSS v4 and hand-written SVG, with no chart library, the same stack and colour-blind-checked palette as [db-compass](https://github.com/andriyor/db-compass). The three hues that stay distinguishable go to the memory models: blue for garbage collected, orange for manual, green for ownership. Reference counting is a grey outline. Logos come from [Simple Icons](https://simpleicons.org). Carbon and Rockstar have none, so they get a letter.
+React, Vite, Tailwind CSS v4 and hand-written SVG, with no chart library, the same stack and colour-blind-checked palette as [db-compass](https://github.com/andriyor/db-compass). The three hues that stay distinguishable go to the memory models: blue for garbage collected, orange for manual, green for ownership. Reference counting is a grey outline. Logos come from [Simple Icons](https://simpleicons.org).
 
 ## Where things live
 
