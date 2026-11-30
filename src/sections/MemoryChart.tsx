@@ -5,10 +5,13 @@ import { LANGS, MEMORY, type LangId } from '../languages.ts'
 // "How Much Memory Do You Need in 2024 to Run 1 Million Concurrent Tasks? – Take 2"
 // (RESULT.md, i7-13700K, Debian 12). One default runtime per language.
 const TASKS = [1, 10_000, 100_000, 1_000_000]
-const RUNS: { id: LangId; runtime: string; mb: number[] }[] = [
+const RUNS: { id: LangId; runtime: string; mb: number[]; why?: string }[] = [
   { id: 'rust', runtime: 'Rust 1.82, tokio', mb: [4.72, 9.04, 46.23, 439.09] },
   { id: 'csharp', runtime: '.NET 9', mb: [24.36, 28.12, 50.05, 218.39] },
-  { id: 'go', runtime: 'Go 1.23, goroutines', mb: [3.55, 34.29, 262.68, 2585.59] },
+  {
+    id: 'go', runtime: 'Go 1.23, goroutines', mb: [3.55, 34.29, 262.68, 2585.59],
+    why: 'Every goroutine gets its own 2 KiB stack, reserved even while it only sleeps, plus runtime bookkeeping. Rust, C# and Node compile async functions into small objects with no stack. The price buys plain blocking code without async/await everywhere, and it only bites at hundreds of thousands of idle tasks.',
+  },
   { id: 'java', runtime: 'OpenJDK 23, virtual threads', mb: [46.91, 108.37, 196.97, 1095.19] },
   { id: 'js', runtime: 'Node 23 (also TypeScript)', mb: [41.93, 64.79, 125.07, 563.89] },
   { id: 'python', runtime: 'Python 3.13, asyncio', mb: [19.52, 33.35, 146.47, 1275.72] },
@@ -101,6 +104,7 @@ export function MemoryChart({ active, onActive }: { active: LangId; onActive: (i
               {((sel.mb[3] * 1024) / 1_000_000).toFixed(2)} KB
               <span className="ml-2 text-sm font-normal text-muted">per task at 1M</span>
             </p>
+            {sel.why && <p className="mt-4 border-l-2 border-axis pl-3 text-sm text-ink-2">{sel.why}</p>}
             {SLOW.has(sel.id) && <p className="mt-3 border-l-2 border-axis pl-3 text-sm text-ink-2">* Couldn’t keep up at 1M: took {sel.id === 'java' ? '16' : '19'} s instead of 10.</p>}
           </>
         ) : (
