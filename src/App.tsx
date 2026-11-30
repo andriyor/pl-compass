@@ -5,6 +5,7 @@ import { markerFor, recommend, type Answers } from './recommend.ts'
 import { Chooser } from './sections/Chooser.tsx'
 import { FitMatrix } from './sections/FitMatrix.tsx'
 import { LangMap } from './sections/LangMap.tsx'
+import { MemoryChart } from './sections/MemoryChart.tsx'
 import { Timeline } from './sections/Timeline.tsx'
 import { Traits } from './sections/Traits.tsx'
 
@@ -53,7 +54,11 @@ export default function App() {
         <Traits active={active} onActive={setActive} />
       </Section>
 
-      <Section n="05" title="Age and attention" lead="When each language first shipped against the stars on its main repo. Old languages keep their code in mailing lists and mirrors, so stars favour the young.">
+      <Section n="05" title="Memory at scale" lead="How much memory a runtime needs to keep many concurrent tasks waiting, from one to a million. A cheap task means a server can hold more open connections. Lines are hand-picked default runtimes; colour is the memory model.">
+        <MemoryChart active={active} onActive={setActive} />
+      </Section>
+
+      <Section n="06" title="Age and attention" lead="When each language first shipped against the stars on its main repo. Old languages keep their code in mailing lists and mirrors, so stars favour the young.">
         <Timeline active={active} onActive={setActive} />
       </Section>
     </main>
