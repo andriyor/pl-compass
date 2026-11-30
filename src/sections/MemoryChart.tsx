@@ -66,7 +66,7 @@ export function MemoryChart({ active, onActive }: { active: LangId; onActive: (i
             const pts = r.mb.map((mb, i) => `${X(i)},${Y(mb)}`).join(' ')
             const ly = LABEL_Y[r.id]
             return (
-              <g key={r.id} tabIndex={0} role="button" aria-label={`${LANGS[r.id].name}: ${r.mb.map(fmt).join(', ')}`} onMouseEnter={() => onActive(r.id)} onFocus={() => onActive(r.id)} className="cursor-pointer outline-none">
+              <g key={r.id} tabIndex={0} role="button" aria-label={`${LANGS[r.id].name}: ${r.mb.map(fmt).join(', ')}`} onMouseEnter={() => onActive(r.id)} onFocus={() => onActive(r.id)} className="cursor-pointer">
                 <polyline points={pts} fill="none" stroke="transparent" strokeWidth={14} />
                 <polyline points={pts} fill="none" stroke={on ? '#f0efec' : color} strokeOpacity={on || !sel ? 1 : 0.45} strokeWidth={on ? 3 : 2} strokeLinejoin="round" className="transition-all duration-200" />
                 {r.mb.map((mb, i) => (

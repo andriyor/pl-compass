@@ -97,7 +97,7 @@ export function LangMap({ marker, active, onActive }: { marker: { x: number; y: 
                 onMouseEnter={() => onActive(id)}
                 onFocus={() => onActive(id)}
                 onClick={() => onActive(id)}
-                className="cursor-pointer outline-none transition-opacity duration-200"
+                className="cursor-pointer transition-opacity duration-200"
                 opacity={dim ? 0.18 : 1}
               >
                 <circle cx={X(g.perf)} cy={Y(g.ease)} r={on ? 11 : 8} fill={fill} fillOpacity={on ? 1 : 0.85} stroke={on ? '#f0efec' : MEMORY[g.memory].color} strokeWidth={on ? 2.5 : 1.5} className="transition-all duration-200" />

@@ -26,7 +26,7 @@ export function Traits({ active, onActive }: { active: LangId; onActive: (id: La
                     tabIndex={0}
                     onMouseEnter={() => onActive(id)}
                     onFocus={() => onActive(id)}
-                    className={`cursor-pointer outline-none transition-colors ${on ? 'bg-raised text-ink' : 'text-ink-2'}`}
+                    className={`cursor-pointer transition-colors ${on ? 'bg-raised text-ink' : 'text-ink-2'}`}
                   >
                     <td className="py-1.5 pr-4 pl-2">
                       <span className="flex items-center gap-2 whitespace-nowrap">

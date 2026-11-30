@@ -51,7 +51,7 @@ export function Timeline({ active, onActive }: { active: LangId; onActive: (id: 
           const iconX = lab.side === 'left' ? cx - 25 : lab.side === 'right' ? cx + 12 : cx - (l.name.length * 12 * 0.58) / 2 - 10
           const textX = lab.side === 'left' ? cx - 29 : lab.side === 'right' ? cx + 29 : iconX + 17
           return (
-            <g key={id} tabIndex={0} role="button" aria-label={`${l.name}, ${l.year}, ${l.stars} stars`} onMouseEnter={() => onActive(id)} onFocus={() => onActive(id)} className="cursor-pointer outline-none">
+            <g key={id} tabIndex={0} role="button" aria-label={`${l.name}, ${l.year}, ${l.stars} stars`} onMouseEnter={() => onActive(id)} onFocus={() => onActive(id)} className="cursor-pointer">
               <circle cx={cx} cy={cy} r={on ? 9 : 6} fill={l.memory === 'arc' ? '#1a1a19' : MEMORY[l.memory].color} stroke={on ? '#f0efec' : MEMORY[l.memory].color} strokeWidth={on ? 2.5 : 1.5} className="transition-all duration-200" />
               <LangIcon id={id} size={13} x={iconX} y={cy + dy - 10} className="pointer-events-none" />
               <text x={textX} y={cy + dy} fontSize={12} fontWeight={on ? 700 : 500} fill={on ? '#f0efec' : '#c3c2b7'} textAnchor={lab.side === 'left' ? 'end' : 'start'} paintOrder="stroke" stroke="#1a1a19" strokeWidth={4} className="pointer-events-none">

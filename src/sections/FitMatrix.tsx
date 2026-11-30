@@ -54,7 +54,7 @@ export function FitMatrix({ domain, active, onActive }: { domain: Domain; active
               {g.ids.map((id) => {
                 const on = id === active
                 return (
-                  <tr key={id} tabIndex={0} onMouseEnter={() => onActive(id)} onFocus={() => onActive(id)} className="cursor-pointer outline-none">
+                  <tr key={id} tabIndex={0} onMouseEnter={() => onActive(id)} onFocus={() => onActive(id)} className="cursor-pointer">
                     <td className={`py-1 pr-3 transition-colors ${on ? 'text-ink' : 'text-ink-2'}`}>
                       <span className="flex items-center gap-2">
                         <LangIcon id={id} size={14} />

@@ -5,7 +5,7 @@ A visual guide to choosing a programming language by the job, not by the hype. I
 ## What's on the page
 
 1. **The map.** Runtime speed against ease of learning, with each language coloured by how it manages memory: garbage collected, manual, ownership or reference counting. Hover a dot for its verdict, runtime, concurrency, errors and packages.
-2. **Which one for me?** Five questions (what you build, what matters most, types, why you're learning it, what you already know) give each language a fit score with the reasons behind it, and move a "you" ring on the map.
+2. **Which one for me?** Seven questions (what you build, what matters most, types, why you're learning it, how long each run lasts, how many concurrent connections, what you already know) give each language a fit score with the reasons behind it, and move a "you" ring on the map.
 3. **What each one is for.** A heatmap of languages against domains: web front end, back end, CLI, systems, mobile, data. The domain picked in the chooser stays bright.
 4. **Paradigms.** One small task solved procedurally (Go), with objects (Java) and as a functional pipeline (Elixir), each with an animated diagram of where the data lives, plus a triangle plot placing every language between the three styles.
 5. **Interpreter, JIT, AOT.** An animated pipeline from source to CPU, split into build time and run time, for interpreted, JIT, ahead-of-time and compile-to-JS languages, plus an illustrative warm-up chart showing JIT tiers and deoptimization.

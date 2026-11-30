@@ -260,7 +260,7 @@ function Triangle({ active, onActive }: { active: LangId; onActive: (id: LangId)
       {SPOTS.map(({ id, x, y }) => {
         const on = id === active
         return (
-          <g key={id} tabIndex={0} role="button" aria-label={LANGS[id].name} onMouseEnter={() => onActive(id)} onFocus={() => onActive(id)} onClick={() => onActive(id)} className="cursor-pointer outline-none">
+          <g key={id} tabIndex={0} role="button" aria-label={LANGS[id].name} onMouseEnter={() => onActive(id)} onFocus={() => onActive(id)} onClick={() => onActive(id)} className="cursor-pointer">
             <circle cx={x} cy={y} r={on ? 15 : 12} fill="#1a1a19" stroke={on ? '#f0efec' : '#5d5c58'} strokeWidth={on ? 2.5 : 1.2} className="transition-all duration-200" />
             <LangIcon id={id} size={on ? 16 : 14} x={x - (on ? 8 : 7)} y={y - (on ? 8 : 7)} className="pointer-events-none" />
           </g>

@@ -30,6 +30,21 @@ const QUESTIONS: { [K in keyof Answers]: { q: string; options: Option<K>[] } } =
       { value: 'side', label: 'Side project' },
     ],
   },
+  runtime: {
+    q: 'How long does each run last?',
+    options: [
+      { value: 'short', label: 'Short: CLI, serverless' },
+      { value: 'any', label: 'Don’t care' },
+      { value: 'long', label: 'Long: a server' },
+    ],
+  },
+  load: {
+    q: 'Lots of concurrent connections?',
+    options: [
+      { value: 'normal', label: 'Normal load' },
+      { value: 'many', label: 'Yes, thousands at once' },
+    ],
+  },
   knows: {
     q: 'What do you already know?',
     options: [

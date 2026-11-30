@@ -17,7 +17,7 @@ import { TypeInference } from './sections/TypeInference.tsx'
 import { TypeSafety } from './sections/TypeSafety.tsx'
 
 export default function App() {
-  const [answers, setAnswers] = useState<Answers>({ build: 'back', priority: 'ship', typing: 'any', goal: 'learn', knows: 'js' })
+  const [answers, setAnswers] = useState<Answers>({ build: 'back', priority: 'ship', typing: 'any', goal: 'learn', knows: 'js', runtime: 'any', load: 'normal' })
   const [active, setActive] = useState<LangId>('ts')
   const scores = recommend(answers)
 
@@ -31,7 +31,7 @@ export default function App() {
           not by the <span className="text-manual">hype</span>.
         </h1>
         <p className="mt-5 max-w-2xl text-lg text-ink-2">
-          Nineteen languages on one map: how fast they run, how hard they are to learn, how they manage memory and what they are good for. Answer five questions to see which one fits.
+          Nineteen languages on one map: how fast they run, how hard they are to learn, how they manage memory and what they are good for. Answer seven questions to see which one fits.
         </p>
         <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-3 text-sm text-muted">
           {LANG_IDS.map((id) => (
@@ -51,7 +51,7 @@ export default function App() {
         <LangMap marker={markerFor(scores)} active={active} onActive={setActive} />
       </Section>
 
-      <Section n="02" title="Which one for me?" lead="Answer five questions. The “you” ring on the map above moves to where your best matches sit.">
+      <Section n="02" title="Which one for me?" lead="Answer seven questions. The “you” ring on the map above moves to where your best matches sit.">
         <Chooser answers={answers} scores={scores} onChange={setAnswers} onPick={setActive} />
       </Section>
 
