@@ -8,6 +8,7 @@ import { LangMap } from './sections/LangMap.tsx'
 import { MemoryChart } from './sections/MemoryChart.tsx'
 import { Timeline } from './sections/Timeline.tsx'
 import { Traits } from './sections/Traits.tsx'
+import { TypeSafety } from './sections/TypeSafety.tsx'
 
 export default function App() {
   const [answers, setAnswers] = useState<Answers>({ build: 'back', priority: 'ship', typing: 'any', goal: 'learn', knows: 'js' })
@@ -54,11 +55,15 @@ export default function App() {
         <Traits active={active} onActive={setActive} />
       </Section>
 
-      <Section n="05" title="Memory at scale" lead="How much memory a runtime needs to keep many concurrent tasks waiting, from one to a million. A cheap task means a server can hold more open connections. Lines are hand-picked default runtimes; colour is the memory model.">
+      <Section n="05" title="Type safety" lead="When type errors are caught, and whether the language quietly converts one type into another. The safest corner is static and strong, ideally with null safety on top. Hover a language to see what &quot;1&quot; + 1 does in it.">
+        <TypeSafety active={active} onActive={setActive} />
+      </Section>
+
+      <Section n="06" title="Memory at scale" lead="How much memory a runtime needs to keep many concurrent tasks waiting, from one to a million. A cheap task means a server can hold more open connections. Lines are hand-picked default runtimes; colour is the memory model.">
         <MemoryChart active={active} onActive={setActive} />
       </Section>
 
-      <Section n="06" title="Age and attention" lead="When each language first shipped against the stars on its main repo. Old languages keep their code in mailing lists and mirrors, so stars favour the young.">
+      <Section n="07" title="Age and attention" lead="When each language first shipped against the stars on its main repo. Old languages keep their code in mailing lists and mirrors, so stars favour the young.">
         <Timeline active={active} onActive={setActive} />
       </Section>
     </main>
