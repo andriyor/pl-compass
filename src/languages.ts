@@ -62,7 +62,7 @@ export const LANGS: Record<LangId, Lang> = {
   },
   python: {
     name: 'Python', year: 1991, repo: 'https://github.com/python/cpython', stars: 78475,
-    memory: 'gc', typing: 'dynamic', runs: 'interpreter', concurrency: 'asyncio, threads (free-threaded 3.14)', errors: 'exceptions',
+    memory: 'gc', typing: 'gradual', runs: 'interpreter', concurrency: 'asyncio, threads (free-threaded 3.14)', errors: 'exceptions',
     nullSafe: 'no', packages: 'pip / uv', maturity: 'stable', perf: 0.18, ease: 0.92, jobs: 3, novelty: 0,
     fit: f(0, 3, 2, 0, 0, 0, 0, 3),
     verdict: 'Back end, ML and scripts with simple syntax and with-blocks. Slow for CPU-bound work; the GIL is going away (free-threaded build official since 3.14).',

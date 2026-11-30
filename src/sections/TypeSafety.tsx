@@ -17,8 +17,8 @@ const SAFETY: Record<LangId, { strength: 'strong' | 'weak'; plus: string; hatch:
   cpp: { strength: 'weak', plus: 'pointer arithmetic, same as C', hatch: 'reinterpret_cast, C casts' },
   objc: { strength: 'weak', plus: 'pointer arithmetic, same as C', hatch: 'id, casts' },
   ts: { strength: 'weak', plus: '"11": allowed, follows JS', hatch: 'any, as' },
-  php: { strength: 'weak', plus: '2: the numeric string becomes a number', hatch: 'mixed; declare(strict_types=1) to tighten' },
-  python: { strength: 'strong', plus: 'TypeError at runtime', hatch: 'type hints are checked only by tools like mypy' },
+  php: { strength: 'weak', plus: '2: the numeric string becomes a number', hatch: 'declared types are checked at runtime; PHPStan or Psalm check before running; mixed opts out' },
+  python: { strength: 'strong', plus: 'TypeError at runtime', hatch: 'hints are optional and not enforced at runtime; mypy or pyright check them, Any opts out' },
   julia: { strength: 'strong', plus: 'MethodError at runtime', hatch: 'Any' },
   js: { strength: 'weak', plus: '"11": the number becomes a string', hatch: 'everything is dynamic' },
   rockstar: { strength: 'weak', plus: 'coerces, like the JS it runs on', hatch: 'everything is dynamic' },
@@ -26,7 +26,7 @@ const SAFETY: Record<LangId, { strength: 'strong' | 'weak'; plus: string; hatch:
 
 const COLS = [
   { key: 'dynamic', title: 'Dynamic', sub: 'type errors at runtime' },
-  { key: 'gradual', title: 'Gradual', sub: 'type annotations optional' },
+  { key: 'gradual', title: 'Gradual', sub: 'optional annotations, checked by a tool' },
   { key: 'static', title: 'Static', sub: 'type errors at compile time' },
 ] as const
 const ROWS = [
