@@ -3,6 +3,7 @@ import { LangIcon } from './LangIcon.tsx'
 import { LANG_IDS, LANGS, type LangId } from './languages.ts'
 import { markerFor, recommend, type Answers } from './recommend.ts'
 import { Chooser } from './sections/Chooser.tsx'
+import { Concurrency } from './sections/Concurrency.tsx'
 import { ErrorHandling } from './sections/ErrorHandling.tsx'
 import { FitMatrix } from './sections/FitMatrix.tsx'
 import { LangMap } from './sections/LangMap.tsx'
@@ -64,11 +65,15 @@ export default function App() {
         <ErrorHandling active={active} onActive={setActive} />
       </Section>
 
-      <Section n="07" title="Memory at scale" lead="How much memory a runtime needs to keep many concurrent tasks waiting, from one to a million. A cheap task means a server can hold more open connections. Lines are hand-picked default runtimes; colour is the memory model.">
+      <Section n="07" title="Concurrency" lead="Four ways to keep many tasks going at once. The same three tasks run under each model; watch which thread runs what, and what happens while a task waits on I/O.">
+        <Concurrency active={active} onActive={setActive} />
+      </Section>
+
+      <Section n="08" title="Memory at scale" lead="How much memory a runtime needs to keep many concurrent tasks waiting, from one to a million. A cheap task means a server can hold more open connections. Lines are hand-picked default runtimes; colour is the memory model.">
         <MemoryChart active={active} onActive={setActive} />
       </Section>
 
-      <Section n="08" title="Age and attention" lead="When each language first shipped against the stars on its main repo. Old languages keep their code in mailing lists and mirrors, so stars favour the young.">
+      <Section n="09" title="Age and attention" lead="When each language first shipped against the stars on its main repo. Old languages keep their code in mailing lists and mirrors, so stars favour the young.">
         <Timeline active={active} onActive={setActive} />
       </Section>
     </main>
