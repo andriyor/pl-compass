@@ -9,8 +9,9 @@ A visual guide to choosing a programming language by the job, not by the hype. I
 3. **What each one is for.** A heatmap of languages against domains: web front end, back end, CLI, systems, mobile, data. The domain picked in the chooser stays bright.
 4. **Traits side by side.** Memory, typing, how code runs, concurrency, error handling, null safety and package manager. These are the columns of the old Airtable comparison.
 5. **Type safety.** Dynamic, gradual or static against strong or weak, with null safety marked. Hover a language to see what `"1" + 1` does in it and its usual escape hatch.
-6. **Memory at scale.** Memory needed to keep 1 to 1,000,000 idle concurrent tasks waiting, for Rust, C#, Go, Java, Node and Python, from [hez2010's 2024 benchmark](https://hez2010.github.io/async-runtimes-benchmarks-2024/take2.html). Hover a line for the per-task cost.
-7. **Age and attention.** First release year against GitHub stars of each language's main repo.
+6. **Error handling.** An animated call stack shows how a failure reaches main() with exceptions, marked throws (Swift), error values (Go, C) and Result types (Rust, Zig), with a code sample and a comparison table.
+7. **Memory at scale.** Memory needed to keep 1 to 1,000,000 idle concurrent tasks waiting, for Rust, C#, Go, Java, Node and Python, from [hez2010's 2024 benchmark](https://hez2010.github.io/async-runtimes-benchmarks-2024/take2.html). Hover a line for the per-task cost.
+8. **Age and attention.** First release year against GitHub stars of each language's main repo.
 
 The map positions and fit scores are hand-tuned for teaching, not benchmarks. Stars are of the linked compiler, runtime or spec repo, so they don't measure popularity.
 
