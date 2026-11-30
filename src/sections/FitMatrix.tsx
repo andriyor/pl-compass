@@ -1,0 +1,63 @@
+import { LangIcon } from '../LangIcon.tsx'
+import { DOMAIN_IDS, DOMAINS, GROUPS, LANGS, type Domain, type LangId } from '../languages.ts'
+
+// Sequential blue, stepped for the dark surface: brighter = better fit.
+const FILL = ['#232322', '#184f95', '#2a78d6', '#86b6ef']
+const INK = ['#898781', '#f0efec', '#ffffff', '#0b0b0b']
+const WORD = ['—', 'meh', 'good', 'great']
+
+export function FitMatrix({ domain, active, onActive }: { domain: Domain; active: LangId; onActive: (id: LangId) => void }) {
+  return (
+    <div className="rounded-xl bg-surface p-4 ring-1 ring-white/10">
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[760px] border-separate border-spacing-[2px] text-sm">
+          <thead>
+            <tr>
+              <th className="text-left align-bottom font-normal text-muted">Language</th>
+              {DOMAIN_IDS.map((d) => (
+                <th key={d} className={`w-28 pb-2 text-center align-bottom text-xs font-medium ${d === domain ? 'text-ink' : 'text-muted'}`}>
+                  {DOMAINS[d]}
+                  {d === domain && <span className="mx-auto mt-1 block h-0.5 w-8 rounded bg-ink" />}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          {GROUPS.map((g) => (
+            <tbody key={g.title}>
+              <tr>
+                <td colSpan={DOMAIN_IDS.length + 1} className="pt-4 pb-1 text-xs font-medium tracking-wide text-muted uppercase">{g.title}</td>
+              </tr>
+              {g.ids.map((id) => {
+                const on = id === active
+                return (
+                  <tr key={id} tabIndex={0} onMouseEnter={() => onActive(id)} onFocus={() => onActive(id)} className="cursor-pointer outline-none">
+                    <td className={`py-1 pr-3 transition-colors ${on ? 'text-ink' : 'text-ink-2'}`}>
+                      <span className="flex items-center gap-2">
+                        <LangIcon id={id} size={14} />
+                        {LANGS[id].name}
+                      </span>
+                    </td>
+                    {DOMAIN_IDS.map((d) => {
+                      const v = LANGS[id].fit[d]
+                      return (
+                        <td key={d} className="p-0">
+                          <div
+                            className="rounded-[4px] py-1 text-center text-xs font-medium transition-[filter]"
+                            style={{ background: FILL[v], color: INK[v], filter: on || d === domain ? 'none' : 'brightness(0.7)' }}
+                          >
+                            {WORD[v]}
+                          </div>
+                        </td>
+                      )
+                    })}
+                  </tr>
+                )
+              })}
+            </tbody>
+          ))}
+        </table>
+      </div>
+      <p className="mt-4 text-sm text-ink-2">The column you picked in the chooser stays bright. These ratings are the chooser’s main input.</p>
+    </div>
+  )
+}

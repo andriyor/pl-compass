@@ -1,0 +1,76 @@
+import { useState, type ReactNode } from 'react'
+import { LangIcon } from './LangIcon.tsx'
+import { LANG_IDS, LANGS, type LangId } from './languages.ts'
+import { markerFor, recommend, type Answers } from './recommend.ts'
+import { Chooser } from './sections/Chooser.tsx'
+import { FitMatrix } from './sections/FitMatrix.tsx'
+import { LangMap } from './sections/LangMap.tsx'
+import { Timeline } from './sections/Timeline.tsx'
+import { Traits } from './sections/Traits.tsx'
+
+export default function App() {
+  const [answers, setAnswers] = useState<Answers>({ build: 'back', priority: 'ship', typing: 'any', goal: 'learn', knows: 'js' })
+  const [active, setActive] = useState<LangId>('ts')
+  const scores = recommend(answers)
+
+  return (
+    <main className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
+      <header className="pt-16 pb-12">
+        <p className="text-sm font-medium tracking-wide text-muted">PL COMPASS</p>
+        <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
+          Pick the language by the <span className="text-gc">job</span>,
+          <br />
+          not by the <span className="text-manual">hype</span>.
+        </h1>
+        <p className="mt-5 max-w-2xl text-lg text-ink-2">
+          Eighteen languages on one map: how fast they run, how hard they are to learn, how they manage memory and what they are good for. Answer five questions to see which one fits.
+        </p>
+        <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-3 text-sm text-muted">
+          {LANG_IDS.map((id) => (
+            <li key={id}>
+              <button onClick={() => setActive(id)} className={`flex items-center gap-2 hover:text-ink ${id === active ? 'text-ink' : ''}`}>
+                <LangIcon id={id} size={18} />
+                {LANGS[id].name}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </header>
+
+      <Section n="01" title="The map" lead="Runtime speed left to right, ease of learning bottom to top. Colour is how the language manages memory, the trade-off behind most of the spread. Dashed dots are experimental or joke languages.">
+        <LangMap marker={markerFor(scores)} active={active} onActive={setActive} />
+      </Section>
+
+      <Section n="02" title="Which one for me?" lead="Answer five questions. The “you” ring on the map above moves to where your best matches sit.">
+        <Chooser answers={answers} scores={scores} onChange={setAnswers} onPick={setActive} />
+      </Section>
+
+      <Section n="03" title="What each one is for" lead="Where each language is a natural choice. Hover a row to show it on the map.">
+        <FitMatrix domain={answers.build} active={active} onActive={setActive} />
+      </Section>
+
+      <Section n="04" title="Traits side by side" lead="The columns from the old Airtable comparison: memory, types, how code runs, concurrency, errors, null safety and packages.">
+        <Traits active={active} onActive={setActive} />
+      </Section>
+
+      <Section n="05" title="Age and attention" lead="When each language first shipped against the stars on its main repo. Old languages keep their code in mailing lists and mirrors, so stars favour the young.">
+        <Timeline active={active} onActive={setActive} />
+      </Section>
+    </main>
+  )
+}
+
+function Section({ n, title, lead, children }: { n: string; title: string; lead: string; children: ReactNode }) {
+  return (
+    <section className="border-t border-grid py-14">
+      <div className="mb-8 grid gap-2 md:grid-cols-[4rem_1fr]">
+        <span className="font-mono text-sm text-muted">{n}</span>
+        <div>
+          <h2 className="text-2xl font-semibold tracking-tight">{title}</h2>
+          <p className="mt-2 max-w-3xl text-ink-2">{lead}</p>
+        </div>
+      </div>
+      {children}
+    </section>
+  )
+}
