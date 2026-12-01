@@ -1,10 +1,15 @@
 import { useState } from 'react'
 import { Section } from '../Section.tsx'
+import { StarsTimeline } from '../StarsTimeline.tsx'
 import { markerFor, type Answers } from './recommend.ts'
+import { DB_STARS } from './stars.ts'
+import { BtreeLsm } from './sections/BtreeLsm.tsx'
 import { Chooser } from './sections/Chooser.tsx'
 import { FitMatrix } from './sections/FitMatrix.tsx'
+import { DataModels } from './sections/DataModels.tsx'
 import { Landscape } from './sections/Landscape.tsx'
 import { Pipeline } from './sections/Pipeline.tsx'
+import { Scaling } from './sections/Scaling.tsx'
 import { StorageDemo } from './sections/StorageDemo.tsx'
 
 const CONCEPT = [
@@ -27,6 +32,8 @@ export function DatabasesPage() {
     size: 1,
     consumers: 'app',
   })
+
+  const [star, setStar] = useState('postgres')
 
   return (
     <>
@@ -61,20 +68,37 @@ export function DatabasesPage() {
         <StorageDemo />
       </Section>
 
-      <Section n="03" title="The map" lead="Workload left to right, scale bottom to top. Cube is drawn above the map because it is not a database — it is a layer that reads from them. Kafka is not on it at all: you stream through it, you don’t query it (see 05).">
+      <Section n="03" title="B-tree or LSM tree" lead="Under the SQL, a storage engine decides how keys land on disk. B-trees keep pages sorted and update them in place; LSM trees buffer writes in memory and merge files later. One favours reads, the other writes.">
+        <BtreeLsm />
+      </Section>
+
+      <Section n="04" title="The map" lead="Workload left to right, scale bottom to top. Cube is drawn above the map because it is not a database — it is a layer that reads from them. Kafka is not on it at all: you stream through it, you don’t query it (see 06).">
         <Landscape marker={markerFor(answers)} />
       </Section>
 
-      <Section n="04" title="Which one for my project?" lead="Answer six questions. The “you” dot on the map above moves with your answers.">
+      <Section n="05" title="Which one for my project?" lead="Answer six questions. The “you” dot on the map above moves with your answers.">
         <Chooser answers={answers} onChange={setAnswers} />
       </Section>
 
-      <Section n="05" title="How they fit together" lead="They are not rivals. A typical product uses several, each doing the job it is shaped for. Switch on Kafka to see the conveyor belt between them: it moves data, it doesn’t answer queries.">
+      <Section n="06" title="How they fit together" lead="They are not rivals. A typical product uses several, each doing the job it is shaped for. Switch on Kafka to see the conveyor belt between them: it moves data, it doesn’t answer queries.">
         <Pipeline />
       </Section>
 
-      <Section n="06" title="Cheat sheet" lead="Common scenarios and how well each tool fits.">
+      <Section n="07" title="Cheat sheet" lead="Common scenarios and how well each tool fits.">
         <FitMatrix />
+      </Section>
+
+      <Section n="08" title="When one server isn’t enough" lead="Three different tools that get confused: replicas copy the data, partitioning splits a table on one server, sharding splits data across servers. Most apps need only the first, and only later.">
+        <Scaling />
+      </Section>
+
+      <Section n="09" title="Beyond tables and columns" lead="Everything above stores rows or columns. Other databases pick a different shape for the data, each tuned for one kind of question. Here is the same tiny shop stored eight ways.">
+        <DataModels />
+      </Section>
+
+      <Section n="10" title="Age and attention" lead="When each database first shipped against the stars on its repo. Icons show the language it is written in. Search and analytical databases gathered stars fastest.">
+        <StarsTimeline items={DB_STARS} selected={star} onPick={setStar} />
+        <p className="mt-2 text-xs text-muted">SQLite, PostgreSQL and MySQL predate GitHub; their repos are read-only mirrors, so their stars undercount them.</p>
       </Section>
     </>
   )

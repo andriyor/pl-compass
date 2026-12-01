@@ -59,10 +59,14 @@ A tab (`#databases`) on **OLTP vs OLAP**, and on when you'd reach for SQLite, Po
 
 1. **Two kinds of work.** OLTP and OLAP side by side: the typical query, how many rows and columns it touches, writes, latency, storage layout.
 2. **Why the storage layout decides it.** One small table laid out as disk pages row by row and column by column. Switch between "fetch order #6" and "total revenue" and count the pages each layout reads.
-3. **The map.** Workload (transactional → analytical) against scale (device → cluster), with each database as a region and Cube as a layer above them.
-4. **Which one for my project?** Six questions give each tool a fit score and move a "you" dot on the map.
-5. **How they fit together.** An animated diagram of a typical setup: app → Postgres, phone → SQLite, CDC/events → ClickHouse → Cube → dashboards. Switch on Kafka to see the streaming path.
-6. **Cheat sheet.** Common scenarios against each tool, rated great / good / meh / —.
+3. **B-tree or LSM tree.** Write, read and background work shown on a small B-tree and LSM tree side by side, plus which databases use each.
+4. **The map.** Workload (transactional → analytical) against scale (device → cluster), with each database as a region and Cube as a layer above them.
+5. **Which one for my project?** Six questions give each tool a fit score and move a "you" dot on the map.
+6. **How they fit together.** An animated diagram of a typical setup: app → Postgres, phone → SQLite, CDC/events → ClickHouse → Cube → dashboards. Switch on Kafka to see the streaming path.
+7. **Cheat sheet.** Common scenarios against each tool, rated great / good / meh / —.
+8. **When one server isn't enough.** Replicas, partitioning and sharding as diagrams, and which databases support each natively.
+9. **Beyond tables and columns.** The same tiny shop stored as relational, key-value, document, wide-column, graph, time-series, search and vector data, with what each is good and bad at.
+10. **Age and attention.** First release against stars for 16 databases, with the language each is written in.
 
 On the map, blue, orange and green go to PostgreSQL, ClickHouse and SQLite; the other tools are grey with a texture or outline. The chooser's data-size note draws on [Pandas should go extinct](https://eddie.codes/posts/pandas-should-go-extinct/).
 
@@ -108,5 +112,5 @@ React, Vite, Tailwind CSS v4 and hand-written SVG, with no chart library, and a 
 | `src/orms.json`, `src/orms.ts`, `src/OrmsPage.tsx` | ORM data, its derived spectrum, type-safety and database views, and the ORMs tab |
 | `src/guis.json`, `src/guis.ts`, `src/GuiPage.tsx` | GUI library data, its drawing groups and platform parsing, and the GUI tab |
 | `src/frontends.json`, `src/frontends.ts`, `src/FrontendPage.tsx` | Front-end data, its nesting, rendering groups and the Front-end tab |
-| `src/db/` | The Databases tab: `tools.ts` (tool data), `recommend.ts` (chooser), `sections/`, `DatabasesPage.tsx` |
+| `src/db/` | The Databases tab: `tools.ts` (tool data), `recommend.ts` (chooser), `stars.ts` (timeline data), `sections/`, `DatabasesPage.tsx` |
 | `src/StarsTimeline.tsx` | The release-year vs stars chart used by both tabs |
