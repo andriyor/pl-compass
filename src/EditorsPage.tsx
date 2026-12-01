@@ -81,7 +81,7 @@ function History({ selected, onPick }: { selected: string; onPick: (id: string) 
   const rows = EDITORS.filter((e) => e.year !== null).sort((a, b) => a.year! - b.year! || a.name.localeCompare(b.name))
   const y0 = Math.floor((Math.min(...rows.map((e) => e.year!)) - 1) / 5) * 5
   const W = 820
-  const L = 128
+  const L = 150
   const R = 16
   const RH = 17
   const H = rows.length * RH + 34
@@ -114,7 +114,10 @@ function History({ selected, onPick }: { selected: string; onPick: (id: string) 
             return (
               <g key={e.id} tabIndex={0} role="button" aria-label={`${e.name}, ${e.year}${e.ended ? `–${e.ended}` : ' to today'}`} onMouseEnter={() => onPick(e.id)} onFocus={() => onPick(e.id)} onClick={() => onPick(e.id)} className="cursor-pointer">
                 <rect x={0} y={y - 2} width={W} height={RH - 1} fill={on ? 'rgba(240,239,236,0.06)' : 'transparent'} />
-                <text x={L - 8} y={y + 9} fontSize={11} textAnchor="end" fill={on ? '#f0efec' : e.ended ? '#898781' : '#c3c2b7'} fontWeight={on ? 700 : 400}>{e.name}</text>
+                <text x={L - 28} y={y + 9} fontSize={11} textAnchor="end" fill={on ? '#f0efec' : e.ended ? '#898781' : '#c3c2b7'} fontWeight={on ? 700 : 400}>{e.name}</text>
+                <g opacity={e.ended ? 0.6 : 1}>
+                  <BrandIcon id={`ed-${e.id}`} name={e.name} size={12} x={L - 22} y={y + 0.5} />
+                </g>
                 <rect x={X(e.year!)} y={y + 2} width={Math.max(3, X(end) - X(e.year!))} height={9} rx={4.5} fill={color} opacity={e.ended ? 0.45 : on ? 1 : 0.85} />
                 {e.yearApprox && <circle cx={X(e.year!)} cy={y + 6.5} r={4} fill="#1a1a19" stroke={color} strokeWidth={1.5} />}
                 {e.ended && <text x={X(end) + 4} y={y + 10} fontSize={10} fill="#898781">✕ {e.ended}</text>}
