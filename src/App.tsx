@@ -7,6 +7,7 @@ import { ORMS } from './orms.ts'
 import { PMS } from './packages.ts'
 import { LangIcon } from './LangIcon.tsx'
 import { Group, Section } from './Section.tsx'
+import { SectionNav, SiteNav } from './SiteNav.tsx'
 import { LANG_IDS, LANGS, type LangId } from './languages.ts'
 import { markerFor, recommend, type Answers } from './recommend.ts'
 import { Chooser } from './sections/Chooser.tsx'
@@ -39,16 +40,6 @@ const OrmsPage = lazy(() => import('./OrmsPage.tsx').then((m) => ({ default: m.O
 
 const TABS = ['languages', 'frontend', 'runtimes', 'packages', 'build', 'quality', 'testing', 'frameworks', 'orms', 'databases', 'gui', 'productivity'] as const
 type Tab = (typeof TABS)[number]
-const TAB_LABEL: Record<Tab, string> = { languages: 'Languages', frontend: 'Front-end', runtimes: 'Runtimes', packages: 'Package managers', build: 'Build', quality: 'Lint & format', testing: 'Testing', frameworks: 'Frameworks', orms: 'ORMs', databases: 'Databases', gui: 'GUI', productivity: 'Productivity' }
-// Top-level sections; a section with several tabs shows them in a second row.
-// `apart` draws a divider before a section that isn't part of the dev stack.
-const NAV: { label: string; tabs: Tab[]; apart?: boolean }[] = [
-  { label: 'Languages', tabs: ['languages'] },
-  { label: 'JavaScript', tabs: ['frontend', 'runtimes', 'packages', 'build', 'quality', 'testing'] },
-  { label: 'Back end', tabs: ['frameworks', 'orms', 'databases'] },
-  { label: 'GUI', tabs: ['gui'] },
-  { label: 'Productivity', tabs: ['productivity'], apart: true },
-]
 
 export default function App() {
   const [answers, setAnswers] = useState<Answers>({ build: 'back', priority: 'ship', typing: 'any', goal: 'learn', knows: 'js', runtime: 'any', load: 'normal' })
@@ -69,7 +60,6 @@ export default function App() {
     setTab(t)
     window.scrollTo({ top: 0 })
   }
-  const section = NAV.find((n) => n.tabs.includes(tab)) ?? NAV[0]
   const groupOf = (id: string) => TREE.find((g) => g.langs.includes(id as LangId))?.title ?? 'All'
   const frameworksFor = (id: string) => {
     setGroup(groupOf(id))
@@ -83,23 +73,11 @@ export default function App() {
   return (
     <main className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
       <header className="pt-16 pb-12">
-        <div className="flex items-center justify-between text-sm font-medium tracking-wide text-muted">
-          <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-start justify-between gap-3 text-sm font-medium tracking-wide text-muted sm:items-center">
+          {/* On phones the name sits above the nav, so the nav and its menus start at the page margin. */}
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
             <p>STACK COMPASS</p>
-            <nav className="flex flex-wrap gap-1 rounded-lg bg-surface p-1 ring-1 ring-white/10" aria-label="Sections">
-              {NAV.map((n) => {
-                const on = n.tabs.includes(tab)
-                return (
-                  <span key={n.label} className="flex items-center gap-1">
-                  {n.apart && <span className="mx-1 h-4 w-px bg-axis" aria-hidden />}
-                  <button aria-current={on ? 'page' : undefined} onClick={() => !on && go(n.tabs[0])} className={`rounded-md px-3 py-1 text-sm transition ${on ? 'bg-ink text-page' : 'text-ink-2 hover:bg-raised'}`}>
-                    {n.label}
-                    {n.tabs.length > 1 && <span className={`ml-1 text-xs ${on ? 'opacity-60' : 'opacity-40'}`}>▾</span>}
-                  </button>
-                  </span>
-                )
-              })}
-            </nav>
+            <SiteNav tab={tab} go={(t) => go(t as Tab)} />
           </div>
           <a
             href="https://github.com/andriyor/pl-compass"
@@ -117,16 +95,7 @@ export default function App() {
             <span className="sr-only">(opens in a new tab)</span>
           </a>
         </div>
-        {section.tabs.length > 1 && (
-          <nav className="mt-3 flex flex-wrap items-center gap-1 text-sm" aria-label={`${section.label} pages`}>
-            <span className="mr-2 text-xs tracking-wide text-muted uppercase">{section.label}</span>
-            {section.tabs.map((t) => (
-              <button key={t} aria-current={tab === t ? 'page' : undefined} onClick={() => go(t)} className={`rounded-full px-3 py-1 transition ${tab === t ? 'bg-surface text-ink ring-1 ring-ink' : 'text-ink-2 hover:bg-surface'}`}>
-                {TAB_LABEL[t]}
-              </button>
-            ))}
-          </nav>
-        )}
+        <SectionNav tab={tab} go={(t) => go(t as Tab)} />
         {tab === 'languages' ? (
           <>
         <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
