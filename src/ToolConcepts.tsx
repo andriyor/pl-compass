@@ -26,7 +26,7 @@ const STEPS = [
   {
     title: 'Parse',
     who: 'JS parsers',
-    sub: 'parsing = building the AST',
+    sub: 'builds the AST',
     ids: ['oxc', 'swc', 'babel', 'acorn', 'meriyah', 'espree', 'typescript-estree', 'es-module-lexer'],
     input: SOURCE,
     output: `Program  (app.tsx)
@@ -94,44 +94,52 @@ export function BuildSteps(p: Pick) {
   const [i, setI] = useState(0)
   const st = STEPS[i]
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-1" role="tablist" aria-label="Build step">
+    <div className="space-y-3">
+      <div className="grid grid-cols-2 gap-2 md:grid-cols-4" role="tablist" aria-label="Build step">
         {STEPS.map((x, j) => (
-          <span key={x.title} className="flex items-center gap-1">
-            {j > 0 && <span className="px-1 text-muted" aria-hidden>→</span>}
-            <button
-              role="tab"
-              aria-selected={i === j}
-              onClick={() => setI(j)}
-              className={`rounded-full border px-4 py-1.5 text-sm transition ${i === j ? 'border-ink bg-ink text-page' : 'border-axis text-ink-2 hover:border-muted'}`}
-            >
+          <button
+            key={x.title}
+            role="tab"
+            aria-selected={i === j}
+            onClick={() => setI(j)}
+            className={`relative rounded-lg px-3 py-2.5 text-left transition ${i === j ? 'bg-ink text-page' : 'bg-surface text-ink-2 ring-1 ring-white/10 hover:bg-raised'}`}
+          >
+            <span className="block text-sm font-medium">
               <span className="mr-1.5 font-mono text-xs opacity-60">{j + 1}</span>
               {x.title}
-              {j === 0 && <span className="ml-1.5 text-xs opacity-60">= build AST</span>}
-            </button>
-          </span>
+            </span>
+            <span className={`block text-xs ${i === j ? 'opacity-70' : 'text-muted'}`}>{x.who} · {x.sub}</span>
+            {j < STEPS.length - 1 && <span className="absolute top-1/2 -right-2 z-10 hidden -translate-y-1/2 text-muted md:block" aria-hidden>→</span>}
+          </button>
         ))}
       </div>
       <div className="rounded-xl bg-surface p-4 ring-1 ring-white/10" role="tabpanel" aria-live="polite">
-        <p className="text-sm font-medium text-ink">
-          {st.who} <span className="font-normal text-muted">· {st.sub}</span>
-        </p>
-        <div className="mt-3 grid gap-3 lg:grid-cols-2">
-          {[['In', st.input], ['Out', st.output]].map(([k, code]) => (
-            <figure key={k}>
-              <figcaption className="mb-1 text-xs tracking-wide text-muted uppercase">{k}</figcaption>
-              <pre className="h-full min-h-[11rem] overflow-x-auto rounded-lg bg-raised p-3 font-mono text-[11px] leading-relaxed text-ink-2">{code}</pre>
-            </figure>
-          ))}
+        <div className="grid items-stretch gap-3 lg:grid-cols-[1fr_auto_1fr]">
+          {[['In', st.input], null, ['Out', st.output]].map((pane, k) =>
+            pane ? (
+              <figure key={k} className="flex min-w-0 flex-col">
+                <figcaption className="mb-1.5 text-xs tracking-wide text-muted uppercase">{pane[0]}</figcaption>
+                <pre className="flex-1 overflow-x-auto rounded-lg bg-raised p-3 font-mono text-[11px] leading-relaxed text-ink-2">{pane[1]}</pre>
+              </figure>
+            ) : (
+              <div key={k} className="flex items-center justify-center text-sm text-muted lg:flex-col lg:pt-6" aria-hidden>
+                <span className="lg:hidden">↓ {st.title.toLowerCase()} ↓</span>
+                <span className="hidden text-lg lg:block">→</span>
+                <span className="hidden text-xs lg:block">{st.title.toLowerCase()}</span>
+              </div>
+            ),
+          )}
         </div>
-        <ul className="mt-4 space-y-1 text-sm text-ink-2">
-          {st.changed.map((c) => (
-            <li key={c} className="flex gap-2"><span className="text-muted">•</span>{c}</li>
-          ))}
-        </ul>
-        <div className="mt-4 flex flex-wrap items-center gap-2">
-          <span className="text-xs text-muted">Tools that do this:</span>
-          <Chips ids={st.ids} {...p} />
+        <div className="mt-4 grid gap-4 border-t border-grid pt-4 lg:grid-cols-[1fr_auto]">
+          <ul className="space-y-1.5 text-sm text-ink-2">
+            {st.changed.map((c) => (
+              <li key={c} className="flex gap-2"><span className="text-muted">•</span>{c}</li>
+            ))}
+          </ul>
+          <div className="lg:max-w-[22rem]">
+            <p className="mb-1.5 text-xs tracking-wide text-muted uppercase">Tools that do this</p>
+            <Chips ids={st.ids} {...p} />
+          </div>
         </div>
       </div>
       <p className="text-xs text-muted">Library bundlers (tsup, unbuild) run the same steps but keep dependencies external and emit ESM, CommonJS and .d.ts files for npm. CSS parsers do steps 1, 2 and 4 for stylesheets.</p>
