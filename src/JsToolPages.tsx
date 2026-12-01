@@ -1,4 +1,4 @@
-import { BuildPipeline, BuiltOn, Engines, LintSetups, TestRoles, TsRunners, VersionSwitching } from './ToolConcepts.tsx'
+import { BuildSteps, BuiltOn, Engines, LintSetups, TestRoles, TsRunners, VersionSwitching } from './ToolConcepts.tsx'
 import { ToolsPage } from './ToolsPage.tsx'
 
 export function RuntimesPage() {
@@ -22,7 +22,7 @@ export function BuildPage() {
       cats={['bundler', 'transpiler', 'library-bundler', 'js-parser', 'css-parser']}
       first="vite"
       concepts={[
-        { title: 'From source to bundle', lead: 'Every build does the same four steps. Some tools do one step, some do all four.', node: (s, p) => <BuildPipeline selected={s} onPick={p} /> },
+        { title: 'What each step does', lead: 'Parsers, compilers, bundlers and minifiers are four steps of one pipeline. Follow a tiny TypeScript + JSX app through it and see what each step changes.', node: (s, p) => <BuildSteps selected={s} onPick={p} /> },
         { title: 'Built on a native compiler', lead: 'Most new bundlers don’t parse JavaScript themselves: they sit on esbuild, SWC or Oxc.', node: (s, p) => <BuiltOn selected={s} onPick={p} /> },
       ]}
       timelineNote="Turbopack’s stars are the whole Next.js repo; typescript-estree’s are all of typescript-eslint."

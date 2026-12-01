@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { BrandIcon } from './BrandIcon.tsx'
 import { ToolChip } from './ToolsPage.tsx'
 import { TOOL, TOOLS, inCat } from './tools.ts'
@@ -12,26 +13,127 @@ const byName = (name: string) => TOOLS.find((t) => t.name.toLowerCase() === name
 const CHECK = { y: { mark: '✓', cls: 'bg-[#86b6ef] text-[#0b0b0b]' }, p: { mark: '◐', cls: 'bg-[#184f95] text-ink' }, n: { mark: '–', cls: 'bg-[#232322] text-muted' } }
 
 // ---------- Build ----------
-const STAGES = [
-  { title: 'Parse', sub: 'source → syntax tree', ids: ['oxc', 'swc', 'babel', 'acorn', 'meriyah', 'espree', 'typescript-estree', 'es-module-lexer'] },
-  { title: 'Transform', sub: 'strip types, JSX, new syntax', ids: ['swc', 'esbuild', 'oxc', 'babel', 'sucrase'] },
-  { title: 'Bundle', sub: 'follow imports, split, tree-shake', ids: ['vite', 'webpack', 'rollup', 'rolldown', 'rspack', 'parcel', 'turbopack', 'esbuild', 'farm'] },
-  { title: 'Minify', sub: 'shrink JS and CSS', ids: ['esbuild', 'swc', 'oxc', 'lightning-css'] },
+// One tiny app taken through every build step, so each tool category is shown by what it does to real code.
+const SOURCE = `// src/greet.ts
+export const greet = (name: string) => \`Hi \${name}\`
+export const unused = () => 42
+
+// src/app.tsx
+import { greet } from './greet'
+export const App = (): JSX.Element => <h1>{greet('Ann')}</h1>`
+
+const STEPS = [
+  {
+    title: 'Parse',
+    who: 'JS parsers',
+    sub: 'text → syntax tree',
+    ids: ['oxc', 'swc', 'babel', 'acorn', 'meriyah', 'espree', 'typescript-estree', 'es-module-lexer'],
+    input: SOURCE,
+    output: `Program  (app.tsx)
+├─ ImportDeclaration
+│   ├─ specifier: greet
+│   └─ source: "./greet"
+└─ ExportNamedDeclaration
+    └─ VariableDeclaration  App
+        └─ ArrowFunctionExpression
+            ├─ returnType: TSTypeReference  JSX.Element
+            └─ body: JSXElement  <h1>
+                └─ JSXExpressionContainer
+                    └─ CallExpression  greet("Ann")`,
+    changed: ['Nothing is changed yet: the text becomes a tree of typed nodes.', 'Every later step works on this tree, never on raw text. Linters, formatters and codemods start here too.', 'es-module-lexer only finds the import and export lines, which is all a dev server needs.'],
+  },
+  {
+    title: 'Transform',
+    who: 'Compilers',
+    sub: 'tree → plain JavaScript',
+    ids: ['swc', 'esbuild', 'oxc', 'babel', 'sucrase'],
+    input: SOURCE,
+    output: `// greet.js
+export const greet = (name) => \`Hi \${name}\`
+export const unused = () => 42
+
+// app.js
+import { jsx } from 'react/jsx-runtime'
+import { greet } from './greet.js'
+export const App = () => jsx('h1', { children: greet('Ann') })`,
+    changed: ['Types are deleted: ": string" and ": JSX.Element" are gone. Nothing is checked; that is tsc’s job.', 'JSX becomes jsx() function calls.', 'Newer syntax can be lowered for older browsers. Still one output file per input file.'],
+  },
+  {
+    title: 'Bundle',
+    who: 'Bundlers',
+    sub: 'many files → few files',
+    ids: ['vite', 'webpack', 'rollup', 'rolldown', 'rspack', 'parcel', 'turbopack', 'esbuild', 'farm'],
+    input: `// greet.js, app.js and react/jsx-runtime
+// from the previous step`,
+    output: `// dist/index.js: one file the browser loads
+import { jsx } from './vendor.js'   // split into its own chunk
+
+// src/greet.ts
+const greet = (name) => \`Hi \${name}\`
+// unused: dropped, nothing imports it (tree shaking)
+
+// src/app.tsx
+const App = () => jsx('h1', { children: greet('Ann') })
+export { App }`,
+    changed: ['Imports are followed from the entry file and the modules are joined, so the browser makes one request instead of hundreds.', 'Code nothing imports is removed (tree shaking); big dependencies go into separate chunks.', 'A bundler runs the parse and transform steps itself, usually through esbuild, SWC or Oxc. In dev it also runs the server and hot reload.'],
+  },
+  {
+    title: 'Minify',
+    who: 'Minifiers',
+    sub: 'shrink for download',
+    ids: ['esbuild', 'swc', 'oxc', 'lightning-css'],
+    input: `const greet = (name) => \`Hi \${name}\`
+const App = () => jsx('h1', { children: greet('Ann') })
+export { App }`,
+    output: 'const e=n=>`Hi ${n}`,t=()=>j("h1",{children:e("Ann")});export{t as App};',
+    changed: ['Whitespace and comments go, local names shrink to single letters, statements merge.', 'Same behaviour, far fewer bytes. Lightning CSS does the same for CSS.', 'Usually the last step of the bundler’s production build.'],
+  },
 ]
-export function BuildPipeline(p: Pick) {
+
+export function BuildSteps(p: Pick) {
+  const [i, setI] = useState(0)
+  const st = STEPS[i]
   return (
-    <div className="grid gap-2 md:grid-cols-4">
-      {STAGES.map((s, i) => (
-        <div key={s.title} className="relative rounded-lg bg-surface p-3 ring-1 ring-white/10">
-          <p className="text-sm font-medium text-ink">
-            <span className="mr-2 font-mono text-xs text-muted">{i + 1}</span>
-            {s.title}
-          </p>
-          <p className="mb-2.5 text-xs text-muted">{s.sub}</p>
-          <Chips ids={s.ids} {...p} />
-          {i < STAGES.length - 1 && <span className="absolute top-1/2 -right-2 z-10 hidden text-muted md:block" aria-hidden>→</span>}
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center gap-1" role="tablist" aria-label="Build step">
+        {STEPS.map((x, j) => (
+          <span key={x.title} className="flex items-center gap-1">
+            {j > 0 && <span className="px-1 text-muted" aria-hidden>→</span>}
+            <button
+              role="tab"
+              aria-selected={i === j}
+              onClick={() => setI(j)}
+              className={`rounded-full border px-4 py-1.5 text-sm transition ${i === j ? 'border-ink bg-ink text-page' : 'border-axis text-ink-2 hover:border-muted'}`}
+            >
+              <span className="mr-1.5 font-mono text-xs opacity-60">{j + 1}</span>
+              {x.title}
+            </button>
+          </span>
+        ))}
+      </div>
+      <div className="rounded-xl bg-surface p-4 ring-1 ring-white/10" role="tabpanel" aria-live="polite">
+        <p className="text-sm font-medium text-ink">
+          {st.who} <span className="font-normal text-muted">· {st.sub}</span>
+        </p>
+        <div className="mt-3 grid gap-3 lg:grid-cols-2">
+          {[['In', st.input], ['Out', st.output]].map(([k, code]) => (
+            <figure key={k}>
+              <figcaption className="mb-1 text-xs tracking-wide text-muted uppercase">{k}</figcaption>
+              <pre className="h-full min-h-[11rem] overflow-x-auto rounded-lg bg-raised p-3 font-mono text-[11px] leading-relaxed text-ink-2">{code}</pre>
+            </figure>
+          ))}
         </div>
-      ))}
+        <ul className="mt-4 space-y-1 text-sm text-ink-2">
+          {st.changed.map((c) => (
+            <li key={c} className="flex gap-2"><span className="text-muted">•</span>{c}</li>
+          ))}
+        </ul>
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          <span className="text-xs text-muted">Tools that do this:</span>
+          <Chips ids={st.ids} {...p} />
+        </div>
+      </div>
+      <p className="text-xs text-muted">Library bundlers (tsup, unbuild) run the same steps but keep dependencies external and emit ESM, CommonJS and .d.ts files for npm. CSS parsers do steps 1, 2 and 4 for stylesheets.</p>
     </div>
   )
 }
