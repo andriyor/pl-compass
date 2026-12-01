@@ -24,6 +24,7 @@ import { TypeInference } from './sections/TypeInference.tsx'
 import { TypeSafety } from './sections/TypeSafety.tsx'
 
 // The extra tabs load on demand, so the Languages tab doesn't download their code.
+const ProductivityPage = lazy(() => import('./productivity/ProductivityPage.tsx').then((m) => ({ default: m.ProductivityPage })))
 const DatabasesPage = lazy(() => import('./db/DatabasesPage.tsx').then((m) => ({ default: m.DatabasesPage })))
 const FrameworksPage = lazy(() => import('./FrameworksPage.tsx').then((m) => ({ default: m.FrameworksPage })))
 const FrontendPage = lazy(() => import('./FrontendPage.tsx').then((m) => ({ default: m.FrontendPage })))
@@ -36,15 +37,17 @@ const TestingPage = tool('TestingPage')
 const PackagesPage = lazy(() => import('./PackagesPage.tsx').then((m) => ({ default: m.PackagesPage })))
 const OrmsPage = lazy(() => import('./OrmsPage.tsx').then((m) => ({ default: m.OrmsPage })))
 
-const TABS = ['languages', 'frontend', 'runtimes', 'packages', 'build', 'quality', 'testing', 'frameworks', 'orms', 'databases', 'gui'] as const
+const TABS = ['languages', 'frontend', 'runtimes', 'packages', 'build', 'quality', 'testing', 'frameworks', 'orms', 'databases', 'gui', 'productivity'] as const
 type Tab = (typeof TABS)[number]
-const TAB_LABEL: Record<Tab, string> = { languages: 'Languages', frontend: 'Front-end', runtimes: 'Runtimes', packages: 'Package managers', build: 'Build', quality: 'Lint & format', testing: 'Testing', frameworks: 'Frameworks', orms: 'ORMs', databases: 'Databases', gui: 'GUI' }
+const TAB_LABEL: Record<Tab, string> = { languages: 'Languages', frontend: 'Front-end', runtimes: 'Runtimes', packages: 'Package managers', build: 'Build', quality: 'Lint & format', testing: 'Testing', frameworks: 'Frameworks', orms: 'ORMs', databases: 'Databases', gui: 'GUI', productivity: 'Productivity' }
 // Top-level sections; a section with several tabs shows them in a second row.
-const NAV: { label: string; tabs: Tab[] }[] = [
+// `apart` draws a divider before a section that isn't part of the dev stack.
+const NAV: { label: string; tabs: Tab[]; apart?: boolean }[] = [
   { label: 'Languages', tabs: ['languages'] },
   { label: 'JavaScript', tabs: ['frontend', 'runtimes', 'packages', 'build', 'quality', 'testing'] },
   { label: 'Back end', tabs: ['frameworks', 'orms', 'databases'] },
   { label: 'GUI', tabs: ['gui'] },
+  { label: 'Productivity', tabs: ['productivity'], apart: true },
 ]
 
 export default function App() {
@@ -87,10 +90,13 @@ export default function App() {
               {NAV.map((n) => {
                 const on = n.tabs.includes(tab)
                 return (
-                  <button key={n.label} aria-current={on ? 'page' : undefined} onClick={() => !on && go(n.tabs[0])} className={`rounded-md px-3 py-1 text-sm transition ${on ? 'bg-ink text-page' : 'text-ink-2 hover:bg-raised'}`}>
+                  <span key={n.label} className="flex items-center gap-1">
+                  {n.apart && <span className="mx-1 h-4 w-px bg-axis" aria-hidden />}
+                  <button aria-current={on ? 'page' : undefined} onClick={() => !on && go(n.tabs[0])} className={`rounded-md px-3 py-1 text-sm transition ${on ? 'bg-ink text-page' : 'text-ink-2 hover:bg-raised'}`}>
                     {n.label}
                     {n.tabs.length > 1 && <span className={`ml-1 text-xs ${on ? 'opacity-60' : 'opacity-40'}`}>▾</span>}
                   </button>
+                  </span>
                 )
               })}
             </nav>
@@ -205,6 +211,15 @@ export default function App() {
               {PMS.length} JavaScript package managers: how they lay dependencies out on disk, what they include for monorepos, and how they rank.
             </p>
           </>
+        ) : tab === 'productivity' ? (
+          <>
+            <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
+              The best tool is the one <span className="text-notes">you’ll still use</span> next month.
+            </h1>
+            <p className="mt-5 max-w-2xl text-lg text-ink-2">
+              Pick tools for the jobs you actually need, <b className="text-notes">notes</b>, <b className="text-tasks">tasks</b> and <b className="text-habits">habits</b>, by how you work, not by feature lists. <b className="text-time">Time tracking is optional</b>: use it when you have a clear reason, like billing or estimating.
+            </p>
+          </>
         ) : tab === 'databases' ? (
           <>
             <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
@@ -255,6 +270,8 @@ export default function App() {
         <TestingPage />
       ) : tab === 'packages' ? (
         <PackagesPage />
+      ) : tab === 'productivity' ? (
+        <ProductivityPage />
       ) : tab === 'databases' ? (
         <DatabasesPage />
       ) : tab === 'orms' ? (

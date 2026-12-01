@@ -4,6 +4,9 @@ import { hasTimeTrackingNeed, recommend, type Answers } from './recommend.ts'
 
 const base: Answers = {
   goal: 'time',
+  notesNeed: 'yes',
+  tasksNeed: 'yes',
+  habitsNeed: 'yes',
   timeBilling: 'yes',
   timeEstimates: 'no',
   timeInsight: 'no',

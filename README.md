@@ -1,6 +1,6 @@
 # Stack Compass
 
-A visual guide to picking each layer of a stack by the job, not by the hype: the programming language, the front-end library, the package manager, the back-end framework, the ORM, the database and the GUI toolkit. The repo is still called `pl-compass`, from when it covered languages only. The Databases tab was [db-compass](https://github.com/andriyor/db-compass), merged in with its history.
+A visual guide to picking each layer of a stack by the job, not by the hype: the programming language, the front-end library, the package manager, the back-end framework, the ORM, the database and the GUI toolkit, plus the personal tools around the work: notes, tasks, habits and time tracking. The repo is still called `pl-compass`, from when it covered languages only. The Databases tab was [db-compass](https://github.com/andriyor/db-compass) and the Productivity tab was [productivity-compass](https://github.com/andriyor/productivity-compass), both merged in with their history.
 
 The Languages tab covers 19 languages: JavaScript, TypeScript, Python, PHP, Ruby and Julia; Go, Java, Kotlin, C# and Dart; Elixir and Haskell; Swift and Objective-C; and C, C++, Rust and Zig.
 
@@ -32,7 +32,7 @@ A tab (`#frontend`) for 25 front-end libraries, frameworks and meta-frameworks:
 
 Nuxt and Astro notes live with the vault's static-site generators and join through a `frontend: true` property.
 
-The tabs are grouped: **Languages**; **JavaScript** (Front-end, Runtimes, Package managers, Build, Lint & format, Testing); **Back end** (Frameworks, ORMs, Databases); **GUI**.
+The tabs are grouped: **Languages**; **JavaScript** (Front-end, Runtimes, Package managers, Build, Lint & format, Testing); **Back end** (Frameworks, ORMs, Databases); **GUI**; and, set apart, **Productivity**.
 
 ### JavaScript tooling tabs
 
@@ -92,6 +92,19 @@ The timeline and the scaling table come from the vault's `type: database` notes 
 
 On the map, blue, orange and green go to PostgreSQL, ClickHouse and SQLite; the other tools are grey with a texture or outline. The chooser's data-size note draws on [Pandas should go extinct](https://eddie.codes/posts/pandas-should-go-extinct/).
 
+### Productivity tab
+
+A tab (`#productivity`) for choosing tools for **notes**, **tasks** and **habits**, with optional **time tracking**: Toggl Track, Clockify, RescueTime, Apple Notes, Obsidian, Logseq, Notion, Things 3, Todoist, Linear, ClickUp, Lunatask, Griply, Loop Habit Tracker, Streaks and Habitica.
+
+1. **Four possible jobs, four questions.** A Venn diagram of which jobs each tool covers; the overlaps are the all-in-ones.
+2. **It depends on your brain.** ADHD-ish and anxious-ish working styles side by side. Working styles, not diagnoses.
+3. **The map.** Structure against setup effort, from "open and go" to the "tinker zone".
+4. **Which one for me?** Pick a goal and answer a few questions; the recommendation and the map update.
+5. **Possible toolkit.** Your answers applied across every job.
+6. **Cheat sheet.** "If this sounds like you…" sentences against each tool.
+
+The fit scores are hand-tuned guidance, not research or medical advice.
+
 ### GUI tab
 
 A fourth tab (`#gui`) covers 46 desktop, mobile, embedded and terminal UI libraries:
@@ -137,5 +150,6 @@ React, Vite, Tailwind CSS v4 and hand-written SVG, with no chart library, and a 
 | `src/packages.json`, `src/packages.ts`, `src/PackagesPage.tsx` | Package-manager data and the Package managers tab |
 | `src/tools.json`, `src/tools.ts`, `src/ToolsPage.tsx`, `src/ToolConcepts.tsx`, `src/JsToolPages.tsx` | JS tooling data, the shared tab frame, the concept sections and the four tabs |
 | `src/brands.ts`, `src/BrandIcon.tsx` | Tool and package-manager logos, with a letter badge when Simple Icons has none |
+| `src/productivity/` | The Productivity tab: `tools.ts`, `recommend.ts` (chooser scoring), `sections/`, `ToolIcon.tsx` (incl. hand-drawn logos), `ProductivityPage.tsx` |
 | `src/db/` | The Databases tab: `tools.ts` (tool data), `recommend.ts` (chooser), `databases.ts` (types for `src/databases.json`), `sections/`, `DatabasesPage.tsx` |
 | `src/StarsTimeline.tsx` | The release-year vs stars chart used by both tabs |
