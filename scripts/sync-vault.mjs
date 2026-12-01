@@ -1,4 +1,4 @@
-// Reads the web-framework and ORM notes from the Obsidian vault into src/frameworks.json and src/orms.json.
+// Reads the framework, front-end, ORM, GUI and database notes from the Obsidian vault into src/*.json.
 // Usage: pnpm sync [path-to-vault-PL-folder]
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
@@ -11,6 +11,7 @@ const NAMES = {
   fastapi: 'FastAPI', tornado: 'Tornado', sanic: 'Sanic', starlette: 'Starlette', falcon: 'Falcon', litestar: 'Litestar', 'django-ninja': 'Django Ninja', nest: 'NestJS', express: 'Express', fastify: 'Fastify', koa: 'Koa', hono: 'Hono', adonisjs: 'AdonisJS', egg: 'Egg', fresh: 'Fresh', restify: 'Restify', elysia: 'Elysia', trpc: 'tRPC', feathers: 'Feathers', encore: 'Encore', 'Rocket (Rust)': 'Rocket',
   flutter: 'Flutter', electron: 'Electron', imgui: 'Dear ImGui', 'nw.js': 'NW.js', neutralinojs: 'Neutralinojs', 'react-native-windows': 'React Native for Windows', 'react-native-macos': 'React Native for macOS', cefpython: 'CEF Python', 'MAUI (.NET)': '.NET MAUI',
   react: 'React', Vue: 'Vue', angular: 'Angular', svelte: 'Svelte', ember: 'Ember', next: 'Next.js', preact: 'Preact', solid: 'Solid', lit: 'Lit', stencil: 'Stencil', riot: 'Riot', mithril: 'Mithril', ripple: 'Ripple', polymer: 'Polymer', qwik: 'Qwik', alpine: 'Alpine.js', inferno: 'Inferno', marko: 'Marko', aurelia: 'Aurelia', sveltekit: 'SvelteKit', 'react-router': 'React Router',
+  postgres: 'PostgreSQL', MySQL_maria: 'MySQL', neo4j: 'Neo4j', ElasticSearch: 'Elasticsearch', cube: 'Cube', Kafka: 'Kafka',
   sqlalchemy: 'SQLAlchemy', 'tortoise-orm': 'Tortoise ORM', piccolo: 'Piccolo', sqlmodel: 'SQLModel', peewee: 'Peewee', prisma: 'Prisma', typeorm: 'TypeORM', drizzle: 'Drizzle', sequelize: 'Sequelize', 'mikro-orm': 'MikroORM', objection: 'Objection.js', lucid: 'Lucid', kysely: 'Kysely', knex: 'Knex', mongoose: 'Mongoose', 'Bun (Go ORM)': 'Bun',
 }
 const KINDS = {
@@ -25,6 +26,11 @@ const KINDS = {
   frontend: { out: 'frontends.json', fields: ['ssr', 'routing', 'state', 'typescript', 'web_components'], extra: (fm, file) => {
     for (const k of ['category', 'rendering', 'templating', 'reactivity']) if (!fm[k]) throw new Error(`${file}: needs ${k}`)
     return { category: fm.category, builtOn: fm.built_on ?? '', backedBy: fm.backed_by ?? '', rendering: fm.rendering, templating: fm.templating, reactivity: fm.reactivity }
+  } },
+  // The vault holds every database; only the ones marked `compass: true` go on the site.
+  database: { out: 'databases.json', only: (fm) => fm.compass === true, fields: ['replication', 'partitioning', 'sharding'], extra: (fm, file) => {
+    for (const k of ['model', 'deployment', 'first_release']) if (!fm[k]) throw new Error(`${file}: needs ${k}`)
+    return { model: fm.model, deployment: fm.deployment }
   } },
   orm: { out: 'orms.json', fields: ['async', 'typings', 'migrations', 'postgis'], extra: (fm, file) => {
     for (const k of ['kind', 'pattern', 'databases']) if (!fm[k]) throw new Error(`${file}: needs ${k}`)
@@ -51,7 +57,7 @@ for (const file of walk(root)) {
   }
   const type = fm?.frontend === true ? 'frontend' : fm?.type
   const kind = KINDS[type]
-  if (!kind) continue
+  if (!kind || (kind.only && !kind.only(fm))) continue
   const stem = basename(file, '.md')
   const lang = LANG[fm.language]
   if (!lang) throw new Error(`${file}: unknown language "${fm.language}"`)

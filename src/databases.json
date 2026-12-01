@@ -1,0 +1,308 @@
+[
+  {
+    "id": "elasticsearch",
+    "name": "Elasticsearch",
+    "lang": "java",
+    "verdict": "Full-text search and log analytics on an inverted index; sync it from your main database.",
+    "repo": "https://github.com/elastic/elasticsearch",
+    "stars": 78892,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2010,
+    "model": "search",
+    "deployment": "server",
+    "features": {
+      "replication": "",
+      "partitioning": "",
+      "sharding": ""
+    }
+  },
+  {
+    "id": "redis",
+    "name": "Redis",
+    "lang": "c",
+    "verdict": "In-memory key-value store with rich data types: caches, sessions, queues, rate limits.",
+    "repo": "https://github.com/redis/redis",
+    "stars": 77851,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2009,
+    "model": "key-value",
+    "deployment": "server",
+    "features": {
+      "replication": "+ replicas",
+      "partitioning": "- not a concept here",
+      "sharding": "+ Redis Cluster: 16,384 hash slots"
+    }
+  },
+  {
+    "id": "clickhouse",
+    "name": "ClickHouse",
+    "lang": "cpp",
+    "verdict": "Column store that scans billions of rows in seconds: analytics, events, logs.",
+    "repo": "https://github.com/ClickHouse/ClickHouse",
+    "stars": 51270,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2016,
+    "model": "column store",
+    "deployment": "server",
+    "features": {
+      "replication": "+ ReplicatedMergeTree",
+      "partitioning": "+ PARTITION BY",
+      "sharding": "+ Distributed tables"
+    }
+  },
+  {
+    "id": "duckdb",
+    "name": "DuckDB",
+    "lang": "cpp",
+    "verdict": "The SQLite of analytics: columnar SQL in your process, reads CSV and Parquet directly.",
+    "repo": "https://github.com/duckdb/duckdb",
+    "stars": 43544,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2019,
+    "model": "column store",
+    "deployment": "embedded",
+    "features": {
+      "replication": "- one process",
+      "partitioning": "+- reads Hive-partitioned Parquet files",
+      "sharding": "- one machine"
+    }
+  },
+  {
+    "id": "qdrant",
+    "name": "Qdrant",
+    "lang": "rust",
+    "verdict": "Vector database for semantic search and RAG, with filtering on payloads.",
+    "repo": "https://github.com/qdrant/qdrant",
+    "stars": 35815,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2021,
+    "model": "vector",
+    "deployment": "server",
+    "features": {
+      "replication": "",
+      "partitioning": "",
+      "sharding": ""
+    }
+  },
+  {
+    "id": "kafka",
+    "name": "Kafka",
+    "lang": "java",
+    "verdict": "A durable log you stream events through; it moves data between databases, it doesn’t answer queries.",
+    "repo": "https://github.com/apache/kafka",
+    "stars": 34394,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2011,
+    "model": "streaming",
+    "deployment": "server",
+    "features": {
+      "replication": "",
+      "partitioning": "",
+      "sharding": ""
+    }
+  },
+  {
+    "id": "cockroachdb",
+    "name": "CockroachDB",
+    "lang": "go",
+    "verdict": "Distributed SQL with the Postgres wire protocol: shards and replicates itself.",
+    "repo": "https://github.com/cockroachdb/cockroach",
+    "stars": 32648,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-18",
+    "year": 2015,
+    "model": "relational",
+    "deployment": "server",
+    "features": {
+      "replication": "+ Raft replicas",
+      "partitioning": "+ ranges split automatically",
+      "sharding": "+ automatic, and still SQL"
+    }
+  },
+  {
+    "id": "influxdb",
+    "name": "InfluxDB",
+    "lang": "rust",
+    "verdict": "Purpose-built time-series database for metrics and sensors; version 3 was rewritten in Rust.",
+    "repo": "https://github.com/influxdata/influxdb",
+    "stars": 31839,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-30",
+    "year": 2013,
+    "model": "time-series",
+    "deployment": "server",
+    "features": {
+      "replication": "",
+      "partitioning": "",
+      "sharding": ""
+    }
+  },
+  {
+    "id": "mongodb",
+    "name": "MongoDB",
+    "lang": "cpp",
+    "verdict": "The best-known document database: JSON-like records, no fixed schema, built-in sharding.",
+    "repo": "https://github.com/mongodb/mongo",
+    "stars": 28772,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2009,
+    "model": "document",
+    "deployment": "server",
+    "features": {
+      "replication": "+ replica sets",
+      "partitioning": "+- time-series collections bucket by time",
+      "sharding": "+ built-in sharding"
+    }
+  },
+  {
+    "id": "timescaledb",
+    "name": "TimescaleDB",
+    "lang": "c",
+    "verdict": "Postgres that understands time: hypertables split by time, compressed into columns.",
+    "repo": "https://github.com/timescale/timescaledb",
+    "stars": 23915,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2017,
+    "model": "time-series",
+    "deployment": "extension",
+    "features": {
+      "replication": "+ PostgreSQL replication",
+      "partitioning": "+ hypertables split by time automatically",
+      "sharding": "- multi-node was removed in 2.14"
+    }
+  },
+  {
+    "id": "pgvector",
+    "name": "pgvector",
+    "lang": "c",
+    "verdict": "Vector search inside PostgreSQL: often enough before reaching for a separate vector database.",
+    "repo": "https://github.com/pgvector/pgvector",
+    "stars": 23888,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-30",
+    "year": 2021,
+    "model": "vector",
+    "deployment": "extension",
+    "features": {
+      "replication": "",
+      "partitioning": "",
+      "sharding": ""
+    }
+  },
+  {
+    "id": "postgres",
+    "name": "PostgreSQL",
+    "lang": "c",
+    "verdict": "The default system of record: strict transactions, rich types and an extension for almost anything.",
+    "repo": "https://github.com/postgres/postgres",
+    "stars": 23021,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 1996,
+    "model": "relational",
+    "deployment": "server",
+    "features": {
+      "replication": "+ streaming replication",
+      "partitioning": "+ declarative partitioning",
+      "sharding": "+- Citus extension"
+    }
+  },
+  {
+    "id": "cube",
+    "name": "Cube",
+    "lang": "rust",
+    "verdict": "Semantic layer: define metrics once, serve them cached to BI tools, apps and AI.",
+    "repo": "https://github.com/cube-js/cube",
+    "stars": 21323,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2019,
+    "model": "semantic layer",
+    "deployment": "server",
+    "features": {
+      "replication": "",
+      "partitioning": "",
+      "sharding": ""
+    }
+  },
+  {
+    "id": "neo4j",
+    "name": "Neo4j",
+    "lang": "java",
+    "verdict": "The best-known graph database, queried with Cypher.",
+    "repo": "https://github.com/neo4j/neo4j",
+    "stars": 17518,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-23",
+    "year": 2007,
+    "model": "graph",
+    "deployment": "server",
+    "features": {
+      "replication": "",
+      "partitioning": "",
+      "sharding": ""
+    }
+  },
+  {
+    "id": "mysql-maria",
+    "name": "MySQL",
+    "lang": "cpp",
+    "verdict": "Postgres’s long-time rival for the same job: simple, fast, runs half the web.",
+    "repo": "https://github.com/mysql/mysql-server",
+    "stars": 12540,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-26",
+    "year": 1995,
+    "model": "relational",
+    "deployment": "server",
+    "features": {
+      "replication": "+ replication, Group Replication",
+      "partitioning": "+ PARTITION BY",
+      "sharding": "+- Vitess (PlanetScale)"
+    }
+  },
+  {
+    "id": "sqlite",
+    "name": "SQLite",
+    "lang": "c",
+    "verdict": "One file, zero setup, a library inside your app: the most deployed database there is.",
+    "repo": "https://github.com/sqlite/sqlite",
+    "stars": 11210,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2000,
+    "model": "relational",
+    "deployment": "embedded",
+    "features": {
+      "replication": "+- Litestream or LiteFS copy the file",
+      "partitioning": "- one file",
+      "sharding": "- one file"
+    }
+  },
+  {
+    "id": "cassandra",
+    "name": "Cassandra",
+    "lang": "java",
+    "verdict": "Wide-column store for huge write volumes across many nodes and data centres.",
+    "repo": "https://github.com/apache/cassandra",
+    "stars": 10174,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-27",
+    "year": 2008,
+    "model": "wide-column",
+    "deployment": "server",
+    "features": {
+      "replication": "+ every row on N replicas",
+      "partitioning": "+ the partition key picks the node",
+      "sharding": "+ built in: that is the design"
+    }
+  }
+]

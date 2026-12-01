@@ -11,7 +11,7 @@ const ph = H - M.t - M.b
 
 // Release year against GitHub stars. `colorOf` and `legend` let a tab colour by its own categories;
 // without them dots are one colour and carry language icons.
-export function StarsTimeline({ items: fws, selected, onPick, colorOf, legend }: { items: TimelineItem[]; selected: string; onPick: (id: string) => void; colorOf?: (id: string) => string; legend?: { label: string; color: string }[] }) {
+export function StarsTimeline({ items: fws, selected, onPick, colorOf, legend, maxLabels = 16 }: { items: TimelineItem[]; selected: string; onPick: (id: string) => void; colorOf?: (id: string) => string; legend?: { label: string; color: string }[]; maxLabels?: number }) {
   const ids = fws.map((f) => f.id)
   const python = !!colorOf
   const years = fws.map((f) => f.year)
@@ -25,7 +25,7 @@ export function StarsTimeline({ items: fws, selected, onPick, colorOf, legend }:
 
   // Labels sit right of their dot (left near the right edge); nudge apart vertically where they collide.
   // With many frameworks, label only the most-starred ones (and the selected one); the rest stay dots.
-  const named = new Set(fws.length <= 16 ? ids : [...fws].sort((a, b) => b.stars - a.stars).slice(0, 14).map((f) => f.id))
+  const named = new Set(fws.length <= maxLabels ? ids : [...fws].sort((a, b) => b.stars - a.stars).slice(0, 14).map((f) => f.id))
   named.add(selected)
   const labels = fws
     .filter((f) => named.has(f.id))

@@ -1,3 +1,5 @@
+import { SCALE, detail, level, scaled } from '../databases.ts'
+
 const INK = '#f0efec'
 const MUTED = '#898781'
 const AXIS = '#383835'
@@ -69,19 +71,6 @@ const CARDS = [
   },
 ]
 
-type Cell = [0 | 1 | 2, string]
-const SUPPORT: { name: string; cells: [Cell, Cell, Cell] }[] = [
-  { name: 'PostgreSQL', cells: [[2, 'streaming replication'], [2, 'declarative partitioning'], [1, 'Citus extension']] },
-  { name: 'MySQL', cells: [[2, 'replication, Group Replication'], [2, 'PARTITION BY'], [1, 'Vitess (PlanetScale)']] },
-  { name: 'SQLite', cells: [[1, 'Litestream or LiteFS copy the file'], [0, 'one file'], [0, 'one file']] },
-  { name: 'TimescaleDB', cells: [[2, 'PostgreSQL replication'], [2, 'hypertables split by time automatically'], [0, 'multi-node was removed in 2.14']] },
-  { name: 'ClickHouse', cells: [[2, 'ReplicatedMergeTree'], [2, 'PARTITION BY'], [2, 'Distributed tables']] },
-  { name: 'DuckDB', cells: [[0, 'one process'], [1, 'reads Hive-partitioned Parquet files'], [0, 'one machine']] },
-  { name: 'MongoDB', cells: [[2, 'replica sets'], [1, 'time-series collections bucket by time'], [2, 'built-in sharding']] },
-  { name: 'Redis', cells: [[2, 'replicas'], [0, 'not a concept here'], [2, 'Redis Cluster: 16,384 hash slots']] },
-  { name: 'Cassandra', cells: [[2, 'every row on N replicas'], [2, 'the partition key picks the node'], [2, 'built in: that is the design']] },
-  { name: 'CockroachDB', cells: [[2, 'Raft replicas'], [2, 'ranges split automatically'], [2, 'automatic, and still SQL']] },
-]
 const CELL = [
   { bg: '#232322', ink: '#898781', mark: '–' },
   { bg: '#184f95', ink: '#f0efec', mark: '◐' },
@@ -120,22 +109,26 @@ export function Scaling() {
             <thead>
               <tr>
                 <th className="text-left align-bottom font-normal text-muted">Tool</th>
-                {['Replicas', 'Partitioning', 'Sharding'].map((h) => (
-                  <th key={h} className="w-[28%] pb-2 text-center align-bottom text-xs font-medium text-muted">{h}</th>
+                {SCALE.map(({ key, label }) => (
+                  <th key={key} className="w-[28%] pb-2 text-center align-bottom text-xs font-medium text-muted">{label}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
-              {SUPPORT.map((r) => (
-                <tr key={r.name}>
+              {scaled().map((r) => (
+                <tr key={r.id}>
                   <td className="py-1 pr-3 whitespace-nowrap text-ink-2">{r.name}</td>
-                  {r.cells.map(([lv, d], i) => (
-                    <td key={i} className="p-0">
-                      <div className="truncate rounded-[4px] px-2 py-1 text-center text-xs" title={d} style={{ background: CELL[lv].bg, color: CELL[lv].ink }}>
-                        {CELL[lv].mark} {d}
-                      </div>
-                    </td>
-                  ))}
+                  {SCALE.map(({ key }) => {
+                    const v = r.features[key]
+                    const c = CELL[level(v)]
+                    return (
+                      <td key={key} className="p-0">
+                        <div className="truncate rounded-[4px] px-2 py-1 text-center text-xs" title={detail(v)} style={{ background: c.bg, color: c.ink }}>
+                          {c.mark} {detail(v)}
+                        </div>
+                      </td>
+                    )
+                  })}
                 </tr>
               ))}
             </tbody>

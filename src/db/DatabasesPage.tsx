@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Section } from '../Section.tsx'
 import { StarsTimeline } from '../StarsTimeline.tsx'
 import { markerFor, type Answers } from './recommend.ts'
-import { DB_STARS } from './stars.ts'
+import { DBS } from './databases.ts'
 import { BtreeLsm } from './sections/BtreeLsm.tsx'
 import { Chooser } from './sections/Chooser.tsx'
 import { FitMatrix } from './sections/FitMatrix.tsx'
@@ -96,8 +96,8 @@ export function DatabasesPage() {
         <DataModels />
       </Section>
 
-      <Section n="10" title="Age and attention" lead="When each database first shipped against the stars on its repo. Icons show the language it is written in. Search and analytical databases gathered stars fastest.">
-        <StarsTimeline items={DB_STARS} selected={star} onPick={setStar} />
+      <Section n="10" title="Age and attention" lead="When each database first shipped against the stars on its repo, for the databases this page covers. Icons show the language it is written in. Search and analytical databases gathered stars fastest.">
+        <StarsTimeline items={DBS} selected={star} onPick={setStar} maxLabels={18} />
         <p className="mt-2 text-xs text-muted">SQLite, PostgreSQL and MySQL predate GitHub; their repos are read-only mirrors, so their stars undercount them.</p>
       </Section>
     </>
