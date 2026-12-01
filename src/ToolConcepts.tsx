@@ -381,6 +381,24 @@ export const BundlerChooser = (p: Pick) => (
   />
 )
 
+const RUNTIME_CHOICES: Choice[] = [
+  { when: 'you’re building a server, API or CLI', pick: ['js-node'], label: 'Node.js', why: 'Every package and hosting provider supports it, with long-term-support releases; it now runs TypeScript files directly.', main: true },
+  { when: 'you want TypeScript, linting, formatting, tests and permissions built in', pick: ['deno'], label: 'Deno', why: 'One binary with no config, and secure by default; runs most npm packages too.' },
+  { when: 'you want the fastest start-up and tools in one binary', pick: ['bun'], label: 'Bun', why: 'Runtime, package manager, bundler and test runner together, very fast. Most Node APIs work; check the ones your app depends on.' },
+  { when: 'you deploy to Cloudflare Workers', pick: ['workerd'], label: 'workerd', why: 'The runtime Workers actually use; you run it locally through Wrangler.' },
+  { when: 'AWS Lambda cold starts matter most', pick: ['llrt'], label: 'LLRT', why: 'Starts much faster than Node on Lambda, but it is experimental and supports only part of the Node API.' },
+  { when: 'you just want to run a .ts file', pick: ['js-node'], label: 'node file.ts', why: 'Node 22.18 and 23.6+ strip the types themselves (with amaro), no runner needed. Types are not checked.' },
+  { when: 'you need tsconfig paths, JSX or enums when running TypeScript', pick: ['tsx'], label: 'tsx', why: 'Runs any .ts file in Node with esbuild underneath, ESM and CommonJS alike.' },
+  { when: 'you switch Node versions between projects', pick: ['mise', 'fnm'], label: 'mise or fnm', why: 'Both switch on cd. mise also manages Python, Go and others; fnm does only Node and stays tiny. nvm slows shell start-up, and Volta is no longer maintained.' },
+]
+export const RuntimeChooser = (p: Pick) => (
+  <Chooser
+    items={RUNTIME_CHOICES}
+    note={<>Node, Deno and Bun all run most npm packages now, so the choice is mostly about built-in tooling and where you deploy. jiti is for tools that load TypeScript config files, not for running your app.</>}
+    {...p}
+  />
+)
+
 // ---------- Testing ----------
 export type Choice = { when: string; pick: string[]; label: string; why: string; main?: boolean }
 const TEST_CHOICES: Choice[] = [

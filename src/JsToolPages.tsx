@@ -1,4 +1,4 @@
-import { AstExplainer, BuildSteps, BuiltOn, BundlerChooser, Engines, LintSetups, TestChooser, TestRoles, TsRunners, VersionSwitching } from './ToolConcepts.tsx'
+import { AstExplainer, BuildSteps, BuiltOn, BundlerChooser, RuntimeChooser, Engines, LintSetups, TestChooser, TestRoles, TsRunners, VersionSwitching } from './ToolConcepts.tsx'
 import { ToolsPage } from './ToolsPage.tsx'
 
 export function RuntimesPage() {
@@ -7,6 +7,7 @@ export function RuntimesPage() {
       cats={['js-runtime', 'ts-runtime', 'version-manager']}
       first="js-node"
       concepts={[
+        { title: 'Which one should I use?', lead: 'Short answer: Node.js unless you want Deno’s or Bun’s built-in tooling, node file.ts for quick TypeScript, and mise or fnm to switch versions. Find your situation below.', node: (s, p) => <RuntimeChooser selected={s} onPick={p} /> },
         { title: 'The engine underneath', lead: 'A runtime is a JavaScript engine plus APIs for files, network and processes. Most share Chrome’s V8; Bun picked Safari’s JavaScriptCore; the smallest embed QuickJS.', node: (s, p) => <Engines selected={s} onPick={p} /> },
         { title: 'Running TypeScript', lead: 'Node can’t execute types, so a runner strips them first, each with a different compiler underneath.', node: (s, p) => <TsRunners selected={s} onPick={p} /> },
         { title: 'Switching Node versions', lead: 'Version managers differ mostly in how they pick the version when you type node.', node: (s, p) => <VersionSwitching selected={s} onPick={p} /> },
