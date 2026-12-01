@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { GuiFootprint } from './GuiFootprint.tsx'
 import { DRAWS, GUI, GUI_GROUPS, TARGETS, draws, groupIds, targets } from './guis.ts'
-import { LangIcon } from './LangIcon.tsx'
+import { BrandIcon } from './BrandIcon.tsx'
 import { LANGS } from './languages.ts'
 import { Section } from './Section.tsx'
 import { StarsTimeline, type TimelineItem } from './StarsTimeline.tsx'
@@ -24,7 +24,7 @@ function Chip({ id, selected, onPick }: { id: string; selected: string; onPick: 
       onClick={() => onPick(id)}
       className={`inline-flex items-center gap-1.5 rounded-full py-1 pr-2.5 pl-2 text-xs transition ${on ? 'bg-surface text-ink ring-2 ring-ink' : 'bg-surface/80 text-ink-2 ring-1 ring-white/10 hover:text-ink'}`}
     >
-      <LangIcon id={g.lang} size={12} />
+      <BrandIcon id={g.id} name={g.name} size={12} />
       {g.name}
     </button>
   )
@@ -36,7 +36,7 @@ function Detail({ id }: { id: string }) {
   return (
     <aside className="rounded-xl bg-surface p-5 ring-1 ring-white/10 lg:sticky lg:top-6 lg:self-start" aria-live="polite">
       <div className="flex items-center gap-2">
-        <LangIcon id={g.lang} size={22} />
+        <BrandIcon id={g.id} name={g.name} size={22} />
         <h3 className="text-lg font-semibold">{g.name}</h3>
         {g.year && <span className="ml-auto font-mono text-sm text-muted">{g.year}</span>}
       </div>
@@ -144,7 +144,7 @@ export function GuiPage({ group, onGroup }: { group: string; onGroup: (g: string
                         <tr key={g.id} tabIndex={0} onMouseEnter={() => setPicked(g.id)} onFocus={() => setPicked(g.id)} className="cursor-pointer">
                           <td className={`py-1 pr-3 whitespace-nowrap ${on ? 'text-ink' : 'text-ink-2'}`}>
                             <span className="flex items-center gap-2">
-                              <LangIcon id={g.lang} size={14} />
+                              <BrandIcon id={g.id} name={g.name} size={14} />
                               {g.name}
                             </span>
                           </td>
@@ -171,7 +171,7 @@ export function GuiPage({ group, onGroup }: { group: string; onGroup: (g: string
       </Section>
 
       <Section n="04" title="Age and attention" lead="When each library first shipped against the stars on its repo. Webview-based Tauri overtook most of the field within a few years; Qt, GTK, PySide6 and Tkinter are left out because their main repos aren’t on GitHub.">
-        <StarsTimeline items={dated} selected={dated.some((g) => g.id === selected) ? selected : dated[0]?.id} onPick={setPicked} />
+        <StarsTimeline items={dated} selected={dated.some((g) => g.id === selected) ? selected : dated[0]?.id} onPick={setPicked} icon={(id, x, y) => <BrandIcon id={id} name={GUI[id].name} size={12} x={x} y={y} />} />
         <p className="mt-2 text-xs text-muted">gpui’s stars are the whole Zed editor’s.</p>
       </Section>
     </>

@@ -1,4 +1,5 @@
 import {
+  siAvaloniaui, siElectron, siFlutter, siGtk, siIced, siJetpackcompose, siJuce, siLvgl, siNeutralinojs, siPython, siQt, siRatatui, siRaylib, siSlint, siTauri, siTextual, siWails, siZedindustries,
   siDrizzle, siHibernate, siKnexdotjs, siMongoose, siPrisma, siSequelize, siSqlalchemy, siTypeorm,
   siActix, siAdonisjs, siAiohttp, siDjango, siDotnet, siExpress, siFalcon, siFastapi, siFastify, siFlask, siFresh, siGin, siHono, siKoa, siKtor, siLaravel, siNestjs, siPhoenixframework, siQuarkus, siRocket, siRubyonrails, siSanic, siSpringboot, siSymfony, siTrpc,
   siAlpinedotjs, siAngular, siAstro, siAurelia, siEmberdotjs, siHtmx, siLit, siMarko, siNextdotjs, siNuxt, siPreact, siQwik, siReact, siReactrouter, siSolid, siStencil, siSvelte, siVuedotjs,
@@ -33,5 +34,10 @@ export const LOGOS: Record<string, { path: string; color: string }> = {
   // The Go ORM named Bun is keyed 'bun-orm' by OrmsPage so it doesn't take the Bun runtime's logo; it has none, so it gets a badge.
   'django-orm': of(siDjango, '#44b78b'), prisma: of(siPrisma, '#f0efec'), drizzle: of(siDrizzle), sequelize: of(siSequelize), typeorm: of(siTypeorm),
   mongoose: of(siMongoose, '#c43a3a'), sqlalchemy: of(siSqlalchemy), hibernate: of(siHibernate, '#9aa5ab'), knex: of(siKnexdotjs), 'ef-core': of(siDotnet, '#8b6cf0'), lucid: of(siAdonisjs),
+  // GUI libraries; gpui is Zed's UI framework, bindings and ports use their toolkit's logo (PySide6 → Qt, gtk4-rs → GTK, raygui → raylib, Tkinter → Python)
+  flutter: of(siFlutter, '#54c5f8'), electron: of(siElectron, '#9feaf9'), tauri: of(siTauri), gpui: of(siZedindustries, '#4a85f0'), textual: of(siTextual), wails: of(siWails), iced: of(siIced),
+  avalonia: of(siAvaloniaui), lvgl: of(siLvgl, '#9aa5ab'), slint: of(siSlint), ratatui: of(siRatatui, '#f0efec'), 'compose-multiplatform': of(siJetpackcompose), maui: of(siDotnet, '#8b6cf0'),
+  'react-native-windows': of(siReact), 'react-native-macos': of(siReact), juce: of(siJuce), neutralinojs: of(siNeutralinojs), gtk: of(siGtk), 'gtk4-rs': of(siGtk), qt: of(siQt), pyside6: of(siQt),
+  raygui: of(siRaylib, '#f0efec'), tkinter: of(siPython),
   biome: of(siBiome), prettier: of(siPrettier), nvm: of(siNvm), mocha: of(siMocha), vitest: of(siVitest), jest: of(siJest), jasmine: of(siJasmine), chai: of(siChai),
 }

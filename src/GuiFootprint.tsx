@@ -1,5 +1,5 @@
 import { DRAWS, GUI, draws } from './guis.ts'
-import { LangIcon } from './LangIcon.tsx'
+import { BrandIcon } from './BrandIcon.tsx'
 
 // Measured by Elanis/web-to-desktop-framework-comparison (GitHub CI, README of 2026-11), empty app.
 // Size: macOS arm64 build, except Flutter (Windows x64). Memory: macOS arm64 release build, median of the
@@ -51,7 +51,7 @@ function Bars({ title, rows }: { title: string; rows: { id: string; v?: number; 
         {rows.map(({ id, v, note, hatch }) => (
           <li key={id} className="grid grid-cols-[8.5rem_1fr_4.5rem] items-center gap-3 text-sm">
             <span className="flex items-center gap-2 text-ink-2">
-              <LangIcon id={GUI[id].lang} size={13} />
+              <BrandIcon id={id} name={GUI[id].name} size={13} />
               {GUI[id].name}
             </span>
             <span className="relative h-3.5 rounded-sm bg-grid">
