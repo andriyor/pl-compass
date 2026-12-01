@@ -7,7 +7,7 @@ import { ORMS } from './orms.ts'
 import { PMS } from './packages.ts'
 import { LangIcon } from './LangIcon.tsx'
 import { Group, Section } from './Section.tsx'
-import { SectionNav, SiteNav } from './SiteNav.tsx'
+import { SiteNav, SubNav } from './SiteNav.tsx'
 import { LANG_IDS, LANGS, type LangId } from './languages.ts'
 import { markerFor, recommend, type Answers } from './recommend.ts'
 import { Chooser } from './sections/Chooser.tsx'
@@ -95,7 +95,7 @@ export default function App() {
             <span className="sr-only">(opens in a new tab)</span>
           </a>
         </div>
-        <SectionNav tab={tab} go={(t) => go(t as Tab)} />
+        <SubNav tab={tab} go={(t) => go(t as Tab)} />
         {tab === 'languages' ? (
           <>
         <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">

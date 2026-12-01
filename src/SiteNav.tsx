@@ -1,135 +1,110 @@
-import { useEffect, useRef, useState } from 'react'
+// The site is a tree: purpose (Dev, Productivity), then area, then language, then pages.
+// Every level is a row of tabs, no menus: the rows below appear for the branch you're in.
+// To add a language (Python), add a node next to JavaScript under Languages.
+// `level` names what the row of children chooses (Area, Language, Topic, Page).
+type Node = { label: string; tab?: string; level?: string; children?: Node[] }
 
-type Item = { tab: string; label: string; desc: string }
-type Entry = { label: string; tab?: string; groups?: { title: string; items: Item[] }[]; apart?: boolean }
-
-// Top level, then sub-groups, then pages. A section with groups opens a menu; a leaf goes straight to its tab.
-// `apart` draws a divider before a section that isn't part of the dev stack.
-const NAV: Entry[] = [
-  { label: 'Languages', tab: 'languages' },
+const TREE: Node[] = [
   {
-    label: 'JavaScript',
-    groups: [
-      { title: 'In the browser', items: [{ tab: 'frontend', label: 'Front-end', desc: 'UI libraries and meta-frameworks' }] },
+    label: 'Dev',
+    level: 'Area',
+    children: [
       {
-        title: 'Toolchain',
-        items: [
-          { tab: 'runtimes', label: 'Runtimes', desc: 'Node, Deno, Bun; running TypeScript; version managers' },
-          { tab: 'packages', label: 'Package managers', desc: 'npm, pnpm, Yarn, Bun and the newcomers' },
-          { tab: 'build', label: 'Build', desc: 'bundlers, compilers and parsers' },
-          { tab: 'quality', label: 'Lint & format', desc: 'linters, formatters, type checkers' },
-          { tab: 'testing', label: 'Testing', desc: 'runners, assertions and mocks' },
+        label: 'Languages',
+        level: 'Language',
+        children: [
+          { label: 'All languages', tab: 'languages' },
+          {
+            label: 'JavaScript',
+            level: 'Topic',
+            children: [
+              { label: 'Front-end', tab: 'frontend' },
+              { label: 'Runtimes', tab: 'runtimes' },
+              { label: 'Package managers', tab: 'packages' },
+              { label: 'Build', tab: 'build' },
+              { label: 'Lint & format', tab: 'quality' },
+              { label: 'Testing', tab: 'testing' },
+            ],
+          },
         ],
       },
-    ],
-  },
-  {
-    label: 'Back end',
-    groups: [
       {
-        title: 'Server',
-        items: [
-          { tab: 'frameworks', label: 'Frameworks', desc: 'web frameworks across seven languages' },
-          { tab: 'orms', label: 'ORMs', desc: 'ORMs, query builders and SQL tools' },
+        label: 'Back end',
+        level: 'Page',
+        children: [
+          { label: 'Frameworks', tab: 'frameworks' },
+          { label: 'ORMs', tab: 'orms' },
         ],
       },
-      { title: 'Data', items: [{ tab: 'databases', label: 'Databases', desc: 'OLTP vs OLAP, data models, scaling' }] },
+      { label: 'Databases', tab: 'databases' },
+      { label: 'GUI', tab: 'gui' },
     ],
   },
-  { label: 'GUI', tab: 'gui' },
-  { label: 'Productivity', tab: 'productivity', apart: true },
+  { label: 'Productivity', tab: 'productivity' },
 ]
 
-const itemsOf = (e: Entry) => e.groups?.flatMap((g) => g.items) ?? []
-const holds = (e: Entry, tab: string) => e.tab === tab || itemsOf(e).some((i) => i.tab === tab)
-
-export function SiteNav({ tab, go }: { tab: string; go: (tab: string) => void }) {
-  const [open, setOpen] = useState<string | null>(null)
-  const ref = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    if (!open) return
-    const onDown = (e: MouseEvent) => !ref.current?.contains(e.target as Node) && setOpen(null)
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(null)
-    document.addEventListener('mousedown', onDown)
-    document.addEventListener('keydown', onKey)
-    return () => {
-      document.removeEventListener('mousedown', onDown)
-      document.removeEventListener('keydown', onKey)
+const firstTab = (n: Node): string => n.tab ?? firstTab(n.children![0])
+// Nodes from the root down to the node holding `tab`.
+function pathTo(nodes: Node[], tab: string): Node[] {
+  for (const n of nodes) {
+    if (n.tab === tab) return [n]
+    if (n.children) {
+      const p = pathTo(n.children, tab)
+      if (p.length) return [n, ...p]
     }
-  }, [open])
-  const pick = (t: string) => {
-    setOpen(null)
-    go(t)
   }
+  return []
+}
+
+type Props = { tab: string; go: (tab: string) => void }
+
+// Level 1, next to the site name: what the tool is for.
+export function SiteNav({ tab, go }: Props) {
+  const path = pathTo(TREE, tab)
   return (
-    <div ref={ref}>
-      <nav className="relative flex flex-wrap items-center gap-1 rounded-lg bg-surface p-1 ring-1 ring-white/10" aria-label="Sections">
-        {NAV.map((e) => {
-          const on = holds(e, tab)
-          const isOpen = open === e.label
-          return (
-            <span key={e.label} className="flex items-center gap-1">
-              {e.apart && <span className="mx-1 hidden h-4 w-px bg-axis sm:block" aria-hidden />}
-              <button
-                aria-current={on ? 'page' : undefined}
-                aria-expanded={e.groups ? isOpen : undefined}
-                aria-haspopup={e.groups ? 'true' : undefined}
-                onClick={() => (e.groups ? setOpen(isOpen ? null : e.label) : pick(e.tab!))}
-                className={`rounded-md px-3 py-1 text-sm transition ${on ? 'bg-ink text-page' : isOpen ? 'bg-raised text-ink' : 'text-ink-2 hover:bg-raised'}`}
-              >
-                {e.label}
-                {e.groups && <span className={`ml-1 inline-block text-xs transition-transform ${isOpen ? 'rotate-180' : ''} ${on ? 'opacity-60' : 'opacity-40'}`}>▾</span>}
-              </button>
-            </span>
-          )
-        })}
-        {NAV.filter((e) => e.groups && open === e.label).map((e) => (
-          <div key={e.label} className="absolute top-full left-0 z-30 mt-2 w-[min(40rem,calc(100vw-2rem))] rounded-xl bg-surface p-3 shadow-2xl ring-1 ring-white/15" role="menu" aria-label={e.label}>
-            <div className="grid gap-4 sm:grid-cols-[repeat(auto-fit,minmax(14rem,1fr))]">
-              {e.groups!.map((g) => (
-                <div key={g.title}>
-                  <p className="px-2 pb-1.5 text-xs tracking-wide text-muted uppercase">{g.title}</p>
-                  <ul className="space-y-0.5">
-                    {g.items.map((i) => (
-                      <li key={i.tab}>
-                        <button role="menuitem" onClick={() => pick(i.tab)} className={`w-full rounded-lg px-2 py-1.5 text-left transition ${i.tab === tab ? 'bg-raised' : 'hover:bg-raised/70'}`}>
-                          <span className={`block text-sm font-medium normal-case tracking-normal ${i.tab === tab ? 'text-ink' : 'text-ink-2'}`}>{i.label}</span>
-                          <span className="block text-xs font-normal normal-case tracking-normal text-muted">{i.desc}</span>
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        ))}
-      </nav>
-    </div>
+    <nav className="flex gap-1 rounded-lg bg-surface p-1 ring-1 ring-white/10" aria-label="Purpose">
+      {TREE.map((n) => {
+        const on = path[0] === n
+        return (
+          <button key={n.label} aria-current={on ? 'page' : undefined} onClick={() => go(firstTab(n))} className={`rounded-md px-3 py-1 text-sm transition ${on ? 'bg-ink text-page' : 'text-ink-2 hover:bg-raised'}`}>
+            {n.label}
+          </button>
+        )
+      })}
+    </nav>
   )
 }
 
-// The current section's pages, grouped, under the header: "JAVASCRIPT › TOOLCHAIN  Front-end | Runtimes …".
-export function SectionNav({ tab, go }: { tab: string; go: (tab: string) => void }) {
-  const current = NAV.find((e) => holds(e, tab)) ?? NAV[0]
-  const currentGroup = current.groups?.find((g) => g.items.some((i) => i.tab === tab))
-  if (!current.groups) return null
+// Levels 2 and deeper as one panel: a row per level, each labelled with what it chooses.
+export function SubNav({ tab, go }: Props) {
+  const path = pathTo(TREE, tab)
+  const rows: { parent: Node; on: Node | undefined }[] = []
+  for (let d = 0; d < path.length && path[d].children; d++) rows.push({ parent: path[d], on: path[d + 1] })
+  if (!rows.length) return null
   return (
-        <nav className="mt-3 flex flex-wrap items-center gap-x-1 gap-y-2 text-sm" aria-label={`${current.label} pages`}>
-          <span className="mr-1 text-xs tracking-wide text-muted uppercase">
-            {current.label}
-            {currentGroup && current.groups.length > 1 && <span className="opacity-70"> › {currentGroup.title}</span>}
-          </span>
-          {current.groups.map((g, gi) => (
-            <span key={g.title} className="flex flex-wrap items-center gap-1">
-              {gi > 0 && <span className="mx-1.5 h-4 w-px bg-axis" aria-hidden />}
-              {g.items.map((i) => (
-                <button key={i.tab} aria-current={tab === i.tab ? 'page' : undefined} onClick={() => go(i.tab)} className={`rounded-full px-3 py-1 font-normal normal-case tracking-normal transition ${tab === i.tab ? 'bg-surface text-ink ring-1 ring-ink' : 'text-ink-2 hover:bg-surface'}`}>
-                  {i.label}
+    <div className="mt-4 mb-6 divide-y divide-grid rounded-xl bg-surface ring-1 ring-white/10">
+      {rows.map(({ parent, on }) => (
+        <nav key={parent.label} className="grid gap-x-4 gap-y-1 px-4 py-2 sm:grid-cols-[6rem_1fr] sm:items-center" aria-label={`${parent.label}: ${parent.level}`}>
+          <span className="pt-1 text-[11px] font-medium tracking-[0.14em] text-muted uppercase sm:pt-0">{parent.level}</span>
+          <div className="-mx-1 flex flex-wrap">
+            {parent.children!.map((n) => {
+              const active = n === on
+              return (
+                <button
+                  key={n.label}
+                  aria-current={active ? 'page' : undefined}
+                  onClick={() => go(firstTab(n))}
+                  className={`relative px-2.5 py-1.5 text-sm font-normal normal-case tracking-normal transition ${active ? 'text-ink' : 'text-ink-2 hover:text-ink'}`}
+                >
+                  <span className={active ? 'font-semibold' : ''}>{n.label}</span>
+                  {n.children && <span className="ml-1 text-[11px] text-muted tabular-nums">{n.children.length}</span>}
+                  <span className={`absolute inset-x-2.5 bottom-0 h-0.5 rounded-full transition ${active ? 'bg-ink' : 'bg-transparent'}`} aria-hidden />
                 </button>
-              ))}
-            </span>
-          ))}
+              )
+            })}
+          </div>
         </nav>
+      ))}
+    </div>
   )
 }
