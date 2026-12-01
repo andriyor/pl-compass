@@ -1,4 +1,5 @@
 import {
+  siAstral, siBlack, siMeta, siPdm, siPoetry, siPypi, siRuff, siUv,
   siAvaloniaui, siElectron, siFlutter, siGtk, siIced, siJetpackcompose, siJuce, siLvgl, siNeutralinojs, siPython, siQt, siRatatui, siRaylib, siSlint, siTauri, siTextual, siWails, siZedindustries,
   siDrizzle, siHibernate, siKnexdotjs, siMongoose, siPrisma, siSequelize, siSqlalchemy, siTypeorm,
   siActix, siAdonisjs, siAiohttp, siDjango, siDotnet, siExpress, siFalcon, siFastapi, siFastify, siFlask, siFresh, siGin, siHono, siKoa, siKtor, siLaravel, siNestjs, siPhoenixframework, siQuarkus, siRocket, siRubyonrails, siSanic, siSpringboot, siSymfony, siTrpc,
@@ -39,5 +40,8 @@ export const LOGOS: Record<string, { path: string; color: string }> = {
   avalonia: of(siAvaloniaui), lvgl: of(siLvgl, '#9aa5ab'), slint: of(siSlint), ratatui: of(siRatatui, '#f0efec'), 'compose-multiplatform': of(siJetpackcompose), maui: of(siDotnet, '#8b6cf0'),
   'react-native-windows': of(siReact), 'react-native-macos': of(siReact), juce: of(siJuce), neutralinojs: of(siNeutralinojs), gtk: of(siGtk), 'gtk4-rs': of(siGtk), qt: of(siQt), pyside6: of(siQt),
   raygui: of(siRaylib, '#f0efec'), tkinter: of(siPython),
+  // Python: pip uses the PyPI logo, ty its maker Astral's, Pyrefly and Pyre Meta's
+  ruff: of(siRuff), uv: of(siUv), poetry: of(siPoetry), pdm: of(siPdm), pip: of(siPypi, '#73a6d9'), black: of(siBlack, '#f0efec'),
+  ty: of(siAstral, '#d7ff64'), pyrefly: of(siMeta, '#3b8ef0'), 'pyre-check': of(siMeta, '#3b8ef0'),
   biome: of(siBiome), prettier: of(siPrettier), nvm: of(siNvm), mocha: of(siMocha), vitest: of(siVitest), jest: of(siJest), jasmine: of(siJasmine), chai: of(siChai),
 }

@@ -25,6 +25,10 @@ import { TypeInference } from './sections/TypeInference.tsx'
 import { TypeSafety } from './sections/TypeSafety.tsx'
 
 // The extra tabs load on demand, so the Languages tab doesn't download their code.
+const py = (name: 'PyPackagingPage' | 'PyQualityPage' | 'PyTypesPage') => lazy(() => import('./PyToolPages.tsx').then((m) => ({ default: m[name] })))
+const PyPackagingPage = py('PyPackagingPage')
+const PyQualityPage = py('PyQualityPage')
+const PyTypesPage = py('PyTypesPage')
 const ProductivityPage = lazy(() => import('./productivity/ProductivityPage.tsx').then((m) => ({ default: m.ProductivityPage })))
 const DatabasesPage = lazy(() => import('./db/DatabasesPage.tsx').then((m) => ({ default: m.DatabasesPage })))
 const FrameworksPage = lazy(() => import('./FrameworksPage.tsx').then((m) => ({ default: m.FrameworksPage })))
@@ -38,7 +42,7 @@ const TestingPage = tool('TestingPage')
 const PackagesPage = lazy(() => import('./PackagesPage.tsx').then((m) => ({ default: m.PackagesPage })))
 const OrmsPage = lazy(() => import('./OrmsPage.tsx').then((m) => ({ default: m.OrmsPage })))
 
-const TABS = ['languages', 'frontend', 'runtimes', 'packages', 'build', 'quality', 'testing', 'frameworks', 'orms', 'databases', 'gui', 'productivity'] as const
+const TABS = ['languages', 'frontend', 'runtimes', 'packages', 'build', 'quality', 'testing', 'py-packaging', 'py-quality', 'py-types', 'frameworks', 'orms', 'databases', 'gui', 'productivity'] as const
 type Tab = (typeof TABS)[number]
 
 export default function App() {
@@ -180,6 +184,33 @@ export default function App() {
               {PMS.length} JavaScript package managers: how they lay dependencies out on disk, what they include for monorepos, and how they rank.
             </p>
           </>
+        ) : tab === 'py-packaging' ? (
+          <>
+            <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
+              One tool where there used to be <span className="text-gc">five</span>.
+            </h1>
+            <p className="mt-5 max-w-2xl text-lg text-ink-2">
+              Python package managers and version managers: what each one replaces, and which to pick for an app, a library or a data-science stack.
+            </p>
+          </>
+        ) : tab === 'py-quality' ? (
+          <>
+            <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
+              Lint and format, <span className="text-gc">mostly in one</span>.
+            </h1>
+            <p className="mt-5 max-w-2xl text-lg text-ink-2">
+              Python linters and formatters, from Pylint, Flake8 and Black to Ruff, which now does the work of most of them.
+            </p>
+          </>
+        ) : tab === 'py-types' ? (
+          <>
+            <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
+              Same type hints, <span className="text-manual">different</span> checkers.
+            </h1>
+            <p className="mt-5 max-w-2xl text-lg text-ink-2">
+              Python type checkers from mypy to the Rust wave that went stable in 2026: which to run in the editor, which in CI, and how far each has matured.
+            </p>
+          </>
         ) : tab === 'productivity' ? (
           <>
             <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
@@ -239,6 +270,12 @@ export default function App() {
         <TestingPage />
       ) : tab === 'packages' ? (
         <PackagesPage />
+      ) : tab === 'py-packaging' ? (
+        <PyPackagingPage />
+      ) : tab === 'py-quality' ? (
+        <PyQualityPage />
+      ) : tab === 'py-types' ? (
+        <PyTypesPage />
       ) : tab === 'productivity' ? (
         <ProductivityPage />
       ) : tab === 'databases' ? (

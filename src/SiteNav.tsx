@@ -26,6 +26,15 @@ const TREE: Node[] = [
               { label: 'Testing', tab: 'testing' },
             ],
           },
+          {
+            label: 'Python',
+            level: 'Topic',
+            children: [
+              { label: 'Packaging', tab: 'py-packaging' },
+              { label: 'Lint & format', tab: 'py-quality' },
+              { label: 'Type checkers', tab: 'py-types' },
+            ],
+          },
         ],
       },
       {

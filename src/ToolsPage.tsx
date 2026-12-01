@@ -89,7 +89,7 @@ function NativeShare({ cats, selected, onPick }: { cats: string[]; selected: str
           </div>
         )
       })}
-      <p className="text-xs text-muted">Oldest first. Blue: written in a compiled language (Rust, Go, Zig, C, C++). Grey: JavaScript or TypeScript.</p>
+      <p className="text-xs text-muted">Oldest first. Blue: written in a compiled language (Rust, Go, Zig, C, C++, OCaml). Grey: JavaScript, TypeScript, Python or shell.</p>
     </div>
   )
 }
@@ -141,7 +141,7 @@ export function ToolsPage({ cats, first, concepts, timelineNote }: { cats: strin
         </Section>
       ))}
 
-      <Section n={n(concepts.length + 2)} title="The native rewrite" lead="Since about 2020, the slow parts of JavaScript tooling have been rewritten in Rust, Go and Zig, usually 10–100× faster. Here is how far each group has moved.">
+      <Section n={n(concepts.length + 2)} title="The native rewrite" lead="Since about 2020, the slow parts of developer tooling have been rewritten in Rust, Go and Zig, usually 10–100× faster. Here is how far each group has moved.">
         <NativeShare cats={cats} selected={selected} onPick={setPicked} />
       </Section>
 

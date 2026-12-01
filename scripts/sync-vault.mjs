@@ -12,6 +12,7 @@ const NAMES = {
   flutter: 'Flutter', electron: 'Electron', imgui: 'Dear ImGui', 'nw.js': 'NW.js', neutralinojs: 'Neutralinojs', 'react-native-windows': 'React Native for Windows', 'react-native-macos': 'React Native for macOS', cefpython: 'CEF Python', 'MAUI (.NET)': '.NET MAUI',
   react: 'React', Vue: 'Vue', angular: 'Angular', svelte: 'Svelte', ember: 'Ember', next: 'Next.js', preact: 'Preact', solid: 'Solid', lit: 'Lit', stencil: 'Stencil', riot: 'Riot', mithril: 'Mithril', ripple: 'Ripple', polymer: 'Polymer', qwik: 'Qwik', alpine: 'Alpine.js', inferno: 'Inferno', marko: 'Marko', aurelia: 'Aurelia', sveltekit: 'SvelteKit', 'react-router': 'React Router',
   vite: 'Vite', parcel: 'Parcel', rollup: 'Rollup', eslint: 'ESLint', vitest: 'Vitest', bun: 'Bun', JS_Node: 'Node.js', 'Volta (Node version manager)': 'Volta', 'TypeScript compiler': 'tsc',
+  uv: 'uv', poetry: 'Poetry', pdm: 'PDM', hatch: 'Hatch', pipenv: 'Pipenv', rye: 'Rye', pip: 'pip', 'pip-tools': 'pip-tools', pixi: 'pixi',
   'bun install': 'Bun', aube: 'aube', nub: 'nub', upm: 'upm', npm: 'npm', pnpm: 'pnpm',
   postgres: 'PostgreSQL', MySQL_maria: 'MySQL', neo4j: 'Neo4j', ElasticSearch: 'Elasticsearch', cube: 'Cube', Kafka: 'Kafka',
   sqlalchemy: 'SQLAlchemy', 'tortoise-orm': 'Tortoise ORM', piccolo: 'Piccolo', sqlmodel: 'SQLModel', peewee: 'Peewee', prisma: 'Prisma', typeorm: 'TypeORM', drizzle: 'Drizzle', sequelize: 'Sequelize', 'mikro-orm': 'MikroORM', objection: 'Objection.js', lucid: 'Lucid', kysely: 'Kysely', knex: 'Knex', mongoose: 'Mongoose', 'Bun (Go ORM)': 'Bun',
@@ -56,6 +57,9 @@ const KINDS = {
 // Obsidian ignores dot-files and dot-folders, so the sync does too.
 const walk = (dir) => readdirSync(dir).filter((f) => !f.startsWith('.')).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? walk(join(dir, f)) : f.endsWith('.md') ? [join(dir, f)] : []))
 const out = Object.fromEntries(Object.keys(KINDS).map((k) => [k, []]))
+// Python tooling: py-tool notes, Python package managers, and any other note tagged with `py_tool` (uv, mise, asdf).
+const py = []
+const PY_LANG = { python: 'Python', rust: 'Rust' }
 
 for (const file of walk(root)) {
   const text = readFileSync(file, 'utf8')
@@ -69,6 +73,33 @@ for (const file of walk(root)) {
     if (new RegExp(`^type:\\s*["']?(${Object.keys(KINDS).join('|')})["']?\\s*$`, 'm').test(m[1])) throw new Error(`Bad frontmatter in ${file}: ${e.message}`)
     console.warn(`skipped (bad frontmatter, not a synced type): ${file}`)
     continue
+  }
+  if (fm?.compass === true && (fm.type === 'py-tool' || fm.type === 'python-package-manager' || Array.isArray(fm.py_tool))) {
+    const stem = basename(file, '.md')
+    const categories = [...(fm.py_tool ?? []), ...(fm.type === 'python-package-manager' ? ['package-manager'] : [])]
+    const year = fm.first_release ?? fm.first_commit
+    const repo = fm.repo ?? fm.github
+    const lang = fm.language ?? PY_LANG[fm.written_in]
+    if (!categories.length || !year || !repo || !lang || !fm.verdict || typeof fm.stars !== 'number') throw new Error(`${file}: Python tool needs categories, year, repo, language, verdict and stars`)
+    py.push({
+      id: stem.replace(/\s*\(.*\)/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-+$/, ''),
+      name: NAMES[stem] ?? stem,
+      lang,
+      verdict: fm.verdict,
+      repo,
+      stars: fm.stars,
+      starsAsOf: String(fm.stars_as_of ?? ''),
+      lastPush: String(fm.last_push ?? ''),
+      year: Number(year),
+      categories,
+      builtOn: fm.built_on ?? '',
+      engine: '',
+      role: '',
+      site: fm.site ?? '',
+      repoNote: fm.repo_note ?? '',
+      rankFit: fm.rank_fit ?? null,
+      archived: fm.archived === true,
+    })
   }
   const type = fm?.frontend === true ? 'frontend' : fm?.type
   const kind = KINDS[type]
@@ -94,6 +125,9 @@ for (const file of walk(root)) {
     features: Object.fromEntries(kind.fields.map((k) => [k, fm[k] == null ? '' : Array.isArray(fm[k]) ? fm[k].join(' · ') : String(fm[k])])),
   })
 }
+py.sort((a, b) => b.stars - a.stars)
+writeFileSync(new URL('../src/pytools.json', import.meta.url), JSON.stringify(py, null, 2) + '\n')
+console.log(`wrote ${py.length} Python tool notes to src/pytools.json`)
 for (const [type, items] of Object.entries(out)) {
   items.sort((a, b) => (b.stars ?? 0) - (a.stars ?? 0))
   const ids = items.map((f) => f.id)
