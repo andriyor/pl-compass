@@ -1,3 +1,4 @@
+import { FRAMEWORKS } from '../frameworks.ts'
 import { LangIcon } from '../LangIcon.tsx'
 import { ViaNote } from '../ViaNote.tsx'
 import { DOMAIN_IDS, DOMAINS, LANGS, swatch } from '../languages.ts'
@@ -57,7 +58,7 @@ const QUESTIONS: { [K in keyof Answers]: { q: string; options: Option<K>[] } } =
 
 const SHOWN = 8
 
-export function Chooser({ answers, scores, onChange, onPick }: { answers: Answers; scores: Score[]; onChange: (a: Answers) => void; onPick: (id: Score['id']) => void }) {
+export function Chooser({ answers, scores, onChange, onPick, onFrameworks }: { answers: Answers; scores: Score[]; onChange: (a: Answers) => void; onPick: (id: Score['id']) => void; onFrameworks: (id: Score['id']) => void }) {
   const [first] = scores
   const topNote = LANGS[first.id].fitNote?.[answers.build]
 
@@ -93,6 +94,11 @@ export function Chooser({ answers, scores, onChange, onPick }: { answers: Answer
           {LANGS[first.id].name}
         </p>
         {topNote && <ViaNote note={topNote} className="mt-3" />}
+        {FRAMEWORKS.some((f) => f.lang === first.id) && (
+          <button onClick={() => onFrameworks(first.id)} className="mt-3 text-sm text-ink-2 underline decoration-axis underline-offset-2 hover:text-ink hover:decoration-ink-2">
+            Frameworks for {LANGS[first.id].name} →
+          </button>
+        )}
 
         <ul className="mt-6 space-y-2.5" aria-label="Fit score per language">
           {scores.slice(0, SHOWN).map((s) => (
