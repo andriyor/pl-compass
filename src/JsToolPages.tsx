@@ -23,7 +23,7 @@ export function BuildPage() {
       first="vite"
       concepts={[
         { title: 'What each step does', lead: 'Parsers, compilers, bundlers and minifiers are four steps of one pipeline. Follow a tiny TypeScript + JSX app through it and see what each step changes.', node: (s, p) => <BuildSteps selected={s} onPick={p} /> },
-        { title: 'What is an AST?', lead: 'Every tool on this page starts by turning code into an abstract syntax tree: the meaning of the code as nested nodes, with the formatting thrown away.', node: (s, p) => <AstExplainer selected={s} onPick={p} /> },
+        { title: 'What is an AST?', lead: 'Parsing, step 1 above, means building this: an abstract syntax tree, the meaning of the code as nested nodes with the formatting thrown away. Every tool on this page starts from it.', node: (s, p) => <AstExplainer selected={s} onPick={p} /> },
         { title: 'Built on a native compiler', lead: 'Most new bundlers don’t parse JavaScript themselves: they sit on esbuild, SWC or Oxc.', node: (s, p) => <BuiltOn selected={s} onPick={p} /> },
       ]}
       timelineNote="Turbopack’s stars are the whole Next.js repo; typescript-estree’s are all of typescript-eslint."

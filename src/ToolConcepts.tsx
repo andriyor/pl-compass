@@ -26,7 +26,7 @@ const STEPS = [
   {
     title: 'Parse',
     who: 'JS parsers',
-    sub: 'text → syntax tree',
+    sub: 'parsing = building the AST',
     ids: ['oxc', 'swc', 'babel', 'acorn', 'meriyah', 'espree', 'typescript-estree', 'es-module-lexer'],
     input: SOURCE,
     output: `Program  (app.tsx)
@@ -40,7 +40,7 @@ const STEPS = [
             └─ body: JSXElement  <h1>
                 └─ JSXExpressionContainer
                     └─ CallExpression  greet("Ann")`,
-    changed: ['Nothing is changed yet: the text becomes a tree of typed nodes.', 'Every later step works on this tree, never on raw text. Linters, formatters and codemods start here too.', 'es-module-lexer only finds the import and export lines, which is all a dev server needs.'],
+    changed: ['Parsing is building the AST (abstract syntax tree, explained below): the text becomes a tree of typed nodes. Nothing is changed yet.', 'Every later step works on this tree, never on raw text. Linters, formatters and codemods start here too.', 'es-module-lexer only finds the import and export lines, which is all a dev server needs.'],
   },
   {
     title: 'Transform',
@@ -107,6 +107,7 @@ export function BuildSteps(p: Pick) {
             >
               <span className="mr-1.5 font-mono text-xs opacity-60">{j + 1}</span>
               {x.title}
+              {j === 0 && <span className="ml-1.5 text-xs opacity-60">= build AST</span>}
             </button>
           </span>
         ))}
