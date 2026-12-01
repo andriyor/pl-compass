@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { GuiFootprint } from './GuiFootprint.tsx'
 import { DRAWS, GUI, GUI_GROUPS, TARGETS, draws, groupIds, targets } from './guis.ts'
 import { LangIcon } from './LangIcon.tsx'
 import { LANGS } from './languages.ts'
@@ -165,7 +166,11 @@ export function GuiPage({ group, onGroup }: { group: string; onGroup: (g: string
         </div>
       </Section>
 
-      <Section n="03" title="Age and attention" lead="When each library first shipped against the stars on its repo. Webview-based Tauri overtook most of the field within a few years; Qt, GTK, PySide6 and Tkinter are left out because their main repos aren’t on GitHub.">
+      <Section n="03" title="Rough memory and size" lead="What the drawing choice costs. Measured numbers exist only for the web-to-desktop group; for the rest, a rough range per drawing style.">
+        <GuiFootprint visible={visible} />
+      </Section>
+
+      <Section n="04" title="Age and attention" lead="When each library first shipped against the stars on its repo. Webview-based Tauri overtook most of the field within a few years; Qt, GTK, PySide6 and Tkinter are left out because their main repos aren’t on GitHub.">
         <StarsTimeline items={dated} selected={dated.some((g) => g.id === selected) ? selected : dated[0]?.id} onPick={setPicked} />
         <p className="mt-2 text-xs text-muted">gpui’s stars are the whole Zed editor’s.</p>
       </Section>

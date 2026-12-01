@@ -45,7 +45,8 @@ A fourth tab (`#gui`) covers 46 desktop, mobile, embedded and terminal UI librar
 
 1. **How it draws.** Bundled browser (Electron), system webview (Tauri, Wails), runs in a browser (NiceGUI), native widgets (MAUI, Toga), classic toolkits (Qt, GTK, Tkinter), own renderer (Flutter, Avalonia, Slint), immediate mode (Dear ImGui, egui) and terminal (Ratatui, Textual).
 2. **Where it runs.** Windows, macOS, Linux, mobile, web and embedded.
-3. **Age and attention.** Libraries whose main repo isn't on GitHub (Qt, GTK, PySide6, Tkinter) are left out.
+3. **Rough memory and size.** Measured app size and memory for Electron, NW.js, Tauri, Wails, Neutralino and Flutter from [web-to-desktop-framework-comparison](https://github.com/Elanis/web-to-desktop-framework-comparison), plus labelled rough ranges per drawing style.
+4. **Age and attention.** Libraries whose main repo isn't on GitHub (Qt, GTK, PySide6, Tkinter) are left out.
 
 The Frameworks and ORMs tabs share one ecosystem filter and link to each other: a framework's panel links to the ORMs for its language, and an ORM's panel lists the frameworks that name it.
 
