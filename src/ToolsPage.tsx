@@ -32,7 +32,7 @@ function Detail({ id }: { id: string }) {
     ['Listed under', t.categories.map((c) => CATS[c]?.title ?? c).join(', ')],
   ].filter(([, v]) => v)
   return (
-    <aside className="rounded-xl bg-surface p-5 ring-1 ring-white/10 lg:sticky lg:top-6 lg:self-start" aria-live="polite">
+    <aside className="h-full rounded-xl bg-surface p-5 ring-1 ring-white/10">
       <div className="flex items-center gap-2">
         <Icon t={t} size={22} />
         <h3 className="text-lg font-semibold">{t.name}</h3>
@@ -124,7 +124,14 @@ export function ToolsPage({ cats, first, concepts, timelineNote }: { cats: strin
               )
             })}
           </div>
-          <Detail id={selected} />
+          {/* Every panel sits in one grid cell and only the selected one shows, so the cell keeps the tallest panel's height and hovering never moves the page. */}
+          <div className="grid lg:sticky lg:top-6 lg:self-start" aria-live="polite">
+            {ids.map((id) => (
+              <div key={id} className={`[grid-area:1/1] ${id === selected ? '' : 'invisible'}`} aria-hidden={id !== selected}>
+                <Detail id={id} />
+              </div>
+            ))}
+          </div>
         </div>
       </Section>
 

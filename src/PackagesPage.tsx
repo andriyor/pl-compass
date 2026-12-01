@@ -37,7 +37,7 @@ function Rich({ text }: { text: string }) {
 function Detail({ id }: { id: string }) {
   const p = PM[id]
   return (
-    <aside className="rounded-xl bg-surface p-5 ring-1 ring-white/10 lg:sticky lg:top-6 lg:self-start" aria-live="polite">
+    <aside className="h-full rounded-xl bg-surface p-5 ring-1 ring-white/10">
       <div className="flex items-center gap-2">
         <PmIcon id={p.id} size={22} />
         <h3 className="text-lg font-semibold">{p.name}</h3>
@@ -152,6 +152,113 @@ function Layouts() {
   )
 }
 
+// Published benchmarks, copied as printed. Each is run by one of the tools it measures, so both are named on the card.
+// aube: https://aube.sh/benchmarks.html (updated 2026-11-29), ~1400-package fixture, medians, local registry at 500 Mbit/s and 50 ms.
+const AUBE_BENCH = {
+  tools: [
+    { label: 'aube 2.11', id: 'aube' },
+    { label: 'aube, no global store', id: 'aube' },
+    { label: 'Bun 1.4', id: 'bun-install' },
+    { label: 'Deno 2.9', id: '' },
+    { label: 'pnpm 12.23', id: 'pnpm' },
+    { label: 'npm 11.9', id: 'npm' },
+    { label: 'Yarn 4.19', id: 'yarn' },
+  ],
+  scenarios: [
+    { title: 'Fresh install, warm cache', ms: [182, 484, 219, 533, 763, 5750, 5630] },
+    { title: 'Fresh install, cold cache', ms: [1690, 1610, 1650, 1800, 17870, 8410, 9680] },
+    { title: 'Update after git pull', ms: [160, 230, 144, 256, 493, 2200, 3280] },
+    { title: 'Install when already installed', ms: [26, 13, 49, 81, 126, 1180, 2440] },
+  ],
+}
+// pnpm: https://pnpm.io/benchmarks (data fetched 2026-11-29), "alotta-packages" project (~1 GB of toolchains), fastest of 3 runs, 200 Mbit/s and 50 ms.
+const PNPM_BENCH = [
+  ['Clean install', '1m 40s', '14.0s'],
+  ['With lockfile (CI)', '27.7s', '8.88s'],
+  ['With cache', '27.5s', '2.71s'],
+  ['Cache + lockfile', '14.7s', '2.17s'],
+  ['Nothing changed', '1.62s', '20ms'],
+  ['One dependency bumped', '12.8s', '2.05s'],
+]
+const fmt = (ms: number) => (ms >= 1000 ? `${(ms / 1000).toFixed(ms >= 10000 ? 1 : 2)}s` : `${ms}ms`)
+
+function Speed({ selected, onPick }: { selected: string; onPick: (id: string) => void }) {
+  const [k, setK] = useState(0)
+  const sc = AUBE_BENCH.scenarios[k]
+  const max = Math.max(...sc.ms)
+  const best = Math.min(...sc.ms)
+  const rows = AUBE_BENCH.tools.map((t, i) => ({ ...t, ms: sc.ms[i] })).sort((a, b) => a.ms - b.ms)
+  return (
+    <div className="grid gap-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+      <div className="rounded-xl bg-surface p-4 ring-1 ring-white/10">
+        <div className="flex flex-wrap gap-1" role="tablist" aria-label="Scenario">
+          {AUBE_BENCH.scenarios.map((x, j) => (
+            <button key={x.title} role="tab" aria-selected={k === j} onClick={() => setK(j)} className={`rounded-md px-3 py-1.5 text-xs transition ${k === j ? 'bg-ink text-page' : 'text-ink-2 hover:bg-raised'}`}>
+              {x.title}
+            </button>
+          ))}
+        </div>
+        <ul className="mt-4 space-y-1.5" aria-live="polite">
+          {rows.map((r) => {
+            const on = !!r.id && r.id === selected
+            return (
+              <li key={r.label}>
+                <button
+                  disabled={!r.id}
+                  onMouseEnter={() => r.id && onPick(r.id)}
+                  onFocus={() => r.id && onPick(r.id)}
+                  onClick={() => r.id && onPick(r.id)}
+                  className={`grid w-full grid-cols-[11.5rem_1fr_4rem] items-center gap-3 rounded-md px-2 py-1 text-left text-sm ${on ? 'bg-raised ring-1 ring-ink' : ''} ${r.id ? 'cursor-pointer' : 'cursor-default'}`}
+                >
+                  <span className="flex items-center gap-2 truncate text-ink-2">
+                    {r.id ? <PmIcon id={r.id} size={14} /> : <span className="inline-block w-3.5" />}
+                    {r.label}
+                  </span>
+                  <span className="h-3 rounded-full bg-raised">
+                    <span className="block h-full rounded-full transition-all duration-300" style={{ width: `${Math.max(1, (r.ms / max) * 100)}%`, background: r.id ? '#3987e5' : '#52514e' }} />
+                  </span>
+                  <span className="text-right font-mono text-xs text-ink-2 tabular-nums">
+                    {fmt(r.ms)}
+                    <span className="block text-[10px] text-muted">{r.ms === best ? 'fastest' : `${(r.ms / best).toFixed(r.ms / best >= 10 ? 0 : 1)}×`}</span>
+                  </span>
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+        <p className="mt-3 text-xs text-muted">
+          Shorter is faster; × is how many times slower than the fastest. From <a href="https://aube.sh/benchmarks.html" target="_blank" rel="noopener noreferrer" className="underline decoration-axis underline-offset-2">aube’s benchmark</a> (updated 2026-11-29): one ~1,400-package project, medians, local registry. aube runs it and turns its shared store on by default; pnpm’s equivalent is off. The last scenario is mostly start-up time.
+        </p>
+      </div>
+      <div className="rounded-xl bg-surface p-4 ring-1 ring-white/10">
+        <p className="text-sm font-medium text-ink">npm against pnpm, pnpm’s numbers</p>
+        <p className="text-xs text-muted">A ~1 GB project of 14 toolchains (Angular, Nest, Vite, webpack, Storybook)</p>
+        <table className="mt-3 w-full text-sm">
+          <thead>
+            <tr className="text-xs text-muted">
+              <th className="pb-1.5 text-left font-normal" />
+              <th className="pb-1.5 text-right font-normal">npm 12.2</th>
+              <th className="pb-1.5 text-right font-normal">pnpm 12.25</th>
+            </tr>
+          </thead>
+          <tbody>
+            {PNPM_BENCH.map(([k2, a, b]) => (
+              <tr key={k2} className="border-t border-grid">
+                <td className="py-1.5 text-ink-2">{k2}</td>
+                <td className="py-1.5 text-right font-mono text-xs text-muted tabular-nums">{a}</td>
+                <td className="py-1.5 text-right font-mono text-xs text-ink tabular-nums">{b}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="mt-3 text-xs text-muted">
+          From <a href="https://pnpm.io/benchmarks" target="_blank" rel="noopener noreferrer" className="underline decoration-axis underline-offset-2">pnpm.io/benchmarks</a> (fetched 2026-11-29), fastest of three runs. pnpm runs it; Yarn and Bun are not included. Speeds differ by project and machine, so treat both cards as direction, not a ranking.
+        </p>
+      </div>
+    </div>
+  )
+}
+
 export function PackagesPage() {
   const [picked, setPicked] = useState('pnpm')
 
@@ -183,15 +290,26 @@ export function PackagesPage() {
               )
             })}
           </ol>
-          <Detail id={picked} />
+          {/* Every panel sits in one grid cell and only the selected one shows, so the cell keeps the tallest panel's height and hovering never moves the page. */}
+          <div className="grid lg:sticky lg:top-6 lg:self-start" aria-live="polite">
+            {PMS.map((p) => p.id).map((id) => (
+              <div key={id} className={`[grid-area:1/1] ${id === picked ? '' : 'invisible'}`} aria-hidden={id !== picked}>
+                <Detail id={id} />
+              </div>
+            ))}
+          </div>
         </div>
       </Section>
 
-      <Section n="02" title="Where node_modules comes from" lead="The biggest difference between package managers is how they lay dependencies out on disk. It decides disk use, install speed and whether undeclared imports quietly work.">
+      <Section n="02" title="How fast" lead="Install times from two published benchmarks, each run by one of the tools in it. In aube’s, Bun and aube lead every scenario and npm and Yarn trail; pnpm is close on warm installs but slowest of all on a cold cache. pnpm’s own benchmark shows it 3–80× faster than npm.">
+        <Speed selected={picked} onPick={setPicked} />
+      </Section>
+
+      <Section n="03" title="Where node_modules comes from" lead="The biggest difference between package managers is how they lay dependencies out on disk. It decides disk use, install speed and whether undeclared imports quietly work.">
         <Layouts />
       </Section>
 
-      <Section n="03" title="What’s in the box" lead="Workspace, safety and update features, as recorded in the notes. A dot means the note doesn’t say yet. Hover a row for details.">
+      <Section n="04" title="What’s in the box" lead="Workspace, safety and update features, as recorded in the notes. A dot means the note doesn’t say yet. Hover a row for details.">
         <div className="rounded-xl bg-surface p-4 ring-1 ring-white/10">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[760px] border-separate border-spacing-[2px] text-sm">
@@ -235,7 +353,7 @@ export function PackagesPage() {
         </div>
       </Section>
 
-      <Section n="04" title="Age and attention" lead="When each manager first shipped against the stars on its repo. Three Rust and TypeScript newcomers appeared in 2026 alone.">
+      <Section n="05" title="Age and attention" lead="When each manager first shipped against the stars on its repo. Three Rust and TypeScript newcomers appeared in 2026 alone.">
         <StarsTimeline items={PMS} selected={picked} onPick={setPicked} icon={(id, x, y) => <PmIcon id={id} size={12} x={x} y={y} />} />
         <p className="mt-2 text-xs text-muted">Bun’s stars are the whole Bun runtime’s; npm’s are the CLI repo, not the registry.</p>
       </Section>
