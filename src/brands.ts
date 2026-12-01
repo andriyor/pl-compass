@@ -1,4 +1,5 @@
 import {
+  siDrizzle, siHibernate, siKnexdotjs, siMongoose, siPrisma, siSequelize, siSqlalchemy, siTypeorm,
   siActix, siAdonisjs, siAiohttp, siDjango, siDotnet, siExpress, siFalcon, siFastapi, siFastify, siFlask, siFresh, siGin, siHono, siKoa, siKtor, siLaravel, siNestjs, siPhoenixframework, siQuarkus, siRocket, siRubyonrails, siSanic, siSpringboot, siSymfony, siTrpc,
   siAlpinedotjs, siAngular, siAstro, siAurelia, siEmberdotjs, siHtmx, siLit, siMarko, siNextdotjs, siNuxt, siPreact, siQwik, siReact, siReactrouter, siSolid, siStencil, siSvelte, siVuedotjs,
   siBabel, siBiome, siBun, siChai, siCloudflareworkers, siDeno, siEsbuild, siEslint, siJasmine, siJest, siMocha, siNodedotjs, siNpm, siNvm, siOxc,
@@ -28,5 +29,9 @@ export const LOGOS: Record<string, { path: string; color: string }> = {
   gin: of(siGin), 'spring-boot': of(siSpringboot), quarkus: of(siQuarkus), ktor: of(siKtor), nest: of(siNestjs), express: of(siExpress, '#f0efec'), fastify: of(siFastify, '#f0efec'),
   koa: of(siKoa, '#f0efec'), hono: of(siHono), adonisjs: of(siAdonisjs), trpc: of(siTrpc), fresh: of(siFresh), rails: of(siRubyonrails), laravel: of(siLaravel),
   symfony: of(siSymfony, '#f0efec'), 'asp-net-core': of(siDotnet, '#8b6cf0'), rocket: of(siRocket), 'actix-web': of(siActix, '#f0efec'), phoenix: of(siPhoenixframework),
+  // ORMs; Lucid is AdonisJS's ORM (Simple Icons' "Lucid" is lucid.co), EF Core uses .NET's logo.
+  // The Go ORM named Bun is keyed 'bun-orm' by OrmsPage so it doesn't take the Bun runtime's logo; it has none, so it gets a badge.
+  'django-orm': of(siDjango, '#44b78b'), prisma: of(siPrisma, '#f0efec'), drizzle: of(siDrizzle), sequelize: of(siSequelize), typeorm: of(siTypeorm),
+  mongoose: of(siMongoose, '#c43a3a'), sqlalchemy: of(siSqlalchemy), hibernate: of(siHibernate, '#9aa5ab'), knex: of(siKnexdotjs), 'ef-core': of(siDotnet, '#8b6cf0'), lucid: of(siAdonisjs),
   biome: of(siBiome), prettier: of(siPrettier), nvm: of(siNvm), mocha: of(siMocha), vitest: of(siVitest), jest: of(siJest), jasmine: of(siJasmine), chai: of(siChai),
 }

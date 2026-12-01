@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import { FW } from './frameworks.ts'
-import { LangIcon } from './LangIcon.tsx'
+import { BrandIcon } from './BrandIcon.tsx'
+
+// The Go ORM "Bun" shares its id with the Bun runtime in the logo map, so it gets its own key.
+const iconId = (id: string) => (id === 'bun' ? 'bun-orm' : id)
 import { LANGS } from './languages.ts'
 import { ABSTRACTION, DBS, ORM, ORM_GROUPS, PART_OF, SAFETY, abstraction, databases, safety, usedBy } from './orms.ts'
 import { Section } from './Section.tsx'
@@ -21,7 +24,7 @@ function Chip({ id, selected, onPick }: { id: string; selected: string; onPick: 
       onClick={() => onPick(id)}
       className={`inline-flex items-center gap-1.5 rounded-full py-1 pr-2.5 pl-2 text-xs transition ${on ? 'bg-surface text-ink ring-2 ring-ink' : 'bg-surface/80 text-ink-2 ring-1 ring-white/10 hover:text-ink'}`}
     >
-      <LangIcon id={o.lang} size={12} />
+      <BrandIcon id={iconId(o.id)} name={o.name} size={12} />
       {o.name}
     </button>
   )
@@ -35,7 +38,7 @@ function Detail({ id, onFrameworks }: { id: string; onFrameworks: (lang: string)
   return (
     <aside className="rounded-xl bg-surface p-5 ring-1 ring-white/10 lg:sticky lg:top-6 lg:self-start" aria-live="polite">
       <div className="flex items-center gap-2">
-        <LangIcon id={o.lang} size={22} />
+        <BrandIcon id={iconId(o.id)} name={o.name} size={22} />
         <h3 className="text-lg font-semibold">{o.name}</h3>
         <span className="ml-auto font-mono text-sm text-muted">{o.year}</span>
       </div>
@@ -62,7 +65,7 @@ function Detail({ id, onFrameworks }: { id: string; onFrameworks: (lang: string)
           <div className="mt-1.5 flex flex-wrap gap-1.5">
             {(owner ? [owner] : users).map((fid) => (
               <button key={fid} onClick={() => onFrameworks(FW[fid].lang)} className="inline-flex items-center gap-1.5 rounded-full bg-raised py-1 pr-2.5 pl-2 text-xs text-ink-2 ring-1 ring-white/10 hover:text-ink">
-                <LangIcon id={FW[fid].lang} size={12} />
+                <BrandIcon id={fid} name={FW[fid].name} size={12} />
                 {FW[fid].name} →
               </button>
             ))}
@@ -162,7 +165,7 @@ export function OrmsPage({ group, onGroup, onFrameworks }: { group: string; onGr
                         <tr key={o.id} tabIndex={0} onMouseEnter={() => setPicked(o.id)} onFocus={() => setPicked(o.id)} className="cursor-pointer">
                           <td className={`py-1 pr-3 whitespace-nowrap ${on ? 'text-ink' : 'text-ink-2'}`}>
                             <span className="flex items-center gap-2">
-                              <LangIcon id={o.lang} size={14} />
+                              <BrandIcon id={iconId(o.id)} name={o.name} size={14} />
                               {o.name}
                             </span>
                           </td>
@@ -190,7 +193,7 @@ export function OrmsPage({ group, onGroup, onFrameworks }: { group: string; onGr
       </Section>
 
       <Section n="04" title="Age and attention" lead="When each ORM first shipped against the stars on its repo. The TypeScript newcomers (Prisma 2019, Drizzle 2021) caught up with veterans in a few years.">
-        <StarsTimeline items={visible.map((id) => ORM[id])} selected={selected} onPick={setPicked} />
+        <StarsTimeline items={visible.map((id) => ORM[id])} selected={selected} onPick={setPicked} icon={(id, x, y) => <BrandIcon id={iconId(id)} name={ORM[id].name} size={12} x={x} y={y} />} />
         <p className="mt-2 text-xs text-muted">Django ORM shares Django’s repo, so its stars are Django’s.</p>
       </Section>
     </>
