@@ -138,6 +138,98 @@ export function BuildSteps(p: Pick) {
   )
 }
 
+// ---------- AST ----------
+// One line of TypeScript and its tree. Ranges are character offsets into AST_SRC, like a real parser's start/end.
+const AST_SRC = 'const total: number = price * 2;'
+type AstNode = { id: string; type: string; info?: string; text: string; kids?: AstNode[] }
+const at = (text: string, from = 0) => {
+  const start = AST_SRC.indexOf(text, from)
+  return [start, start + text.length] as const
+}
+const AST: AstNode = {
+  id: 'decl', type: 'VariableDeclaration', info: 'kind: "const"', text: AST_SRC,
+  kids: [{
+    id: 'dtor', type: 'VariableDeclarator', text: 'total: number = price * 2',
+    kids: [
+      { id: 'idt', type: 'Identifier', info: 'name: "total"', text: 'total: number', kids: [{ id: 'ann', type: 'TSTypeAnnotation', info: 'number', text: ': number' }] },
+      {
+        id: 'bin', type: 'BinaryExpression', info: 'operator: "*"', text: 'price * 2',
+        kids: [
+          { id: 'price', type: 'Identifier', info: 'name: "price"', text: 'price' },
+          { id: 'two', type: 'NumericLiteral', info: 'value: 2', text: '2' },
+        ],
+      },
+    ],
+  }],
+}
+const flat = (n: AstNode, depth = 0): (AstNode & { depth: number; range: readonly [number, number] })[] => [
+  { ...n, depth, range: n.id === 'two' ? at('2', AST_SRC.indexOf('*')) : at(n.text) },
+  ...(n.kids ?? []).flatMap((k) => flat(k, depth + 1)),
+]
+const NODES = flat(AST)
+
+const USES = [
+  { who: 'Linters', what: 'walk the tree looking for patterns', ex: 'no-var: report every VariableDeclaration whose kind is "var".', ids: ['eslint', 'oxlint', 'biome'] },
+  { who: 'Formatters', what: 'throw your spacing away and print the tree back', ex: 'const   total:number=price*2  →  const total: number = price * 2;', ids: ['prettier', 'biome', 'oxfmt'] },
+  { who: 'Compilers', what: 'delete or replace nodes, then print JS', ex: 'drop the TSTypeAnnotation: const total = price * 2;', ids: ['swc', 'esbuild', 'babel'] },
+  { who: 'Codemods', what: 'edit nodes to change code across a repo', ex: 'rename every Identifier "price" to "cost", nothing else.', ids: ['typescript-estree', 'babel'] },
+]
+
+export function AstExplainer(p: Pick) {
+  const [hover, setHover] = useState('bin')
+  const node = NODES.find((n) => n.id === hover) ?? NODES[0]
+  const [a, b] = node.range
+  // Hovering a character picks the deepest node that covers it.
+  const deepest = (i: number) => [...NODES].reverse().find((n) => i >= n.range[0] && i < n.range[1])?.id ?? 'decl'
+  return (
+    <div className="space-y-4">
+      <div className="grid gap-4 rounded-xl bg-surface p-4 ring-1 ring-white/10 lg:grid-cols-2">
+        <div>
+          <p className="mb-2 text-xs tracking-wide text-muted uppercase">Source text</p>
+          <pre className="overflow-x-auto rounded-lg bg-raised p-4 font-mono text-base leading-relaxed">
+            {[...AST_SRC].map((ch, i) => (
+              <span key={i} onMouseEnter={() => setHover(deepest(i))} className={`cursor-default transition-colors ${i >= a && i < b ? 'bg-[#184f95] text-ink' : 'text-ink-2'}`}>{ch}</span>
+            ))}
+          </pre>
+          <p className="mt-3 text-sm text-ink-2">
+            <b className="font-medium text-ink">{node.type}</b> covers characters {a}–{b}: <code className="font-mono text-xs">{AST_SRC.slice(a, b)}</code>
+          </p>
+          <p className="mt-2 text-sm text-ink-2">The parser turns flat text into this tree once. The spaces, the semicolon’s exact place and your formatting are not in it; the meaning is.</p>
+        </div>
+        <div>
+          <p className="mb-2 text-xs tracking-wide text-muted uppercase">Abstract syntax tree</p>
+          <ul className="space-y-0.5 font-mono text-xs">
+            {NODES.map((n) => (
+              <li key={n.id} style={{ paddingLeft: n.depth * 18 }}>
+                <button
+                  onMouseEnter={() => setHover(n.id)}
+                  onFocus={() => setHover(n.id)}
+                  className={`rounded px-2 py-1 text-left transition ${n.id === hover ? 'bg-ink text-page' : 'text-ink-2 hover:bg-raised'}`}
+                >
+                  {n.depth > 0 && <span className="mr-1 opacity-50">└</span>}
+                  {n.type}
+                  {n.info && <span className={n.id === hover ? 'ml-2 opacity-70' : 'ml-2 text-muted'}>{n.info}</span>}
+                </button>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 text-xs text-muted">Hover a node or the code. Most JS tools share this node shape, called ESTree; try any snippet on <a href="https://astexplorer.net" target="_blank" rel="noopener noreferrer" className="underline decoration-axis underline-offset-2">astexplorer.net</a>.</p>
+        </div>
+      </div>
+      <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+        {USES.map((u) => (
+          <div key={u.who} className="rounded-lg bg-surface p-3 ring-1 ring-white/10">
+            <p className="text-sm font-medium text-ink">{u.who}</p>
+            <p className="text-xs text-muted">{u.what}</p>
+            <p className="my-2.5 font-mono text-[11px] leading-relaxed text-ink-2">{u.ex}</p>
+            <Chips ids={u.ids} {...p} />
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 // Which bundlers sit on which compiler, from each note's `built_on`.
 export function BuiltOn({ selected, onPick }: Pick) {
   const tops = inCat('bundler').filter((t) => t.builtOn)
