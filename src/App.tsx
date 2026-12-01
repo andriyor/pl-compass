@@ -4,6 +4,7 @@ import { FRAMEWORKS, TREE } from './frameworks.ts'
 import { FRONTS } from './frontends.ts'
 import { GUIS } from './guis.ts'
 import { ORMS } from './orms.ts'
+import { PMS } from './packages.ts'
 import { LangIcon } from './LangIcon.tsx'
 import { Group, Section } from './Section.tsx'
 import { LANG_IDS, LANGS, type LangId } from './languages.ts'
@@ -27,11 +28,24 @@ const DatabasesPage = lazy(() => import('./db/DatabasesPage.tsx').then((m) => ({
 const FrameworksPage = lazy(() => import('./FrameworksPage.tsx').then((m) => ({ default: m.FrameworksPage })))
 const FrontendPage = lazy(() => import('./FrontendPage.tsx').then((m) => ({ default: m.FrontendPage })))
 const GuiPage = lazy(() => import('./GuiPage.tsx').then((m) => ({ default: m.GuiPage })))
+const tool = (name: 'RuntimesPage' | 'BuildPage' | 'QualityPage' | 'TestingPage') => lazy(() => import('./JsToolPages.tsx').then((m) => ({ default: m[name] })))
+const RuntimesPage = tool('RuntimesPage')
+const BuildPage = tool('BuildPage')
+const QualityPage = tool('QualityPage')
+const TestingPage = tool('TestingPage')
+const PackagesPage = lazy(() => import('./PackagesPage.tsx').then((m) => ({ default: m.PackagesPage })))
 const OrmsPage = lazy(() => import('./OrmsPage.tsx').then((m) => ({ default: m.OrmsPage })))
 
-const TABS = ['languages', 'frontend', 'frameworks', 'orms', 'databases', 'gui'] as const
+const TABS = ['languages', 'frontend', 'runtimes', 'packages', 'build', 'quality', 'testing', 'frameworks', 'orms', 'databases', 'gui'] as const
 type Tab = (typeof TABS)[number]
-const TAB_LABEL: Record<Tab, string> = { languages: 'Languages', frontend: 'Front-end', frameworks: 'Frameworks', orms: 'ORMs', databases: 'Databases', gui: 'GUI' }
+const TAB_LABEL: Record<Tab, string> = { languages: 'Languages', frontend: 'Front-end', runtimes: 'Runtimes', packages: 'Package managers', build: 'Build', quality: 'Lint & format', testing: 'Testing', frameworks: 'Frameworks', orms: 'ORMs', databases: 'Databases', gui: 'GUI' }
+// Top-level sections; a section with several tabs shows them in a second row.
+const NAV: { label: string; tabs: Tab[] }[] = [
+  { label: 'Languages', tabs: ['languages'] },
+  { label: 'JavaScript', tabs: ['frontend', 'runtimes', 'packages', 'build', 'quality', 'testing'] },
+  { label: 'Back end', tabs: ['frameworks', 'orms', 'databases'] },
+  { label: 'GUI', tabs: ['gui'] },
+]
 
 export default function App() {
   const [answers, setAnswers] = useState<Answers>({ build: 'back', priority: 'ship', typing: 'any', goal: 'learn', knows: 'js', runtime: 'any', load: 'normal' })
@@ -52,6 +66,7 @@ export default function App() {
     setTab(t)
     window.scrollTo({ top: 0 })
   }
+  const section = NAV.find((n) => n.tabs.includes(tab)) ?? NAV[0]
   const groupOf = (id: string) => TREE.find((g) => g.langs.includes(id as LangId))?.title ?? 'All'
   const frameworksFor = (id: string) => {
     setGroup(groupOf(id))
@@ -68,12 +83,16 @@ export default function App() {
         <div className="flex items-center justify-between text-sm font-medium tracking-wide text-muted">
           <div className="flex items-center gap-4">
             <p>STACK COMPASS</p>
-            <nav className="flex gap-1 rounded-lg bg-surface p-1 ring-1 ring-white/10" aria-label="Sections">
-              {TABS.map((t) => (
-                <button key={t} aria-current={tab === t ? 'page' : undefined} onClick={() => go(t)} className={`rounded-md px-3 py-1 text-sm transition ${tab === t ? 'bg-ink text-page' : 'text-ink-2 hover:bg-raised'}`}>
-                  {TAB_LABEL[t]}
-                </button>
-              ))}
+            <nav className="flex flex-wrap gap-1 rounded-lg bg-surface p-1 ring-1 ring-white/10" aria-label="Sections">
+              {NAV.map((n) => {
+                const on = n.tabs.includes(tab)
+                return (
+                  <button key={n.label} aria-current={on ? 'page' : undefined} onClick={() => !on && go(n.tabs[0])} className={`rounded-md px-3 py-1 text-sm transition ${on ? 'bg-ink text-page' : 'text-ink-2 hover:bg-raised'}`}>
+                    {n.label}
+                    {n.tabs.length > 1 && <span className={`ml-1 text-xs ${on ? 'opacity-60' : 'opacity-40'}`}>▾</span>}
+                  </button>
+                )
+              })}
             </nav>
           </div>
           <a
@@ -92,6 +111,16 @@ export default function App() {
             <span className="sr-only">(opens in a new tab)</span>
           </a>
         </div>
+        {section.tabs.length > 1 && (
+          <nav className="mt-3 flex flex-wrap items-center gap-1 text-sm" aria-label={`${section.label} pages`}>
+            <span className="mr-2 text-xs tracking-wide text-muted uppercase">{section.label}</span>
+            {section.tabs.map((t) => (
+              <button key={t} aria-current={tab === t ? 'page' : undefined} onClick={() => go(t)} className={`rounded-full px-3 py-1 transition ${tab === t ? 'bg-surface text-ink ring-1 ring-ink' : 'text-ink-2 hover:bg-surface'}`}>
+                {TAB_LABEL[t]}
+              </button>
+            ))}
+          </nav>
+        )}
         {tab === 'languages' ? (
           <>
         <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
@@ -129,6 +158,51 @@ export default function App() {
             </h1>
             <p className="mt-5 max-w-2xl text-lg text-ink-2">
               {GUIS.length} desktop, mobile, embedded and terminal UI libraries across {new Set(GUIS.map((g) => g.lang)).size} languages: how they draw, and where they run.
+            </p>
+          </>
+        ) : tab === 'runtimes' ? (
+          <>
+            <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
+              Where your <span className="text-gc">JavaScript</span> actually runs.
+            </h1>
+            <p className="mt-5 max-w-2xl text-lg text-ink-2">
+             Runtimes, TypeScript runners and Node version managers: the engine under each, how TypeScript gets run, and how versions switch.
+            </p>
+          </>
+        ) : tab === 'build' ? (
+          <>
+            <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
+              From <span className="text-gc">source</span> to <span className="text-manual">bundle</span>.
+            </h1>
+            <p className="mt-5 max-w-2xl text-lg text-ink-2">
+             Bundlers, compilers and parsers: which step each does, what it is built on, and how much is now native.
+            </p>
+          </>
+        ) : tab === 'quality' ? (
+          <>
+            <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
+              Lint, format, <span className="text-gc">check types</span>.
+            </h1>
+            <p className="mt-5 max-w-2xl text-lg text-ink-2">
+             Linters, formatters and type checkers, from ESLint and Prettier to the Rust toolchains replacing them.
+            </p>
+          </>
+        ) : tab === 'testing' ? (
+          <>
+            <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
+              Runner, assertions, <span className="text-gc">mocks</span>.
+            </h1>
+            <p className="mt-5 max-w-2xl text-lg text-ink-2">
+             Test runners and libraries: what each includes and where it runs.
+            </p>
+          </>
+        ) : tab === 'packages' ? (
+          <>
+            <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
+              Same <span className="text-gc">package.json</span>, very different <span className="text-manual">node_modules</span>.
+            </h1>
+            <p className="mt-5 max-w-2xl text-lg text-ink-2">
+              {PMS.length} JavaScript package managers: how they lay dependencies out on disk, what they include for monorepos, and how they rank.
             </p>
           </>
         ) : tab === 'databases' ? (
@@ -171,6 +245,16 @@ export default function App() {
         <FrontendPage />
       ) : tab === 'gui' ? (
         <GuiPage group={group} onGroup={setGroup} />
+      ) : tab === 'runtimes' ? (
+        <RuntimesPage />
+      ) : tab === 'build' ? (
+        <BuildPage />
+      ) : tab === 'quality' ? (
+        <QualityPage />
+      ) : tab === 'testing' ? (
+        <TestingPage />
+      ) : tab === 'packages' ? (
+        <PackagesPage />
       ) : tab === 'databases' ? (
         <DatabasesPage />
       ) : tab === 'orms' ? (

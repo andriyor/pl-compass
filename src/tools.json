@@ -1,0 +1,1313 @@
+[
+  {
+    "id": "turbopack",
+    "name": "Turbopack",
+    "lang": "Rust",
+    "verdict": "Next.js’s incremental Rust bundler; the default for dev and build since Next.js 16, not usable on its own.",
+    "repo": "https://github.com/vercel/next.js",
+    "stars": 143897,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2022,
+    "categories": [
+      "bundler"
+    ],
+    "builtOn": "SWC",
+    "engine": "",
+    "role": "",
+    "site": "https://nextjs.org/docs/app/api-reference/turbopack",
+    "repoNote": "now lives in the next.js repo; stars are Next.js’s",
+    "features": {}
+  },
+  {
+    "id": "js-node",
+    "name": "Node.js",
+    "lang": "C++",
+    "verdict": "The default server-side runtime on V8; runs TypeScript natively by stripping types since v23.6.",
+    "repo": "https://github.com/nodejs/node",
+    "stars": 124132,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2009,
+    "categories": [
+      "js-runtime"
+    ],
+    "builtOn": "",
+    "engine": "V8",
+    "role": "",
+    "site": "https://nodejs.org",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "typescript-compiler",
+    "name": "tsc",
+    "lang": "TypeScript",
+    "verdict": "The official tsc: the reference parser and type checker. TypeScript 7 (July 2026) is the native Go port, typically 8–12× faster.",
+    "repo": "https://github.com/microsoft/TypeScript",
+    "stars": 111965,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2012,
+    "categories": [
+      "js-parser",
+      "type-checker"
+    ],
+    "builtOn": "",
+    "engine": "",
+    "role": "",
+    "site": "https://www.typescriptlang.org",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "deno",
+    "name": "Deno",
+    "lang": "Rust",
+    "verdict": "Secure-by-default runtime on V8 with TypeScript, formatter, linter and tests built in; runs most npm packages now.",
+    "repo": "https://github.com/denoland/deno",
+    "stars": 109083,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2018,
+    "categories": [
+      "js-runtime"
+    ],
+    "builtOn": "",
+    "engine": "V8",
+    "role": "",
+    "site": "https://deno.com",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "bun",
+    "name": "Bun",
+    "lang": "Zig",
+    "verdict": "All-in-one runtime on JavaScriptCore: package manager, bundler and test runner built in, very fast; Node compatibility mostly there.",
+    "repo": "https://github.com/oven-sh/bun",
+    "stars": 97139,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2022,
+    "categories": [
+      "js-runtime",
+      "testing"
+    ],
+    "builtOn": "",
+    "engine": "JavaScriptCore",
+    "role": "",
+    "site": "https://bun.sh",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "nvm",
+    "name": "nvm",
+    "lang": "Shell",
+    "verdict": "The original Node version manager in shell; slows shell start-up.",
+    "repo": "https://github.com/nvm-sh/nvm",
+    "stars": 96327,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-30",
+    "year": 2010,
+    "categories": [
+      "version-manager"
+    ],
+    "builtOn": "",
+    "engine": "",
+    "role": "",
+    "site": "",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "vite",
+    "name": "Vite",
+    "lang": "TypeScript",
+    "verdict": "The default dev server and bundler for most new front-end projects. Since Vite 8 (March 2026) Rolldown bundles both dev and production; before that it was esbuild in dev and Rollup for production.",
+    "repo": "https://github.com/vitejs/vite",
+    "stars": 84261,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2020,
+    "categories": [
+      "bundler",
+      "library-bundler"
+    ],
+    "builtOn": "Rolldown, Oxc",
+    "engine": "",
+    "role": "",
+    "site": "https://vite.dev",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "webpack",
+    "name": "webpack",
+    "lang": "JavaScript",
+    "verdict": "The bundler that defined the era: endlessly configurable, slow, still everywhere in older apps.",
+    "repo": "https://github.com/webpack/webpack",
+    "stars": 66024,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2012,
+    "categories": [
+      "bundler"
+    ],
+    "builtOn": "",
+    "engine": "",
+    "role": "",
+    "site": "https://webpack.js.org",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "prettier",
+    "name": "Prettier",
+    "lang": "JavaScript",
+    "verdict": "The formatter that ended style debates; opinionated, slow on big repos, now matched by Rust ports.",
+    "repo": "https://github.com/prettier/prettier",
+    "stars": 52481,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2017,
+    "categories": [
+      "formatter"
+    ],
+    "builtOn": "",
+    "engine": "",
+    "role": "",
+    "site": "https://prettier.io",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "jest",
+    "name": "Jest",
+    "lang": "TypeScript",
+    "verdict": "The long-time default with mocks, snapshots and jsdom built in; ESM support is still experimental.",
+    "repo": "https://github.com/jestjs/jest",
+    "stars": 45481,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2014,
+    "categories": [
+      "testing"
+    ],
+    "builtOn": "",
+    "engine": "",
+    "role": "",
+    "site": "https://jestjs.io",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "babel",
+    "name": "Babel",
+    "lang": "TypeScript",
+    "verdict": "The original JS compiler for new syntax and JSX; huge plugin ecosystem, now the slow option.",
+    "repo": "https://github.com/babel/babel",
+    "stars": 44078,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2014,
+    "categories": [
+      "transpiler",
+      "js-parser"
+    ],
+    "builtOn": "",
+    "engine": "",
+    "role": "",
+    "site": "https://babeljs.io",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "parcel",
+    "name": "Parcel",
+    "lang": "JavaScript",
+    "verdict": "Zero-config bundler; its JS transformer, resolver and minifiers are Rust (SWC, Lightning CSS), the core is still JavaScript.",
+    "repo": "https://github.com/parcel-bundler/parcel",
+    "stars": 44036,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2017,
+    "categories": [
+      "bundler"
+    ],
+    "builtOn": "SWC",
+    "engine": "",
+    "role": "",
+    "site": "https://parceljs.org",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "esbuild",
+    "name": "esbuild",
+    "lang": "Go",
+    "verdict": "Go bundler and transpiler that made 10–100× faster builds normal; powers Vite’s dev mode and many tools.",
+    "repo": "https://github.com/evanw/esbuild",
+    "stars": 40225,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-08-09",
+    "year": 2020,
+    "categories": [
+      "transpiler",
+      "css-parser"
+    ],
+    "builtOn": "",
+    "engine": "",
+    "role": "",
+    "site": "https://esbuild.github.io",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "swc",
+    "name": "swc",
+    "lang": "Rust",
+    "verdict": "Rust compiler that replaced Babel in Next.js, Parcel, Rspack and Deno; transpiles, minifies, partly bundles.",
+    "repo": "https://github.com/swc-project/swc",
+    "stars": 34224,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2019,
+    "categories": [
+      "transpiler",
+      "js-parser",
+      "css-parser"
+    ],
+    "builtOn": "",
+    "engine": "",
+    "role": "",
+    "site": "https://swc.rs",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "postcss",
+    "name": "PostCSS",
+    "lang": "TypeScript",
+    "verdict": "The CSS transformer behind Autoprefixer and most CSS tooling; keeps formatting intact.",
+    "repo": "https://github.com/postcss/postcss",
+    "stars": 28981,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2013,
+    "categories": [
+      "css-parser"
+    ],
+    "builtOn": "",
+    "engine": "",
+    "role": "",
+    "site": "https://postcss.org",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "eslint",
+    "name": "ESLint",
+    "lang": "JavaScript",
+    "verdict": "The standard pluggable linter; every rule and plugin exists for it, but it is slow on big repos.",
+    "repo": "https://github.com/eslint/eslint",
+    "stars": 27666,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2013,
+    "categories": [
+      "linter"
+    ],
+    "builtOn": "",
+    "engine": "",
+    "role": "",
+    "site": "https://eslint.org",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "fnm",
+    "name": "fnm",
+    "lang": "Rust",
+    "verdict": "Fast Rust nvm alternative with automatic switching from .nvmrc; this machine uses it.",
+    "repo": "https://github.com/Schniz/fnm",
+    "stars": 27560,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-10-26",
+    "year": 2019,
+    "categories": [
+      "version-manager"
+    ],
+    "builtOn": "",
+    "engine": "",
+    "role": "",
+    "site": "",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "rollup",
+    "name": "Rollup",
+    "lang": "TypeScript",
+    "verdict": "The ES-module bundler that made tree shaking common; still the production bundler behind many tools.",
+    "repo": "https://github.com/rollup/rollup",
+    "stars": 26319,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2015,
+    "categories": [
+      "bundler"
+    ],
+    "builtOn": "",
+    "engine": "",
+    "role": "",
+    "site": "https://rollupjs.org",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "biome",
+    "name": "Biome",
+    "lang": "Rust",
+    "verdict": "Rust linter and formatter in one binary with one config; Prettier-compatible formatting.",
+    "repo": "https://github.com/biomejs/biome",
+    "stars": 26287,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2023,
+    "categories": [
+      "linter",
+      "formatter"
+    ],
+    "builtOn": "",
+    "engine": "",
+    "role": "",
+    "site": "https://biomejs.dev",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "asdf",
+    "name": "asdf",
+    "lang": "Go",
+    "verdict": "Version manager for every language through plugins; rewritten from shell to Go in 2025.",
+    "repo": "https://github.com/asdf-vm/asdf",
+    "stars": 25636,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2014,
+    "categories": [
+      "version-manager"
+    ],
+    "builtOn": "",
+    "engine": "",
+    "role": "",
+    "site": "",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "oxc",
+    "name": "Oxc",
+    "lang": "Rust",
+    "verdict": "Rust toolchain of parser, transformer, resolver and minifier; the fastest JS parser, and the base of Rolldown, Oxlint and Oxfmt.",
+    "repo": "https://github.com/oxc-project/oxc",
+    "stars": 23705,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2023,
+    "categories": [
+      "transpiler",
+      "js-parser"
+    ],
+    "builtOn": "",
+    "engine": "",
+    "role": "",
+    "site": "https://oxc.rs",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "oxfmt",
+    "name": "Oxfmt",
+    "lang": "Rust",
+    "verdict": "Oxc’s Prettier-compatible formatter, much faster; still closing conformance gaps.",
+    "repo": "https://github.com/oxc-project/oxc",
+    "stars": 23705,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2025,
+    "categories": [
+      "formatter"
+    ],
+    "builtOn": "Oxc",
+    "engine": "",
+    "role": "",
+    "site": "",
+    "repoNote": "part of the Oxc repo; stars are the whole project’s",
+    "features": {}
+  },
+  {
+    "id": "oxlint",
+    "name": "Oxlint",
+    "lang": "Rust",
+    "verdict": "Rust linter 50–100× faster than ESLint with hundreds of its rules built in; this site uses it.",
+    "repo": "https://github.com/oxc-project/oxc",
+    "stars": 23705,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2023,
+    "categories": [
+      "linter"
+    ],
+    "builtOn": "Oxc",
+    "engine": "",
+    "role": "",
+    "site": "https://oxc.rs/docs/guide/usage/linter",
+    "repoNote": "part of the Oxc repo; stars are the whole project’s",
+    "features": {}
+  },
+  {
+    "id": "mocha",
+    "name": "Mocha",
+    "lang": "JavaScript",
+    "verdict": "Flexible veteran runner; bring your own assertions (Chai) and mocks (Sinon).",
+    "repo": "https://github.com/mochajs/mocha",
+    "stars": 22909,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2011,
+    "categories": [
+      "testing"
+    ],
+    "builtOn": "",
+    "engine": "",
+    "role": "",
+    "site": "https://mochajs.org",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "ava",
+    "name": "AVA",
+    "lang": "JavaScript",
+    "verdict": "Concurrent runner with isolated test files; niche today.",
+    "repo": "https://github.com/avajs/ava",
+    "stars": 20822,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-29",
+    "year": 2014,
+    "categories": [
+      "testing"
+    ],
+    "builtOn": "",
+    "engine": "",
+    "role": "",
+    "site": "",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "n",
+    "name": "n",
+    "lang": "Shell",
+    "verdict": "Simple interactive Node version switcher, no shell setup.",
+    "repo": "https://github.com/tj/n",
+    "stars": 19519,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-18",
+    "year": 2011,
+    "categories": [
+      "version-manager"
+    ],
+    "builtOn": "",
+    "engine": "",
+    "role": "",
+    "site": "",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "vitest",
+    "name": "Vitest",
+    "lang": "TypeScript",
+    "verdict": "Jest-compatible runner on Vite: native ESM and TypeScript, fast watch mode; the default for new projects.",
+    "repo": "https://github.com/vitest-dev/vitest",
+    "stars": 17578,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2021,
+    "categories": [
+      "testing"
+    ],
+    "builtOn": "vite esbuild",
+    "engine": "",
+    "role": "",
+    "site": "https://vitest.dev",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "typescript-estree",
+    "name": "typescript-estree",
+    "lang": "TypeScript",
+    "verdict": "Turns TypeScript’s AST into ESTree so ESLint and Prettier can read TypeScript.",
+    "repo": "https://github.com/typescript-eslint/typescript-eslint",
+    "stars": 16480,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2019,
+    "categories": [
+      "js-parser"
+    ],
+    "builtOn": "",
+    "engine": "",
+    "role": "",
+    "site": "",
+    "repoNote": "part of typescript-eslint; stars are the whole project’s",
+    "features": {}
+  },
+  {
+    "id": "jasmine",
+    "name": "Jasmine",
+    "lang": "JavaScript",
+    "verdict": "Batteries-included BDD framework that inspired Jest’s API.",
+    "repo": "https://github.com/jasmine/jasmine",
+    "stars": 15813,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-07",
+    "year": 2008,
+    "categories": [
+      "testing"
+    ],
+    "builtOn": "",
+    "engine": "",
+    "role": "",
+    "site": "https://jasmine.github.io",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "rolldown",
+    "name": "Rolldown",
+    "lang": "Rust",
+    "verdict": "Rust rewrite of Rollup built on Oxc; Vite 8’s single bundler for dev and production since March 2026.",
+    "repo": "https://github.com/rolldown/rolldown",
+    "stars": 14119,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2024,
+    "categories": [
+      "bundler"
+    ],
+    "builtOn": "Oxc",
+    "engine": "",
+    "role": "",
+    "site": "https://rolldown.rs",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "ts-node",
+    "name": "ts-node",
+    "lang": "TypeScript",
+    "verdict": "The original TypeScript runner for Node; slow, awkward with ESM, unmaintained since 2024.",
+    "repo": "https://github.com/TypeStrong/ts-node",
+    "stars": 13116,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2024-07-18",
+    "year": 2015,
+    "categories": [
+      "ts-runtime"
+    ],
+    "builtOn": "tsc",
+    "engine": "",
+    "role": "",
+    "site": "",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "volta",
+    "name": "Volta",
+    "lang": "Rust",
+    "verdict": "Pins Node and package-manager versions per project and switches automatically; unmaintained since November 2025, the maintainers recommend mise.",
+    "repo": "https://github.com/volta-cli/volta",
+    "stars": 13056,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2025-11-15",
+    "year": 2017,
+    "categories": [
+      "version-manager"
+    ],
+    "builtOn": "",
+    "engine": "",
+    "role": "",
+    "site": "https://volta.sh",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "rspack",
+    "name": "Rspack",
+    "lang": "Rust",
+    "verdict": "Webpack-compatible bundler in Rust: keep your webpack config and loaders, build several times faster.",
+    "repo": "https://github.com/web-infra-dev/rspack",
+    "stars": 13008,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2023,
+    "categories": [
+      "bundler"
+    ],
+    "builtOn": "SWC",
+    "engine": "",
+    "role": "",
+    "site": "https://rspack.rs",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "tsx",
+    "name": "tsx",
+    "lang": "TypeScript",
+    "verdict": "The go-to way to run TypeScript in Node without setup; esbuild under the hood, handles ESM and CJS.",
+    "repo": "https://github.com/privatenumber/tsx",
+    "stars": 12271,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-09-25",
+    "year": 2022,
+    "categories": [
+      "ts-runtime"
+    ],
+    "builtOn": "esbuild",
+    "engine": "",
+    "role": "",
+    "site": "",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "karma",
+    "name": "Karma",
+    "lang": "JavaScript",
+    "verdict": "Angular’s old in-browser runner; deprecated, the maintainers point to Web Test Runner, Jest and Vitest.",
+    "repo": "https://github.com/karma-runner/karma",
+    "stars": 11950,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-06-10",
+    "year": 2012,
+    "categories": [
+      "testing"
+    ],
+    "builtOn": "",
+    "engine": "",
+    "role": "",
+    "site": "https://karma-runner.github.io",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "acorn",
+    "name": "acorn",
+    "lang": "JavaScript",
+    "verdict": "Small, fast ESTree parser used by webpack, Rollup and ESLint’s espree.",
+    "repo": "https://github.com/acornjs/acorn",
+    "stars": 11485,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-09",
+    "year": 2012,
+    "categories": [
+      "js-parser"
+    ],
+    "builtOn": "",
+    "engine": "",
+    "role": "",
+    "site": "",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "tsdx",
+    "name": "TSDX",
+    "lang": "TypeScript",
+    "verdict": "Once-popular zero-config TypeScript library starter; unmaintained for years (see dts-cli).",
+    "repo": "https://github.com/jaredpalmer/tsdx",
+    "stars": 11464,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-02-09",
+    "year": 2019,
+    "categories": [
+      "library-bundler"
+    ],
+    "builtOn": "",
+    "engine": "",
+    "role": "",
+    "site": "",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "tsup",
+    "name": "tsup",
+    "lang": "TypeScript",
+    "verdict": "The common zero-config TypeScript library bundler on esbuild; no longer maintained, its README points to tsdown.",
+    "repo": "https://github.com/egoist/tsup",
+    "stars": 11373,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2020,
+    "categories": [
+      "library-bundler"
+    ],
+    "builtOn": "",
+    "engine": "",
+    "role": "",
+    "site": "",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "sinon",
+    "name": "Sinon",
+    "lang": "JavaScript",
+    "verdict": "Standalone spies, stubs and fake timers for any runner.",
+    "repo": "https://github.com/sinonjs/sinon",
+    "stars": 9749,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-27",
+    "year": 2010,
+    "categories": [
+      "testing"
+    ],
+    "builtOn": "",
+    "engine": "",
+    "role": "mocking",
+    "site": "",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "workerd",
+    "name": "workerd",
+    "lang": "C++",
+    "verdict": "The open-source runtime behind Cloudflare Workers, on V8 isolates with web-standard APIs.",
+    "repo": "https://github.com/cloudflare/workerd",
+    "stars": 9325,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2022,
+    "categories": [
+      "js-runtime"
+    ],
+    "builtOn": "",
+    "engine": "V8",
+    "role": "",
+    "site": "",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "jshint",
+    "name": "JSHint",
+    "lang": "JavaScript",
+    "verdict": "The pre-ESLint linter; no TypeScript or JSX, effectively legacy.",
+    "repo": "https://github.com/jshint/jshint",
+    "stars": 9075,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2025-02-13",
+    "year": 2011,
+    "categories": [
+      "linter"
+    ],
+    "builtOn": "",
+    "engine": "",
+    "role": "",
+    "site": "https://jshint.com",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "llrt",
+    "name": "LLRT",
+    "lang": "Rust",
+    "verdict": "AWS’s lightweight runtime for Lambda: fast cold starts, partial Node API.",
+    "repo": "https://github.com/awslabs/llrt",
+    "stars": 8861,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2024,
+    "categories": [
+      "js-runtime"
+    ],
+    "builtOn": "",
+    "engine": "QuickJS",
+    "role": "",
+    "site": "",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "chai",
+    "name": "Chai",
+    "lang": "JavaScript",
+    "verdict": "Assertion library (expect, should, assert) usually paired with Mocha.",
+    "repo": "https://github.com/chaijs/chai",
+    "stars": 8265,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-30",
+    "year": 2011,
+    "categories": [
+      "testing"
+    ],
+    "builtOn": "",
+    "engine": "",
+    "role": "assertions",
+    "site": "",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "microbundle",
+    "name": "microbundle",
+    "lang": "JavaScript",
+    "verdict": "Zero-config bundler for tiny libraries on Rollup and Babel; little activity now.",
+    "repo": "https://github.com/developit/microbundle",
+    "stars": 8199,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-02-01",
+    "year": 2017,
+    "categories": [
+      "library-bundler"
+    ],
+    "builtOn": "",
+    "engine": "",
+    "role": "",
+    "site": "",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "lightning-css",
+    "name": "Lightning CSS",
+    "lang": "Rust",
+    "verdict": "Rust CSS parser, transformer and minifier from the Parcel team (first released as @parcel/css); used by Tailwind 4 and Vite 8’s default CSS minifier.",
+    "repo": "https://github.com/parcel-bundler/lightningcss",
+    "stars": 7742,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-30",
+    "year": 2022,
+    "categories": [
+      "css-parser"
+    ],
+    "builtOn": "",
+    "engine": "",
+    "role": "",
+    "site": "https://lightningcss.dev",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "sucrase",
+    "name": "sucrase",
+    "lang": "TypeScript",
+    "verdict": "Super-fast Babel alternative that only strips types and JSX for development; no checking, no old-browser output.",
+    "repo": "https://github.com/alangpierce/sucrase",
+    "stars": 5880,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2025-11-19",
+    "year": 2017,
+    "categories": [
+      "transpiler",
+      "js-parser",
+      "ts-runtime"
+    ],
+    "builtOn": "",
+    "engine": "",
+    "role": "",
+    "site": "",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "stc",
+    "name": "stc",
+    "lang": "Rust",
+    "verdict": "swc author’s Rust TypeScript checker; abandoned in October 2023.",
+    "repo": "https://github.com/dudykr/stc",
+    "stars": 5688,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2024-01-25",
+    "year": 2020,
+    "categories": [
+      "type-checker"
+    ],
+    "builtOn": "",
+    "engine": "",
+    "role": "",
+    "site": "",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "farm",
+    "name": "Farm",
+    "lang": "Rust",
+    "verdict": "Rust bundler with a Vite-compatible plugin API; small community.",
+    "repo": "https://github.com/farm-fe/farm",
+    "stars": 5597,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2023,
+    "categories": [
+      "bundler"
+    ],
+    "builtOn": "",
+    "engine": "",
+    "role": "",
+    "site": "https://www.farmfe.org",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "dprint",
+    "name": "dprint",
+    "lang": "Rust",
+    "verdict": "Pluggable Rust formatter for many languages; used by the TypeScript and Deno repos.",
+    "repo": "https://github.com/dprint/dprint",
+    "stars": 4152,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2019,
+    "categories": [
+      "formatter"
+    ],
+    "builtOn": "",
+    "engine": "",
+    "role": "",
+    "site": "https://dprint.dev",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "txiki-js",
+    "name": "txiki.js",
+    "lang": "C",
+    "verdict": "Tiny runtime on QuickJS-ng and libuv, for small devices and experiments.",
+    "repo": "https://github.com/saghul/txiki.js",
+    "stars": 3333,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-28",
+    "year": 2019,
+    "categories": [
+      "js-runtime"
+    ],
+    "builtOn": "",
+    "engine": "QuickJS-ng",
+    "role": "",
+    "site": "",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "uvu",
+    "name": "uvu",
+    "lang": "JavaScript",
+    "verdict": "Tiny, very fast runner with few features.",
+    "repo": "https://github.com/lukeed/uvu",
+    "stars": 3028,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-09-22",
+    "year": 2020,
+    "categories": [
+      "testing"
+    ],
+    "builtOn": "",
+    "engine": "",
+    "role": "",
+    "site": "",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "jiti",
+    "name": "jiti",
+    "lang": "TypeScript",
+    "verdict": "Runtime TypeScript and ESM loader inside Node; used to load config files (ESLint, Nuxt, Tailwind).",
+    "repo": "https://github.com/unjs/jiti",
+    "stars": 2991,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2020,
+    "categories": [
+      "ts-runtime"
+    ],
+    "builtOn": "Babel",
+    "engine": "",
+    "role": "",
+    "site": "",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "unbuild",
+    "name": "unbuild",
+    "lang": "TypeScript",
+    "verdict": "UnJS library builder: Rollup bundles or mkdist file-to-file, with stub mode for dev.",
+    "repo": "https://github.com/unjs/unbuild",
+    "stars": 2782,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-30",
+    "year": 2021,
+    "categories": [
+      "library-bundler"
+    ],
+    "builtOn": "",
+    "engine": "",
+    "role": "",
+    "site": "",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "ezno",
+    "name": "Ezno",
+    "lang": "Rust",
+    "verdict": "Experimental Rust type checker with more precise types than TypeScript.",
+    "repo": "https://github.com/kaleidawave/ezno",
+    "stars": 2729,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-10-09",
+    "year": 2023,
+    "categories": [
+      "type-checker"
+    ],
+    "builtOn": "",
+    "engine": "",
+    "role": "",
+    "site": "",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "web-test-runner",
+    "name": "Web Test Runner",
+    "lang": "TypeScript",
+    "verdict": "Runs tests in real browsers through Playwright or Puppeteer.",
+    "repo": "https://github.com/modernweb-dev/web",
+    "stars": 2461,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2020,
+    "categories": [
+      "testing"
+    ],
+    "builtOn": "",
+    "engine": "",
+    "role": "",
+    "site": "https://modern-web.dev/docs/test-runner/overview/",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "espree",
+    "name": "espree",
+    "lang": "JavaScript",
+    "verdict": "ESLint’s own parser, built on acorn.",
+    "repo": "https://github.com/eslint/js",
+    "stars": 2392,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-19",
+    "year": 2014,
+    "categories": [
+      "js-parser"
+    ],
+    "builtOn": "acorn",
+    "engine": "",
+    "role": "",
+    "site": "",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "csstree",
+    "name": "CSSTree",
+    "lang": "JavaScript",
+    "verdict": "Detailed CSS parser with value and selector grammars; powers CSSO and Stylelint pieces.",
+    "repo": "https://github.com/csstree/csstree",
+    "stars": 2131,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-09-16",
+    "year": 2016,
+    "categories": [
+      "css-parser"
+    ],
+    "builtOn": "",
+    "engine": "",
+    "role": "",
+    "site": "",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "swc-node",
+    "name": "swc-node",
+    "lang": "Rust",
+    "verdict": "Node loader and register hook that transpiles with swc.",
+    "repo": "https://github.com/swc-project/swc-node",
+    "stars": 1984,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2020,
+    "categories": [
+      "ts-runtime"
+    ],
+    "builtOn": "swc",
+    "engine": "",
+    "role": "",
+    "site": "",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "deno-lint",
+    "name": "deno_lint",
+    "lang": "Rust",
+    "verdict": "Deno’s built-in Rust linter, also usable on its own.",
+    "repo": "https://github.com/denoland/deno_lint",
+    "stars": 1583,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-09-25",
+    "year": 2020,
+    "categories": [
+      "linter"
+    ],
+    "builtOn": "",
+    "engine": "",
+    "role": "",
+    "site": "",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "meriyah",
+    "name": "meriyah",
+    "lang": "TypeScript",
+    "verdict": "Fast, spec-compliant ESTree parser in JS.",
+    "repo": "https://github.com/meriyah/meriyah",
+    "stars": 1225,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2019,
+    "categories": [
+      "js-parser"
+    ],
+    "builtOn": "",
+    "engine": "",
+    "role": "",
+    "site": "",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "es-module-lexer",
+    "name": "es-module-lexer",
+    "lang": "JavaScript",
+    "verdict": "Tiny Wasm lexer that only finds import and export statements; used by Vite.",
+    "repo": "https://github.com/guybedford/es-module-lexer",
+    "stars": 1036,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-23",
+    "year": 2019,
+    "categories": [
+      "js-parser"
+    ],
+    "builtOn": "",
+    "engine": "",
+    "role": "",
+    "site": "",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "amaro",
+    "name": "amaro",
+    "lang": "TypeScript",
+    "verdict": "The type-stripping library inside Node’s native TypeScript support, built on swc.",
+    "repo": "https://github.com/nodejs/amaro",
+    "stars": 800,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2024,
+    "categories": [
+      "ts-runtime"
+    ],
+    "builtOn": "swc",
+    "engine": "",
+    "role": "",
+    "site": "",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "tsz",
+    "name": "tsz",
+    "lang": "Rust",
+    "verdict": "Young Rust TypeScript type checker.",
+    "repo": "https://github.com/tsz-org/tsz",
+    "stars": 574,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-10-28",
+    "year": 2026,
+    "categories": [
+      "type-checker"
+    ],
+    "builtOn": "",
+    "engine": "",
+    "role": "",
+    "site": "",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "rstest",
+    "name": "Rstest",
+    "lang": "TypeScript",
+    "verdict": "Jest-compatible runner on Rspack from the ByteDance team; new.",
+    "repo": "https://github.com/web-infra-dev/rstest",
+    "stars": 516,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2025,
+    "categories": [
+      "testing"
+    ],
+    "builtOn": "",
+    "engine": "",
+    "role": "",
+    "site": "",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "oxc-node",
+    "name": "oxc-node",
+    "lang": "Rust",
+    "verdict": "Node loader that transpiles TypeScript with Oxc.",
+    "repo": "https://github.com/oxc-project/oxc-node",
+    "stars": 289,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2024,
+    "categories": [
+      "ts-runtime"
+    ],
+    "builtOn": "Oxc",
+    "engine": "",
+    "role": "",
+    "site": "",
+    "repoNote": "",
+    "features": {}
+  }
+]

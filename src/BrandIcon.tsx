@@ -1,0 +1,18 @@
+import { LOGOS } from './brands.ts'
+
+// A tool's logo, or a neutral badge with its first letter when Simple Icons has none. Works in HTML and inside an <svg> via x/y.
+export function BrandIcon({ id, name, size = 14, x, y }: { id: string; name: string; size?: number; x?: number; y?: number }) {
+  const logo = LOGOS[id]
+  return (
+    <svg x={x} y={y} width={size} height={size} viewBox="0 0 24 24" aria-hidden className="pointer-events-none shrink-0">
+      {logo ? (
+        <path d={logo.path} fill={logo.color} />
+      ) : (
+        <>
+          <rect x={1} y={1} width={22} height={22} rx={5} fill="#383835" />
+          <text x={12} y={17} fontSize={15} fontWeight={700} textAnchor="middle" fill="#f0efec">{name[0]}</text>
+        </>
+      )}
+    </svg>
+  )
+}

@@ -5,12 +5,14 @@ import { basename, join } from 'node:path'
 import { parse } from 'yaml'
 
 const root = process.argv[2] ?? new URL('../../md/personal-notes', import.meta.url).pathname
-const LANG = { Python: 'python', TypeScript: 'ts', JavaScript: 'js', Go: 'go', Rust: 'rust', Java: 'java', Kotlin: 'kotlin', 'C#': 'csharp', PHP: 'php', Elixir: 'elixir', Ruby: 'ruby', Dart: 'dart', C: 'c', 'C++': 'cpp' }
+const LANG = { Python: 'python', TypeScript: 'ts', JavaScript: 'js', Go: 'go', Rust: 'rust', Java: 'java', Kotlin: 'kotlin', 'C#': 'csharp', PHP: 'php', Elixir: 'elixir', Ruby: 'ruby', Dart: 'dart', C: 'c', 'C++': 'cpp', Zig: 'zig' }
 // Display names where the note's file name is lower-case or carries a disambiguation.
 const NAMES = {
   fastapi: 'FastAPI', tornado: 'Tornado', sanic: 'Sanic', starlette: 'Starlette', falcon: 'Falcon', litestar: 'Litestar', 'django-ninja': 'Django Ninja', nest: 'NestJS', express: 'Express', fastify: 'Fastify', koa: 'Koa', hono: 'Hono', adonisjs: 'AdonisJS', egg: 'Egg', fresh: 'Fresh', restify: 'Restify', elysia: 'Elysia', trpc: 'tRPC', feathers: 'Feathers', encore: 'Encore', 'Rocket (Rust)': 'Rocket',
   flutter: 'Flutter', electron: 'Electron', imgui: 'Dear ImGui', 'nw.js': 'NW.js', neutralinojs: 'Neutralinojs', 'react-native-windows': 'React Native for Windows', 'react-native-macos': 'React Native for macOS', cefpython: 'CEF Python', 'MAUI (.NET)': '.NET MAUI',
   react: 'React', Vue: 'Vue', angular: 'Angular', svelte: 'Svelte', ember: 'Ember', next: 'Next.js', preact: 'Preact', solid: 'Solid', lit: 'Lit', stencil: 'Stencil', riot: 'Riot', mithril: 'Mithril', ripple: 'Ripple', polymer: 'Polymer', qwik: 'Qwik', alpine: 'Alpine.js', inferno: 'Inferno', marko: 'Marko', aurelia: 'Aurelia', sveltekit: 'SvelteKit', 'react-router': 'React Router',
+  vite: 'Vite', parcel: 'Parcel', rollup: 'Rollup', eslint: 'ESLint', vitest: 'Vitest', bun: 'Bun', JS_Node: 'Node.js', 'Volta (Node version manager)': 'Volta', 'TypeScript compiler': 'tsc',
+  'bun install': 'Bun', aube: 'aube', nub: 'nub', upm: 'upm', npm: 'npm', pnpm: 'pnpm',
   postgres: 'PostgreSQL', MySQL_maria: 'MySQL', neo4j: 'Neo4j', ElasticSearch: 'Elasticsearch', cube: 'Cube', Kafka: 'Kafka',
   sqlalchemy: 'SQLAlchemy', 'tortoise-orm': 'Tortoise ORM', piccolo: 'Piccolo', sqlmodel: 'SQLModel', peewee: 'Peewee', prisma: 'Prisma', typeorm: 'TypeORM', drizzle: 'Drizzle', sequelize: 'Sequelize', 'mikro-orm': 'MikroORM', objection: 'Objection.js', lucid: 'Lucid', kysely: 'Kysely', knex: 'Knex', mongoose: 'Mongoose', 'Bun (Go ORM)': 'Bun',
 }
@@ -26,6 +28,19 @@ const KINDS = {
   frontend: { out: 'frontends.json', fields: ['ssr', 'routing', 'state', 'typescript', 'web_components'], extra: (fm, file) => {
     for (const k of ['category', 'rendering', 'templating', 'reactivity']) if (!fm[k]) throw new Error(`${file}: needs ${k}`)
     return { category: fm.category, builtOn: fm.built_on ?? '', backedBy: fm.backed_by ?? '', rendering: fm.rendering, templating: fm.templating, reactivity: fm.reactivity }
+  } },
+  // Package-manager notes predate the shared property names, so `map` renames theirs before the checks.
+  'package-manager': { out: 'packages.json', map: (fm) => ({ ...fm, language: { ts: 'TypeScript', js: 'JavaScript', rust: 'Rust', zig: 'Zig' }[fm.written_in], repo: fm.github, first_release: fm.first_commit }),
+    fields: ['hoisted_mode', 'symlink_store_mode', 'pnp_mode', 'isolated_mode', 'parallel', 'catalogs', 'interactive_update', 'disable_scripts', 'patch', 'dedupe', 'disk_space', 'version_constraints', 'npx'],
+    extra: (fm, file) => {
+      if (typeof fm.rank_fit !== 'number' || !fm.first_release) throw new Error(`${file}: needs rank_fit and first_commit`)
+      return { rankFit: fm.rank_fit, byOrg: fm.by_org ?? '', configFile: fm.config_file ?? '', performance: fm.performance ?? '', site: fm.site ?? '' }
+    } },
+  // One note per JS tool; `js_tool` lists its categories. Only `compass: true` notes go on the site.
+  // `language` is kept as written (Shell, Go, Zig…): these tabs show brand logos, not language icons.
+  'js-tool': { out: 'tools.json', only: (fm) => fm.compass === true, rawLanguage: true, fields: [], extra: (fm, file) => {
+    if (!Array.isArray(fm.js_tool) || !fm.js_tool.length || !fm.first_release) throw new Error(`${file}: needs js_tool and first_release`)
+    return { categories: fm.js_tool, builtOn: fm.built_on ?? '', engine: fm.engine ?? '', role: fm.role ?? '', site: fm.site ?? '', repoNote: fm.repo_note ?? '' }
   } },
   // The vault holds every database; only the ones marked `compass: true` go on the site.
   database: { out: 'databases.json', only: (fm) => fm.compass === true, fields: ['replication', 'partitioning', 'sharding'], extra: (fm, file) => {
@@ -58,8 +73,9 @@ for (const file of walk(root)) {
   const type = fm?.frontend === true ? 'frontend' : fm?.type
   const kind = KINDS[type]
   if (!kind || (kind.only && !kind.only(fm))) continue
+  if (kind.map) fm = kind.map(fm)
   const stem = basename(file, '.md')
-  const lang = LANG[fm.language]
+  const lang = kind.rawLanguage ? fm.language : LANG[fm.language]
   if (!lang) throw new Error(`${file}: unknown language "${fm.language}"`)
   if (!fm.repo || !fm.verdict) throw new Error(`${file}: needs repo and verdict`)
   if (typeof fm.stars !== 'number' && !(kind.optionalStars && fm.stars == null)) throw new Error(`${file}: needs stars`)
@@ -74,7 +90,8 @@ for (const file of walk(root)) {
     lastPush: String(fm.last_push ?? ''),
     year: fm.first_release ? Number(fm.first_release) : null,
     ...kind.extra(fm, file),
-    features: Object.fromEntries(kind.fields.map((k) => [k, fm[k] == null ? '' : String(fm[k])])),
+    // A list property keeps its first line's +/- and joins the rest as detail.
+    features: Object.fromEntries(kind.fields.map((k) => [k, fm[k] == null ? '' : Array.isArray(fm[k]) ? fm[k].join(' · ') : String(fm[k])])),
   })
 }
 for (const [type, items] of Object.entries(out)) {

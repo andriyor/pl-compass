@@ -108,8 +108,8 @@ export function StarsTimeline({ items: fws, selected, onPick, colorOf, legend, m
         })}
       </svg>
       <p className="px-2 pt-1 pb-2 text-sm text-ink-2" aria-live="polite">
-        <b className="font-medium text-ink">{sel.name}</b> · first released {sel.year} · {sel.stars.toLocaleString('en')} stars · last push {sel.lastPush}
-        <span className="block text-xs text-muted">Stars on {sel.starsAsOf}: attention, not usage. Older projects collected stars before GitHub was popular.</span>
+        <b className="font-medium text-ink">{sel.name}</b> · first released {sel.year} · {sel.stars.toLocaleString('en')} stars{sel.lastPush && ` · last push ${sel.lastPush}`}
+        <span className="block text-xs text-muted">{sel.starsAsOf ? `Stars on ${sel.starsAsOf}: attention` : 'Stars measure attention'}, not usage. Older projects collected stars before GitHub was popular.</span>
       </p>
     </div>
   )
