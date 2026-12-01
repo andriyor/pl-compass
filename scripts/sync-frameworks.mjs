@@ -28,6 +28,7 @@ for (const file of walk(root)) {
   const lang = LANG[fm.language]
   if (!lang) throw new Error(`${file}: unknown language "${fm.language}"`)
   if (typeof fm.stars !== 'number' || !fm.repo || !fm.verdict) throw new Error(`${file}: needs stars, repo and verdict`)
+  for (const k of ['speed', 'ease']) if (![1, 2, 3, 4, 5].includes(fm[k])) throw new Error(`${file}: ${k} must be 1-5`)
   out.push({
     id: stem.replace(/\s*\(.*\)/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-+$/, ''),
     name: NAMES[stem] ?? stem,
@@ -39,6 +40,8 @@ for (const file of walk(root)) {
     lastPush: String(fm.last_push ?? ''),
     year: Number(fm.first_release),
     size: fm.size ?? '',
+    speed: fm.speed,
+    ease: fm.ease,
     builtOn: fm.built_on ?? '',
     features: Object.fromEntries(FIELDS.map((k) => [k, fm[k] == null ? '' : String(fm[k])])),
   })

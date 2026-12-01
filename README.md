@@ -25,7 +25,8 @@ A second tab (`#frameworks`) covers 40 web frameworks across 11 of the languages
 1. **What each framework is built on.** A family tree per ecosystem (FastAPI on Starlette on ASGI, NestJS on Express, Egg on Koa, Laravel on Symfony components, Gin, Echo and Chi on net/http and Fiber on fasthttp). Pick one to highlight what it stands on and see its details.
 2. **Python: WSGI, ASGI, asyncio or its own server?** Shown for Python: a layer diagram (server → interface → framework) and a picture of how one worker handles requests for each model, when to pick it, a "which to pick" guide and a comparison table.
 3. **What's in the box.** A heatmap of async, types, validation, OpenAPI, WebSocket, GraphQL, ORM, templates, auth and CLI: built in or an official plugin, partly, or not included.
-4. **Age and attention.** First release year against GitHub stars for the frameworks in the current filter; for Python, coloured by server model (ASGI, WSGI, own event loop).
+4. **Easy to learn vs fast.** A 5×5 grid of hand-rated runtime speed (roughly following TechEmpower rankings) against how quickly you get productive, language included.
+5. **Age and attention.** First release year against GitHub stars for the frameworks in the current filter; for Python, coloured by server model (ASGI, WSGI, own event loop).
 
 The chooser's recommendation links to the frameworks for the language it picks.
 

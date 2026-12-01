@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { FEATURES, FRAMEWORKS, FW, TREE, detail, level, pathTo, treeIds, type Feature, type Node } from './frameworks.ts'
 import { LangIcon } from './LangIcon.tsx'
 import { LANGS } from './languages.ts'
+import { FwEaseSpeed } from './FwEaseSpeed.tsx'
 import { FwTimeline } from './FwTimeline.tsx'
 import { PythonServers } from './PythonServers.tsx'
 import { Section } from './Section.tsx'
@@ -94,6 +95,8 @@ export function FrameworksPage({ group, onGroup }: { group: string; onGroup: (g:
   const selected = visible.includes(picked) ? picked : visible[0]
   const path = TREE.map((g) => pathTo(selected, g.roots)).find(Boolean) ?? []
   const showPython = group === ALL || group === 'Python'
+  // Sections after the optional Python one shift by one.
+  const num = (k: number) => String(k + (showPython && k > 1 ? 1 : 0)).padStart(2, '0')
   const [cell, setCell] = useState<{ id: string; key: Feature } | null>(null)
   const cellValue = cell ? FW[cell.id].features[cell.key] : ''
 
@@ -108,7 +111,7 @@ export function FrameworksPage({ group, onGroup }: { group: string; onGroup: (g:
         ))}
       </div>
 
-      <Section n="01" title="What each framework is built on" lead="Frameworks stack on each other: FastAPI on Starlette, NestJS on Express, Egg on Koa, Laravel on Symfony components. Frameworks on the same base share its strengths and its limits. Pick one to see what it stands on.">
+      <Section n={num(1)} title="What each framework is built on" lead="Frameworks stack on each other: FastAPI on Starlette, NestJS on Express, Egg on Koa, Laravel on Symfony components. Frameworks on the same base share its strengths and its limits. Pick one to see what it stands on.">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
           <div className="grid gap-4 sm:grid-cols-2">
             {groups.map((g) => (
@@ -133,7 +136,7 @@ export function FrameworksPage({ group, onGroup }: { group: string; onGroup: (g:
         </Section>
       )}
 
-      <Section n={showPython ? '03' : '02'} title="What’s in the box" lead="Which features come built in or as an official plugin, and which you add from the community. Hover a cell for details.">
+      <Section n={num(2)} title="What’s in the box" lead="Which features come built in or as an official plugin, and which you add from the community. Hover a cell for details.">
         <div className="rounded-xl bg-surface p-4 ring-1 ring-white/10">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[880px] border-separate border-spacing-[2px] text-sm">
@@ -194,7 +197,11 @@ export function FrameworksPage({ group, onGroup }: { group: string; onGroup: (g:
         </div>
       </Section>
 
-      <Section n={showPython ? '04' : '03'} title="Age and attention" lead={group === 'Python' ? 'When each Python framework first shipped against the stars on its repo, coloured by server model: the ASGI wave started in 2018 and FastAPI overtook the WSGI veterans within a few years.' : 'When each framework first shipped against the stars on its repo. Pick a language above to zoom in.'}>
+      <Section n={num(3)} title="Easy to learn vs fast" lead="How quickly you get productive against how fast it serves requests. The easy-and-fast corner is top right; most frameworks trade one for the other.">
+        <FwEaseSpeed ids={visible} selected={selected} onPick={setPicked} />
+      </Section>
+
+      <Section n={num(4)} title="Age and attention" lead={group === 'Python' ? 'When each Python framework first shipped against the stars on its repo, coloured by server model: the ASGI wave started in 2018 and FastAPI overtook the WSGI veterans within a few years.' : 'When each framework first shipped against the stars on its repo. Pick a language above to zoom in.'}>
         <FwTimeline ids={visible} selected={selected} onPick={setPicked} />
       </Section>
     </>

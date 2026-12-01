@@ -20,3 +20,7 @@ test('each framework sits in the tree group of its language', () => {
 test('feature values start with + or - so the heatmap can colour them', () => {
   for (const f of FRAMEWORKS) for (const { key } of FEATURES) assert.match(f.features[key], /^[+-]/, `${f.id}.${key}`)
 })
+
+test('speed and ease are rated 1-5 for every framework', () => {
+  for (const f of FRAMEWORKS) for (const v of [f.speed, f.ease]) assert.ok(Number.isInteger(v) && v >= 1 && v <= 5, f.id)
+})

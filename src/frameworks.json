@@ -10,6 +10,8 @@
     "lastPush": "2026-12-01",
     "year": 2018,
     "size": "micro",
+    "speed": 2,
+    "ease": 5,
     "builtOn": "Starlette (ASGI)",
     "features": {
       "async": "+",
@@ -35,6 +37,8 @@
     "lastPush": "2026-11-30",
     "year": 2005,
     "size": "full",
+    "speed": 1,
+    "ease": 3,
     "builtOn": "WSGI / ASGI",
     "features": {
       "async": "+ views, ORM partly",
@@ -60,6 +64,8 @@
     "lastPush": "2026-11-28",
     "year": 2014,
     "size": "micro",
+    "speed": 4,
+    "ease": 4,
     "builtOn": "net/http",
     "features": {
       "async": "+ goroutines",
@@ -85,6 +91,8 @@
     "lastPush": "2026-11-30",
     "year": 2014,
     "size": "full",
+    "speed": 3,
+    "ease": 2,
     "builtOn": "Spring, embedded Tomcat or Netty",
     "features": {
       "async": "+ WebFlux, virtual threads",
@@ -110,6 +118,8 @@
     "lastPush": "2026-12-01",
     "year": 2017,
     "size": "full",
+    "speed": 2,
+    "ease": 2,
     "builtOn": "Express or Fastify",
     "features": {
       "async": "+",
@@ -135,6 +145,8 @@
     "lastPush": "2026-10-30",
     "year": 2010,
     "size": "micro",
+    "speed": 1,
+    "ease": 5,
     "builtOn": "WSGI (Werkzeug)",
     "features": {
       "async": "+ async views since 2.0",
@@ -160,6 +172,8 @@
     "lastPush": "2026-11-19",
     "year": 2010,
     "size": "micro",
+    "speed": 2,
+    "ease": 5,
     "builtOn": "Node http",
     "features": {
       "async": "+ since 5.0",
@@ -185,6 +199,8 @@
     "lastPush": "2026-11-30",
     "year": 2004,
     "size": "full",
+    "speed": 1,
+    "ease": 4,
     "builtOn": "Rack",
     "features": {
       "async": "- threads, Solid Queue for jobs",
@@ -210,6 +226,8 @@
     "lastPush": "2026-11-30",
     "year": 2020,
     "size": "RPC layer",
+    "speed": 3,
+    "ease": 3,
     "builtOn": "adapters for Next.js, Express, Fastify",
     "features": {
       "async": "+",
@@ -235,6 +253,8 @@
     "lastPush": "2026-12-01",
     "year": 2020,
     "size": "micro",
+    "speed": 5,
+    "ease": 4,
     "builtOn": "fasthttp",
     "features": {
       "async": "+ goroutines",
@@ -260,6 +280,8 @@
     "lastPush": "2026-12-01",
     "year": 2016,
     "size": "full",
+    "speed": 5,
+    "ease": 3,
     "builtOn": "Kestrel",
     "features": {
       "async": "+ async/await",
@@ -285,6 +307,8 @@
     "lastPush": "2026-11-30",
     "year": 2016,
     "size": "micro",
+    "speed": 4,
+    "ease": 4,
     "builtOn": "Node http",
     "features": {
       "async": "+",
@@ -310,6 +334,8 @@
     "lastPush": "2026-11-29",
     "year": 2013,
     "size": "micro",
+    "speed": 3,
+    "ease": 4,
     "builtOn": "Node http",
     "features": {
       "async": "+",
@@ -335,6 +361,8 @@
     "lastPush": "2026-11-30",
     "year": 2011,
     "size": "full",
+    "speed": 1,
+    "ease": 4,
     "builtOn": "Symfony components",
     "features": {
       "async": "- Octane for long-running",
@@ -360,6 +388,8 @@
     "lastPush": "2026-12-01",
     "year": 2021,
     "size": "micro",
+    "speed": 4,
+    "ease": 5,
     "builtOn": "Web Standards (Fetch API)",
     "features": {
       "async": "+",
@@ -385,6 +415,8 @@
     "lastPush": "2026-11-20",
     "year": 2015,
     "size": "micro",
+    "speed": 4,
+    "ease": 4,
     "builtOn": "net/http",
     "features": {
       "async": "+ goroutines",
@@ -410,6 +442,8 @@
     "lastPush": "2026-12-01",
     "year": 2005,
     "size": "full",
+    "speed": 1,
+    "ease": 2,
     "builtOn": "",
     "features": {
       "async": "- Messenger for background jobs",
@@ -435,6 +469,8 @@
     "lastPush": "2026-11-30",
     "year": 2021,
     "size": "micro",
+    "speed": 5,
+    "ease": 2,
     "builtOn": "Tokio, Hyper, Tower",
     "features": {
       "async": "+",
@@ -460,6 +496,8 @@
     "lastPush": "2026-11-21",
     "year": 2016,
     "size": "full",
+    "speed": 4,
+    "ease": 3,
     "builtOn": "Tokio, Hyper",
     "features": {
       "async": "+ since 0.5",
@@ -485,6 +523,8 @@
     "lastPush": "2026-11-30",
     "year": 2017,
     "size": "micro",
+    "speed": 5,
+    "ease": 2,
     "builtOn": "Tokio",
     "features": {
       "async": "+",
@@ -510,6 +550,8 @@
     "lastPush": "2026-11-30",
     "year": 2014,
     "size": "full",
+    "speed": 4,
+    "ease": 2,
     "builtOn": "BEAM, Cowboy / Bandit, Plug",
     "features": {
       "async": "+ BEAM processes",
@@ -535,6 +577,8 @@
     "lastPush": "2026-11-07",
     "year": 2016,
     "size": "micro",
+    "speed": 4,
+    "ease": 4,
     "builtOn": "net/http",
     "features": {
       "async": "+ goroutines",
@@ -560,6 +604,8 @@
     "lastPush": "2026-11-30",
     "year": 2009,
     "size": "micro",
+    "speed": 2,
+    "ease": 3,
     "builtOn": "own async server",
     "features": {
       "async": "+",
@@ -585,6 +631,8 @@
     "lastPush": "2026-11-25",
     "year": 2022,
     "size": "micro",
+    "speed": 5,
+    "ease": 4,
     "builtOn": "Bun",
     "features": {
       "async": "+",
@@ -610,6 +658,8 @@
     "lastPush": "2026-11-30",
     "year": 2015,
     "size": "full",
+    "speed": 3,
+    "ease": 3,
     "builtOn": "Node http",
     "features": {
       "async": "+",
@@ -635,6 +685,8 @@
     "lastPush": "2026-11-17",
     "year": 2016,
     "size": "full",
+    "speed": 3,
+    "ease": 3,
     "builtOn": "Koa",
     "features": {
       "async": "+",
@@ -660,6 +712,8 @@
     "lastPush": "2026-11-20",
     "year": 2016,
     "size": "micro",
+    "speed": 3,
+    "ease": 4,
     "builtOn": "own server",
     "features": {
       "async": "+",
@@ -685,6 +739,8 @@
     "lastPush": "2026-12-01",
     "year": 2013,
     "size": "micro",
+    "speed": 2,
+    "ease": 3,
     "builtOn": "asyncio",
     "features": {
       "async": "+",
@@ -710,6 +766,8 @@
     "lastPush": "2026-12-01",
     "year": 2019,
     "size": "full",
+    "speed": 4,
+    "ease": 2,
     "builtOn": "Vert.x, Jakarta EE / MicroProfile",
     "features": {
       "async": "+ reactive, virtual threads",
@@ -735,6 +793,8 @@
     "lastPush": "2026-12-01",
     "year": 2013,
     "size": "full",
+    "speed": 2,
+    "ease": 3,
     "builtOn": "Koa or Express",
     "features": {
       "async": "+",
@@ -760,6 +820,8 @@
     "lastPush": "2026-11-25",
     "year": 2011,
     "size": "micro",
+    "speed": 2,
+    "ease": 3,
     "builtOn": "Node http",
     "features": {
       "async": "+",
@@ -785,6 +847,8 @@
     "lastPush": "2026-12-01",
     "year": 2018,
     "size": "micro",
+    "speed": 4,
+    "ease": 3,
     "builtOn": "coroutines, Netty",
     "features": {
       "async": "+ coroutines",
@@ -810,6 +874,8 @@
     "lastPush": "2026-10-17",
     "year": 2022,
     "size": "full",
+    "speed": 3,
+    "ease": 4,
     "builtOn": "Deno, Preact",
     "features": {
       "async": "+",
@@ -835,6 +901,8 @@
     "lastPush": "2026-11-30",
     "year": 2018,
     "size": "micro",
+    "speed": 3,
+    "ease": 4,
     "builtOn": "ASGI",
     "features": {
       "async": "+",
@@ -860,6 +928,8 @@
     "lastPush": "2026-11-24",
     "year": 2021,
     "size": "full",
+    "speed": 4,
+    "ease": 3,
     "builtOn": "own Rust runtime",
     "features": {
       "async": "+",
@@ -885,6 +955,8 @@
     "lastPush": "2026-12-01",
     "year": 2012,
     "size": "full",
+    "speed": 3,
+    "ease": 3,
     "builtOn": "C extension",
     "features": {
       "async": "-",
@@ -910,6 +982,8 @@
     "lastPush": "2026-10-23",
     "year": 2011,
     "size": "micro",
+    "speed": 2,
+    "ease": 4,
     "builtOn": "Node http",
     "features": {
       "async": "+",
@@ -935,6 +1009,8 @@
     "lastPush": "2026-11-25",
     "year": 2012,
     "size": "micro",
+    "speed": 3,
+    "ease": 4,
     "builtOn": "WSGI / ASGI",
     "features": {
       "async": "+ since 3.0",
@@ -960,6 +1036,8 @@
     "lastPush": "2026-11-17",
     "year": 2020,
     "size": "micro",
+    "speed": 1,
+    "ease": 4,
     "builtOn": "Django",
     "features": {
       "async": "+",
@@ -985,6 +1063,8 @@
     "lastPush": "2026-12-01",
     "year": 2021,
     "size": "micro",
+    "speed": 3,
+    "ease": 4,
     "builtOn": "ASGI",
     "features": {
       "async": "+",

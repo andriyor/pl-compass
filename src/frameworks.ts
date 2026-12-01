@@ -14,6 +14,8 @@ export type Framework = {
   lastPush: string
   year: number
   size: string
+  speed: 1 | 2 | 3 | 4 | 5 // hand-rated, 5 = fastest
+  ease: 1 | 2 | 3 | 4 | 5 // hand-rated, 5 = quickest to get productive in
   builtOn: string
   features: Record<Feature, string>
 }
