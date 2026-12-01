@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { BrandIcon } from './BrandIcon.tsx'
 import { ToolChip } from './ToolsPage.tsx'
 import { TOOL, TOOLS, inCat } from './tools.ts'
@@ -362,8 +362,28 @@ export function LintSetups(p: Pick) {
   )
 }
 
+// ---------- Choosers ----------
+const BUNDLE_CHOICES: Choice[] = [
+  { when: 'you’re starting a front-end app or site', pick: ['vite'], label: 'Vite', why: 'The default dev server and bundler; since Vite 8 it runs on Rolldown for dev and production. React, Vue, Svelte and plain TS templates are one command away.', main: true },
+  { when: 'you use a framework (Next.js, Nuxt, SvelteKit, Astro, React Router)', pick: ['turbopack', 'vite'], label: 'Whatever it ships', why: 'The framework picks for you: Next.js uses Turbopack by default since Next.js 16; the others are built on Vite.' },
+  { when: 'you have a big webpack app that’s slow to build', pick: ['rspack'], label: 'Rspack', why: 'Webpack-compatible: most configs and loaders keep working while builds get several times faster.' },
+  { when: 'your webpack app works and builds fast enough', pick: ['webpack'], label: 'Keep webpack', why: 'Still maintained; move to Rspack when build times start to hurt rather than rewriting the config for Vite.' },
+  { when: 'you’re publishing an npm library', pick: ['unbuild'], label: 'tsdown or unbuild', why: 'Library bundlers emit ESM, CommonJS and .d.ts and keep dependencies external. tsdown (on Rolldown) is the successor tsup’s README points to.' },
+  { when: 'you’re bundling a CLI, script or serverless function into one file', pick: ['esbuild', 'rolldown'], label: 'esbuild or Rolldown', why: 'A simple API, one output file, builds in milliseconds; no dev server needed.' },
+  { when: 'you want zero config for a small site', pick: ['parcel'], label: 'Parcel', why: 'Point it at an HTML file and it works out the rest; smaller community than Vite.' },
+  { when: 'you only need to run TypeScript, not bundle it', pick: ['typescript-compiler', 'esbuild'], label: 'No bundler', why: 'Node runs .ts files directly (type stripping); use tsc or esbuild to emit JS when you must ship it.' },
+]
+export const BundlerChooser = (p: Pick) => (
+  <Chooser
+    items={BUNDLE_CHOICES}
+    note={<>Most of these bundlers hand parsing and compiling to esbuild, SWC or Oxc underneath (see below), so the choice is mostly about the dev server, the config you already have and your framework.</>}
+    {...p}
+  />
+)
+
 // ---------- Testing ----------
-const CHOOSE = [
+type Choice = { when: string; pick: string[]; label: string; why: string; main?: boolean }
+const TEST_CHOICES: Choice[] = [
   { when: 'you’re starting a new project on Vite (React, Vue, Svelte)', pick: ['vitest'], label: 'Vitest', why: 'Reuses your Vite config and plugins; Jest-style API with native ESM and TypeScript, fast watch mode.', main: true },
   { when: 'you have a Jest suite that works', pick: ['jest'], label: 'Keep Jest', why: 'Switching is easy because Vitest copies Jest’s API, but only worth it when ESM, TypeScript setup or speed start to hurt.' },
   { when: 'you’re writing a Node library or backend with few dependencies', pick: [], label: 'node:test', why: 'Built into Node: runner, assertions, mocks and coverage with nothing to install. Pick Vitest instead for a nicer watch mode and UI.' },
@@ -373,37 +393,46 @@ const CHOOSE = [
   { when: 'your project uses Rspack or Rsbuild', pick: ['rstest'], label: 'Rstest', why: 'Jest-compatible runner on your Rspack config. Young, so check it covers what you need.' },
   { when: 'you have an old Mocha + Chai + Sinon suite', pick: ['mocha', 'chai', 'sinon'], label: 'Keep it', why: 'Still maintained and flexible; rewriting tests rarely pays off. New projects are better off with Vitest.' },
 ]
-export function TestChooser({ selected, onPick }: Pick) {
+// "If you… → use this" cards; each tab passes its own situations and closing note.
+export function Chooser({ items, note, selected, onPick }: Pick & { items: Choice[]; note: ReactNode }) {
   return (
     <div className="space-y-3">
-      <div className="grid gap-2 md:grid-cols-2">
-        {CHOOSE.map((c) => {
-          const on = c.pick.includes(selected)
-          return (
-            <div
-              key={c.when}
-              onMouseEnter={() => c.pick[0] && onPick(c.pick[0])}
-              className={`rounded-lg p-3 ring-1 transition ${c.main ? 'bg-[#184f95]/25 ring-[#3987e5]/50' : 'bg-surface ring-white/10'} ${on ? 'ring-2 ring-ink' : ''}`}
-            >
-              <p className="text-xs text-muted">If {c.when}</p>
-              <p className="mt-1 flex flex-wrap items-center gap-2 text-sm font-medium text-ink">
-                <span aria-hidden className="text-muted">→</span>
-                {c.pick.filter((id) => TOOL[id]).map((id) => <BrandIcon key={id} id={id} name={TOOL[id].name} size={16} />)}
-                {c.label}
-                {c.main && <span className="rounded-full bg-[#3987e5] px-2 py-0.5 text-[10px] font-medium text-[#0b0b0b]">default pick</span>}
-              </p>
-              <p className="mt-1.5 text-sm text-ink-2">{c.why}</p>
-            </div>
-          )
-        })}
+      <div className="overflow-hidden rounded-xl bg-surface ring-1 ring-white/10">
+        <div className="hidden grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] gap-6 border-b border-grid px-5 py-2 text-xs tracking-wide text-muted uppercase md:grid">
+          <span>If you…</span>
+          <span>Use</span>
+        </div>
+        <ul className="divide-y divide-grid">
+          {items.map((c) => {
+            const on = c.pick.includes(selected)
+            return (
+              <li
+                key={c.when}
+                onMouseEnter={() => c.pick[0] && onPick(c.pick[0])}
+                className={`relative grid gap-x-6 gap-y-1.5 px-5 py-3.5 transition-colors md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] ${c.main ? 'bg-[#184f95]/20' : ''} ${on ? 'bg-raised' : 'hover:bg-raised/60'}`}
+              >
+                {c.main && <span className="absolute inset-y-0 left-0 w-1 bg-[#3987e5]" aria-hidden />}
+                <p className="text-sm text-ink-2 md:pt-0.5">
+                  <span className="text-muted md:hidden">If </span>
+                  {c.when}
+                </p>
+                <div>
+                  <p className="flex flex-wrap items-center gap-2 text-[15px] font-semibold text-ink">
+                    {c.pick.filter((id) => TOOL[id]).map((id) => <BrandIcon key={id} id={id} name={TOOL[id].name} size={18} />)}
+                    {c.label}
+                    {c.main && <span className="rounded-full bg-[#3987e5] px-2 py-0.5 text-[10px] font-semibold tracking-wide text-[#0b0b0b] uppercase">default</span>}
+                  </p>
+                  <p className="mt-1 text-[13px] leading-snug text-muted">{c.why}</p>
+                </div>
+              </li>
+            )
+          })}
+        </ul>
       </div>
-      <p className="text-sm text-ink-2">
-        All of these run <b className="font-medium text-ink">unit and component tests</b>: functions and components in isolation, in seconds. Clicking through the whole running app is <b className="font-medium text-ink">end-to-end testing</b>, a separate layer handled by Playwright or Cypress, usually alongside one of the runners above.
-      </p>
+      <p className="text-sm text-ink-2">{note}</p>
     </div>
   )
 }
-
 
 type C = keyof typeof CHECK
 const ROLES: { name: string; ids: string[]; cells: [C, string][] }[] = [
@@ -415,6 +444,15 @@ const ROLES: { name: string; ids: string[]; cells: [C, string][] }[] = [
   { name: 'Web Test Runner', ids: ['web-test-runner'], cells: [['y', ''], ['p', 'bring Chai'], ['n', ''], ['y', 'real browsers'], ['y', 'esbuild plugin'], ['y', '']] },
   { name: 'Jasmine', ids: ['jasmine'], cells: [['y', ''], ['y', 'expect'], ['y', 'spies'], ['n', ''], ['p', 'through a loader'], ['y', '']] },
 ]
+
+export const TestChooser = (p: Pick) => (
+  <Chooser
+    items={TEST_CHOICES}
+    note={<>All of these run <b className="font-medium text-ink">unit and component tests</b>: functions and components in isolation, in seconds. Clicking through the whole running app is <b className="font-medium text-ink">end-to-end testing</b>, a separate layer handled by Playwright or Cypress, usually alongside one of the runners above.</>}
+    {...p}
+  />
+)
+
 export function TestRoles({ selected, onPick }: Pick) {
   return (
     <div className="rounded-xl bg-surface p-4 ring-1 ring-white/10">

@@ -1,4 +1,4 @@
-import { AstExplainer, BuildSteps, BuiltOn, Engines, LintSetups, TestChooser, TestRoles, TsRunners, VersionSwitching } from './ToolConcepts.tsx'
+import { AstExplainer, BuildSteps, BuiltOn, BundlerChooser, Engines, LintSetups, TestChooser, TestRoles, TsRunners, VersionSwitching } from './ToolConcepts.tsx'
 import { ToolsPage } from './ToolsPage.tsx'
 
 export function RuntimesPage() {
@@ -22,6 +22,7 @@ export function BuildPage() {
       cats={['bundler', 'transpiler', 'library-bundler', 'js-parser', 'css-parser']}
       first="vite"
       concepts={[
+        { title: 'Which bundler should I use?', lead: 'Short answer: Vite for a new app, your framework’s choice inside a framework, and Rspack to speed up an existing webpack setup. Find your situation below.', node: (s, p) => <BundlerChooser selected={s} onPick={p} /> },
         { title: 'What each step does', lead: 'Parsers, compilers, bundlers and minifiers are four steps of one pipeline. Follow a tiny TypeScript + JSX app through it and see what each step changes.', node: (s, p) => <BuildSteps selected={s} onPick={p} /> },
         { title: 'What is an AST?', lead: 'Parsing, step 1 above, means building this: an abstract syntax tree, the meaning of the code as nested nodes with the formatting thrown away. Every tool on this page starts from it.', node: (s, p) => <AstExplainer selected={s} onPick={p} /> },
         { title: 'Built on a native compiler', lead: 'Most new bundlers don’t parse JavaScript themselves: they sit on esbuild, SWC or Oxc.', node: (s, p) => <BuiltOn selected={s} onPick={p} /> },
