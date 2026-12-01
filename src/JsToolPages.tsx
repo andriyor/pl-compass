@@ -1,4 +1,4 @@
-import { AstExplainer, BuildSteps, BuiltOn, Engines, LintSetups, TestRoles, TsRunners, VersionSwitching } from './ToolConcepts.tsx'
+import { AstExplainer, BuildSteps, BuiltOn, Engines, LintSetups, TestChooser, TestRoles, TsRunners, VersionSwitching } from './ToolConcepts.tsx'
 import { ToolsPage } from './ToolsPage.tsx'
 
 export function RuntimesPage() {
@@ -47,7 +47,9 @@ export function TestingPage() {
     <ToolsPage
       cats={['testing']}
       first="vitest"
-      concepts={[{ title: 'What comes in the box', lead: 'A test setup needs a runner, assertions, mocks and sometimes a DOM. Some tools bundle all of them; Mocha leaves each to a separate library.', node: (s, p) => <TestRoles selected={s} onPick={p} /> }]}
+      concepts={[
+        { title: 'Which one should I use?', lead: 'Short answer: Vitest for anything new, unless your runtime or framework already ships a runner. Find your situation below.', node: (s, p) => <TestChooser selected={s} onPick={p} /> },
+        { title: 'What comes in the box', lead: 'A test setup needs a runner, assertions, mocks and sometimes a DOM. Some tools bundle all of them; Mocha leaves each to a separate library.', node: (s, p) => <TestRoles selected={s} onPick={p} /> }]}
     />
   )
 }

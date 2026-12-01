@@ -363,6 +363,48 @@ export function LintSetups(p: Pick) {
 }
 
 // ---------- Testing ----------
+const CHOOSE = [
+  { when: 'you’re starting a new project on Vite (React, Vue, Svelte)', pick: ['vitest'], label: 'Vitest', why: 'Reuses your Vite config and plugins; Jest-style API with native ESM and TypeScript, fast watch mode.', main: true },
+  { when: 'you have a Jest suite that works', pick: ['jest'], label: 'Keep Jest', why: 'Switching is easy because Vitest copies Jest’s API, but only worth it when ESM, TypeScript setup or speed start to hurt.' },
+  { when: 'you’re writing a Node library or backend with few dependencies', pick: [], label: 'node:test', why: 'Built into Node: runner, assertions, mocks and coverage with nothing to install. Pick Vitest instead for a nicer watch mode and UI.' },
+  { when: 'your project runs on Bun', pick: ['bun'], label: 'bun test', why: 'Built in, Jest-compatible and very fast; no extra setup.' },
+  { when: 'you need a real browser (web components, layout, CSS)', pick: ['vitest', 'web-test-runner'], label: 'Vitest browser mode or Web Test Runner', why: 'jsdom fakes the DOM; these run tests in Chromium, Firefox or WebKit. Vitest’s browser mode has been stable since 4.0 (October 2025).' },
+  { when: 'you’re building an Angular app', pick: ['vitest'], label: 'Vitest', why: 'The default for new projects since Angular 21; Karma is deprecated and Angular has a migration guide.' },
+  { when: 'your project uses Rspack or Rsbuild', pick: ['rstest'], label: 'Rstest', why: 'Jest-compatible runner on your Rspack config. Young, so check it covers what you need.' },
+  { when: 'you have an old Mocha + Chai + Sinon suite', pick: ['mocha', 'chai', 'sinon'], label: 'Keep it', why: 'Still maintained and flexible; rewriting tests rarely pays off. New projects are better off with Vitest.' },
+]
+export function TestChooser({ selected, onPick }: Pick) {
+  return (
+    <div className="space-y-3">
+      <div className="grid gap-2 md:grid-cols-2">
+        {CHOOSE.map((c) => {
+          const on = c.pick.includes(selected)
+          return (
+            <div
+              key={c.when}
+              onMouseEnter={() => c.pick[0] && onPick(c.pick[0])}
+              className={`rounded-lg p-3 ring-1 transition ${c.main ? 'bg-[#184f95]/25 ring-[#3987e5]/50' : 'bg-surface ring-white/10'} ${on ? 'ring-2 ring-ink' : ''}`}
+            >
+              <p className="text-xs text-muted">If {c.when}</p>
+              <p className="mt-1 flex flex-wrap items-center gap-2 text-sm font-medium text-ink">
+                <span aria-hidden className="text-muted">→</span>
+                {c.pick.filter((id) => TOOL[id]).map((id) => <BrandIcon key={id} id={id} name={TOOL[id].name} size={16} />)}
+                {c.label}
+                {c.main && <span className="rounded-full bg-[#3987e5] px-2 py-0.5 text-[10px] font-medium text-[#0b0b0b]">default pick</span>}
+              </p>
+              <p className="mt-1.5 text-sm text-ink-2">{c.why}</p>
+            </div>
+          )
+        })}
+      </div>
+      <p className="text-sm text-ink-2">
+        All of these run <b className="font-medium text-ink">unit and component tests</b>: functions and components in isolation, in seconds. Clicking through the whole running app is <b className="font-medium text-ink">end-to-end testing</b>, a separate layer handled by Playwright or Cypress, usually alongside one of the runners above.
+      </p>
+    </div>
+  )
+}
+
+
 type C = keyof typeof CHECK
 const ROLES: { name: string; ids: string[]; cells: [C, string][] }[] = [
   { name: 'Jest', ids: ['jest'], cells: [['y', ''], ['y', 'expect'], ['y', 'jest.fn'], ['y', 'jsdom'], ['p', 'ts-jest or Babel'], ['p', 'experimental']] },
