@@ -1,12 +1,8 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { siGithub } from 'simple-icons'
-import { FrameworksPage } from './FrameworksPage.tsx'
 import { FRAMEWORKS, TREE } from './frameworks.ts'
-import { FrontendPage } from './FrontendPage.tsx'
 import { FRONTS } from './frontends.ts'
-import { GuiPage } from './GuiPage.tsx'
 import { GUIS } from './guis.ts'
-import { OrmsPage } from './OrmsPage.tsx'
 import { ORMS } from './orms.ts'
 import { LangIcon } from './LangIcon.tsx'
 import { Group, Section } from './Section.tsx'
@@ -25,6 +21,12 @@ import { Timeline } from './sections/Timeline.tsx'
 import { Traits } from './sections/Traits.tsx'
 import { TypeInference } from './sections/TypeInference.tsx'
 import { TypeSafety } from './sections/TypeSafety.tsx'
+
+// The extra tabs load on demand, so the Languages tab doesn't download their code.
+const FrameworksPage = lazy(() => import('./FrameworksPage.tsx').then((m) => ({ default: m.FrameworksPage })))
+const FrontendPage = lazy(() => import('./FrontendPage.tsx').then((m) => ({ default: m.FrontendPage })))
+const GuiPage = lazy(() => import('./GuiPage.tsx').then((m) => ({ default: m.GuiPage })))
+const OrmsPage = lazy(() => import('./OrmsPage.tsx').then((m) => ({ default: m.OrmsPage })))
 
 const TABS = ['languages', 'frontend', 'frameworks', 'orms', 'gui'] as const
 type Tab = (typeof TABS)[number]
@@ -149,6 +151,7 @@ export default function App() {
         )}
       </header>
 
+      <Suspense fallback={<p className="py-14 text-sm text-muted">Loading…</p>}>
       {tab === 'frameworks' ? (
         <FrameworksPage group={group} onGroup={setGroup} onOrms={ormsFor} />
       ) : tab === 'frontend' ? (
@@ -218,6 +221,7 @@ export default function App() {
           </Section>
         </>
       )}
+      </Suspense>
     </main>
   )
 }

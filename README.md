@@ -24,8 +24,9 @@ A tab (`#frontend`) for 25 front-end libraries, frameworks and meta-frameworks:
 
 1. **Libraries and what's built on them.** UI libraries, app frameworks, web components, HTML-first tools and content sites, with meta-frameworks nested under their library (React → Next.js, React Router; Vue → Nuxt; Svelte → SvelteKit).
 2. **How it updates the page.** Virtual DOM, compiled, fine-grained signals, resumable, template instructions, template literals, direct DOM and server HTML.
-3. **What's in the box.** SSR, routing, state, TypeScript and web components.
-4. **Age and attention.**
+3. **State management.** The same "add to cart" click under local state, context, a central store, signals and a server cache: where the state lives, how the update travels and what re-renders, plus what each framework uses for each approach.
+4. **What's in the box.** SSR, routing, state, TypeScript and web components.
+5. **Age and attention.**
 
 Nuxt and Astro notes live with the vault's static-site generators and join through a `frontend: true` property.
 

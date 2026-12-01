@@ -3,6 +3,7 @@ import { FEATURES, FRONT, FRONTS, KINDS, RENDER, childrenOf, detail, kind, level
 import { LangIcon } from './LangIcon.tsx'
 import { Section } from './Section.tsx'
 import { StarsTimeline } from './StarsTimeline.tsx'
+import { StateManagement } from './StateManagement.tsx'
 
 const ALL = 'All'
 const CELL = [
@@ -147,7 +148,11 @@ export function FrontendPage() {
         <p className="mt-3 text-xs text-muted">Meta-frameworks use their UI library’s approach: Next.js and React Router render with React, Nuxt with Vue, SvelteKit with Svelte.</p>
       </Section>
 
-      <Section n="03" title="What’s in the box" lead="Server rendering, routing, state management, TypeScript and web components: built in or official, partly, or left to the ecosystem. Hover a row for details.">
+      <Section n="03" title="State management" lead="Where shared state lives decides how an update travels and how much of the page re-renders. Same click, five approaches.">
+        <StateManagement />
+      </Section>
+
+      <Section n="04" title="What’s in the box" lead="Server rendering, routing, state management, TypeScript and web components: built in or official, partly, or left to the ecosystem. Hover a row for details.">
         <div className="rounded-xl bg-surface p-4 ring-1 ring-white/10">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px] border-separate border-spacing-[2px] text-sm">
@@ -202,7 +207,7 @@ export function FrontendPage() {
         </div>
       </Section>
 
-      <Section n="04" title="Age and attention" lead="When each tool first shipped against the stars on its repo. React still leads by far; Vue’s current repo shows fewer stars than its archived Vue 2 repo (209k).">
+      <Section n="05" title="Age and attention" lead="When each tool first shipped against the stars on its repo. React still leads by far; Vue’s current repo shows fewer stars than its archived Vue 2 repo (209k).">
         <StarsTimeline items={visible.map((id) => FRONT[id])} selected={selected} onPick={setPicked} />
         <p className="mt-2 text-xs text-muted">Nuxt and Astro stars come from the static-site notes and may be a little older.</p>
       </Section>
