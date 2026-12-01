@@ -3,6 +3,7 @@ import { Section } from '../Section.tsx'
 import { StarsTimeline } from '../StarsTimeline.tsx'
 import { markerFor, type Answers } from './recommend.ts'
 import { DBS } from './databases.ts'
+import { ToolIcon, type IconId } from './ToolIcon.tsx'
 import { BtreeLsm } from './sections/BtreeLsm.tsx'
 import { Chooser } from './sections/Chooser.tsx'
 import { FitMatrix } from './sections/FitMatrix.tsx'
@@ -22,6 +23,13 @@ const CONCEPT = [
   ['Storage layout', 'row by row', 'column by column, compressed'],
   ['Here', 'SQLite, PostgreSQL, MySQL', 'ClickHouse, DuckDB (+ Cube on top)'],
 ]
+
+// Vault note ids that differ from the icon ids.
+const ICON_ID: Record<string, string> = { timescaledb: 'timescale', 'mysql-maria': 'mysql' }
+const dbIcon = (id: string, x: number, y: number) => {
+  // ToolIcon draws nothing for an id it has no logo for.
+  return <ToolIcon id={(ICON_ID[id] ?? id) as IconId} size={12} x={x} y={y} className="pointer-events-none" />
+}
 
 export function DatabasesPage() {
   const [answers, setAnswers] = useState<Answers>({
@@ -96,8 +104,8 @@ export function DatabasesPage() {
         <DataModels />
       </Section>
 
-      <Section n="10" title="Age and attention" lead="When each database first shipped against the stars on its repo, for the databases this page covers. Icons show the language it is written in. Search and analytical databases gathered stars fastest.">
-        <StarsTimeline items={DBS} selected={star} onPick={setStar} maxLabels={18} />
+      <Section n="10" title="Age and attention" lead="When each database first shipped against the stars on its repo, for the databases this page covers. Search and analytical databases gathered stars fastest.">
+        <StarsTimeline items={DBS} selected={star} onPick={setStar} maxLabels={18} icon={dbIcon} />
         <p className="mt-2 text-xs text-muted">SQLite, PostgreSQL and MySQL predate GitHub; their repos are read-only mirrors, so their stars undercount them.</p>
       </Section>
     </>

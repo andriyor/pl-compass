@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { LangIcon } from './LangIcon.tsx'
 import type { LangId } from './languages.ts'
 
@@ -11,7 +12,7 @@ const ph = H - M.t - M.b
 
 // Release year against GitHub stars. `colorOf` and `legend` let a tab colour by its own categories;
 // without them dots are one colour and carry language icons.
-export function StarsTimeline({ items: fws, selected, onPick, colorOf, legend, maxLabels = 16 }: { items: TimelineItem[]; selected: string; onPick: (id: string) => void; colorOf?: (id: string) => string; legend?: { label: string; color: string }[]; maxLabels?: number }) {
+export function StarsTimeline({ items: fws, selected, onPick, colorOf, legend, maxLabels = 16, icon }: { items: TimelineItem[]; selected: string; onPick: (id: string) => void; colorOf?: (id: string) => string; legend?: { label: string; color: string }[]; maxLabels?: number; icon?: (id: string, x: number, y: number) => ReactNode }) {
   const ids = fws.map((f) => f.id)
   const python = !!colorOf
   const years = fws.map((f) => f.year)
@@ -98,7 +99,7 @@ export function StarsTimeline({ items: fws, selected, onPick, colorOf, legend, m
             <g key={f.id} tabIndex={0} role="button" aria-label={`${f.name}, ${f.year}, ${f.stars} stars`} onMouseEnter={() => onPick(f.id)} onFocus={() => onPick(f.id)} onClick={() => onPick(f.id)} className="cursor-pointer">
               <circle cx={x} cy={y} r={on ? 9 : 6.5} fill={color(f)} stroke={on ? '#f0efec' : '#1a1a19'} strokeWidth={on ? 2.5 : 1.5} className="transition-all duration-200" />
               {Math.abs(ly - (y + 4)) > 6 && <line x1={x + (left ? -8 : 8)} x2={x + (left ? -14 : 14)} y1={y} y2={ly - 4} stroke="#383835" />}
-              {!python && <LangIcon id={f.lang} size={12} x={left ? x - 28 : x + 14} y={ly - 10} className="pointer-events-none" />}
+              {!python && (icon ? icon(f.id, left ? x - 28 : x + 14, ly - 10) : <LangIcon id={f.lang} size={12} x={left ? x - 28 : x + 14} y={ly - 10} className="pointer-events-none" />)}
               <text x={left ? x - (python ? 14 : 32) : x + (python ? 14 : 30)} y={ly} fontSize={12} fontWeight={on ? 700 : 500} fill={on ? '#f0efec' : '#c3c2b7'} textAnchor={left ? 'end' : 'start'} paintOrder="stroke" stroke="#1a1a19" strokeWidth={4} className="pointer-events-none">
                 {f.name}
               </text>
