@@ -1,0 +1,922 @@
+[
+  {
+    "id": "flutter",
+    "name": "Flutter",
+    "lang": "dart",
+    "verdict": "Google's toolkit that draws every pixel itself: one Dart codebase for mobile, desktop and web; mobile is its strongest side.",
+    "repo": "https://github.com/flutter/flutter",
+    "stars": 181513,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2015,
+    "ui": "Dart widgets",
+    "renderer": "own (Impeller / Skia)",
+    "style": "declarative",
+    "platforms": "Windows, macOS, Linux",
+    "writtenIn": "C++, Dart",
+    "features": {
+      "mobile": "+",
+      "web": "+"
+    }
+  },
+  {
+    "id": "electron",
+    "name": "Electron",
+    "lang": "js",
+    "verdict": "Chromium plus Node.js: desktop apps from web tech. Mature (VS Code, Slack), but heavy on memory and disk.",
+    "repo": "https://github.com/electron/electron",
+    "stars": 124229,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2013,
+    "ui": "HTML, CSS, JS",
+    "renderer": "Chromium (bundled)",
+    "style": "web (any framework)",
+    "platforms": "Windows, macOS, Linux",
+    "writtenIn": "C++",
+    "features": {
+      "mobile": "-",
+      "web": "-"
+    }
+  },
+  {
+    "id": "tauri",
+    "name": "Tauri",
+    "lang": "rust",
+    "verdict": "Electron alternative with a Rust core and the system webview: apps of a few MB, mobile since 2.0; rendering differs a bit between OSes.",
+    "repo": "https://github.com/tauri-apps/tauri",
+    "stars": 113359,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2019,
+    "ui": "HTML, CSS, JS",
+    "renderer": "system webview",
+    "style": "web (any framework)",
+    "platforms": "Windows, macOS, Linux",
+    "writtenIn": "Rust",
+    "features": {
+      "mobile": "+ since 2.0",
+      "web": "-"
+    }
+  },
+  {
+    "id": "gpui",
+    "name": "gpui",
+    "lang": "rust",
+    "verdict": "The Zed editor's GPU-accelerated UI framework: very fast, young and thinly documented. Stars are Zed's.",
+    "repo": "https://github.com/zed-industries/zed",
+    "stars": 96098,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2024,
+    "ui": "Rust code",
+    "renderer": "own GPU renderer",
+    "style": "hybrid immediate / retained",
+    "platforms": "Windows, macOS, Linux",
+    "writtenIn": "Rust",
+    "features": {
+      "mobile": "-",
+      "web": "-"
+    }
+  },
+  {
+    "id": "imgui",
+    "name": "Dear ImGui",
+    "lang": "cpp",
+    "verdict": "Immediate-mode GUI for tools and game debug UIs; trivial to embed, not meant for consumer-looking apps.",
+    "repo": "https://github.com/ocornut/imgui",
+    "stars": 77316,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-30",
+    "year": 2014,
+    "ui": "C++ code",
+    "renderer": "your engine (GPU backends)",
+    "style": "immediate mode",
+    "platforms": "anywhere with a GPU backend",
+    "writtenIn": "C++",
+    "features": {
+      "mobile": "+-",
+      "web": "+- via Emscripten"
+    }
+  },
+  {
+    "id": "nw-js",
+    "name": "NW.js",
+    "lang": "js",
+    "verdict": "Electron's older sibling: Chromium and Node.js in one context; maintained, much smaller community.",
+    "repo": "https://github.com/nwjs/nw.js",
+    "stars": 41137,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-28",
+    "year": 2011,
+    "ui": "HTML, CSS, JS",
+    "renderer": "Chromium (bundled)",
+    "style": "web (any framework)",
+    "platforms": "Windows, macOS, Linux",
+    "writtenIn": "C++, JS",
+    "features": {
+      "mobile": "-",
+      "web": "-"
+    }
+  },
+  {
+    "id": "dioxus",
+    "name": "Dioxus",
+    "lang": "rust",
+    "verdict": "React-like Rust UI with hot reload, targeting web, desktop and mobile from one codebase.",
+    "repo": "https://github.com/DioxusLabs/dioxus",
+    "stars": 39972,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-30",
+    "year": 2021,
+    "ui": "RSX (JSX-like) in Rust",
+    "renderer": "system webview, own renderer or web",
+    "style": "declarative (React-like)",
+    "platforms": "Windows, macOS, Linux",
+    "writtenIn": "Rust",
+    "features": {
+      "mobile": "+",
+      "web": "+"
+    }
+  },
+  {
+    "id": "textual",
+    "name": "Textual",
+    "lang": "python",
+    "verdict": "Modern terminal UIs in Python with CSS styling and widgets; apps can also be served in a browser.",
+    "repo": "https://github.com/Textualize/textual",
+    "stars": 37786,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-09",
+    "year": 2021,
+    "ui": "Python + CSS (TCSS)",
+    "renderer": "terminal",
+    "style": "retained widgets",
+    "platforms": "any terminal",
+    "writtenIn": "Python",
+    "features": {
+      "mobile": "-",
+      "web": "+ textual-serve"
+    }
+  },
+  {
+    "id": "wails",
+    "name": "Wails",
+    "lang": "go",
+    "verdict": "Tauri for Go: a Go backend with a web frontend in the system webview; small binaries.",
+    "repo": "https://github.com/wailsapp/wails",
+    "stars": 37237,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-30",
+    "year": 2018,
+    "ui": "HTML, CSS, JS",
+    "renderer": "system webview",
+    "style": "web (any framework)",
+    "platforms": "Windows, macOS, Linux",
+    "writtenIn": "Go",
+    "features": {
+      "mobile": "-",
+      "web": "-"
+    }
+  },
+  {
+    "id": "egui",
+    "name": "egui",
+    "lang": "rust",
+    "verdict": "Easy immediate-mode Rust GUI that also runs on the web via WebAssembly; great for tools, not native-looking.",
+    "repo": "https://github.com/emilk/egui",
+    "stars": 32594,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2019,
+    "ui": "Rust code",
+    "renderer": "own (wgpu / glow)",
+    "style": "immediate mode",
+    "platforms": "Windows, macOS, Linux",
+    "writtenIn": "Rust",
+    "features": {
+      "mobile": "+-",
+      "web": "+"
+    }
+  },
+  {
+    "id": "iced",
+    "name": "iced",
+    "lang": "rust",
+    "verdict": "Elm-inspired Rust GUI, used by System76's COSMIC desktop; still pre-1.0.",
+    "repo": "https://github.com/iced-rs/iced",
+    "stars": 32173,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2019,
+    "ui": "Rust code",
+    "renderer": "own (wgpu / tiny-skia)",
+    "style": "declarative (Elm architecture)",
+    "platforms": "Windows, macOS, Linux",
+    "writtenIn": "Rust",
+    "features": {
+      "mobile": "-",
+      "web": "+- experimental"
+    }
+  },
+  {
+    "id": "avalonia",
+    "name": "Avalonia",
+    "lang": "csharp",
+    "verdict": "WPF's spirit, cross-platform: XAML and MVVM drawn with Skia on desktop, mobile and web.",
+    "repo": "https://github.com/AvaloniaUI/Avalonia",
+    "stars": 31901,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2013,
+    "ui": "XAML",
+    "renderer": "own (Skia)",
+    "style": "declarative (XAML, MVVM)",
+    "platforms": "Windows, macOS, Linux",
+    "writtenIn": "C#",
+    "features": {
+      "mobile": "+",
+      "web": "+ WebAssembly"
+    }
+  },
+  {
+    "id": "fyne",
+    "name": "Fyne",
+    "lang": "go",
+    "verdict": "Pure-Go toolkit with its own Material-like look; easy to start, not native-looking.",
+    "repo": "https://github.com/fyne-io/fyne",
+    "stars": 28876,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-30",
+    "year": 2018,
+    "ui": "Go code",
+    "renderer": "own (OpenGL)",
+    "style": "retained, built in Go code",
+    "platforms": "Windows, macOS, Linux",
+    "writtenIn": "Go",
+    "features": {
+      "mobile": "+",
+      "web": "+ WebAssembly"
+    }
+  },
+  {
+    "id": "lvgl",
+    "name": "LVGL",
+    "lang": "c",
+    "verdict": "The standard GUI library for microcontrollers and embedded screens.",
+    "repo": "https://github.com/lvgl/lvgl",
+    "stars": 25295,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2016,
+    "ui": "C code",
+    "renderer": "own (software / GPU)",
+    "style": "retained",
+    "platforms": "microcontrollers, embedded Linux",
+    "writtenIn": "C",
+    "features": {
+      "mobile": "-",
+      "web": "+- simulator"
+    }
+  },
+  {
+    "id": "slint",
+    "name": "Slint",
+    "lang": "rust",
+    "verdict": "Declarative .slint markup compiled to native code for desktop and embedded; GPL or royalty-free licences.",
+    "repo": "https://github.com/slint-ui/slint",
+    "stars": 24785,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2020,
+    "ui": ".slint markup",
+    "renderer": "own (Skia / FemtoVG / software)",
+    "style": "declarative",
+    "platforms": "Windows, macOS, Linux, embedded",
+    "writtenIn": "Rust (bindings for C++, JS, Python)",
+    "features": {
+      "mobile": "+- Android",
+      "web": "+- WebAssembly"
+    }
+  },
+  {
+    "id": "ratatui",
+    "name": "Ratatui",
+    "lang": "rust",
+    "verdict": "The Rust terminal-UI library, successor to tui-rs, for dashboards and TUIs.",
+    "repo": "https://github.com/ratatui/ratatui",
+    "stars": 23485,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-30",
+    "year": 2023,
+    "ui": "Rust code",
+    "renderer": "terminal",
+    "style": "immediate-mode rendering",
+    "platforms": "any terminal",
+    "writtenIn": "Rust",
+    "features": {
+      "mobile": "-",
+      "web": "-"
+    }
+  },
+  {
+    "id": "maui",
+    "name": ".NET MAUI",
+    "lang": "csharp",
+    "verdict": "Microsoft's successor to Xamarin.Forms: native controls on Windows, macOS, iOS and Android; no Linux.",
+    "repo": "https://github.com/dotnet/maui",
+    "stars": 23319,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2022,
+    "ui": "XAML or C#",
+    "renderer": "native widgets",
+    "style": "declarative (XAML, MVVM)",
+    "platforms": "Windows, macOS",
+    "writtenIn": "C#",
+    "features": {
+      "mobile": "+",
+      "web": "-"
+    }
+  },
+  {
+    "id": "compose-multiplatform",
+    "name": "Compose Multiplatform",
+    "lang": "kotlin",
+    "verdict": "JetBrains' declarative Kotlin UI, from Android's Jetpack Compose, for desktop, iOS, Android and web.",
+    "repo": "https://github.com/JetBrains/compose-multiplatform",
+    "stars": 19508,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2021,
+    "ui": "Kotlin (@Composable)",
+    "renderer": "own (Skia)",
+    "style": "declarative",
+    "platforms": "Windows, macOS, Linux",
+    "writtenIn": "Kotlin",
+    "features": {
+      "mobile": "+",
+      "web": "+- WebAssembly"
+    }
+  },
+  {
+    "id": "kivy",
+    "name": "Kivy",
+    "lang": "python",
+    "verdict": "Python GUI with its own OpenGL renderer and KV language; runs on Android and iOS and looks the same everywhere.",
+    "repo": "https://github.com/kivy/kivy",
+    "stars": 19029,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2010,
+    "ui": "Python + KV language",
+    "renderer": "own (OpenGL)",
+    "style": "retained, KV declarative",
+    "platforms": "Windows, macOS, Linux",
+    "writtenIn": "Python, Cython",
+    "features": {
+      "mobile": "+",
+      "web": "-"
+    }
+  },
+  {
+    "id": "flet",
+    "name": "Flet",
+    "lang": "python",
+    "verdict": "Flutter apps written in Python: one codebase for desktop, web and mobile; young.",
+    "repo": "https://github.com/flet-dev/flet",
+    "stars": 17597,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2022,
+    "ui": "Python code",
+    "renderer": "Flutter",
+    "style": "declarative-ish controls",
+    "platforms": "Windows, macOS, Linux",
+    "writtenIn": "Python, Dart",
+    "features": {
+      "mobile": "+",
+      "web": "+"
+    }
+  },
+  {
+    "id": "react-native-windows",
+    "name": "React Native for Windows",
+    "lang": "js",
+    "verdict": "Microsoft's React Native for Windows apps with native WinUI controls; used in Microsoft's own apps.",
+    "repo": "https://github.com/microsoft/react-native-windows",
+    "stars": 17389,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2015,
+    "ui": "React (JSX)",
+    "renderer": "native (WinUI)",
+    "style": "declarative (React)",
+    "platforms": "Windows",
+    "writtenIn": "C++",
+    "features": {
+      "mobile": "+ via React Native",
+      "web": "-"
+    }
+  },
+  {
+    "id": "nicegui",
+    "name": "NiceGUI",
+    "lang": "python",
+    "verdict": "Python-only web UIs (Vue and Quasar underneath) that can also open as a desktop window; great for tools and dashboards.",
+    "repo": "https://github.com/zauberzeug/nicegui",
+    "stars": 16369,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-30",
+    "year": 2021,
+    "ui": "Python code",
+    "renderer": "browser (or a native window via pywebview)",
+    "style": "imperative, reactive bindings",
+    "platforms": "browser, Windows, macOS, Linux",
+    "writtenIn": "Python, JS",
+    "features": {
+      "mobile": "+- in the browser",
+      "web": "+"
+    }
+  },
+  {
+    "id": "dear-pygui",
+    "name": "Dear PyGui",
+    "lang": "python",
+    "verdict": "GPU-accelerated Python GUI built on Dear ImGui; fast for tools and plots, not native-looking.",
+    "repo": "https://github.com/hoffstadt/DearPyGui",
+    "stars": 15675,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-14",
+    "year": 2020,
+    "ui": "Python code",
+    "renderer": "own GPU (Dear ImGui)",
+    "style": "immediate-mode core, retained API",
+    "platforms": "Windows, macOS, Linux",
+    "writtenIn": "C++, Python",
+    "features": {
+      "mobile": "-",
+      "web": "-"
+    }
+  },
+  {
+    "id": "webview",
+    "name": "webview",
+    "lang": "cpp",
+    "verdict": "Tiny C/C++ library wrapping the system webview; the base of many small Electron alternatives.",
+    "repo": "https://github.com/webview/webview",
+    "stars": 14350,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-10-22",
+    "year": 2017,
+    "ui": "HTML, CSS, JS",
+    "renderer": "system webview",
+    "style": "web (any framework)",
+    "platforms": "Windows, macOS, Linux",
+    "writtenIn": "C, C++",
+    "features": {
+      "mobile": "-",
+      "web": "-"
+    }
+  },
+  {
+    "id": "pysimplegui",
+    "name": "PySimpleGUI",
+    "lang": "python",
+    "verdict": "Simple wrapper over tkinter, Qt and others for quick tools. Went commercial in 2024, ended that in early 2026 and is LGPL again as v6.",
+    "repo": "https://github.com/PySimpleGUI/PySimpleGUI",
+    "stars": 13829,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-27",
+    "year": 2018,
+    "ui": "Python code (layout lists)",
+    "renderer": "tkinter, Qt, WxPython or browser",
+    "style": "imperative",
+    "platforms": "Windows, macOS, Linux",
+    "writtenIn": "Python",
+    "features": {
+      "mobile": "-",
+      "web": "+- via Remi"
+    }
+  },
+  {
+    "id": "electrobun",
+    "name": "Electrobun",
+    "lang": "ts",
+    "verdict": "Electron-style apps in TypeScript on Bun with the system webview; tiny bundles and fast updates, very young.",
+    "repo": "https://github.com/blackboardsh/electrobun",
+    "stars": 13123,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-30",
+    "year": 2024,
+    "ui": "HTML, CSS, TS",
+    "renderer": "system webview (or bundled CEF)",
+    "style": "web (any framework)",
+    "platforms": "Windows, macOS, Linux",
+    "writtenIn": "Zig, TypeScript",
+    "features": {
+      "mobile": "-",
+      "web": "-"
+    }
+  },
+  {
+    "id": "nuklear",
+    "name": "Nuklear",
+    "lang": "c",
+    "verdict": "Single-header immediate-mode GUI in ANSI C; tiny and portable, you supply the renderer.",
+    "repo": "https://github.com/Immediate-Mode-UI/Nuklear",
+    "stars": 11543,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-29",
+    "year": 2015,
+    "ui": "C code",
+    "renderer": "your engine",
+    "style": "immediate mode",
+    "platforms": "anywhere",
+    "writtenIn": "C",
+    "features": {
+      "mobile": "+-",
+      "web": "+- via Emscripten"
+    }
+  },
+  {
+    "id": "uno-platform",
+    "name": "Uno Platform",
+    "lang": "csharp",
+    "verdict": "WinUI-compatible XAML apps everywhere, including Linux and the web via WebAssembly.",
+    "repo": "https://github.com/unoplatform/uno",
+    "stars": 10138,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2018,
+    "ui": "XAML or C#",
+    "renderer": "Skia or native",
+    "style": "declarative (XAML)",
+    "platforms": "Windows, macOS, Linux",
+    "writtenIn": "C#",
+    "features": {
+      "mobile": "+",
+      "web": "+ WebAssembly"
+    }
+  },
+  {
+    "id": "druid",
+    "name": "Druid",
+    "lang": "rust",
+    "verdict": "Discontinued: the original Linebender Rust UI, no longer accepting contributions. Xilem is its successor.",
+    "repo": "https://github.com/linebender/druid",
+    "stars": 9696,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-04-23",
+    "year": 2018,
+    "ui": "Rust code",
+    "renderer": "own (Piet)",
+    "style": "data-first, retained",
+    "platforms": "Windows, macOS, Linux",
+    "writtenIn": "Rust",
+    "features": {
+      "mobile": "-",
+      "web": "+- WebAssembly"
+    }
+  },
+  {
+    "id": "juce",
+    "name": "JUCE",
+    "lang": "cpp",
+    "verdict": "C++ framework for audio apps and plugins (VST, AU) with its own UI toolkit; the audio-industry standard.",
+    "repo": "https://github.com/juce-framework/JUCE",
+    "stars": 9192,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-30",
+    "year": 2004,
+    "ui": "C++ code",
+    "renderer": "own",
+    "style": "retained",
+    "platforms": "Windows, macOS, Linux",
+    "writtenIn": "C++",
+    "features": {
+      "mobile": "+",
+      "web": "-"
+    }
+  },
+  {
+    "id": "go-app",
+    "name": "go-app",
+    "lang": "go",
+    "verdict": "Builds progressive web apps in Go compiled to WebAssembly; runs in the browser, not a native window.",
+    "repo": "https://github.com/maxence-charriere/go-app",
+    "stars": 8987,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-03",
+    "year": 2016,
+    "ui": "Go code",
+    "renderer": "browser (WebAssembly)",
+    "style": "declarative components",
+    "platforms": "browser (PWA)",
+    "writtenIn": "Go",
+    "features": {
+      "mobile": "+- as a PWA",
+      "web": "+"
+    }
+  },
+  {
+    "id": "neutralinojs",
+    "name": "Neutralinojs",
+    "lang": "js",
+    "verdict": "Lightweight Electron alternative on the system webview with a tiny C++ runtime; no Node.js, smaller ecosystem.",
+    "repo": "https://github.com/neutralinojs/neutralinojs",
+    "stars": 8700,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2018,
+    "ui": "HTML, CSS, JS",
+    "renderer": "system webview",
+    "style": "web (any framework)",
+    "platforms": "Windows, macOS, Linux",
+    "writtenIn": "C++",
+    "features": {
+      "mobile": "-",
+      "web": "-"
+    }
+  },
+  {
+    "id": "pywebview",
+    "name": "pywebview",
+    "lang": "python",
+    "verdict": "Opens a native window with the system webview from Python; pair a Python backend with an HTML frontend.",
+    "repo": "https://github.com/r0x0r/pywebview",
+    "stars": 6188,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2014,
+    "ui": "HTML, CSS, JS",
+    "renderer": "system webview",
+    "style": "web (any framework)",
+    "platforms": "Windows, macOS, Linux",
+    "writtenIn": "Python",
+    "features": {
+      "mobile": "+- Android",
+      "web": "-"
+    }
+  },
+  {
+    "id": "azul",
+    "name": "Azul",
+    "lang": "rust",
+    "verdict": "Rust desktop GUI styled with CSS and a DOM-like model; long in development, never reached 1.0.",
+    "repo": "https://github.com/fschutt/azul",
+    "stars": 6138,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2018,
+    "ui": "Rust code + CSS",
+    "renderer": "own (WebRender originally)",
+    "style": "declarative, DOM-like",
+    "platforms": "Windows, macOS, Linux",
+    "writtenIn": "Rust",
+    "features": {
+      "mobile": "-",
+      "web": "-"
+    }
+  },
+  {
+    "id": "xilem",
+    "name": "Xilem",
+    "lang": "rust",
+    "verdict": "Linebender's reactive Rust UI on the Vello GPU renderer, Druid's successor; still pre-alpha.",
+    "repo": "https://github.com/linebender/xilem",
+    "stars": 5637,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-30",
+    "year": 2022,
+    "ui": "Rust code",
+    "renderer": "own (Vello GPU)",
+    "style": "declarative, reactive",
+    "platforms": "Windows, macOS, Linux",
+    "writtenIn": "Rust",
+    "features": {
+      "mobile": "+- Android",
+      "web": "+- experimental"
+    }
+  },
+  {
+    "id": "toga",
+    "name": "Toga",
+    "lang": "python",
+    "verdict": "BeeWare's Python toolkit with native widgets on each platform, including iOS and Android; maturing.",
+    "repo": "https://github.com/beeware/toga",
+    "stars": 5432,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2014,
+    "ui": "Python code",
+    "renderer": "native widgets",
+    "style": "imperative",
+    "platforms": "Windows, macOS, Linux",
+    "writtenIn": "Python",
+    "features": {
+      "mobile": "+",
+      "web": "+- experimental"
+    }
+  },
+  {
+    "id": "raygui",
+    "name": "raygui",
+    "lang": "c",
+    "verdict": "Immediate-mode GUI for raylib games and tools.",
+    "repo": "https://github.com/raysan5/raygui",
+    "stars": 5304,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-26",
+    "year": 2016,
+    "ui": "C code",
+    "renderer": "raylib",
+    "style": "immediate mode",
+    "platforms": "Windows, macOS, Linux",
+    "writtenIn": "C",
+    "features": {
+      "mobile": "+- via raylib",
+      "web": "+- via raylib"
+    }
+  },
+  {
+    "id": "react-native-macos",
+    "name": "React Native for macOS",
+    "lang": "js",
+    "verdict": "React Native for native macOS apps, maintained by Microsoft.",
+    "repo": "https://github.com/microsoft/react-native-macos",
+    "stars": 4404,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-21",
+    "year": 2018,
+    "ui": "React (JSX)",
+    "renderer": "native (AppKit)",
+    "style": "declarative (React)",
+    "platforms": "macOS",
+    "writtenIn": "C++, Objective-C",
+    "features": {
+      "mobile": "+ via React Native",
+      "web": "-"
+    }
+  },
+  {
+    "id": "cefpython",
+    "name": "CEF Python",
+    "lang": "python",
+    "verdict": "Python bindings for the Chromium Embedded Framework: a full browser engine in a Python app; updates lag behind Chrome.",
+    "repo": "https://github.com/cztomczak/cefpython",
+    "stars": 3238,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2012,
+    "ui": "HTML, CSS, JS",
+    "renderer": "Chromium (CEF, bundled)",
+    "style": "web (any framework)",
+    "platforms": "Windows, macOS, Linux",
+    "writtenIn": "C++, Cython",
+    "features": {
+      "mobile": "-",
+      "web": "-"
+    }
+  },
+  {
+    "id": "gtk4-rs",
+    "name": "gtk4-rs",
+    "lang": "rust",
+    "verdict": "Official Rust bindings for GTK 4; the way to write GNOME apps in Rust.",
+    "repo": "https://github.com/gtk-rs/gtk4-rs",
+    "stars": 2360,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-29",
+    "year": 2019,
+    "ui": "Rust code or Blueprint / XML",
+    "renderer": "GTK 4",
+    "style": "imperative widgets",
+    "platforms": "Linux (Windows, macOS possible)",
+    "writtenIn": "Rust",
+    "features": {
+      "mobile": "-",
+      "web": "-"
+    }
+  },
+  {
+    "id": "gio",
+    "name": "Gio",
+    "lang": "go",
+    "verdict": "Immediate-mode Go GUI with its own GPU renderer; portable to mobile and web, with a minimal widget set. GitHub is a mirror.",
+    "repo": "https://github.com/gioui/gio",
+    "stars": 2312,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-30",
+    "year": 2019,
+    "ui": "Go code",
+    "renderer": "own GPU renderer",
+    "style": "immediate mode",
+    "platforms": "Windows, macOS, Linux",
+    "writtenIn": "Go",
+    "features": {
+      "mobile": "+",
+      "web": "+ WebAssembly"
+    }
+  },
+  {
+    "id": "relm4",
+    "name": "Relm4",
+    "lang": "rust",
+    "verdict": "Elm-style Rust apps on GTK 4 with a native GNOME look.",
+    "repo": "https://github.com/Relm4/Relm4",
+    "stars": 2002,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2021,
+    "ui": "Rust code (view! macro)",
+    "renderer": "GTK 4",
+    "style": "declarative (Elm architecture)",
+    "platforms": "Linux (Windows, macOS possible)",
+    "writtenIn": "Rust",
+    "features": {
+      "mobile": "-",
+      "web": "-"
+    }
+  },
+  {
+    "id": "gtk",
+    "name": "GTK",
+    "lang": "c",
+    "verdict": "GNOME's toolkit in C, with bindings for Rust, Python, Vala and more; first-class on Linux.",
+    "repo": "https://gitlab.gnome.org/GNOME/gtk",
+    "stars": null,
+    "starsAsOf": "",
+    "lastPush": "",
+    "year": 1998,
+    "ui": "C code or Blueprint / XML",
+    "renderer": "own (GSK)",
+    "style": "imperative widgets",
+    "platforms": "Linux (Windows, macOS supported)",
+    "writtenIn": "C",
+    "features": {
+      "mobile": "+- Linux phones",
+      "web": "-"
+    }
+  },
+  {
+    "id": "qt",
+    "name": "Qt",
+    "lang": "cpp",
+    "verdict": "The big cross-platform C++ toolkit: Widgets and QML for desktop, mobile and embedded; GPL/LGPL or commercial.",
+    "repo": "https://code.qt.io/cgit/qt/qtbase.git/",
+    "stars": null,
+    "starsAsOf": "",
+    "lastPush": "",
+    "year": 1995,
+    "ui": "C++ Widgets or QML",
+    "renderer": "own (native-looking styles)",
+    "style": "imperative widgets or declarative QML",
+    "platforms": "Windows, macOS, Linux, embedded",
+    "writtenIn": "C++",
+    "features": {
+      "mobile": "+",
+      "web": "+- WebAssembly"
+    }
+  },
+  {
+    "id": "pyside6",
+    "name": "PySide6",
+    "lang": "python",
+    "verdict": "The official Qt for Python: full Qt Widgets and QML with LGPL licensing.",
+    "repo": "https://code.qt.io/cgit/pyside/pyside-setup.git/",
+    "stars": null,
+    "starsAsOf": "",
+    "lastPush": "",
+    "year": 2020,
+    "ui": "Python + Qt Widgets or QML",
+    "renderer": "Qt",
+    "style": "imperative widgets or declarative QML",
+    "platforms": "Windows, macOS, Linux",
+    "writtenIn": "C++, Python",
+    "features": {
+      "mobile": "+-",
+      "web": "+- WebAssembly"
+    }
+  },
+  {
+    "id": "tkinter",
+    "name": "Tkinter",
+    "lang": "python",
+    "verdict": "Python's built-in GUI on Tk: always available, fine for small tools, dated look without themes like ttk.",
+    "repo": "https://github.com/python/cpython/tree/main/Lib/tkinter",
+    "stars": null,
+    "starsAsOf": "",
+    "lastPush": "",
+    "year": null,
+    "ui": "Python code",
+    "renderer": "Tk",
+    "style": "imperative",
+    "platforms": "Windows, macOS, Linux",
+    "writtenIn": "C (Tk), Python",
+    "features": {
+      "mobile": "-",
+      "web": "-"
+    }
+  }
+]

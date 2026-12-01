@@ -1,0 +1,174 @@
+import { useState } from 'react'
+import { DRAWS, GUI, GUI_GROUPS, TARGETS, draws, groupIds, targets } from './guis.ts'
+import { LangIcon } from './LangIcon.tsx'
+import { LANGS } from './languages.ts'
+import { Section } from './Section.tsx'
+import { StarsTimeline, type TimelineItem } from './StarsTimeline.tsx'
+
+const ALL = 'All'
+const CELL = [
+  { bg: '#232322', ink: '#898781', mark: '–' },
+  { bg: '#184f95', ink: '#f0efec', mark: '◐' },
+  { bg: '#86b6ef', ink: '#0b0b0b', mark: '✓' },
+]
+const word = ['no', 'partly', 'yes']
+
+function Chip({ id, selected, onPick }: { id: string; selected: string; onPick: (id: string) => void }) {
+  const g = GUI[id]
+  const on = id === selected
+  return (
+    <button
+      onMouseEnter={() => onPick(id)}
+      onFocus={() => onPick(id)}
+      onClick={() => onPick(id)}
+      className={`inline-flex items-center gap-1.5 rounded-full py-1 pr-2.5 pl-2 text-xs transition ${on ? 'bg-surface text-ink ring-2 ring-ink' : 'bg-surface/80 text-ink-2 ring-1 ring-white/10 hover:text-ink'}`}
+    >
+      <LangIcon id={g.lang} size={12} />
+      {g.name}
+    </button>
+  )
+}
+
+function Detail({ id }: { id: string }) {
+  const g = GUI[id]
+  const t = targets(g)
+  return (
+    <aside className="rounded-xl bg-surface p-5 ring-1 ring-white/10 lg:sticky lg:top-6 lg:self-start" aria-live="polite">
+      <div className="flex items-center gap-2">
+        <LangIcon id={g.lang} size={22} />
+        <h3 className="text-lg font-semibold">{g.name}</h3>
+        {g.year && <span className="ml-auto font-mono text-sm text-muted">{g.year}</span>}
+      </div>
+      <p className="mt-1 text-xs uppercase tracking-wide text-muted">
+        {LANGS[g.lang].name} · {DRAWS[draws(g)].title}
+      </p>
+      <p className="mt-4 text-ink-2">{g.verdict}</p>
+      <dl className="mt-5 grid grid-cols-[6.5rem_1fr] gap-x-3 gap-y-1.5 text-sm">
+        {[
+          ['You write', g.ui],
+          ['Renders with', g.renderer],
+          ['Style', g.style],
+          ['Platforms', g.platforms],
+          ['Written in', g.writtenIn],
+        ].map(([k, v]) => (
+          <div key={k} className="contents">
+            <dt className="text-muted">{k}</dt>
+            <dd className="text-ink-2">{v}</dd>
+          </div>
+        ))}
+        <dt className="text-muted">Mobile, web</dt>
+        <dd className="text-ink-2">
+          {word[t.Mobile]}, {word[t.Web]}
+        </dd>
+      </dl>
+      {g.stars !== null && (
+        <p className="mt-5 text-sm text-ink-2">
+          {g.stars.toLocaleString('en')} stars · last push {g.lastPush}
+        </p>
+      )}
+      <a href={g.repo} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-sm text-ink-2 underline decoration-axis underline-offset-2 hover:decoration-ink-2">
+        {g.repo.replace('https://', '')}
+      </a>
+    </aside>
+  )
+}
+
+export function GuiPage({ group, onGroup }: { group: string; onGroup: (g: string) => void }) {
+  const known = group === ALL || GUI_GROUPS.some((g) => g.title === group)
+  const groups = GUI_GROUPS.filter((g) => groupIds(g.title).length && (!known || group === ALL || g.title === group))
+  const visible = groups.flatMap((g) => groupIds(g.title)).sort((a, b) => (GUI[b].stars ?? 0) - (GUI[a].stars ?? 0))
+  const [picked, setPicked] = useState(visible[0])
+  const selected = visible.includes(picked) ? picked : visible[0]
+  const dated = visible.map((id) => GUI[id]).filter((g): g is typeof g & { stars: number; year: number } => g.stars !== null && g.year !== null) as TimelineItem[]
+
+  return (
+    <>
+      <div className="flex flex-wrap gap-1 rounded-lg bg-surface p-1 ring-1 ring-white/10">
+        {[ALL, ...GUI_GROUPS.filter((g) => groupIds(g.title).length).map((g) => g.title)].map((t) => (
+          <button key={t} aria-pressed={t === group} onClick={() => onGroup(t)} className={`rounded-md px-3 py-1.5 text-sm whitespace-nowrap transition ${t === group ? 'bg-ink text-page shadow' : 'text-ink-2 hover:bg-raised'}`}>
+            {t}
+            {t !== ALL && <span className="ml-1.5 text-xs opacity-60">{groupIds(t).length}</span>}
+          </button>
+        ))}
+      </div>
+      {!known && <p className="mt-3 text-sm text-muted">No GUI libraries for {group} in the vault yet, so all of them are shown.</p>}
+
+      <Section n="01" title="How it draws" lead="The real dividing line between GUI libraries is how pixels reach the screen. It decides app size, memory use, whether the app looks native, and how far it travels: a bundled browser is heavy but identical everywhere, native widgets look right but differ per OS.">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+          <div className="grid gap-2 sm:grid-cols-2">
+            {DRAWS.map((d, i) => {
+              const ids = visible.filter((id) => draws(GUI[id]) === i)
+              return (
+                <div key={d.title} className={`rounded-lg p-3 ring-1 ring-white/5 ${ids.length ? 'bg-raised/60' : 'bg-surface opacity-50'}`}>
+                  <p className="flex items-baseline gap-2 text-sm font-medium text-ink">
+                    {d.title}
+                    <span className="text-xs font-normal text-muted">{ids.length}</span>
+                  </p>
+                  <p className="text-xs text-muted">{d.sub}</p>
+                  <div className="mt-2.5 flex flex-wrap gap-1.5">
+                    {ids.map((id) => <Chip key={id} id={id} selected={selected} onPick={setPicked} />)}
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+          <Detail id={selected} />
+        </div>
+      </Section>
+
+      <Section n="02" title="Where it runs" lead="Desktop operating systems, mobile, the web and embedded screens. Partly means experimental, community-supported or possible with extra work.">
+        <div className="rounded-xl bg-surface p-4 ring-1 ring-white/10">
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[720px] border-separate border-spacing-[2px] text-sm">
+              <thead>
+                <tr>
+                  <th className="text-left align-bottom font-normal text-muted">Library</th>
+                  {TARGETS.map((t) => (
+                    <th key={t} className="w-24 pb-2 text-center align-bottom text-xs font-medium text-muted">{t}</th>
+                  ))}
+                </tr>
+              </thead>
+              {groups.map((grp) => (
+                <tbody key={grp.title}>
+                  <tr>
+                    <td colSpan={TARGETS.length + 1} className="pt-4 pb-1 text-xs font-medium tracking-wide text-muted uppercase">{grp.title}</td>
+                  </tr>
+                  {groupIds(grp.title)
+                    .map((id) => GUI[id])
+                    .sort((a, b) => (b.stars ?? 0) - (a.stars ?? 0))
+                    .map((g) => {
+                      const t = targets(g)
+                      const on = g.id === selected
+                      return (
+                        <tr key={g.id} tabIndex={0} onMouseEnter={() => setPicked(g.id)} onFocus={() => setPicked(g.id)} className="cursor-pointer">
+                          <td className={`py-1 pr-3 whitespace-nowrap ${on ? 'text-ink' : 'text-ink-2'}`}>
+                            <span className="flex items-center gap-2">
+                              <LangIcon id={g.lang} size={14} />
+                              {g.name}
+                            </span>
+                          </td>
+                          {TARGETS.map((k) => (
+                            <td key={k} className="p-0">
+                              <div className="rounded-[4px] py-1 text-center text-xs font-medium" style={{ background: CELL[t[k]].bg, color: CELL[t[k]].ink, filter: on ? 'none' : 'brightness(0.8)' }}>
+                                {CELL[t[k]].mark}
+                              </div>
+                            </td>
+                          ))}
+                        </tr>
+                      )
+                    })}
+                </tbody>
+              ))}
+            </table>
+          </div>
+          <p className="mt-3 text-xs text-muted">✓ supported · ◐ partly, experimental or possible · – no</p>
+        </div>
+      </Section>
+
+      <Section n="03" title="Age and attention" lead="When each library first shipped against the stars on its repo. Webview-based Tauri overtook most of the field within a few years; Qt, GTK, PySide6 and Tkinter are left out because their main repos aren’t on GitHub.">
+        <StarsTimeline items={dated} selected={dated.some((g) => g.id === selected) ? selected : dated[0]?.id} onPick={setPicked} />
+        <p className="mt-2 text-xs text-muted">gpui’s stars are the whole Zed editor’s.</p>
+      </Section>
+    </>
+  )
+}

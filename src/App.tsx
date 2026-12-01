@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { siGithub } from 'simple-icons'
 import { FrameworksPage } from './FrameworksPage.tsx'
 import { FRAMEWORKS, TREE } from './frameworks.ts'
+import { GuiPage } from './GuiPage.tsx'
+import { GUIS } from './guis.ts'
 import { OrmsPage } from './OrmsPage.tsx'
 import { ORMS } from './orms.ts'
 import { LangIcon } from './LangIcon.tsx'
@@ -22,9 +24,9 @@ import { Traits } from './sections/Traits.tsx'
 import { TypeInference } from './sections/TypeInference.tsx'
 import { TypeSafety } from './sections/TypeSafety.tsx'
 
-const TABS = ['languages', 'frameworks', 'orms'] as const
+const TABS = ['languages', 'frameworks', 'orms', 'gui'] as const
 type Tab = (typeof TABS)[number]
-const TAB_LABEL: Record<Tab, string> = { languages: 'Languages', frameworks: 'Frameworks', orms: 'ORMs' }
+const TAB_LABEL: Record<Tab, string> = { languages: 'Languages', frameworks: 'Frameworks', orms: 'ORMs', gui: 'GUI' }
 
 export default function App() {
   const [answers, setAnswers] = useState<Answers>({ build: 'back', priority: 'ship', typing: 'any', goal: 'learn', knows: 'js', runtime: 'any', load: 'normal' })
@@ -106,6 +108,15 @@ export default function App() {
               ))}
             </ul>
           </>
+        ) : tab === 'gui' ? (
+          <>
+            <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
+              Borrow a <span className="text-gc">browser</span>, or draw it <span className="text-manual">yourself</span>?
+            </h1>
+            <p className="mt-5 max-w-2xl text-lg text-ink-2">
+              {GUIS.length} desktop, mobile, embedded and terminal UI libraries across {new Set(GUIS.map((g) => g.lang)).size} languages: how they draw, and where they run.
+            </p>
+          </>
         ) : tab === 'orms' ? (
           <>
             <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
@@ -129,6 +140,8 @@ export default function App() {
 
       {tab === 'frameworks' ? (
         <FrameworksPage group={group} onGroup={setGroup} onOrms={ormsFor} />
+      ) : tab === 'gui' ? (
+        <GuiPage group={group} onGroup={setGroup} />
       ) : tab === 'orms' ? (
         <OrmsPage group={group} onGroup={setGroup} onFrameworks={frameworksFor} />
       ) : (
