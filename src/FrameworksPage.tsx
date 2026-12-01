@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { FEATURES, FRAMEWORKS, FW, TREE, detail, level, pathTo, treeIds, type Feature, type Node } from './frameworks.ts'
 import { LangIcon } from './LangIcon.tsx'
 import { LANGS } from './languages.ts'
+import { FwTimeline } from './FwTimeline.tsx'
 import { PythonServers } from './PythonServers.tsx'
 import { Section } from './Section.tsx'
 
@@ -191,6 +192,10 @@ export function FrameworksPage({ group, onGroup }: { group: string; onGroup: (g:
             )}
           </p>
         </div>
+      </Section>
+
+      <Section n={showPython ? '04' : '03'} title="Age and attention" lead={group === 'Python' ? 'When each Python framework first shipped against the stars on its repo, coloured by server model: the ASGI wave started in 2018 and FastAPI overtook the WSGI veterans within a few years.' : 'When each framework first shipped against the stars on its repo. Pick a language above to zoom in.'}>
+        <FwTimeline ids={visible} selected={selected} onPick={setPicked} />
       </Section>
     </>
   )
