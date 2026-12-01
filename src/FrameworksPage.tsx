@@ -8,6 +8,7 @@ import { FwEaseSpeed } from './FwEaseSpeed.tsx'
 import { StarsTimeline } from './StarsTimeline.tsx'
 import { PythonServers } from './PythonServers.tsx'
 import { Section } from './Section.tsx'
+import { Chooser, type Choice } from './ToolConcepts.tsx'
 
 const ALL = 'All'
 // On the Python timeline, colour by the server model from the WSGI / ASGI section.
@@ -67,7 +68,7 @@ function Branch({ nodes, selected, path, onPick }: { nodes: Node[]; selected: st
 function Detail({ id, onOrms }: { id: string; onOrms: (lang: string) => void }) {
   const f = FW[id]
   return (
-    <aside className="rounded-xl bg-surface p-5 ring-1 ring-white/10 lg:sticky lg:top-6 lg:self-start" aria-live="polite">
+    <aside className="h-full rounded-xl bg-surface p-5 ring-1 ring-white/10">
       <div className="flex items-center gap-2">
         <BrandIcon id={f.id} name={f.name} size={22} />
         <h3 className="text-lg font-semibold">{f.name}</h3>
@@ -107,6 +108,30 @@ function Detail({ id, onOrms }: { id: string; onOrms: (lang: string) => void }) 
   )
 }
 
+const FW_CHOICES: Choice[] = [
+  { when: 'you’re building an API in TypeScript', pick: ['hono', 'fastify'], label: 'Hono or Fastify', why: 'Hono uses web-standard Request and Response and runs on Node, Bun, Deno and edge platforms; Fastify is the fast, mature Node choice with schema validation.', main: true },
+  { when: 'you want structure and dependency injection for a large TypeScript team', pick: ['nest'], label: 'NestJS', why: 'Modules, decorators and DI in the style of Angular and Spring, so every service looks the same.' },
+  { when: 'you already have an Express app', pick: ['express'], label: 'Keep Express', why: 'Version 5 is out and everything integrates with it; move to Fastify or Hono when speed or types start to matter.' },
+  { when: 'you’re building a Python API with types and OpenAPI docs', pick: ['fastapi', 'litestar'], label: 'FastAPI, or Litestar', why: 'Type hints become validation and interactive docs automatically; Litestar is the more batteries-included alternative.' },
+  { when: 'you’re building a full Python site with admin, auth and an ORM', pick: ['django'], label: 'Django, plus Django Ninja for APIs', why: 'The admin, migrations and auth come built in; Django Ninja adds FastAPI-style typed endpoints.' },
+  { when: 'you write Go', pick: ['chi', 'gin'], label: 'net/http, then Chi or Gin', why: 'Since Go 1.22 the standard router handles methods and path parameters; add Chi for middleware or Gin for its ecosystem.' },
+  { when: 'you write Rust', pick: ['axum'], label: 'Axum', why: 'From the Tokio team, built on Tower middleware; the default pick for new Rust services.' },
+  { when: 'you’re on the JVM', pick: ['spring-boot', 'quarkus', 'ktor'], label: 'Spring Boot, Quarkus or Ktor', why: 'Spring Boot is the enterprise default; Quarkus starts fast and compiles to native images; Ktor is idiomatic Kotlin.' },
+  { when: 'your team writes C#', pick: ['asp-net-core'], label: 'ASP.NET Core', why: 'Fast, well documented and the only mainstream choice on .NET; minimal APIs keep small services small.' },
+  { when: 'you want to ship a product fast in Ruby or PHP', pick: ['rails', 'laravel'], label: 'Rails or Laravel', why: 'Conventions, generators, ORM, queues and auth in one box; small teams move quickly.' },
+  { when: 'you need realtime at scale', pick: ['phoenix'], label: 'Phoenix', why: 'Elixir on the Erlang VM: channels and LiveView handle huge numbers of connections.' },
+  { when: 'your front end and back end are both TypeScript', pick: ['trpc'], label: 'tRPC', why: 'Call server functions from the client with full types and no API schema; it sits inside Next.js, Express or Fastify.' },
+]
+const FwChooser = ({ selected, onPick }: { selected: string; onPick: (id: string) => void }) => (
+  <Chooser
+    items={FW_CHOICES}
+    nameOf={(id) => FW[id]?.name}
+    note={<>The language decides most of it. Inside a language, pick by how much the framework should decide for you: Django, Rails, NestJS and Spring decide a lot; Flask, Hono and Chi stay out of the way.</>}
+    selected={selected}
+    onPick={onPick}
+  />
+)
+
 export function FrameworksPage({ group, onGroup, onOrms }: { group: string; onGroup: (g: string) => void; onOrms: (lang: string) => void }) {
   const groups = TREE.filter((g) => group === ALL || g.title === group)
   const visible = groups.flatMap((g) => treeIds(g.roots))
@@ -115,7 +140,8 @@ export function FrameworksPage({ group, onGroup, onOrms }: { group: string; onGr
   const path = TREE.map((g) => pathTo(selected, g.roots)).find(Boolean) ?? []
   const showPython = group === ALL || group === 'Python'
   // Sections after the optional Python one shift by one.
-  const num = (k: number) => String(k + (showPython && k > 1 ? 1 : 0)).padStart(2, '0')
+  // Section 02 is the guide; the Python-only section, when shown, takes 03 and pushes the rest down.
+  const num = (k: number) => String(k === 1 ? 1 : k + 1 + (showPython ? 1 : 0)).padStart(2, '0')
   const [cell, setCell] = useState<{ id: string; key: Feature } | null>(null)
   const cellValue = cell ? FW[cell.id].features[cell.key] : ''
 
@@ -145,12 +171,23 @@ export function FrameworksPage({ group, onGroup, onOrms }: { group: string; onGr
               </div>
             ))}
           </div>
-          <Detail id={selected} onOrms={onOrms} />
+          {/* All panels share one grid cell so the area keeps the tallest height and hovering never moves the page. */}
+          <div className="grid lg:sticky lg:top-6 lg:self-start" aria-live="polite">
+            {visible.map((id) => (
+              <div key={id} className={`[grid-area:1/1] ${id === selected ? '' : 'invisible'}`} aria-hidden={id !== selected}>
+                <Detail id={id} onOrms={onOrms} />
+              </div>
+            ))}
+          </div>
         </div>
       </Section>
 
+      <Section n="02" title="Which one should I use?" lead="Short answer: the framework most people use in your language, unless you have a reason not to. Hono or Fastify for TypeScript, FastAPI or Django for Python, Axum for Rust, Spring Boot on the JVM. Find your situation below.">
+        <FwChooser selected={selected} onPick={setPicked} />
+      </Section>
+
       {showPython && (
-        <Section n="02" title="Python: WSGI, ASGI, asyncio or its own server?" lead="The roots of the Python tree above are not frameworks but the way a server talks to your code. That choice decides how many requests one worker can hold, whether WebSockets work, and which servers you can run on.">
+        <Section n="03" title="Python: WSGI, ASGI, asyncio or its own server?" lead="The roots of the Python tree above are not frameworks but the way a server talks to your code. That choice decides how many requests one worker can hold, whether WebSockets work, and which servers you can run on.">
           <PythonServers onPick={setPicked} />
         </Section>
       )}
