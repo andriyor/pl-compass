@@ -3,6 +3,7 @@ import { BrandIcon } from './BrandIcon.tsx'
 import { LANGS } from './languages.ts'
 import { BOX, LAYOUTS, PM, PMS, detail, level } from './packages.ts'
 import { Section } from './Section.tsx'
+import { Chooser, type Choice } from './ToolConcepts.tsx'
 import { StarsTimeline } from './StarsTimeline.tsx'
 
 const CELL = {
@@ -259,6 +260,25 @@ function Speed({ selected, onPick }: { selected: string; onPick: (id: string) =>
   )
 }
 
+const PM_CHOICES: Choice[] = [
+  { when: 'you’re starting a project or a monorepo', pick: ['pnpm'], label: 'pnpm', why: 'Strict symlinked node_modules, one shared store on disk, workspaces with --filter and catalogs, and dependency install scripts blocked by default. Mature and widely supported.', main: true },
+  { when: 'you can’t install anything extra, or it’s a small script or tutorial', pick: ['npm'], label: 'npm', why: 'Ships with Node and works everywhere; slower, and hoisting lets undeclared imports work by accident.' },
+  { when: 'your project runs on Bun', pick: ['bun-install'], label: 'bun install', why: 'Built into the runtime and among the fastest in every benchmark below.' },
+  { when: 'you have a Yarn 2+ setup with Plug’n’Play or constraints that works', pick: ['yarn'], label: 'Keep Yarn', why: 'PnP and constraints are powerful once set up; moving away means redoing that work. For a new project, pnpm is simpler.' },
+  { when: 'you’re on pnpm and want faster installs now', pick: ['aube'], label: 'aube', why: 'Reads your pnpm lockfile and workspace file as they are and installs faster, but it is only months old: try it on a branch first.' },
+  { when: 'you care most about supply-chain safety', pick: ['pnpm', 'nub', 'aube'], label: 'pnpm, nub or aube', why: 'All three refuse to run dependency install scripts unless you allow them; nub also waits 24 hours before installing a freshly published version.' },
+  { when: 'you run a Deno project', pick: [], label: 'deno install', why: 'Built into the runtime: deno add and deno install handle npm packages directly.' },
+]
+const PmChooser = ({ selected, onPick }: { selected: string; onPick: (id: string) => void }) => (
+  <Chooser
+    items={PM_CHOICES}
+    nameOf={(id) => PM[id]?.name}
+    note={<>The newer managers (aube, nub, upm) move fast; check their notes before betting a big repo on them. Switching is cheap: delete node_modules and the lockfile, run the new install, and commit the new lockfile.</>}
+    selected={selected}
+    onPick={onPick}
+  />
+)
+
 export function PackagesPage() {
   const [picked, setPicked] = useState('pnpm')
 
@@ -301,15 +321,19 @@ export function PackagesPage() {
         </div>
       </Section>
 
-      <Section n="02" title="How fast" lead="Install times from two published benchmarks, each run by one of the tools in it. In aube’s, Bun and aube lead every scenario and npm and Yarn trail; pnpm is close on warm installs but slowest of all on a cold cache. pnpm’s own benchmark shows it 3–80× faster than npm.">
+      <Section n="02" title="Which one should I use?" lead="Short answer: pnpm for almost everything, your runtime’s own installer on Bun or Deno, and npm when you can’t install anything. Find your situation below.">
+        <PmChooser selected={picked} onPick={setPicked} />
+      </Section>
+
+      <Section n="03" title="How fast" lead="Install times from two published benchmarks, each run by one of the tools in it. In aube’s, Bun and aube lead every scenario and npm and Yarn trail; pnpm is close on warm installs but slowest of all on a cold cache. pnpm’s own benchmark shows it 3–80× faster than npm.">
         <Speed selected={picked} onPick={setPicked} />
       </Section>
 
-      <Section n="03" title="Where node_modules comes from" lead="The biggest difference between package managers is how they lay dependencies out on disk. It decides disk use, install speed and whether undeclared imports quietly work.">
+      <Section n="04" title="Where node_modules comes from" lead="The biggest difference between package managers is how they lay dependencies out on disk. It decides disk use, install speed and whether undeclared imports quietly work.">
         <Layouts />
       </Section>
 
-      <Section n="04" title="What’s in the box" lead="Workspace, safety and update features, as recorded in the notes. A dot means the note doesn’t say yet. Hover a row for details.">
+      <Section n="05" title="What’s in the box" lead="Workspace, safety and update features, as recorded in the notes. A dot means the note doesn’t say yet. Hover a row for details.">
         <div className="rounded-xl bg-surface p-4 ring-1 ring-white/10">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[760px] border-separate border-spacing-[2px] text-sm">
@@ -353,7 +377,7 @@ export function PackagesPage() {
         </div>
       </Section>
 
-      <Section n="05" title="Age and attention" lead="When each manager first shipped against the stars on its repo. Three Rust and TypeScript newcomers appeared in 2026 alone.">
+      <Section n="06" title="Age and attention" lead="When each manager first shipped against the stars on its repo. Three Rust and TypeScript newcomers appeared in 2026 alone.">
         <StarsTimeline items={PMS} selected={picked} onPick={setPicked} icon={(id, x, y) => <PmIcon id={id} size={12} x={x} y={y} />} />
         <p className="mt-2 text-xs text-muted">Bun’s stars are the whole Bun runtime’s; npm’s are the CLI repo, not the registry.</p>
       </Section>

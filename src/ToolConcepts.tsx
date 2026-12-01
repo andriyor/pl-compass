@@ -382,7 +382,7 @@ export const BundlerChooser = (p: Pick) => (
 )
 
 // ---------- Testing ----------
-type Choice = { when: string; pick: string[]; label: string; why: string; main?: boolean }
+export type Choice = { when: string; pick: string[]; label: string; why: string; main?: boolean }
 const TEST_CHOICES: Choice[] = [
   { when: 'you’re starting a new project on Vite (React, Vue, Svelte)', pick: ['vitest'], label: 'Vitest', why: 'Reuses your Vite config and plugins; Jest-style API with native ESM and TypeScript, fast watch mode.', main: true },
   { when: 'you have a Jest suite that works', pick: ['jest'], label: 'Keep Jest', why: 'Switching is easy because Vitest copies Jest’s API, but only worth it when ESM, TypeScript setup or speed start to hurt.' },
@@ -394,7 +394,8 @@ const TEST_CHOICES: Choice[] = [
   { when: 'you have an old Mocha + Chai + Sinon suite', pick: ['mocha', 'chai', 'sinon'], label: 'Keep it', why: 'Still maintained and flexible; rewriting tests rarely pays off. New projects are better off with Vitest.' },
 ]
 // "If you… → use this" cards; each tab passes its own situations and closing note.
-export function Chooser({ items, note, selected, onPick }: Pick & { items: Choice[]; note: ReactNode }) {
+// `nameOf` finds a logo's name; tabs outside the JS tool list (package managers) pass their own.
+export function Chooser({ items, note, selected, onPick, nameOf = (id) => TOOL[id]?.name }: Pick & { items: Choice[]; note: ReactNode; nameOf?: (id: string) => string | undefined }) {
   return (
     <div className="space-y-3">
       <div className="overflow-hidden rounded-xl bg-surface ring-1 ring-white/10">
@@ -418,7 +419,7 @@ export function Chooser({ items, note, selected, onPick }: Pick & { items: Choic
                 </p>
                 <div>
                   <p className="flex flex-wrap items-center gap-2 text-[15px] font-semibold text-ink">
-                    {c.pick.filter((id) => TOOL[id]).map((id) => <BrandIcon key={id} id={id} name={TOOL[id].name} size={18} />)}
+                    {c.pick.filter((id) => nameOf(id)).map((id) => <BrandIcon key={id} id={id} name={nameOf(id) ?? id} size={18} />)}
                     {c.label}
                     {c.main && <span className="rounded-full bg-[#3987e5] px-2 py-0.5 text-[10px] font-semibold tracking-wide text-[#0b0b0b] uppercase">default</span>}
                   </p>
