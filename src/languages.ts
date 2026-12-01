@@ -187,7 +187,7 @@ export const LANGS: Record<LangId, Lang> = {
 export const LANG_IDS = Object.keys(LANGS) as LangId[]
 
 // Categorical slots 1–3 (validated on the dark surface) go to the three memory models
-// that matter most; ARC is neutral with an outline, as in db-compass.
+// that matter most; ARC is neutral with an outline, as on the Databases tab.
 export const MEMORY: Record<Memory, { label: string; color: string; note: string }> = {
   gc: { label: 'Garbage collected', color: '#3987e5', note: 'A runtime frees memory for you. Easy, with short pauses.' },
   manual: { label: 'Manual', color: '#d95926', note: 'You allocate and free. Fastest and leanest, but use-after-free and leaks are on you.' },

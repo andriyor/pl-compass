@@ -23,14 +23,15 @@ import { TypeInference } from './sections/TypeInference.tsx'
 import { TypeSafety } from './sections/TypeSafety.tsx'
 
 // The extra tabs load on demand, so the Languages tab doesn't download their code.
+const DatabasesPage = lazy(() => import('./db/DatabasesPage.tsx').then((m) => ({ default: m.DatabasesPage })))
 const FrameworksPage = lazy(() => import('./FrameworksPage.tsx').then((m) => ({ default: m.FrameworksPage })))
 const FrontendPage = lazy(() => import('./FrontendPage.tsx').then((m) => ({ default: m.FrontendPage })))
 const GuiPage = lazy(() => import('./GuiPage.tsx').then((m) => ({ default: m.GuiPage })))
 const OrmsPage = lazy(() => import('./OrmsPage.tsx').then((m) => ({ default: m.OrmsPage })))
 
-const TABS = ['languages', 'frontend', 'frameworks', 'orms', 'gui'] as const
+const TABS = ['languages', 'frontend', 'frameworks', 'orms', 'databases', 'gui'] as const
 type Tab = (typeof TABS)[number]
-const TAB_LABEL: Record<Tab, string> = { languages: 'Languages', frontend: 'Front-end', frameworks: 'Frameworks', orms: 'ORMs', gui: 'GUI' }
+const TAB_LABEL: Record<Tab, string> = { languages: 'Languages', frontend: 'Front-end', frameworks: 'Frameworks', orms: 'ORMs', databases: 'Databases', gui: 'GUI' }
 
 export default function App() {
   const [answers, setAnswers] = useState<Answers>({ build: 'back', priority: 'ship', typing: 'any', goal: 'learn', knows: 'js', runtime: 'any', load: 'normal' })
@@ -66,7 +67,7 @@ export default function App() {
       <header className="pt-16 pb-12">
         <div className="flex items-center justify-between text-sm font-medium tracking-wide text-muted">
           <div className="flex items-center gap-4">
-            <p>PL COMPASS</p>
+            <p>STACK COMPASS</p>
             <nav className="flex gap-1 rounded-lg bg-surface p-1 ring-1 ring-white/10" aria-label="Sections">
               {TABS.map((t) => (
                 <button key={t} aria-current={tab === t ? 'page' : undefined} onClick={() => go(t)} className={`rounded-md px-3 py-1 text-sm transition ${tab === t ? 'bg-ink text-page' : 'text-ink-2 hover:bg-raised'}`}>
@@ -130,6 +131,18 @@ export default function App() {
               {GUIS.length} desktop, mobile, embedded and terminal UI libraries across {new Set(GUIS.map((g) => g.lang)).size} languages: how they draw, and where they run.
             </p>
           </>
+        ) : tab === 'databases' ? (
+          <>
+            <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
+              Run the business with <span className="text-pg">OLTP</span>.
+              <br />
+              Understand it with <span className="text-ch">OLAP</span>.
+            </h1>
+            <p className="mt-5 max-w-2xl text-lg text-ink-2">
+              When to reach for <b className="text-lite">SQLite</b>, <b className="text-pg">PostgreSQL</b>, <b className="text-ink">MySQL</b>, <b className="text-ink">TimescaleDB</b>,{' '}
+              <b className="text-ch">ClickHouse</b>, <b className="text-ink">DuckDB</b> and <b className="text-ink">Cube</b>, explained by how data moves, not by feature lists.
+            </p>
+          </>
         ) : tab === 'orms' ? (
           <>
             <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
@@ -158,6 +171,8 @@ export default function App() {
         <FrontendPage />
       ) : tab === 'gui' ? (
         <GuiPage group={group} onGroup={setGroup} />
+      ) : tab === 'databases' ? (
+        <DatabasesPage />
       ) : tab === 'orms' ? (
         <OrmsPage group={group} onGroup={setGroup} onFrameworks={frameworksFor} />
       ) : (

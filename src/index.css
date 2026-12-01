@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Dark chart palette from the dataviz reference (validated against #1a1a19), same as db-compass. */
+/* Dark chart palette from the dataviz reference (validated against #1a1a19) */
 @theme {
   --color-page: #0d0d0d;
   --color-surface: #1a1a19;
@@ -13,6 +13,11 @@
   --color-gc: #3987e5;
   --color-manual: #d95926;
   --color-own: #199e70;
+  /* Databases tab */
+  --color-pg: #3987e5;
+  --color-ch: #d95926;
+  --color-lite: #199e70;
+  --color-cube: #c3c2b7;
   --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 

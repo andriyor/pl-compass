@@ -1,6 +1,8 @@
-# PL Compass
+# Stack Compass
 
-A visual guide to choosing a programming language by the job, not by the hype. It covers 19 languages: JavaScript, TypeScript, Python, PHP, Ruby and Julia; Go, Java, Kotlin, C# and Dart; Elixir and Haskell; Swift and Objective-C; and C, C++, Rust and Zig.
+A visual guide to picking each layer of a stack by the job, not by the hype: the programming language, the front-end library, the back-end framework, the ORM, the database and the GUI toolkit. The repo is still called `pl-compass`, from when it covered languages only. The Databases tab was [db-compass](https://github.com/andriyor/db-compass), merged in with its history.
+
+The Languages tab covers 19 languages: JavaScript, TypeScript, Python, PHP, Ruby and Julia; Go, Java, Kotlin, C# and Dart; Elixir and Haskell; Swift and Objective-C; and C, C++, Rust and Zig.
 
 ## What's on the page
 
@@ -51,6 +53,19 @@ A third tab (`#orms`) covers 25 ORMs, query builders and SQL tools across Python
 3. **Which databases.** PostgreSQL, MySQL, SQLite, SQL Server, Oracle, MongoDB and PostGIS.
 4. **Age and attention.** First release against stars.
 
+### Databases tab
+
+A tab (`#databases`) on **OLTP vs OLAP**, and on when you'd reach for SQLite, PostgreSQL, MySQL, TimescaleDB, ClickHouse, DuckDB, Cube and Kafka:
+
+1. **Two kinds of work.** OLTP and OLAP side by side: the typical query, how many rows and columns it touches, writes, latency, storage layout.
+2. **Why the storage layout decides it.** One small table laid out as disk pages row by row and column by column. Switch between "fetch order #6" and "total revenue" and count the pages each layout reads.
+3. **The map.** Workload (transactional → analytical) against scale (device → cluster), with each database as a region and Cube as a layer above them.
+4. **Which one for my project?** Six questions give each tool a fit score and move a "you" dot on the map.
+5. **How they fit together.** An animated diagram of a typical setup: app → Postgres, phone → SQLite, CDC/events → ClickHouse → Cube → dashboards. Switch on Kafka to see the streaming path.
+6. **Cheat sheet.** Common scenarios against each tool, rated great / good / meh / —.
+
+On the map, blue, orange and green go to PostgreSQL, ClickHouse and SQLite; the other tools are grey with a texture or outline. The chooser's data-size note draws on [Pandas should go extinct](https://eddie.codes/posts/pandas-should-go-extinct/).
+
 ### GUI tab
 
 A fourth tab (`#gui`) covers 46 desktop, mobile, embedded and terminal UI libraries:
@@ -76,7 +91,7 @@ pnpm sync      # re-read the framework, ORM and GUI notes from the Obsidian vaul
 
 ## Built with
 
-React, Vite, Tailwind CSS v4 and hand-written SVG, with no chart library, the same stack and colour-blind-checked palette as [db-compass](https://github.com/andriyor/db-compass). The three hues that stay distinguishable go to the memory models: blue for garbage collected, orange for manual, green for ownership. Reference counting is a grey outline. Logos come from [Simple Icons](https://simpleicons.org).
+React, Vite, Tailwind CSS v4 and hand-written SVG, with no chart library, and a colour-blind-checked palette. On the Languages tab the three hues that stay distinguishable go to the memory models: blue for garbage collected, orange for manual, green for ownership. Reference counting is a grey outline. Logos come from [Simple Icons](https://simpleicons.org).
 
 ## Where things live
 
@@ -93,4 +108,5 @@ React, Vite, Tailwind CSS v4 and hand-written SVG, with no chart library, the sa
 | `src/orms.json`, `src/orms.ts`, `src/OrmsPage.tsx` | ORM data, its derived spectrum, type-safety and database views, and the ORMs tab |
 | `src/guis.json`, `src/guis.ts`, `src/GuiPage.tsx` | GUI library data, its drawing groups and platform parsing, and the GUI tab |
 | `src/frontends.json`, `src/frontends.ts`, `src/FrontendPage.tsx` | Front-end data, its nesting, rendering groups and the Front-end tab |
+| `src/db/` | The Databases tab: `tools.ts` (tool data), `recommend.ts` (chooser), `sections/`, `DatabasesPage.tsx` |
 | `src/StarsTimeline.tsx` | The release-year vs stars chart used by both tabs |
