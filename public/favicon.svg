@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Database cylinder: blue top half = OLTP, orange bottom half = OLAP (page palette). -->
-  <rect width="64" height="64" rx="14" fill="#1a1a19"/>
-  <path d="M13 17v31a19 6.5 0 0 0 38 0V17Z" fill="#d95926"/>
-  <path d="M13 17v15a19 6.5 0 0 0 38 0V17Z" fill="#3987e5"/>
-  <path d="M13 32a19 6.5 0 0 0 38 0" fill="none" stroke="#1a1a19" stroke-width="3"/>
-  <ellipse cx="32" cy="17" rx="19" ry="6.5" fill="#86b6ef"/>
-</svg>
