@@ -4,6 +4,7 @@ import { LangIcon } from './LangIcon.tsx'
 import { Section } from './Section.tsx'
 import { StarsTimeline } from './StarsTimeline.tsx'
 import { StateManagement } from './StateManagement.tsx'
+import { Chooser, type Choice } from './ToolConcepts.tsx'
 
 const ALL = 'All'
 const CELL = [
@@ -34,7 +35,7 @@ function Detail({ id }: { id: string }) {
   const f = FRONT[id]
   const parent = parentOf(f)
   return (
-    <aside className="rounded-xl bg-surface p-5 ring-1 ring-white/10 lg:sticky lg:top-6 lg:self-start" aria-live="polite">
+    <aside className="h-full rounded-xl bg-surface p-5 ring-1 ring-white/10">
       <div className="flex items-center gap-2">
         <LangIcon id={f.lang} size={22} />
         <h3 className="text-lg font-semibold">{f.name}</h3>
@@ -81,6 +82,26 @@ function Detail({ id }: { id: string }) {
   )
 }
 
+const FRONT_CHOICES: Choice[] = [
+  { when: 'you’re building an app and want the biggest ecosystem and hiring pool', pick: ['react', 'next', 'react-router'], label: 'React, with Next.js or React Router', why: 'Most libraries, answers and jobs. Use it through a framework that brings routing, server rendering and data loading.', main: true },
+  { when: 'you want templates that read like HTML and a gentler start', pick: ['vue', 'nuxt'], label: 'Vue, with Nuxt', why: 'Single-file components, built-in reactivity and an official router and store; Nuxt adds server rendering.' },
+  { when: 'you want less code and small bundles', pick: ['svelte', 'sveltekit'], label: 'Svelte, with SvelteKit', why: 'A compiler writes the DOM updates, so there is no virtual DOM and little runtime to ship.' },
+  { when: 'you’re a large team that wants one way to do everything', pick: ['angular'], label: 'Angular', why: 'Router, forms, HTTP, testing and dependency injection in the box, with strong conventions.' },
+  { when: 'you’re building a blog, docs or marketing site', pick: ['astro'], label: 'Astro', why: 'Renders HTML at build or request time and ships JavaScript only for the interactive islands; use any UI library inside.' },
+  { when: 'your backend already renders HTML (Django, Rails, Go, Laravel)', pick: ['htmx', 'alpine'], label: 'htmx, plus Alpine.js', why: 'Swap parts of the page with HTML from the server instead of building a separate JS app; Alpine handles small bits of client state.' },
+  { when: 'you need top runtime performance with a React-like style', pick: ['solid'], label: 'Solid', why: 'JSX with fine-grained signals: only the changed text node updates, no re-renders.' },
+  { when: 'you’re building widgets or a design system for any framework', pick: ['lit'], label: 'Lit', why: 'Standard web components that work in React, Vue, Angular or plain HTML.' },
+]
+const FrontChooser = ({ selected, onPick }: { selected: string; onPick: (id: string) => void }) => (
+  <Chooser
+    items={FRONT_CHOICES}
+    nameOf={(id) => FRONT[id]?.name}
+    note={<>Pick the meta-framework as well as the library: routing, server rendering and data loading are where most of the day-to-day work is. All of these run well; team experience usually matters more than benchmarks.</>}
+    selected={selected}
+    onPick={onPick}
+  />
+)
+
 export function FrontendPage() {
   const [filter, setFilter] = useState<string>(ALL)
   const inFilter = (id: string) => filter === ALL || KINDS[kind(FRONT[parentOf(FRONT[id]) ?? id])].title === filter
@@ -126,11 +147,22 @@ export function FrontendPage() {
             })}
             <p className="text-xs text-muted">Outlined groups show a library with the meta-frameworks built on it (React → Next.js, React Router).</p>
           </div>
-          <Detail id={selected} />
+          {/* All panels share one grid cell so the area keeps the tallest height and hovering never moves the page. */}
+          <div className="grid lg:sticky lg:top-6 lg:self-start" aria-live="polite">
+            {visible.map((id) => (
+              <div key={id} className={`[grid-area:1/1] ${id === selected ? '' : 'invisible'}`} aria-hidden={id !== selected}>
+                <Detail id={id} />
+              </div>
+            ))}
+          </div>
         </div>
       </Section>
 
-      <Section n="02" title="How it updates the page" lead="When state changes, something has to update the DOM. Re-rendering and diffing a virtual DOM is the classic answer; compilers and signals skip the diff; resumable and server-first approaches avoid shipping most of the JavaScript at all.">
+      <Section n="02" title="Which one should I use?" lead="Short answer: React with a framework if you have no strong reason otherwise, Astro for content sites, and htmx when your server already renders HTML. Find your situation below.">
+        <FrontChooser selected={selected} onPick={setPicked} />
+      </Section>
+
+      <Section n="03" title="How it updates the page" lead="When state changes, something has to update the DOM. Re-rendering and diffing a virtual DOM is the classic answer; compilers and signals skip the diff; resumable and server-first approaches avoid shipping most of the JavaScript at all.">
         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
           {RENDER.map((r, i) => {
             const ids = visible.filter((id) => render(FRONT[id]) === i)
@@ -148,11 +180,11 @@ export function FrontendPage() {
         <p className="mt-3 text-xs text-muted">Meta-frameworks use their UI library’s approach: Next.js and React Router render with React, Nuxt with Vue, SvelteKit with Svelte.</p>
       </Section>
 
-      <Section n="03" title="State management" lead="Where shared state lives decides how an update travels and how much of the page re-renders. Same click, five approaches.">
+      <Section n="04" title="State management" lead="Where shared state lives decides how an update travels and how much of the page re-renders. Same click, five approaches.">
         <StateManagement />
       </Section>
 
-      <Section n="04" title="What’s in the box" lead="Server rendering, routing, state management, TypeScript and web components: built in or official, partly, or left to the ecosystem. Hover a row for details.">
+      <Section n="05" title="What’s in the box" lead="Server rendering, routing, state management, TypeScript and web components: built in or official, partly, or left to the ecosystem. Hover a row for details.">
         <div className="rounded-xl bg-surface p-4 ring-1 ring-white/10">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px] border-separate border-spacing-[2px] text-sm">
@@ -207,7 +239,7 @@ export function FrontendPage() {
         </div>
       </Section>
 
-      <Section n="05" title="Age and attention" lead="When each tool first shipped against the stars on its repo. React still leads by far; Vue’s current repo shows fewer stars than its archived Vue 2 repo (209k).">
+      <Section n="06" title="Age and attention" lead="When each tool first shipped against the stars on its repo. React still leads by far; Vue’s current repo shows fewer stars than its archived Vue 2 repo (209k).">
         <StarsTimeline items={visible.map((id) => FRONT[id])} selected={selected} onPick={setPicked} />
         <p className="mt-2 text-xs text-muted">Nuxt and Astro stars come from the static-site notes and may be a little older.</p>
       </Section>

@@ -1,4 +1,5 @@
 import {
+  siAlpinedotjs, siAngular, siAstro, siAurelia, siEmberdotjs, siHtmx, siLit, siMarko, siNextdotjs, siNuxt, siPreact, siQwik, siReact, siReactrouter, siSolid, siStencil, siSvelte, siVuedotjs,
   siBabel, siBiome, siBun, siChai, siCloudflareworkers, siDeno, siEsbuild, siEslint, siJasmine, siJest, siMocha, siNodedotjs, siNpm, siNvm, siOxc,
   siPnpm, siPostcss, siPrettier, siRolldown, siRollupdotjs, siSwc, siTsnode, siTurbo, siTypescript, siUnjs, siVite, siVitest, siWebpack, siYarn,
 } from 'simple-icons'
@@ -17,5 +18,9 @@ export const LOGOS: Record<string, { path: string; color: string }> = {
   babel: of(siBabel), swc: of(siSwc), 'swc-node': of(siSwc), oxc: of(siOxc), oxlint: of(siOxc), oxfmt: of(siOxc), 'oxc-node': of(siOxc),
   unbuild: of(siUnjs), jiti: of(siUnjs), espree: of(siEslint), eslint: of(siEslint), 'typescript-compiler': of(siTypescript), postcss: of(siPostcss),
   bun: BUN, 'js-node': of(siNodedotjs), amaro: of(siNodedotjs), workerd: of(siCloudflareworkers), deno: DENO, 'deno-lint': DENO, 'ts-node': of(siTsnode),
+  // front-end; Angular, Next.js and Solid are near-black or dark blue, so they get a lighter brand colour
+  react: of(siReact), vue: of(siVuedotjs), angular: of(siAngular, '#e23237'), svelte: of(siSvelte), sveltekit: of(siSvelte), solid: of(siSolid, '#518ac8'),
+  next: of(siNextdotjs, '#f0efec'), nuxt: of(siNuxt), astro: of(siAstro), qwik: of(siQwik), htmx: of(siHtmx), alpine: of(siAlpinedotjs), lit: of(siLit),
+  preact: of(siPreact), 'react-router': of(siReactrouter), ember: of(siEmberdotjs), stencil: of(siStencil), marko: of(siMarko), aurelia: of(siAurelia),
   biome: of(siBiome), prettier: of(siPrettier), nvm: of(siNvm), mocha: of(siMocha), vitest: of(siVitest), jest: of(siJest), jasmine: of(siJasmine), chai: of(siChai),
 }
