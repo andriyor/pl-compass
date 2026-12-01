@@ -319,8 +319,8 @@ export function TsRunners(p: Pick) {
 }
 
 const SWITCH = [
-  { title: 'Shims', how: 'A tiny proxy binary named node picks the version from the project on every call.', ids: ['volta', 'asdf'] },
-  { title: 'Changes PATH', how: 'nvm use or fnm use puts the chosen version first on PATH; fnm can do it on every cd from .nvmrc or .node-version.', ids: ['fnm', 'nvm'] },
+  { title: 'Shims', how: 'A tiny proxy binary named node picks the version from the project on every call. mise offers shims too, for scripts and IDEs.', ids: ['volta', 'asdf'] },
+  { title: 'Changes PATH', how: 'nvm use or fnm use puts the chosen version first on PATH; fnm and mise can do it on every cd (mise reads .nvmrc once you enable it).', ids: ['mise', 'fnm', 'nvm'] },
   { title: 'Global switch', how: 'Replaces the one installed node; no per-project versions.', ids: ['n'] },
 ]
 export function VersionSwitching(p: Pick) {
@@ -368,7 +368,7 @@ const BUNDLE_CHOICES: Choice[] = [
   { when: 'you use a framework (Next.js, Nuxt, SvelteKit, Astro, React Router)', pick: ['turbopack', 'vite'], label: 'Whatever it ships', why: 'The framework picks for you: Next.js uses Turbopack by default since Next.js 16; the others are built on Vite.' },
   { when: 'you have a big webpack app that’s slow to build', pick: ['rspack'], label: 'Rspack', why: 'Webpack-compatible: most configs and loaders keep working while builds get several times faster.' },
   { when: 'your webpack app works and builds fast enough', pick: ['webpack'], label: 'Keep webpack', why: 'Still maintained; move to Rspack when build times start to hurt rather than rewriting the config for Vite.' },
-  { when: 'you’re publishing an npm library', pick: ['unbuild'], label: 'tsdown or unbuild', why: 'Library bundlers emit ESM, CommonJS and .d.ts and keep dependencies external. tsdown (on Rolldown) is the successor tsup’s README points to.' },
+  { when: 'you’re publishing an npm library', pick: ['tsdown', 'unbuild'], label: 'tsdown or unbuild', why: 'Library bundlers emit ESM, CommonJS and .d.ts and keep dependencies external. tsdown runs on Rolldown and is the successor tsup’s README points to.' },
   { when: 'you’re bundling a CLI, script or serverless function into one file', pick: ['esbuild', 'rolldown'], label: 'esbuild or Rolldown', why: 'A simple API, one output file, builds in milliseconds; no dev server needed.' },
   { when: 'you want zero config for a small site', pick: ['parcel'], label: 'Parcel', why: 'Point it at an HTML file and it works out the rest; smaller community than Vite.' },
   { when: 'you only need to run TypeScript, not bundle it', pick: ['typescript-compiler', 'esbuild'], label: 'No bundler', why: 'Node runs .ts files directly (type stripping); use tsc or esbuild to emit JS when you must ship it.' },

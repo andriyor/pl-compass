@@ -265,6 +265,26 @@
     "features": {}
   },
   {
+    "id": "mise",
+    "name": "mise",
+    "lang": "Rust",
+    "verdict": "One Rust tool for Node and hundreds of other runtimes, plus env vars and a task runner; switches versions on cd. The replacement Volta’s maintainers recommend.",
+    "repo": "https://github.com/jdx/mise",
+    "stars": 36708,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2023,
+    "categories": [
+      "version-manager"
+    ],
+    "builtOn": "",
+    "engine": "",
+    "role": "",
+    "site": "https://mise.jdx.dev",
+    "repoNote": "",
+    "features": {}
+  },
+  {
     "id": "swc",
     "name": "swc",
     "lang": "Rust",
@@ -967,6 +987,26 @@
     "engine": "",
     "role": "",
     "site": "https://www.farmfe.org",
+    "repoNote": "",
+    "features": {}
+  },
+  {
+    "id": "tsdown",
+    "name": "tsdown",
+    "lang": "TypeScript",
+    "verdict": "Library bundler on Rolldown and Oxc with tsup-compatible options; the successor tsup’s README points to. Emits ESM, CommonJS and .d.ts.",
+    "repo": "https://github.com/rolldown/tsdown",
+    "stars": 4355,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-29",
+    "year": 2024,
+    "categories": [
+      "library-bundler"
+    ],
+    "builtOn": "Rolldown, Oxc",
+    "engine": "",
+    "role": "",
+    "site": "https://tsdown.dev",
     "repoNote": "",
     "features": {}
   },

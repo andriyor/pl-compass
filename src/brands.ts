@@ -13,7 +13,7 @@ export const LOGOS: Record<string, { path: string; color: string }> = {
   // package managers
   npm: of(siNpm), pnpm: of(siPnpm), yarn: of(siYarn), 'bun-install': BUN, upm: of(siUnjs),
   // JS tools
-  vite: of(siVite), rollup: of(siRollupdotjs), webpack: of(siWebpack), rolldown: of(siRolldown), turbopack: of(siTurbo), esbuild: of(siEsbuild),
+  vite: of(siVite), rollup: of(siRollupdotjs), webpack: of(siWebpack), rolldown: of(siRolldown), tsdown: of(siRolldown), turbopack: of(siTurbo), esbuild: of(siEsbuild),
   babel: of(siBabel), swc: of(siSwc), 'swc-node': of(siSwc), oxc: of(siOxc), oxlint: of(siOxc), oxfmt: of(siOxc), 'oxc-node': of(siOxc),
   unbuild: of(siUnjs), jiti: of(siUnjs), espree: of(siEslint), eslint: of(siEslint), 'typescript-compiler': of(siTypescript), postcss: of(siPostcss),
   bun: BUN, 'js-node': of(siNodedotjs), amaro: of(siNodedotjs), workerd: of(siCloudflareworkers), deno: DENO, 'deno-lint': DENO, 'ts-node': of(siTsnode),
