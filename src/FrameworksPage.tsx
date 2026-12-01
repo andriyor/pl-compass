@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { FEATURES, FRAMEWORKS, FW, TREE, detail, level, pathTo, treeIds, type Feature, type Node } from './frameworks.ts'
+import { BrandIcon } from './BrandIcon.tsx'
 import { LangIcon } from './LangIcon.tsx'
 import { ORMS } from './orms.ts'
 import { LANGS } from './languages.ts'
@@ -38,7 +39,7 @@ function FwChip({ id, on, inPath, onPick }: { id: string; on: boolean; inPath: b
       onFocus={() => onPick(id)}
       className={`inline-flex items-center gap-1.5 rounded-full py-1 pr-2.5 pl-2 text-sm transition ${on ? 'bg-surface text-ink ring-2 ring-ink' : inPath ? 'bg-raised text-ink ring-1 ring-[#3987e5]' : 'bg-raised text-ink-2 ring-1 ring-white/10 hover:text-ink'}`}
     >
-      <LangIcon id={f.lang} size={13} />
+      <BrandIcon id={f.id} name={f.name} size={13} />
       {f.name}
       <span className="text-xs text-muted tabular-nums">{fmtStars(f.stars)}</span>
     </button>
@@ -68,7 +69,7 @@ function Detail({ id, onOrms }: { id: string; onOrms: (lang: string) => void }) 
   return (
     <aside className="rounded-xl bg-surface p-5 ring-1 ring-white/10 lg:sticky lg:top-6 lg:self-start" aria-live="polite">
       <div className="flex items-center gap-2">
-        <LangIcon id={f.lang} size={22} />
+        <BrandIcon id={f.id} name={f.name} size={22} />
         <h3 className="text-lg font-semibold">{f.name}</h3>
         <span className="ml-auto font-mono text-sm text-muted">{f.year}</span>
       </div>
@@ -180,7 +181,7 @@ export function FrameworksPage({ group, onGroup, onOrms }: { group: string; onGr
                         <tr key={f.id} tabIndex={0} onMouseEnter={() => setPicked(f.id)} onFocus={() => setPicked(f.id)} className="cursor-pointer">
                           <td className={`py-1 pr-3 whitespace-nowrap transition-colors ${on ? 'text-ink' : 'text-ink-2'}`}>
                             <span className="flex items-center gap-2">
-                              <LangIcon id={f.lang} size={14} />
+                              <BrandIcon id={f.id} name={f.name} size={14} />
                               {f.name}
                             </span>
                           </td>
@@ -224,6 +225,7 @@ export function FrameworksPage({ group, onGroup, onOrms }: { group: string; onGr
           items={visible.map((id) => FW[id])}
           selected={selected}
           onPick={setPicked}
+          icon={(id, x, y) => <BrandIcon id={id} name={FW[id].name} size={12} x={x} y={y} />}
           {...(group === 'Python' ? { colorOf: (id: string) => MODEL_COLOR[PY_MODEL[id]], legend: MODEL_LEGEND } : {})}
         />
       </Section>

@@ -1,4 +1,5 @@
 import {
+  siActix, siAdonisjs, siAiohttp, siDjango, siDotnet, siExpress, siFalcon, siFastapi, siFastify, siFlask, siFresh, siGin, siHono, siKoa, siKtor, siLaravel, siNestjs, siPhoenixframework, siQuarkus, siRocket, siRubyonrails, siSanic, siSpringboot, siSymfony, siTrpc,
   siAlpinedotjs, siAngular, siAstro, siAurelia, siEmberdotjs, siHtmx, siLit, siMarko, siNextdotjs, siNuxt, siPreact, siQwik, siReact, siReactrouter, siSolid, siStencil, siSvelte, siVuedotjs,
   siBabel, siBiome, siBun, siChai, siCloudflareworkers, siDeno, siEsbuild, siEslint, siJasmine, siJest, siMocha, siNodedotjs, siNpm, siNvm, siOxc,
   siPnpm, siPostcss, siPrettier, siRolldown, siRollupdotjs, siSwc, siTsnode, siTurbo, siTypescript, siUnjs, siVite, siVitest, siWebpack, siYarn,
@@ -22,5 +23,10 @@ export const LOGOS: Record<string, { path: string; color: string }> = {
   react: of(siReact), vue: of(siVuedotjs), angular: of(siAngular, '#e23237'), svelte: of(siSvelte), sveltekit: of(siSvelte), solid: of(siSolid, '#518ac8'),
   next: of(siNextdotjs, '#f0efec'), nuxt: of(siNuxt), astro: of(siAstro), qwik: of(siQwik), htmx: of(siHtmx), alpine: of(siAlpinedotjs), lit: of(siLit),
   preact: of(siPreact), 'react-router': of(siReactrouter), ember: of(siEmberdotjs), stencil: of(siStencil), marko: of(siMarko), aurelia: of(siAurelia),
+  // back-end frameworks; black or very dark logos get ink or a lighter brand colour
+  fastapi: of(siFastapi), django: of(siDjango, '#44b78b'), 'django-ninja': of(siDjango, '#44b78b'), flask: of(siFlask), sanic: of(siSanic), aiohttp: of(siAiohttp), falcon: of(siFalcon),
+  gin: of(siGin), 'spring-boot': of(siSpringboot), quarkus: of(siQuarkus), ktor: of(siKtor), nest: of(siNestjs), express: of(siExpress, '#f0efec'), fastify: of(siFastify, '#f0efec'),
+  koa: of(siKoa, '#f0efec'), hono: of(siHono), adonisjs: of(siAdonisjs), trpc: of(siTrpc), fresh: of(siFresh), rails: of(siRubyonrails), laravel: of(siLaravel),
+  symfony: of(siSymfony, '#f0efec'), 'asp-net-core': of(siDotnet, '#8b6cf0'), rocket: of(siRocket), 'actix-web': of(siActix, '#f0efec'), phoenix: of(siPhoenixframework),
   biome: of(siBiome), prettier: of(siPrettier), nvm: of(siNvm), mocha: of(siMocha), vitest: of(siVitest), jest: of(siJest), jasmine: of(siJasmine), chai: of(siChai),
 }

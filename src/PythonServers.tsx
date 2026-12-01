@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { FW } from './frameworks.ts'
-import { LangIcon } from './LangIcon.tsx'
+import { BrandIcon } from './BrandIcon.tsx'
 
 type Kind = 'wsgi' | 'asgi' | 'asyncio' | 'own'
 
@@ -166,7 +166,7 @@ export function PythonServers({ onPick }: { onPick: (id: string) => void }) {
   const k = KINDS[kind]
   const chip = (id: string) => (
     <button key={id} onClick={() => onPick(id)} className="inline-flex items-center gap-1.5 rounded-full bg-raised py-1 pr-2.5 pl-2 text-xs text-ink-2 ring-1 ring-white/10 hover:text-ink">
-      <LangIcon id="python" size={12} />
+      <BrandIcon id={id} name={FW[id].name} size={12} />
       {FW[id].name}
     </button>
   )
