@@ -29,6 +29,7 @@ const py = (name: 'PyPackagingPage' | 'PyQualityPage' | 'PyTypesPage') => lazy((
 const PyPackagingPage = py('PyPackagingPage')
 const PyQualityPage = py('PyQualityPage')
 const PyTypesPage = py('PyTypesPage')
+const EditorsPage = lazy(() => import('./EditorsPage.tsx').then((m) => ({ default: m.EditorsPage })))
 const ProductivityPage = lazy(() => import('./productivity/ProductivityPage.tsx').then((m) => ({ default: m.ProductivityPage })))
 const DatabasesPage = lazy(() => import('./db/DatabasesPage.tsx').then((m) => ({ default: m.DatabasesPage })))
 const FrameworksPage = lazy(() => import('./FrameworksPage.tsx').then((m) => ({ default: m.FrameworksPage })))
@@ -42,7 +43,7 @@ const TestingPage = tool('TestingPage')
 const PackagesPage = lazy(() => import('./PackagesPage.tsx').then((m) => ({ default: m.PackagesPage })))
 const OrmsPage = lazy(() => import('./OrmsPage.tsx').then((m) => ({ default: m.OrmsPage })))
 
-const TABS = ['languages', 'frontend', 'runtimes', 'packages', 'build', 'quality', 'testing', 'py-packaging', 'py-quality', 'py-types', 'frameworks', 'orms', 'databases', 'gui', 'productivity'] as const
+const TABS = ['languages', 'frontend', 'runtimes', 'packages', 'build', 'quality', 'testing', 'py-packaging', 'py-quality', 'py-types', 'frameworks', 'orms', 'databases', 'gui', 'editors', 'productivity'] as const
 type Tab = (typeof TABS)[number]
 
 export default function App() {
@@ -211,6 +212,15 @@ export default function App() {
               Python type checkers from mypy to the Rust wave that went stable in 2026: which to run in the editor, which in CI, and how far each has matured.
             </p>
           </>
+        ) : tab === 'editors' ? (
+          <>
+            <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
+              The editor is where you <span className="text-gc">live</span>.
+            </h1>
+            <p className="mt-5 max-w-2xl text-lg text-ink-2">
+              Code editors and IDEs ranked for everyday TypeScript and Markdown work: how each is built, which to pick, and how VS Code, Zed and WebStorm compare on the details.
+            </p>
+          </>
         ) : tab === 'productivity' ? (
           <>
             <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
@@ -276,6 +286,8 @@ export default function App() {
         <PyQualityPage />
       ) : tab === 'py-types' ? (
         <PyTypesPage />
+      ) : tab === 'editors' ? (
+        <EditorsPage />
       ) : tab === 'productivity' ? (
         <ProductivityPage />
       ) : tab === 'databases' ? (

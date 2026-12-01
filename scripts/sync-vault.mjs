@@ -60,6 +60,11 @@ const out = Object.fromEntries(Object.keys(KINDS).map((k) => [k, []]))
 // Python tooling: py-tool notes, Python package managers, and any other note tagged with `py_tool` (uv, mise, asdf).
 const py = []
 const PY_LANG = { python: 'Python', rust: 'Rust' }
+// Editors: every `type: editor` note goes on the site; ranks and feature values are the note author's own.
+const editors = []
+const EDITOR_NAMES = { 'jetbrains-webstorm': 'WebStorm', vscode: 'VS Code', zed: 'Zed', kate: 'Kate', lapce: 'Lapce', eclipse: 'Eclipse', pulsar: 'Pulsar', 'lite-xl': 'Lite XL', geany: 'Geany', codelite: 'CodeLite', KomodoEdit: 'Komodo Edit', ninja: 'NINJA-IDE', cursor: 'Cursor', windsurf: 'Windsurf', kiro: 'Kiro', antigravity: 'Antigravity', sublime: 'Sublime Text', nova: 'Nova', notepadqq: 'Notepadqq', 'gnome-builder': 'GNOME Builder', pluma: 'Pluma', atom: 'Atom', brackets: 'Brackets', lite: 'lite', oni2: 'Onivim 2', LightTable: 'Light Table' }
+const EDITOR_META = new Set(['type', 'created', 'rank', 'stars', 'lang', 'native', 'terminal_engine', 'platforms', 'open_source', 'archived', 'paid', 'ai', 'require_login', 'company', 'why_not', 'repo', 'site', 'last_update', 'supported_langs', 'sub_usd_month', 'sub_active', 'sub_reason'])
+const str = (v) => (v == null ? '' : Array.isArray(v) ? v.join(' · ') : String(v))
 
 for (const file of walk(root)) {
   const text = readFileSync(file, 'utf8')
@@ -101,6 +106,31 @@ for (const file of walk(root)) {
       archived: fm.archived === true,
     })
   }
+  if (fm?.type === 'editor') {
+    const stem = basename(file, '.md')
+    editors.push({
+      id: stem.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-+$/, ''),
+      name: EDITOR_NAMES[stem] ?? stem,
+      rank: typeof fm.rank === 'number' ? fm.rank : null,
+      stars: typeof fm.stars === 'number' ? fm.stars : null,
+      lang: str(fm.lang),
+      native: str(fm.native),
+      terminalEngine: str(fm.terminal_engine),
+      platforms: Array.isArray(fm.platforms) ? fm.platforms : [],
+      openSource: fm.open_source === true,
+      archived: fm.archived === true,
+      paid: str(fm.paid),
+      ai: str(fm.ai),
+      requireLogin: str(fm.require_login),
+      company: str(fm.company),
+      whyNot: str(fm.why_not),
+      repo: str(fm.repo),
+      site: str(fm.site),
+      lastUpdate: str(fm.last_update),
+      features: Object.fromEntries(Object.entries(fm).filter(([k]) => !EDITOR_META.has(k)).map(([k, v]) => [k, str(v)])),
+    })
+    continue
+  }
   const type = fm?.frontend === true ? 'frontend' : fm?.type
   const kind = KINDS[type]
   if (!kind || (kind.only && !kind.only(fm))) continue
@@ -125,6 +155,9 @@ for (const file of walk(root)) {
     features: Object.fromEntries(kind.fields.map((k) => [k, fm[k] == null ? '' : Array.isArray(fm[k]) ? fm[k].join(' · ') : String(fm[k])])),
   })
 }
+editors.sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99) || (b.stars ?? 0) - (a.stars ?? 0))
+writeFileSync(new URL('../src/editors.json', import.meta.url), JSON.stringify(editors, null, 2) + '\n')
+console.log(`wrote ${editors.length} editor notes to src/editors.json`)
 py.sort((a, b) => b.stars - a.stars)
 writeFileSync(new URL('../src/pytools.json', import.meta.url), JSON.stringify(py, null, 2) + '\n')
 console.log(`wrote ${py.length} Python tool notes to src/pytools.json`)

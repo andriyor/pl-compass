@@ -47,6 +47,7 @@ const TREE: Node[] = [
       },
       { label: 'Databases', tab: 'databases' },
       { label: 'GUI', tab: 'gui' },
+      { label: 'Editors', tab: 'editors' },
     ],
   },
   { label: 'Productivity', tab: 'productivity' },

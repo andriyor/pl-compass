@@ -34,6 +34,16 @@ Nuxt and Astro notes live with the vault's static-site generators and join throu
 
 Navigation is a tree with no menus: **Dev** (Languages → All languages, JavaScript, Python; Back end; Databases; GUI) and **Productivity**. Each level is a labelled row under the header.
 
+### Editors tab
+
+A tab (`#editors`) under Dev, built from every `type: editor` note in the vault:
+
+1. **Ranked.** The notes' own ranking, with a detail panel: what it's written in, how it's built, terminal engine, platforms, AI, login and the "why not" note.
+2. **Which one should I use?** Zed, WebStorm, VS Code, the AI forks, light text editors, Java IDEs, Atom's successors.
+3. **How it's built.** Electron, cross-platform native and platform native.
+4. **Head to head.** VS Code, Zed and WebStorm on the Features, Git, JS/TS and Markdown fields of `editors.base`.
+5. **Archived.** Editors that stopped, and what continues them.
+
 ### Python tabs
 
 Three pages under Dev → Languages → Python, built from the vault's `type: py-tool` notes, the Python package-manager notes, and any note tagged `py_tool` (uv, mise, asdf), all marked `compass: true`:
@@ -158,6 +168,7 @@ React, Vite, Tailwind CSS v4 and hand-written SVG, with no chart library, and a 
 | `src/packages.json`, `src/packages.ts`, `src/PackagesPage.tsx` | Package-manager data and the Package managers tab |
 | `src/tools.json`, `src/tools.ts`, `src/ToolsPage.tsx`, `src/ToolConcepts.tsx`, `src/JsToolPages.tsx` | JS tooling data, the shared tab frame, the concept sections and the four tabs |
 | `src/pytools.json`, `src/PyToolPages.tsx` | Python tooling data (merged into `tools.ts` with `py-` categories) and the three Python pages |
+| `src/editors.json`, `src/editors.ts`, `src/EditorsPage.tsx` | Editor data and the Editors tab |
 | `src/SiteNav.tsx` | The navigation tree; add a language or page here |
 | `src/brands.ts`, `src/BrandIcon.tsx` | Tool and package-manager logos, with a letter badge when Simple Icons has none |
 | `src/productivity/` | The Productivity tab: `tools.ts`, `recommend.ts` (chooser scoring), `sections/`, `ToolIcon.tsx` (incl. hand-drawn logos), `ProductivityPage.tsx` |

@@ -1,4 +1,5 @@
 import {
+  siApachenetbeanside, siCursor, siEclipseide, siGnome, siJetbrains, siKde, siLapce, siNotepadplusplus, siSublimetext, siWebstorm, siWindsurf,
   siAstral, siBlack, siMeta, siPdm, siPoetry, siPypi, siRuff, siUv,
   siAvaloniaui, siElectron, siFlutter, siGtk, siIced, siJetpackcompose, siJuce, siLvgl, siNeutralinojs, siPython, siQt, siRatatui, siRaylib, siSlint, siTauri, siTextual, siWails, siZedindustries,
   siDrizzle, siHibernate, siKnexdotjs, siMongoose, siPrisma, siSequelize, siSqlalchemy, siTypeorm,
@@ -43,5 +44,9 @@ export const LOGOS: Record<string, { path: string; color: string }> = {
   // Python: pip uses the PyPI logo, ty its maker Astral's, Pyrefly and Pyre Meta's
   ruff: of(siRuff), uv: of(siUv), poetry: of(siPoetry), pdm: of(siPdm), pip: of(siPypi, '#73a6d9'), black: of(siBlack, '#f0efec'),
   ty: of(siAstral, '#d7ff64'), pyrefly: of(siMeta, '#3b8ef0'), 'pyre-check': of(siMeta, '#3b8ef0'),
+  // editors, keyed `ed-<id>` (VS Code has no Simple Icons logo); Kate uses KDE's, GNOME Builder GNOME's, Fleet JetBrains'
+  'ed-zed': of(siZedindustries, '#4a85f0'), 'ed-jetbrains-webstorm': of(siWebstorm, '#21d789'), 'ed-eclipse': of(siEclipseide, '#a68cf0'), 'ed-netbeans': of(siApachenetbeanside),
+  'ed-sublime': of(siSublimetext), 'ed-notepad': of(siNotepadplusplus), 'ed-cursor': of(siCursor, '#f0efec'), 'ed-windsurf': of(siWindsurf, '#58e5bb'), 'ed-lapce': of(siLapce),
+  'ed-kate': of(siKde), 'ed-gnome-builder': of(siGnome), 'ed-fleet': of(siJetbrains, '#f0efec'),
   biome: of(siBiome), prettier: of(siPrettier), nvm: of(siNvm), mocha: of(siMocha), vitest: of(siVitest), jest: of(siJest), jasmine: of(siJasmine), chai: of(siChai),
 }

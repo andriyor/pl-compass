@@ -1,0 +1,58 @@
+import data from './editors.json' with { type: 'json' }
+
+// Generated from the Obsidian vault by `pnpm sync` (every `type: editor` note); edit the notes, not the JSON.
+export type Editor = {
+  id: string
+  name: string
+  rank: number | null
+  stars: number | null
+  lang: string
+  native: string
+  terminalEngine: string
+  platforms: string[]
+  openSource: boolean
+  archived: boolean
+  paid: string
+  ai: string
+  requireLogin: string
+  company: string
+  whyNot: string
+  repo: string
+  site: string
+  lastUpdate: string
+  features: Record<string, string>
+}
+
+export const EDITORS = data as Editor[]
+export const EDITOR = Object.fromEntries(EDITORS.map((e) => [e.id, e])) as Record<string, Editor>
+export const ranked = () => EDITORS.filter((e) => e.rank !== null && !e.archived)
+
+// Feature values follow the vault's convention: "+" yes, "+-" partly, "-" no, "via plugin" partly; other text is a note.
+export const level = (v: string): -1 | 0 | 1 | 2 | 3 => {
+  const t = v.trim().toLowerCase()
+  if (!t) return -1
+  if (t.startsWith('+-')) return 1
+  if (t.startsWith('+')) return 2
+  if (t.startsWith('-')) return 0
+  if (t.startsWith('via ')) return 1
+  return 3
+}
+export const detail = (v: string) => v.replace(/^[+-]+\s*/, '')
+
+// How it is built, from the `native` property.
+export const BUILT = [
+  { key: 'electron', title: 'Electron', sub: 'a bundled browser: huge plugin ecosystems, more memory' },
+  { key: 'cross native', title: 'Cross-platform native', sub: 'one native codebase (Rust, Java, C++) on every OS' },
+  { key: 'platform native', title: 'Platform native', sub: 'built for one OS’s own toolkit: light and at home there' },
+] as const
+export const built = (e: Editor) => BUILT.findIndex((b) => e.native.includes(b.key))
+
+// Feature groups mirror the views in editors.base.
+export const GROUPS: { title: string; keys: string[] }[] = [
+  { title: 'Features', keys: ['code_completion', 'lsp', 'plugins', 'debugging', 'testing', 'terminal', 'http_client', 'database', 'local_history', 'search', 'search_uncommitted', 'sticky_scroll', 'drag_drop_file', 'paste_file', 'tree_file_size', 'html_preview', 'svg_preview', 'python'] },
+  { title: 'Git', keys: ['vcs', 'git_diff', 'git_side_by_side', 'git_image_diff', 'git_history', 'git_selection_history', 'git_stash_file', 'git_submodules', 'git_worktree', 'git_restore_tabs_on_branch', 'git_preserve_open_files', 'github_integration', 'github_actions', 'merge_tool', 'merge_conflict_tree', 'merge_on_startup'] },
+  { title: 'JS / TS', keys: ['eslint', 'eslint_rule_link', 'find_reference', 'ts_show_usage', 'ts_auto_import_paste', 'js_inline_variable', 'react_rename_state', 'format_changed', 'code_quality', 'coverage_lines', 'coverage_total'] },
+  { title: 'Markdown', keys: ['md_preview', 'md_preview_auto_open', 'md_checkbox', 'md_alert', 'md_go_to_reference'] },
+]
+const LABEL: Record<string, string> = { lsp: 'LSP', http_client: 'HTTP client', svg_preview: 'SVG preview', html_preview: 'HTML preview', vcs: 'Version control', github_integration: 'GitHub integration', github_actions: 'GitHub Actions', eslint: 'ESLint', eslint_rule_link: 'ESLint rule links', ts_show_usage: 'TS show usages', ts_auto_import_paste: 'TS auto-import on paste', js_inline_variable: 'JS inline variable', md_preview: 'Markdown preview', md_preview_auto_open: 'Preview opens automatically', md_checkbox: 'Checkboxes', md_alert: 'Alerts (> [!NOTE])', md_go_to_reference: 'Go to reference' }
+export const label = (k: string) => LABEL[k] ?? (k.charAt(0).toUpperCase() + k.slice(1)).replace(/_/g, ' ').replace(/^Git /, 'Git: ').replace(/^Merge /, 'Merge: ').replace(/^Md /, '')
