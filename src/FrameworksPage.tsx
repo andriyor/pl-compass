@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { FEATURES, FRAMEWORKS, FW, TREE, detail, level, pathTo, treeIds, type Feature, type Node } from './frameworks.ts'
 import { LangIcon } from './LangIcon.tsx'
 import { LANGS } from './languages.ts'
+import { PythonServers } from './PythonServers.tsx'
 import { Section } from './Section.tsx'
 
 const ALL = 'All'
@@ -91,6 +92,7 @@ export function FrameworksPage({ group, onGroup }: { group: string; onGroup: (g:
   const [picked, setPicked] = useState<string>(visible[0] ?? FRAMEWORKS[0].id)
   const selected = visible.includes(picked) ? picked : visible[0]
   const path = TREE.map((g) => pathTo(selected, g.roots)).find(Boolean) ?? []
+  const showPython = group === ALL || group === 'Python'
   const [cell, setCell] = useState<{ id: string; key: Feature } | null>(null)
   const cellValue = cell ? FW[cell.id].features[cell.key] : ''
 
@@ -124,7 +126,13 @@ export function FrameworksPage({ group, onGroup }: { group: string; onGroup: (g:
         </div>
       </Section>
 
-      <Section n="02" title="What’s in the box" lead="Which features come built in or as an official plugin, and which you add from the community. Hover a cell for details.">
+      {showPython && (
+        <Section n="02" title="Python: WSGI, ASGI, asyncio or its own server?" lead="The roots of the Python tree above are not frameworks but the way a server talks to your code. That choice decides how many requests one worker can hold, whether WebSockets work, and which servers you can run on.">
+          <PythonServers onPick={setPicked} />
+        </Section>
+      )}
+
+      <Section n={showPython ? '03' : '02'} title="What’s in the box" lead="Which features come built in or as an official plugin, and which you add from the community. Hover a cell for details.">
         <div className="rounded-xl bg-surface p-4 ring-1 ring-white/10">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[880px] border-separate border-spacing-[2px] text-sm">
