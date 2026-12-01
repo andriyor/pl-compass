@@ -18,6 +18,9 @@
     "repo": "https://github.com/zed-industries/zed",
     "site": "https://zed.dev/",
     "lastUpdate": "",
+    "year": 2023,
+    "yearApprox": false,
+    "ended": null,
     "features": {
       "raspberry": "- шось не завівся",
       "python": "+ https://github.com/zed-industries/zed/issues/7808",
@@ -60,6 +63,9 @@
     "repo": "https://github.com/JetBrains/intellij-community",
     "site": "https://www.jetbrains.com/webstorm/features/",
     "lastUpdate": "",
+    "year": 2010,
+    "yearApprox": false,
+    "ended": null,
     "features": {
       "merge_tool": "+",
       "merge_conflict_tree": "+",
@@ -141,6 +147,9 @@
     "repo": "https://github.com/microsoft/vscode",
     "site": "https://code.visualstudio.com/",
     "lastUpdate": "",
+    "year": 2015,
+    "yearApprox": false,
+    "ended": null,
     "features": {
       "python": "якось все дуже повільно\nтреба ставити окремий тайп чекер\n\nhttps://github.com/microsoft/python-environment-tools\nhttps://github.com/microsoft/vscode-python-environments",
       "merge_tool": "+ https://github.com/microsoft/vscode/issues/25887\n- https://github.com/microsoft/vscode/issues/153620",
@@ -220,6 +229,9 @@
     "repo": "https://github.com/KDE/kate",
     "site": "",
     "lastUpdate": "",
+    "year": 2001,
+    "yearApprox": false,
+    "ended": null,
     "features": {
       "plugins": "+-",
       "lsp": "+"
@@ -244,6 +256,9 @@
     "repo": "https://github.com/lapce/lapce",
     "site": "",
     "lastUpdate": "",
+    "year": 2021,
+    "yearApprox": true,
+    "ended": null,
     "features": {
       "drag_drop_file": "-"
     }
@@ -269,6 +284,9 @@
     "repo": "https://github.com/CodeEditApp/CodeEdit",
     "site": "",
     "lastUpdate": "",
+    "year": 2022,
+    "yearApprox": true,
+    "ended": null,
     "features": {
       "debugging": "+",
       "testing": "+",
@@ -300,6 +318,9 @@
     "repo": "",
     "site": "https://www.eclipse.org/",
     "lastUpdate": "",
+    "year": 2001,
+    "yearApprox": false,
+    "ended": null,
     "features": {}
   },
   {
@@ -321,6 +342,9 @@
     "repo": "https://github.com/pulsar-edit/pulsar",
     "site": "",
     "lastUpdate": "",
+    "year": 2023,
+    "yearApprox": false,
+    "ended": null,
     "features": {}
   },
   {
@@ -342,6 +366,9 @@
     "repo": "https://github.com/apache/netbeans",
     "site": "https://netbeans.apache.org/",
     "lastUpdate": "",
+    "year": 1997,
+    "yearApprox": false,
+    "ended": null,
     "features": {}
   },
   {
@@ -363,6 +390,9 @@
     "repo": "https://github.com/lite-xl/lite-xl",
     "site": "",
     "lastUpdate": "",
+    "year": 2021,
+    "yearApprox": true,
+    "ended": null,
     "features": {}
   },
   {
@@ -384,6 +414,9 @@
     "repo": "https://github.com/Alexey-T/CudaText",
     "site": "",
     "lastUpdate": "",
+    "year": 2015,
+    "yearApprox": true,
+    "ended": null,
     "features": {}
   },
   {
@@ -409,6 +442,9 @@
     "repo": "https://github.com/geany/geany",
     "site": "https://www.geany.org/",
     "lastUpdate": "",
+    "year": 2005,
+    "yearApprox": false,
+    "ended": null,
     "features": {}
   },
   {
@@ -430,6 +466,9 @@
     "repo": "https://github.com/eranif/codelite",
     "site": "",
     "lastUpdate": "",
+    "year": 2007,
+    "yearApprox": true,
+    "ended": null,
     "features": {}
   },
   {
@@ -453,6 +492,9 @@
     "repo": "https://github.com/coteditor/CotEditor",
     "site": "",
     "lastUpdate": "",
+    "year": 2005,
+    "yearApprox": false,
+    "ended": null,
     "features": {}
   },
   {
@@ -478,6 +520,9 @@
     "repo": "https://github.com/dail8859/NotepadNext",
     "site": "",
     "lastUpdate": "",
+    "year": 2019,
+    "yearApprox": true,
+    "ended": null,
     "features": {}
   },
   {
@@ -499,6 +544,9 @@
     "repo": "https://github.com/Komodo/KomodoEdit",
     "site": "",
     "lastUpdate": "",
+    "year": 2007,
+    "yearApprox": false,
+    "ended": null,
     "features": {}
   },
   {
@@ -520,6 +568,9 @@
     "repo": "https://github.com/ninja-ide/ninja-ide",
     "site": "",
     "lastUpdate": "",
+    "year": 2011,
+    "yearApprox": true,
+    "ended": null,
     "features": {}
   },
   {
@@ -541,6 +592,9 @@
     "repo": "",
     "site": "https://cursor.sh/",
     "lastUpdate": "",
+    "year": 2023,
+    "yearApprox": false,
+    "ended": null,
     "features": {}
   },
   {
@@ -562,6 +616,9 @@
     "repo": "",
     "site": "https://windsurf.com/",
     "lastUpdate": "",
+    "year": 2024,
+    "yearApprox": false,
+    "ended": null,
     "features": {}
   },
   {
@@ -583,6 +640,9 @@
     "repo": "",
     "site": "",
     "lastUpdate": "",
+    "year": 2025,
+    "yearApprox": false,
+    "ended": null,
     "features": {}
   },
   {
@@ -604,6 +664,9 @@
     "repo": "",
     "site": "https://antigravity.google/",
     "lastUpdate": "",
+    "year": 2025,
+    "yearApprox": false,
+    "ended": null,
     "features": {}
   },
   {
@@ -629,6 +692,9 @@
     "repo": "-",
     "site": "https://www.sublimetext.com/",
     "lastUpdate": "2021",
+    "year": 2008,
+    "yearApprox": false,
+    "ended": null,
     "features": {
       "merge_tool": "-",
       "code_completion": "own?",
@@ -659,6 +725,9 @@
     "repo": "",
     "site": "https://nova.app/#the_extensions",
     "lastUpdate": "2023",
+    "year": 2020,
+    "yearApprox": false,
+    "ended": null,
     "features": {
       "code_completion": "+",
       "debugging": "+",
@@ -687,6 +756,9 @@
     "repo": "https://github.com/notepadqq/notepadqq",
     "site": "",
     "lastUpdate": "",
+    "year": 2012,
+    "yearApprox": true,
+    "ended": null,
     "features": {}
   },
   {
@@ -710,6 +782,9 @@
     "repo": "https://gitlab.gnome.org/GNOME/gnome-builder",
     "site": "https://wiki.gnome.org/Apps/Builder",
     "lastUpdate": "",
+    "year": 2015,
+    "yearApprox": false,
+    "ended": null,
     "features": {}
   },
   {
@@ -731,6 +806,9 @@
     "repo": "https://github.com/mate-desktop/pluma",
     "site": "",
     "lastUpdate": "",
+    "year": 2011,
+    "yearApprox": false,
+    "ended": null,
     "features": {}
   },
   {
@@ -752,6 +830,9 @@
     "repo": "https://github.com/notepad-plus-plus/notepad-plus-plus",
     "site": "",
     "lastUpdate": "",
+    "year": 2003,
+    "yearApprox": false,
+    "ended": null,
     "features": {}
   },
   {
@@ -773,6 +854,9 @@
     "repo": "https://github.com/0x7c13/Notepads",
     "site": "",
     "lastUpdate": "",
+    "year": 2019,
+    "yearApprox": true,
+    "ended": null,
     "features": {}
   },
   {
@@ -798,6 +882,9 @@
     "repo": "https://github.com/atom/atom",
     "site": "https://atom.io/",
     "lastUpdate": "",
+    "year": 2014,
+    "yearApprox": false,
+    "ended": 2022,
     "features": {
       "plugins": "+ js"
     }
@@ -823,6 +910,9 @@
     "repo": "https://github.com/textmate/textmate",
     "site": "",
     "lastUpdate": "",
+    "year": 2004,
+    "yearApprox": false,
+    "ended": 2024,
     "features": {}
   },
   {
@@ -844,6 +934,9 @@
     "repo": "https://github.com/LightTable/LightTable",
     "site": "",
     "lastUpdate": "2021",
+    "year": 2012,
+    "yearApprox": false,
+    "ended": 2022,
     "features": {}
   },
   {
@@ -865,6 +958,9 @@
     "repo": "https://github.com/rxi/lite",
     "site": "",
     "lastUpdate": "2021",
+    "year": 2020,
+    "yearApprox": false,
+    "ended": 2023,
     "features": {}
   },
   {
@@ -886,6 +982,9 @@
     "repo": "https://github.com/onivim/oni2",
     "site": "",
     "lastUpdate": "2021",
+    "year": 2019,
+    "yearApprox": true,
+    "ended": 2022,
     "features": {}
   },
   {
@@ -911,6 +1010,9 @@
     "repo": "https://github.com/brackets-cont/brackets",
     "site": "https://brackets.io/",
     "lastUpdate": "",
+    "year": 2012,
+    "yearApprox": false,
+    "ended": 2021,
     "features": {
       "plugins": "+ js"
     }
@@ -934,6 +1036,9 @@
     "repo": "https://www.jetbrains.com/fleet/",
     "site": "",
     "lastUpdate": "",
+    "year": 2021,
+    "yearApprox": false,
+    "ended": 2025,
     "features": {
       "debugging": "+",
       "vcs": "+",

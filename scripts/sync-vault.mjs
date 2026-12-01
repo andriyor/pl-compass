@@ -63,7 +63,7 @@ const PY_LANG = { python: 'Python', rust: 'Rust' }
 // Editors: every `type: editor` note goes on the site; ranks and feature values are the note author's own.
 const editors = []
 const EDITOR_NAMES = { 'jetbrains-webstorm': 'WebStorm', vscode: 'VS Code', zed: 'Zed', kate: 'Kate', lapce: 'Lapce', eclipse: 'Eclipse', pulsar: 'Pulsar', 'lite-xl': 'Lite XL', geany: 'Geany', codelite: 'CodeLite', KomodoEdit: 'Komodo Edit', ninja: 'NINJA-IDE', cursor: 'Cursor', windsurf: 'Windsurf', kiro: 'Kiro', antigravity: 'Antigravity', sublime: 'Sublime Text', nova: 'Nova', notepadqq: 'Notepadqq', 'gnome-builder': 'GNOME Builder', pluma: 'Pluma', atom: 'Atom', brackets: 'Brackets', lite: 'lite', oni2: 'Onivim 2', LightTable: 'Light Table' }
-const EDITOR_META = new Set(['type', 'created', 'rank', 'stars', 'lang', 'native', 'terminal_engine', 'platforms', 'open_source', 'archived', 'paid', 'ai', 'require_login', 'company', 'why_not', 'repo', 'site', 'last_update', 'supported_langs', 'sub_usd_month', 'sub_active', 'sub_reason'])
+const EDITOR_META = new Set(['type', 'created', 'rank', 'stars', 'lang', 'native', 'terminal_engine', 'platforms', 'open_source', 'archived', 'paid', 'ai', 'require_login', 'company', 'why_not', 'repo', 'site', 'last_update', 'supported_langs', 'sub_usd_month', 'sub_active', 'sub_reason', 'first_release', 'first_release_approx', 'ended'])
 const str = (v) => (v == null ? '' : Array.isArray(v) ? v.join(' · ') : String(v))
 
 for (const file of walk(root)) {
@@ -127,6 +127,9 @@ for (const file of walk(root)) {
       repo: str(fm.repo),
       site: str(fm.site),
       lastUpdate: str(fm.last_update),
+      year: fm.first_release ? Number(fm.first_release) : null,
+      yearApprox: fm.first_release_approx === true,
+      ended: fm.ended ? Number(fm.ended) : null,
       features: Object.fromEntries(Object.entries(fm).filter(([k]) => !EDITOR_META.has(k)).map(([k, v]) => [k, str(v)])),
     })
     continue

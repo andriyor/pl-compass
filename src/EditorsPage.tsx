@@ -74,6 +74,60 @@ const CHOICES: Choice[] = [
   { when: 'you still miss Atom', pick: ['ed-pulsar', 'ed-zed'], label: 'Pulsar, or Zed', why: 'Pulsar is the community fork that keeps Atom’s packages working; Zed is the new editor from Atom’s creators.' },
 ]
 
+// Lifespans: a bar per editor from first release to now (or the year it stopped), coloured by how it's built.
+const BUILT_COLOR = ['#d95926', '#3987e5', '#199e70']
+const NOW = 2026
+function History({ selected, onPick }: { selected: string; onPick: (id: string) => void }) {
+  const rows = EDITORS.filter((e) => e.year !== null).sort((a, b) => a.year! - b.year! || a.name.localeCompare(b.name))
+  const y0 = Math.floor((Math.min(...rows.map((e) => e.year!)) - 1) / 5) * 5
+  const W = 820
+  const L = 128
+  const R = 16
+  const RH = 17
+  const H = rows.length * RH + 34
+  const X = (y: number) => L + ((y - y0) / (NOW + 1 - y0)) * (W - L - R)
+  const ticks = Array.from({ length: Math.floor((NOW - y0) / 5) + 1 }, (_, i) => y0 + i * 5)
+  return (
+    <div className="rounded-xl bg-surface p-3 ring-1 ring-white/10">
+      <ul className="flex flex-wrap gap-x-5 gap-y-1.5 px-1 pb-3 text-xs text-ink-2">
+        {BUILT.map((b, i) => (
+          <li key={b.key} className="flex items-center gap-2"><span className="h-2 w-4 rounded-full" style={{ background: BUILT_COLOR[i] }} />{b.title}</li>
+        ))}
+        <li className="flex items-center gap-2"><span className="h-2 w-4 rounded-full bg-axis" />not recorded</li>
+        <li className="flex items-center gap-2"><span className="text-muted">✕</span>stopped</li>
+        <li className="flex items-center gap-2"><span className="inline-block size-2.5 rounded-full ring-1 ring-ink-2" />start year approximate</li>
+      </ul>
+      <div className="overflow-x-auto">
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full min-w-[640px]" role="img" aria-label="When each editor was released and, for those that stopped, when they ended">
+          {ticks.map((y) => (
+            <g key={y}>
+              <line x1={X(y)} x2={X(y)} y1={6} y2={H - 20} stroke="#2c2c2a" />
+              <text x={X(y)} y={H - 6} fontSize={11} fill="#898781" textAnchor="middle">{y}</text>
+            </g>
+          ))}
+          {rows.map((e, i) => {
+            const y = 10 + i * RH
+            const end = e.ended ?? NOW + 1
+            const b = built(e)
+            const color = b >= 0 ? BUILT_COLOR[b] : '#52514e'
+            const on = e.id === selected
+            return (
+              <g key={e.id} tabIndex={0} role="button" aria-label={`${e.name}, ${e.year}${e.ended ? `–${e.ended}` : ' to today'}`} onMouseEnter={() => onPick(e.id)} onFocus={() => onPick(e.id)} onClick={() => onPick(e.id)} className="cursor-pointer">
+                <rect x={0} y={y - 2} width={W} height={RH - 1} fill={on ? 'rgba(240,239,236,0.06)' : 'transparent'} />
+                <text x={L - 8} y={y + 9} fontSize={11} textAnchor="end" fill={on ? '#f0efec' : e.ended ? '#898781' : '#c3c2b7'} fontWeight={on ? 700 : 400}>{e.name}</text>
+                <rect x={X(e.year!)} y={y + 2} width={Math.max(3, X(end) - X(e.year!))} height={9} rx={4.5} fill={color} opacity={e.ended ? 0.45 : on ? 1 : 0.85} />
+                {e.yearApprox && <circle cx={X(e.year!)} cy={y + 6.5} r={4} fill="#1a1a19" stroke={color} strokeWidth={1.5} />}
+                {e.ended && <text x={X(end) + 4} y={y + 10} fontSize={10} fill="#898781">✕ {e.ended}</text>}
+              </g>
+            )
+          })}
+        </svg>
+      </div>
+      <p className="px-1 pt-2 text-xs text-muted">Bars run to today unless the editor stopped. Years are first public releases; hollow starts are approximate (repo dates). Hover a row to select it above.</p>
+    </div>
+  )
+}
+
 const SUCCESSOR: Record<string, string> = {
   atom: 'Pulsar continues it as a community fork; Zed is from the same creators.',
   brackets: 'Phoenix Code continues it.',
@@ -193,7 +247,11 @@ export function EditorsPage() {
         </div>
       </Section>
 
-      <Section n="05" title="Archived" lead="Editors that stopped. Their ideas mostly live on somewhere else.">
+      <Section n="05" title="History" lead="Thirty years of editors. Each era had its winner: NetBeans and Eclipse, then Notepad++ and Sublime Text, then Atom and VS Code on Electron, now native Rust editors and AI forks of VS Code.">
+        <History selected={picked} onPick={setPicked} />
+      </Section>
+
+      <Section n="06" title="Archived" lead="Editors that stopped. Their ideas mostly live on somewhere else.">
         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
           {EDITORS.filter((e) => e.archived).map((e) => (
             <div key={e.id} className="rounded-lg bg-surface p-3 ring-1 ring-white/10">

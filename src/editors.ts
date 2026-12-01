@@ -20,6 +20,9 @@ export type Editor = {
   repo: string
   site: string
   lastUpdate: string
+  year: number | null
+  yearApprox: boolean
+  ended: number | null
   features: Record<string, string>
 }
 
