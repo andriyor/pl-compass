@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { FEATURES, FRONT, FRONTS, KINDS, RENDER, childrenOf, detail, kind, level, parentOf, render } from './frontends.ts'
-import { LangIcon } from './LangIcon.tsx'
+import { BrandIcon } from './BrandIcon.tsx'
 import { Section } from './Section.tsx'
 import { StarsTimeline } from './StarsTimeline.tsx'
 import { StateManagement } from './StateManagement.tsx'
@@ -24,7 +24,7 @@ function Chip({ id, selected, onPick, small }: { id: string; selected: string; o
       onClick={() => onPick(id)}
       className={`inline-flex items-center gap-1.5 rounded-full py-1 pr-2.5 pl-2 transition ${small ? 'text-[11px]' : 'text-xs'} ${on ? 'bg-surface text-ink ring-2 ring-ink' : 'bg-surface/80 text-ink-2 ring-1 ring-white/10 hover:text-ink'}`}
     >
-      <LangIcon id={f.lang} size={12} />
+      <BrandIcon id={f.id} name={f.name} size={12} />
       {f.name}
       {!small && <span className="text-[10px] text-muted tabular-nums">{fmtStars(f.stars)}</span>}
     </button>
@@ -37,7 +37,7 @@ function Detail({ id }: { id: string }) {
   return (
     <aside className="h-full rounded-xl bg-surface p-5 ring-1 ring-white/10">
       <div className="flex items-center gap-2">
-        <LangIcon id={f.lang} size={22} />
+        <BrandIcon id={f.id} name={f.name} size={22} />
         <h3 className="text-lg font-semibold">{f.name}</h3>
         <span className="ml-auto font-mono text-sm text-muted">{f.year}</span>
       </div>
@@ -211,7 +211,7 @@ export function FrontendPage() {
                         <tr key={id} tabIndex={0} onMouseEnter={() => setPicked(id)} onFocus={() => setPicked(id)} className="cursor-pointer">
                           <td className={`py-1 pr-3 whitespace-nowrap ${on ? 'text-ink' : 'text-ink-2'}`}>
                             <span className="flex items-center gap-2">
-                              <LangIcon id={f.lang} size={14} />
+                              <BrandIcon id={f.id} name={f.name} size={14} />
                               {parentOf(f) && <span className="text-muted">↳</span>}
                               {f.name}
                             </span>
@@ -240,7 +240,7 @@ export function FrontendPage() {
       </Section>
 
       <Section n="06" title="Age and attention" lead="When each tool first shipped against the stars on its repo. React still leads by far; Vue’s current repo shows fewer stars than its archived Vue 2 repo (209k).">
-        <StarsTimeline items={visible.map((id) => FRONT[id])} selected={selected} onPick={setPicked} />
+        <StarsTimeline items={visible.map((id) => FRONT[id])} selected={selected} onPick={setPicked} icon={(id, x, y) => <BrandIcon id={id} name={FRONT[id].name} size={12} x={x} y={y} />} />
         <p className="mt-2 text-xs text-muted">Nuxt and Astro stars come from the static-site notes and may be a little older.</p>
       </Section>
     </>
