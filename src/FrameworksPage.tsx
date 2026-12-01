@@ -1,13 +1,26 @@
 import { useState } from 'react'
 import { FEATURES, FRAMEWORKS, FW, TREE, detail, level, pathTo, treeIds, type Feature, type Node } from './frameworks.ts'
 import { LangIcon } from './LangIcon.tsx'
+import { ORMS } from './orms.ts'
 import { LANGS } from './languages.ts'
 import { FwEaseSpeed } from './FwEaseSpeed.tsx'
-import { FwTimeline } from './FwTimeline.tsx'
+import { StarsTimeline } from './StarsTimeline.tsx'
 import { PythonServers } from './PythonServers.tsx'
 import { Section } from './Section.tsx'
 
 const ALL = 'All'
+// On the Python timeline, colour by the server model from the WSGI / ASGI section.
+const PY_MODEL: Record<string, 'ASGI' | 'WSGI' | 'own loop'> = {
+  fastapi: 'ASGI', starlette: 'ASGI', litestar: 'ASGI',
+  django: 'WSGI', flask: 'WSGI', falcon: 'WSGI', 'django-ninja': 'WSGI',
+  aiohttp: 'own loop', tornado: 'own loop', sanic: 'own loop',
+}
+const MODEL_COLOR = { ASGI: '#3987e5', WSGI: '#d95926', 'own loop': '#199e70' }
+const MODEL_LEGEND = [
+  { label: 'ASGI', color: MODEL_COLOR.ASGI },
+  { label: 'WSGI (Django and Falcon also ASGI)', color: MODEL_COLOR.WSGI },
+  { label: 'asyncio-native or own server', color: MODEL_COLOR['own loop'] },
+]
 const fmtStars = (n: number) => (n >= 1000 ? `${Math.round(n / 100) / 10}k` : String(n))
 // Sequential blue for built in / partly / not included, as in the language heatmap.
 const CELL = [
@@ -50,7 +63,7 @@ function Branch({ nodes, selected, path, onPick }: { nodes: Node[]; selected: st
   )
 }
 
-function Detail({ id }: { id: string }) {
+function Detail({ id, onOrms }: { id: string; onOrms: (lang: string) => void }) {
   const f = FW[id]
   return (
     <aside className="rounded-xl bg-surface p-5 ring-1 ring-white/10 lg:sticky lg:top-6 lg:self-start" aria-live="polite">
@@ -78,6 +91,11 @@ function Detail({ id }: { id: string }) {
           )
         })}
       </dl>
+      {ORMS.some((o) => o.lang === f.lang) && (
+        <button onClick={() => onOrms(f.lang)} className="mt-4 text-sm text-ink-2 underline decoration-axis underline-offset-2 hover:text-ink hover:decoration-ink-2">
+          ORMs for {LANGS[f.lang].name} →
+        </button>
+      )}
       <p className="mt-5 text-sm text-ink-2">
         {f.stars.toLocaleString('en')} stars · last push {f.lastPush}
       </p>
@@ -88,7 +106,7 @@ function Detail({ id }: { id: string }) {
   )
 }
 
-export function FrameworksPage({ group, onGroup }: { group: string; onGroup: (g: string) => void }) {
+export function FrameworksPage({ group, onGroup, onOrms }: { group: string; onGroup: (g: string) => void; onOrms: (lang: string) => void }) {
   const groups = TREE.filter((g) => group === ALL || g.title === group)
   const visible = groups.flatMap((g) => treeIds(g.roots))
   const [picked, setPicked] = useState<string>(visible[0] ?? FRAMEWORKS[0].id)
@@ -126,7 +144,7 @@ export function FrameworksPage({ group, onGroup }: { group: string; onGroup: (g:
               </div>
             ))}
           </div>
-          <Detail id={selected} />
+          <Detail id={selected} onOrms={onOrms} />
         </div>
       </Section>
 
@@ -202,7 +220,12 @@ export function FrameworksPage({ group, onGroup }: { group: string; onGroup: (g:
       </Section>
 
       <Section n={num(4)} title="Age and attention" lead={group === 'Python' ? 'When each Python framework first shipped against the stars on its repo, coloured by server model: the ASGI wave started in 2018 and FastAPI overtook the WSGI veterans within a few years.' : 'When each framework first shipped against the stars on its repo. Pick a language above to zoom in.'}>
-        <FwTimeline ids={visible} selected={selected} onPick={setPicked} />
+        <StarsTimeline
+          items={visible.map((id) => FW[id])}
+          selected={selected}
+          onPick={setPicked}
+          {...(group === 'Python' ? { colorOf: (id: string) => MODEL_COLOR[PY_MODEL[id]], legend: MODEL_LEGEND } : {})}
+        />
       </Section>
     </>
   )

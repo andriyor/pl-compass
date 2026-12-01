@@ -9,7 +9,7 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "node --test src/*.test.ts",
-    "sync": "node scripts/sync-frameworks.mjs"
+    "sync": "node scripts/sync-vault.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

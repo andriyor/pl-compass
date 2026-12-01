@@ -1,14 +1,7 @@
-import { FW, type Framework } from './frameworks.ts'
 import { LangIcon } from './LangIcon.tsx'
+import type { LangId } from './languages.ts'
 
-// For Python, colour by the server model from the WSGI / ASGI section; otherwise one colour.
-const PY_MODEL: Record<string, 'ASGI' | 'WSGI' | 'own loop'> = {
-  fastapi: 'ASGI', starlette: 'ASGI', litestar: 'ASGI',
-  django: 'WSGI', flask: 'WSGI', falcon: 'WSGI', 'django-ninja': 'WSGI',
-  aiohttp: 'own loop', tornado: 'own loop', sanic: 'own loop',
-}
-const MODEL_COLOR = { ASGI: '#3987e5', WSGI: '#d95926', 'own loop': '#199e70' }
-const MODEL_NOTE = { ASGI: 'ASGI', WSGI: 'WSGI (Django and Falcon also ASGI)', 'own loop': 'asyncio-native or own server' }
+export type TimelineItem = { id: string; name: string; lang: LangId; year: number; stars: number; lastPush: string; starsAsOf: string }
 
 const W = 760
 const H = 420
@@ -16,9 +9,11 @@ const M = { l: 64, r: 40, t: 24, b: 48 }
 const pw = W - M.l - M.r
 const ph = H - M.t - M.b
 
-export function FwTimeline({ ids, selected, onPick }: { ids: string[]; selected: string; onPick: (id: string) => void }) {
-  const fws = ids.map((id) => FW[id])
-  const python = fws.length > 0 && fws.every((f) => f.lang === 'python')
+// Release year against GitHub stars. `colorOf` and `legend` let a tab colour by its own categories;
+// without them dots are one colour and carry language icons.
+export function StarsTimeline({ items: fws, selected, onPick, colorOf, legend }: { items: TimelineItem[]; selected: string; onPick: (id: string) => void; colorOf?: (id: string) => string; legend?: { label: string; color: string }[] }) {
+  const ids = fws.map((f) => f.id)
+  const python = !!colorOf
   const years = fws.map((f) => f.year)
   const y0 = Math.min(...years) - 1
   const y1 = Math.max(...years) + 1
@@ -26,7 +21,7 @@ export function FwTimeline({ ids, selected, onPick }: { ids: string[]; selected:
   const s1 = Math.log10(Math.max(...fws.map((f) => f.stars)) * 1.6)
   const X = (y: number) => M.l + ((y - y0) / (y1 - y0)) * pw
   const Y = (s: number) => M.t + (1 - (Math.log10(s) - s0) / (s1 - s0)) * ph
-  const color = (f: Framework) => (python ? MODEL_COLOR[PY_MODEL[f.id]] : '#3987e5')
+  const color = (f: TimelineItem) => colorOf?.(f.id) ?? '#3987e5'
 
   // Labels sit right of their dot (left near the right edge); nudge apart vertically where they collide.
   // With many frameworks, label only the most-starred ones (and the selected one); the rest stay dots.
@@ -62,21 +57,21 @@ export function FwTimeline({ ids, selected, onPick }: { ids: string[]; selected:
 
   const yearTicks = Array.from({ length: y1 - y0 + 1 }, (_, i) => y0 + i).filter((y) => y % (y1 - y0 > 16 ? 4 : 2) === 0)
   const starTicks = [1000, 3000, 10_000, 30_000, 100_000].filter((s) => Math.log10(s) > s0 && Math.log10(s) < s1)
-  const sel = FW[selected]
+  const sel = fws.find((f) => f.id === selected) ?? fws[0]
 
   return (
     <div className="rounded-xl bg-surface p-3 ring-1 ring-white/10">
-      {python && (
+      {legend && (
         <ul className="flex flex-wrap gap-x-5 gap-y-2 px-2 pt-1 pb-2 text-xs text-ink-2">
-          {(Object.keys(MODEL_COLOR) as (keyof typeof MODEL_COLOR)[]).map((k) => (
-            <li key={k} className="flex items-center gap-2">
-              <span className="size-2.5 rounded-full" style={{ background: MODEL_COLOR[k] }} />
-              {MODEL_NOTE[k]}
+          {legend.map((l) => (
+            <li key={l.label} className="flex items-center gap-2">
+              <span className="size-2.5 rounded-full" style={{ background: l.color }} />
+              {l.label}
             </li>
           ))}
         </ul>
       )}
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Frameworks by first release year and GitHub stars">
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="First release year against GitHub stars">
         {starTicks.map((s) => (
           <g key={s}>
             <line x1={M.l} x2={M.l + pw} y1={Y(s)} y2={Y(s)} stroke="#2c2c2a" />

@@ -1,0 +1,502 @@
+[
+  {
+    "id": "django-orm",
+    "name": "Django ORM",
+    "lang": "python",
+    "verdict": "Comes with Django and only works inside it: simple active-record models, migrations and the admin built in.",
+    "repo": "https://github.com/django/django",
+    "stars": 91851,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-30",
+    "year": 2005,
+    "kind": "ORM",
+    "pattern": "active record",
+    "databases": "PostgreSQL, MySQL, MariaDB, SQLite, Oracle",
+    "features": {
+      "async": "+- async query API since 4.1, partly sync underneath",
+      "typings": "- django-stubs",
+      "migrations": "+",
+      "postgis": "+ GeoDjango"
+    }
+  },
+  {
+    "id": "prisma",
+    "name": "Prisma",
+    "lang": "ts",
+    "verdict": "A schema file generates a fully typed client; the most popular TypeScript ORM, with excellent DX and its own migrations.",
+    "repo": "https://github.com/prisma/orm",
+    "stars": 47813,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2019,
+    "kind": "ORM",
+    "pattern": "schema-first (generated client)",
+    "databases": "PostgreSQL, MySQL, SQLite, SQL Server, MongoDB, CockroachDB",
+    "features": {
+      "async": "+",
+      "typings": "+ generated",
+      "migrations": "+ prisma migrate",
+      "postgis": "- raw SQL only"
+    }
+  },
+  {
+    "id": "gorm",
+    "name": "GORM",
+    "lang": "go",
+    "verdict": "The most popular Go ORM: associations, hooks and auto-migration, with a lot of reflection and runtime magic.",
+    "repo": "https://github.com/go-gorm/gorm",
+    "stars": 40008,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-10-24",
+    "year": 2013,
+    "kind": "ORM",
+    "pattern": "active record",
+    "databases": "PostgreSQL, MySQL, SQLite, SQL Server",
+    "features": {
+      "async": "+ goroutines",
+      "typings": "+- reflection, interface{} in places",
+      "migrations": "+- AutoMigrate, no versioned migrations",
+      "postgis": "-"
+    }
+  },
+  {
+    "id": "typeorm",
+    "name": "TypeORM",
+    "lang": "ts",
+    "verdict": "Decorator-based, Hibernate-style ORM, long the NestJS default; its query types are looser than Prisma's or Drizzle's.",
+    "repo": "https://github.com/typeorm/typeorm",
+    "stars": 36684,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-30",
+    "year": 2016,
+    "kind": "ORM",
+    "pattern": "data mapper or active record",
+    "databases": "PostgreSQL, MySQL, SQLite, SQL Server, Oracle, MongoDB",
+    "features": {
+      "async": "+",
+      "typings": "+- decorators, loose query types",
+      "migrations": "+",
+      "postgis": "+ spatial columns"
+    }
+  },
+  {
+    "id": "drizzle",
+    "name": "Drizzle",
+    "lang": "ts",
+    "verdict": "Schema in TypeScript, SQL-like queries, types inferred without codegen; lightweight and edge-friendly.",
+    "repo": "https://github.com/drizzle-team/drizzle-orm",
+    "stars": 36469,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-30",
+    "year": 2021,
+    "kind": "ORM + query builder",
+    "pattern": "SQL-first, schema in code",
+    "databases": "PostgreSQL, MySQL, SQLite",
+    "features": {
+      "async": "+",
+      "typings": "+ inferred, no codegen",
+      "migrations": "+ drizzle-kit",
+      "postgis": "+ geometry column type"
+    }
+  },
+  {
+    "id": "sequelize",
+    "name": "Sequelize",
+    "lang": "js",
+    "verdict": "The veteran Node ORM with a huge user base and an older, less type-safe API.",
+    "repo": "https://github.com/sequelize/sequelize",
+    "stars": 30350,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2010,
+    "kind": "ORM",
+    "pattern": "active record",
+    "databases": "PostgreSQL, MySQL, MariaDB, SQLite, SQL Server",
+    "features": {
+      "async": "+",
+      "typings": "+- bundled, loose",
+      "migrations": "+ sequelize-cli",
+      "postgis": "+ GEOMETRY type"
+    }
+  },
+  {
+    "id": "mongoose",
+    "name": "Mongoose",
+    "lang": "js",
+    "verdict": "The standard MongoDB modelling library for Node: schemas, validation and middleware on a schemaless database.",
+    "repo": "https://github.com/Automattic/mongoose",
+    "stars": 27456,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-30",
+    "year": 2010,
+    "kind": "ODM",
+    "pattern": "schema-based models",
+    "databases": "MongoDB",
+    "features": {
+      "async": "+",
+      "typings": "+ bundled",
+      "migrations": "- migrate-mongo",
+      "postgis": "- MongoDB only (GeoJSON queries instead)"
+    }
+  },
+  {
+    "id": "knex",
+    "name": "Knex",
+    "lang": "js",
+    "verdict": "The classic Node SQL query builder and migration tool, underneath Objection and Lucid; weak typing.",
+    "repo": "https://github.com/knex/knex",
+    "stars": 20333,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-06-26",
+    "year": 2013,
+    "kind": "query builder",
+    "pattern": "SQL-first",
+    "databases": "PostgreSQL, MySQL, SQLite, SQL Server, Oracle",
+    "features": {
+      "async": "+",
+      "typings": "+- bundled, loose",
+      "migrations": "+",
+      "postgis": "- knex-postgis"
+    }
+  },
+  {
+    "id": "sqlmodel",
+    "name": "SQLModel",
+    "lang": "python",
+    "verdict": "SQLAlchemy models that are also Pydantic models, by FastAPI's author; great with FastAPI, still pre-1.0.",
+    "repo": "https://github.com/fastapi/sqlmodel",
+    "stars": 18731,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-26",
+    "year": 2021,
+    "kind": "ORM",
+    "pattern": "data mapper (on SQLAlchemy)",
+    "databases": "same as SQLAlchemy",
+    "features": {
+      "async": "+- via SQLAlchemy's async engine",
+      "typings": "+",
+      "migrations": "- Alembic",
+      "postgis": "- GeoAlchemy2"
+    }
+  },
+  {
+    "id": "sqlc",
+    "name": "sqlc",
+    "lang": "go",
+    "verdict": "Write plain SQL, get type-safe Go functions; not an ORM, and popular for exactly that.",
+    "repo": "https://github.com/sqlc-dev/sqlc",
+    "stars": 18546,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2019,
+    "kind": "SQL → code generator",
+    "pattern": "SQL-first",
+    "databases": "PostgreSQL, MySQL, SQLite",
+    "features": {
+      "async": "+ goroutines",
+      "typings": "+ generated from SQL",
+      "migrations": "- reads goose / migrate files",
+      "postgis": "-"
+    }
+  },
+  {
+    "id": "sqlx",
+    "name": "SQLx",
+    "lang": "rust",
+    "verdict": "Not an ORM: async SQL for Rust, with queries checked against your real database at compile time.",
+    "repo": "https://github.com/transact-rs/sqlx",
+    "stars": 17792,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-29",
+    "year": 2019,
+    "kind": "SQL toolkit",
+    "pattern": "SQL-first",
+    "databases": "PostgreSQL, MySQL, SQLite",
+    "features": {
+      "async": "+",
+      "typings": "+ queries checked at compile time",
+      "migrations": "+ sqlx-cli",
+      "postgis": "-"
+    }
+  },
+  {
+    "id": "ent",
+    "name": "ent",
+    "lang": "go",
+    "verdict": "Entity framework from Meta: the schema as Go code generates a type-safe client; good for graph-like data.",
+    "repo": "https://github.com/ent/ent",
+    "stars": 17244,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2019,
+    "kind": "ORM (code generation)",
+    "pattern": "schema-first (generated client)",
+    "databases": "PostgreSQL, MySQL, SQLite, Gremlin",
+    "features": {
+      "async": "+ goroutines",
+      "typings": "+ generated",
+      "migrations": "+ automatic and versioned (Atlas)",
+      "postgis": "-"
+    }
+  },
+  {
+    "id": "ef-core",
+    "name": "EF Core",
+    "lang": "csharp",
+    "verdict": "Microsoft's ORM with LINQ queries, change tracking and migrations; the default for .NET apps.",
+    "repo": "https://github.com/dotnet/efcore",
+    "stars": 14828,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2016,
+    "kind": "ORM",
+    "pattern": "data mapper (LINQ)",
+    "databases": "SQL Server, PostgreSQL, MySQL, SQLite, Cosmos DB",
+    "features": {
+      "async": "+",
+      "typings": "+ LINQ",
+      "migrations": "+",
+      "postgis": "+ spatial types (NetTopologySuite)"
+    }
+  },
+  {
+    "id": "kysely",
+    "name": "Kysely",
+    "lang": "ts",
+    "verdict": "Type-safe SQL query builder: SQL-shaped TypeScript with exact result types; not an ORM.",
+    "repo": "https://github.com/kysely-org/kysely",
+    "stars": 14390,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2021,
+    "kind": "query builder",
+    "pattern": "SQL-first",
+    "databases": "PostgreSQL, MySQL, SQLite, SQL Server",
+    "features": {
+      "async": "+",
+      "typings": "+ inferred from your schema types",
+      "migrations": "+ built-in migrator",
+      "postgis": "-"
+    }
+  },
+  {
+    "id": "diesel",
+    "name": "Diesel",
+    "lang": "rust",
+    "verdict": "Compile-time checked ORM and query builder: very safe and fast, steep learning curve, sync by default.",
+    "repo": "https://github.com/diesel-rs/diesel",
+    "stars": 14291,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2015,
+    "kind": "ORM + query builder",
+    "pattern": "query builder with models",
+    "databases": "PostgreSQL, MySQL, SQLite",
+    "features": {
+      "async": "- diesel-async",
+      "typings": "+ queries checked at compile time",
+      "migrations": "+ diesel CLI",
+      "postgis": "- postgis_diesel"
+    }
+  },
+  {
+    "id": "sqlalchemy",
+    "name": "SQLAlchemy",
+    "lang": "python",
+    "verdict": "The Python standard: a SQL toolkit plus a data-mapper ORM. Powerful, with a learning curve; most FastAPI and Flask apps use it.",
+    "repo": "https://github.com/sqlalchemy/sqlalchemy",
+    "stars": 12314,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-30",
+    "year": 2005,
+    "kind": "ORM + SQL toolkit",
+    "pattern": "data mapper (unit of work)",
+    "databases": "PostgreSQL, MySQL, SQLite, Oracle, SQL Server",
+    "features": {
+      "async": "+ asyncio since 1.4",
+      "typings": "+ typed Mapped[] since 2.0",
+      "migrations": "+ Alembic (sibling project)",
+      "postgis": "- GeoAlchemy2"
+    }
+  },
+  {
+    "id": "peewee",
+    "name": "Peewee",
+    "lang": "python",
+    "verdict": "Small, simple active-record ORM; quick to learn, sync-first.",
+    "repo": "https://github.com/coleifer/peewee",
+    "stars": 12013,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-26",
+    "year": 2010,
+    "kind": "ORM",
+    "pattern": "active record",
+    "databases": "PostgreSQL, MySQL, SQLite, CockroachDB",
+    "features": {
+      "async": "- peewee-async",
+      "typings": "-",
+      "migrations": "+- playhouse migrator, written by hand",
+      "postgis": "-"
+    }
+  },
+  {
+    "id": "seaorm",
+    "name": "SeaORM",
+    "lang": "rust",
+    "verdict": "Async, dynamic ORM built on SQLx; easier than Diesel, with less compile-time checking.",
+    "repo": "https://github.com/SeaQL/sea-orm",
+    "stars": 9993,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-30",
+    "year": 2021,
+    "kind": "ORM",
+    "pattern": "active record",
+    "databases": "PostgreSQL, MySQL, SQLite",
+    "features": {
+      "async": "+",
+      "typings": "+",
+      "migrations": "+ sea-orm-migration",
+      "postgis": "-"
+    }
+  },
+  {
+    "id": "mikro-orm",
+    "name": "MikroORM",
+    "lang": "ts",
+    "verdict": "Data-mapper ORM with unit of work and identity map, like Doctrine or Hibernate for TypeScript; solid, smaller community.",
+    "repo": "https://github.com/mikro-orm/mikro-orm",
+    "stars": 9281,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2018,
+    "kind": "ORM",
+    "pattern": "data mapper (unit of work)",
+    "databases": "PostgreSQL, MySQL, MariaDB, SQLite, SQL Server, MongoDB",
+    "features": {
+      "async": "+",
+      "typings": "+",
+      "migrations": "+",
+      "postgis": "-"
+    }
+  },
+  {
+    "id": "objection",
+    "name": "Objection.js",
+    "lang": "js",
+    "verdict": "Lightweight ORM on top of Knex with SQL-friendly models and relations; little new development.",
+    "repo": "https://github.com/Vincit/objection.js",
+    "stars": 7333,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-06-23",
+    "year": 2015,
+    "kind": "ORM",
+    "pattern": "active record (on Knex)",
+    "databases": "same as Knex",
+    "features": {
+      "async": "+",
+      "typings": "+- bundled",
+      "migrations": "- via Knex",
+      "postgis": "-"
+    }
+  },
+  {
+    "id": "hibernate",
+    "name": "Hibernate",
+    "lang": "java",
+    "verdict": "The original JPA ORM behind Spring Data JPA and Quarkus Panache; powerful and heavyweight.",
+    "repo": "https://github.com/hibernate/hibernate-orm",
+    "stars": 6494,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-12-01",
+    "year": 2001,
+    "kind": "ORM",
+    "pattern": "data mapper (JPA)",
+    "databases": "almost every SQL database",
+    "features": {
+      "async": "+- Hibernate Reactive",
+      "typings": "+",
+      "migrations": "- Flyway, Liquibase",
+      "postgis": "+ Hibernate Spatial"
+    }
+  },
+  {
+    "id": "tortoise-orm",
+    "name": "Tortoise ORM",
+    "lang": "python",
+    "verdict": "Django-style ORM built for asyncio; a natural fit for async frameworks, with a smaller ecosystem.",
+    "repo": "https://github.com/tortoise/tortoise-orm",
+    "stars": 5644,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-30",
+    "year": 2018,
+    "kind": "ORM",
+    "pattern": "active record",
+    "databases": "PostgreSQL, MySQL, SQLite, SQL Server",
+    "features": {
+      "async": "+ async only",
+      "typings": "+- type hints",
+      "migrations": "+ Aerich",
+      "postgis": "-"
+    }
+  },
+  {
+    "id": "bun",
+    "name": "Bun",
+    "lang": "go",
+    "verdict": "Lightweight SQL-first Go ORM, successor to go-pg; small community.",
+    "repo": "https://github.com/uptrace/bun",
+    "stars": 5008,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-27",
+    "year": 2021,
+    "kind": "ORM",
+    "pattern": "SQL-first",
+    "databases": "PostgreSQL, MySQL, SQLite, SQL Server",
+    "features": {
+      "async": "+ goroutines",
+      "typings": "+-",
+      "migrations": "+ built in",
+      "postgis": "-"
+    }
+  },
+  {
+    "id": "piccolo",
+    "name": "Piccolo",
+    "lang": "python",
+    "verdict": "Async-first ORM and query builder with built-in migrations and an admin UI; small community.",
+    "repo": "https://github.com/piccolo-orm/piccolo",
+    "stars": 1955,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-10-30",
+    "year": 2018,
+    "kind": "ORM + query builder",
+    "pattern": "active record",
+    "databases": "PostgreSQL, SQLite, CockroachDB",
+    "features": {
+      "async": "+ async first, sync too",
+      "typings": "+",
+      "migrations": "+ built in",
+      "postgis": "-"
+    }
+  },
+  {
+    "id": "lucid",
+    "name": "Lucid",
+    "lang": "ts",
+    "verdict": "AdonisJS's active-record ORM on Knex; usable on its own but made for Adonis.",
+    "repo": "https://github.com/adonisjs/lucid",
+    "stars": 1227,
+    "starsAsOf": "2026-12-01",
+    "lastPush": "2026-11-27",
+    "year": 2015,
+    "kind": "ORM",
+    "pattern": "active record",
+    "databases": "PostgreSQL, MySQL, SQLite, SQL Server",
+    "features": {
+      "async": "+",
+      "typings": "+",
+      "migrations": "+",
+      "postgis": "-"
+    }
+  }
+]

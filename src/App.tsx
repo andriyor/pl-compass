@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { siGithub } from 'simple-icons'
 import { FrameworksPage } from './FrameworksPage.tsx'
 import { FRAMEWORKS, TREE } from './frameworks.ts'
+import { OrmsPage } from './OrmsPage.tsx'
+import { ORMS } from './orms.ts'
 import { LangIcon } from './LangIcon.tsx'
 import { Group, Section } from './Section.tsx'
 import { LANG_IDS, LANGS, type LangId } from './languages.ts'
@@ -20,26 +22,37 @@ import { Traits } from './sections/Traits.tsx'
 import { TypeInference } from './sections/TypeInference.tsx'
 import { TypeSafety } from './sections/TypeSafety.tsx'
 
+const TABS = ['languages', 'frameworks', 'orms'] as const
+type Tab = (typeof TABS)[number]
+const TAB_LABEL: Record<Tab, string> = { languages: 'Languages', frameworks: 'Frameworks', orms: 'ORMs' }
+
 export default function App() {
   const [answers, setAnswers] = useState<Answers>({ build: 'back', priority: 'ship', typing: 'any', goal: 'learn', knows: 'js', runtime: 'any', load: 'normal' })
   const [active, setActive] = useState<LangId>('ts')
   const scores = recommend(answers)
-  // The tab lives in the URL hash so #frameworks can be linked to.
-  const [tab, setTab] = useState<'languages' | 'frameworks'>(() => (location.hash === '#frameworks' ? 'frameworks' : 'languages'))
-  const [fwGroup, setFwGroup] = useState('All')
+  // The tab lives in the URL hash (#frameworks, #orms) so it can be linked to.
+  const fromHash = (): Tab => (TABS.includes(location.hash.slice(1) as Tab) ? (location.hash.slice(1) as Tab) : 'languages')
+  const [tab, setTab] = useState<Tab>(fromHash)
+  // One ecosystem filter shared by the Frameworks and ORMs tabs, so links between them land filtered.
+  const [group, setGroup] = useState('All')
   useEffect(() => {
-    const onHash = () => setTab(location.hash === '#frameworks' ? 'frameworks' : 'languages')
+    const onHash = () => setTab(fromHash())
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
-  const go = (t: 'languages' | 'frameworks') => {
-    history.replaceState(null, '', t === 'frameworks' ? '#frameworks' : location.pathname + location.search)
+  const go = (t: Tab) => {
+    history.replaceState(null, '', t === 'languages' ? location.pathname + location.search : `#${t}`)
     setTab(t)
     window.scrollTo({ top: 0 })
   }
-  const frameworksFor = (id: LangId) => {
-    setFwGroup(TREE.find((g) => g.langs.includes(id))?.title ?? 'All')
+  const groupOf = (id: string) => TREE.find((g) => g.langs.includes(id as LangId))?.title ?? 'All'
+  const frameworksFor = (id: string) => {
+    setGroup(groupOf(id))
     go('frameworks')
+  }
+  const ormsFor = (id: string) => {
+    setGroup(groupOf(id))
+    go('orms')
   }
 
   return (
@@ -49,9 +62,9 @@ export default function App() {
           <div className="flex items-center gap-4">
             <p>PL COMPASS</p>
             <nav className="flex gap-1 rounded-lg bg-surface p-1 ring-1 ring-white/10" aria-label="Sections">
-              {(['languages', 'frameworks'] as const).map((t) => (
-                <button key={t} aria-current={tab === t ? 'page' : undefined} onClick={() => go(t)} className={`rounded-md px-3 py-1 text-sm capitalize transition ${tab === t ? 'bg-ink text-page' : 'text-ink-2 hover:bg-raised'}`}>
-                  {t}
+              {TABS.map((t) => (
+                <button key={t} aria-current={tab === t ? 'page' : undefined} onClick={() => go(t)} className={`rounded-md px-3 py-1 text-sm transition ${tab === t ? 'bg-ink text-page' : 'text-ink-2 hover:bg-raised'}`}>
+                  {TAB_LABEL[t]}
                 </button>
               ))}
             </nav>
@@ -93,6 +106,15 @@ export default function App() {
               ))}
             </ul>
           </>
+        ) : tab === 'orms' ? (
+          <>
+            <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
+              How far from <span className="text-gc">SQL</span> do you want to be?
+            </h1>
+            <p className="mt-5 max-w-2xl text-lg text-ink-2">
+              {ORMS.length} ORMs, query builders and SQL tools across {new Set(ORMS.map((o) => o.lang)).size} languages: how much SQL you write, how much the types protect you, and which databases they reach.
+            </p>
+          </>
         ) : (
           <>
             <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
@@ -106,7 +128,9 @@ export default function App() {
       </header>
 
       {tab === 'frameworks' ? (
-        <FrameworksPage group={fwGroup} onGroup={setFwGroup} />
+        <FrameworksPage group={group} onGroup={setGroup} onOrms={ormsFor} />
+      ) : tab === 'orms' ? (
+        <OrmsPage group={group} onGroup={setGroup} onFrameworks={frameworksFor} />
       ) : (
         <>
           <Group title="Choose a language" />
