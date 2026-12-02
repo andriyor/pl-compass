@@ -1,0 +1,314 @@
+{
+  "appearance": {
+    "theme": "Minimal",
+    "mode": "light",
+    "accent": "#519d5c",
+    "fonts": [
+      "JetBrains Mono NL",
+      "Cascadia Code",
+      "Comic Mono"
+    ],
+    "size": 15
+  },
+  "groups": [
+    {
+      "title": "Finding things",
+      "plugins": [
+        {
+          "id": "darlal-switcher-plus",
+          "name": "Quick Switcher++",
+          "author": "darlal",
+          "description": "Enhanced Quick Switcher, search open panels, and symbols.",
+          "url": "https://obsidian.md/plugins?id=darlal-switcher-plus"
+        },
+        {
+          "id": "editor-breadcrumbs",
+          "name": "Editor Breadcrumbs",
+          "author": "Dumortierite",
+          "description": "VS Code style breadcrumb trail (folder, file, headings) at the top of the editor, following the cursor. Click any crumb to jump.",
+          "url": "https://obsidian.md/plugins?id=editor-breadcrumbs"
+        },
+        {
+          "id": "waypoint",
+          "name": "Waypoint",
+          "author": "Idrees Hassan",
+          "description": "Easily generate dynamic content maps in your folder notes using waypoints. Enables folders to show up in the graph view and removes the need for messy tags!",
+          "url": "https://obsidian.md/plugins?id=waypoint"
+        }
+      ]
+    },
+    {
+      "title": "Tasks and calendar",
+      "plugins": [
+        {
+          "id": "obsidian-tasks-plugin",
+          "name": "Tasks",
+          "author": "Clare Macrae and Ilyas Landikov (created by Martin Schenck)",
+          "description": "Track tasks across your vault. Supports due dates, recurring tasks, done dates, sub-set of checklist items, and filtering.",
+          "url": "https://obsidian.md/plugins?id=obsidian-tasks-plugin"
+        },
+        {
+          "id": "big-calendar",
+          "name": "Big Calendar",
+          "author": "Boninall",
+          "description": "Supports drag and drop, resizing, and more for events in Obsidian",
+          "url": "https://obsidian.md/plugins?id=big-calendar"
+        },
+        {
+          "id": "calendar-plus",
+          "name": "Calendar Plus",
+          "author": "Matt Maiorana",
+          "description": "Calendar view with integrated daily, weekly, monthly, quarterly, and yearly notes. An update of the Calendar plugin.",
+          "url": "https://obsidian.md/plugins?id=calendar-plus"
+        },
+        {
+          "id": "tasks-calendar-wrapper",
+          "name": "Tasks Calendar Wrapper",
+          "author": "zhuwenq",
+          "description": "Shows the tasks in your vault on a timeline view, based on the Tasks Calendar and Tasks Timeline scripts.",
+          "url": "https://obsidian.md/plugins?id=tasks-calendar-wrapper"
+        }
+      ]
+    },
+    {
+      "title": "Capture and templates",
+      "plugins": [
+        {
+          "id": "quickadd",
+          "name": "QuickAdd",
+          "author": "Christian B. B. Houmann",
+          "description": "Quickly add new pages or content to your vault.",
+          "url": "https://obsidian.md/plugins?id=quickadd"
+        },
+        {
+          "id": "templater-obsidian",
+          "name": "Templater",
+          "author": "SilentVoid",
+          "description": "Advanced templating and automation using handlebars-like syntax.",
+          "url": "https://obsidian.md/plugins?id=templater-obsidian"
+        }
+      ]
+    },
+    {
+      "title": "Tracking",
+      "plugins": [
+        {
+          "id": "life-tracker",
+          "name": "Life Tracker",
+          "author": "Sébastien Dubois",
+          "description": "Capture and visualize the data that matters in your life.",
+          "url": "https://obsidian.md/plugins?id=life-tracker"
+        },
+        {
+          "id": "view-count",
+          "name": "View Count",
+          "author": "DecafDev",
+          "description": "Track view count for each vault file.",
+          "url": "https://obsidian.md/plugins?id=view-count"
+        },
+        {
+          "id": "obsidian-vault-statistics-plugin",
+          "name": "Vault Statistics",
+          "author": "Bryan Kyle",
+          "description": "Status bar item with vault statistics such as number of notes, files, attachments, and links.",
+          "url": "https://obsidian.md/plugins?id=obsidian-vault-statistics-plugin"
+        }
+      ]
+    },
+    {
+      "title": "Tabs and workspace",
+      "plugins": [
+        {
+          "id": "mononote",
+          "name": "Mononote",
+          "author": "Carlo Zottmann",
+          "description": "Ensures each note occupies only one tab. If a note is already open, its existing tab will be focussed instead of opening the same file in the current tab.",
+          "url": "https://obsidian.md/plugins?id=mononote"
+        },
+        {
+          "id": "tab-limit",
+          "name": "Tab Limiter",
+          "author": "Henry Gustafson",
+          "description": "Limits the number of tabs that can be opened.",
+          "url": "https://obsidian.md/plugins?id=tab-limit"
+        },
+        {
+          "id": "new-tab-default-page",
+          "name": "Default New Tab Page",
+          "author": "Chris Grieser (aka pseudometa)",
+          "description": "Open a note of your choice when creating a new tab, like in the browser.",
+          "url": "https://obsidian.md/plugins?id=new-tab-default-page"
+        },
+        {
+          "id": "lock-drag-and-drop",
+          "name": "Lock Drag and Drop",
+          "author": "Yoonchae Lee",
+          "description": "Prevent accidental drag & drop in sidebars.",
+          "url": "https://obsidian.md/plugins?id=lock-drag-and-drop"
+        }
+      ]
+    },
+    {
+      "title": "Vault upkeep",
+      "plugins": [
+        {
+          "id": "obsidian-git",
+          "name": "Git",
+          "author": "Vinzent",
+          "description": "Integrate Git version control with automatic backup and other advanced features.",
+          "url": "https://obsidian.md/plugins?id=obsidian-git"
+        },
+        {
+          "id": "obsidian42-brat",
+          "name": "BRAT",
+          "author": "TfTHacker",
+          "description": "Easily install plugin beta versions for testing.",
+          "url": "https://obsidian.md/plugins?id=obsidian42-brat"
+        },
+        {
+          "id": "show-hidden-files",
+          "name": "Show Hidden Files",
+          "author": "witi",
+          "description": "Reveals hidden dotfiles and all file types in the file explorer.",
+          "url": "https://obsidian.md/plugins?id=show-hidden-files"
+        }
+      ]
+    },
+    {
+      "title": "Look and commands",
+      "plugins": [
+        {
+          "id": "obsidian-style-settings",
+          "name": "Style Settings",
+          "author": "mgmeyers",
+          "description": "Offers controls for adjusting theme, plugin, and snippet CSS variables.",
+          "url": "https://obsidian.md/plugins?id=obsidian-style-settings"
+        },
+        {
+          "id": "obsidian-icon-folder",
+          "name": "Iconize",
+          "author": "Florian Woelki",
+          "description": "Add icons to anything you desire in Obsidian, including files, folders, and text.",
+          "url": "https://obsidian.md/plugins?id=obsidian-icon-folder"
+        },
+        {
+          "id": "cmdr",
+          "name": "Commander",
+          "author": "jsmorabito & phibr0",
+          "description": "Customize your workspace by adding commands everywhere, create Macros and supercharge your mobile toolbar.",
+          "url": "https://obsidian.md/plugins?id=cmdr"
+        }
+      ]
+    },
+    {
+      "title": "Drawing and maths",
+      "plugins": [
+        {
+          "id": "obsidian-excalidraw-plugin",
+          "name": "Excalidraw",
+          "author": "Zsolt Viczian",
+          "description": "Sketch Your Mind. Edit and view Excalidraw drawings. Enter the world of 4D Visual PKM.",
+          "url": "https://obsidian.md/plugins?id=obsidian-excalidraw-plugin"
+        },
+        {
+          "id": "numerals",
+          "name": "Numerals",
+          "author": "RyanC",
+          "description": "Turn any code block into an advanced calculator. Evaluates math expressions on each line of a code block, including units, currency, and optional TeX rendering.",
+          "url": "https://obsidian.md/plugins?id=numerals"
+        }
+      ]
+    }
+  ],
+  "core": [
+    "Files",
+    "Search",
+    "Quick switcher",
+    "Graph view",
+    "Backlinks",
+    "Canvas",
+    "Outgoing links",
+    "Tags",
+    "Page preview",
+    "Daily notes",
+    "Templates",
+    "Note composer",
+    "Command palette",
+    "Slash commands",
+    "Editing status",
+    "Bookmarks",
+    "Outline",
+    "Word count",
+    "Slides",
+    "File recovery",
+    "Sync",
+    "Bases"
+  ],
+  "hotkeys": [
+    {
+      "label": "Jump to a heading",
+      "keys": [
+        "⌘",
+        "H"
+      ]
+    },
+    {
+      "label": "Open a note (Switcher++)",
+      "keys": [
+        "⌘",
+        "O"
+      ]
+    },
+    {
+      "label": "Heading 1",
+      "keys": [
+        "⌃",
+        "1"
+      ]
+    },
+    {
+      "label": "Heading 2",
+      "keys": [
+        "⌃",
+        "2"
+      ]
+    },
+    {
+      "label": "Heading 3",
+      "keys": [
+        "⌃",
+        "3"
+      ]
+    },
+    {
+      "label": "Jump to a symbol in this note",
+      "keys": [
+        "⌘",
+        "G"
+      ]
+    },
+    {
+      "label": "Move line up",
+      "keys": [
+        "⌥",
+        "⇧",
+        "↑"
+      ]
+    },
+    {
+      "label": "Move line down",
+      "keys": [
+        "⌥",
+        "⇧",
+        "↓"
+      ]
+    },
+    {
+      "label": "Command palette (Switcher++)",
+      "keys": [
+        "⌘",
+        "P"
+      ]
+    }
+  ]
+}

@@ -24,7 +24,7 @@ const SIMPLE = { uv: 'uv', bun: 'bun', deno: 'deno', go: 'go', git: 'git', gh: '
   starship: 'starship', cmake: 'cmake', curl: 'curl', bat: 'bat', coreutils: 'gnu', stow: 'gnu', 'claude-code@latest': 'claude' }
 // Tools that have a guide tab on the site.
 const TABS = { uv: 'py-packaging', rex: 'terminals', 'visual-studio-code': 'editors', zed: 'editors', 'zed@preview': 'editors', 'sublime-text': 'editors', neovim: 'editors', iterm2: 'terminals', ghostty: 'terminals',
-  bun: 'runtimes', deno: 'runtimes', fnm: 'runtimes', pyenv: 'py-packaging', sqlite: 'databases', 'postgresql@14': 'databases', redis: 'databases', obsidian: 'productivity', timing: 'productivity' }
+  bun: 'runtimes', deno: 'runtimes', fnm: 'runtimes', pyenv: 'py-packaging', sqlite: 'databases', 'postgresql@14': 'databases', redis: 'databases', obsidian: 'setup-obsidian', timing: 'productivity' }
 
 // Installed but rarely used: left off the page. Whole groups go by title.
 const HIDE = new Set(['bun', 'deno', 'go', 'pyenv', 'neovim', 'micro', 'zed@preview', 'codex', 'postman', 'scrcpy', 'another-redis-desktop-manager', 'tableplus',

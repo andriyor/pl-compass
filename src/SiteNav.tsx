@@ -52,7 +52,14 @@ const TREE: Node[] = [
     ],
   },
   { label: 'Productivity', tab: 'productivity' },
-  { label: 'My setup', tab: 'setup' },
+  {
+    label: 'My setup',
+    level: 'Page',
+    children: [
+      { label: 'Mac', tab: 'setup' },
+      { label: 'Obsidian', tab: 'setup-obsidian' },
+    ],
+  },
 ]
 
 const firstTab = (n: Node): string => n.tab ?? firstTab(n.children![0])

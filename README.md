@@ -146,6 +146,8 @@ A fourth tab (`#gui`) covers 46 desktop, mobile, embedded and terminal UI librar
 
 A top-level tab (`#setup`) next to Dev and Productivity: the tools and apps used day to day, from the [environment repo's Brewfile](https://github.com/andriyor/environment/blob/master/mac/Brewfile), grouped by its section banners and `# group` lines. `pnpm sync` reads it with `scripts/brewfile.mjs`. Comments are only used to drop work-only tools (`# for work`) and never reach the site; taps, VS Code extensions and commented-out entries are skipped. `HIDE` in `scripts/sync-brewfile.mjs` leaves out installed but rarely used tools, and `EXTRA` adds daily tools Homebrew doesn't install (uv, Rex), `OWN_GROUPS` makes cards the Brewfile doesn't have (window management, smart home) and `MOVE` puts App Store apps into the group for their job. Mac apps use their own app icons (`public/logos/setup/`), CLI tools a Simple Icons logo where one exists, and tools with a guide tab link to it.
 
+A second page, My setup → Obsidian (`#setup-obsidian`), comes from the environment repo's Obsidian backup (`obsidian/*.json`) and each plugin's `manifest.json` in the vault: the theme, the community plugins in daily use grouped by job (the `GROUPS` list in `scripts/sync-obsidian.mjs`, which fails if a listed plugin isn't enabled), changed hotkeys and the core plugins switched on. CSS snippets are left out.
+
 The Frameworks and ORMs tabs share one ecosystem filter and link to each other: a framework's panel links to the ORMs for its language, and an ORM's panel lists the frameworks that name it.
 
 The map positions and fit scores are hand-tuned for teaching, not benchmarks. Stars are of the linked compiler, runtime or spec repo, so they don't measure popularity.
@@ -177,6 +179,7 @@ React, Vite, Tailwind CSS v4 and hand-written SVG, with no chart library, and a 
 | `src/FrameworksPage.tsx` | The Frameworks tab |
 | `scripts/sync-vault.mjs` | Reads the vault notes into `src/frameworks.json`, `src/frontends.json`, `src/orms.json`, `src/guis.json`, `src/packages.json`, `src/tools.json`, `src/pytools.json` and `src/databases.json` (only database notes marked `compass: true`) |
 | `scripts/sync-brewfile.mjs`, `scripts/brewfile.mjs` | Read the Brewfile into `src/setup.json` for the My setup tab |
+| `scripts/sync-obsidian.mjs` | Reads the Obsidian backup and plugin manifests into `src/obsidian-setup.json` |
 | `src/orms.json`, `src/orms.ts`, `src/OrmsPage.tsx` | ORM data, its derived spectrum, type-safety and database views, and the ORMs tab |
 | `src/guis.json`, `src/guis.ts`, `src/GuiPage.tsx` | GUI library data, its drawing groups and platform parsing, and the GUI tab |
 | `src/frontends.json`, `src/frontends.ts`, `src/FrontendPage.tsx` | Front-end data, its nesting, rendering groups and the Front-end tab |

@@ -32,6 +32,7 @@ const PyTypesPage = py('PyTypesPage')
 const TerminalsPage = lazy(() => import('./TerminalsPage.tsx').then((m) => ({ default: m.TerminalsPage })))
 const EditorsPage = lazy(() => import('./EditorsPage.tsx').then((m) => ({ default: m.EditorsPage })))
 const SetupPage = lazy(() => import('./SetupPage.tsx').then((m) => ({ default: m.SetupPage })))
+const ObsidianSetupPage = lazy(() => import('./SetupPage.tsx').then((m) => ({ default: m.ObsidianSetupPage })))
 const ProductivityPage = lazy(() => import('./productivity/ProductivityPage.tsx').then((m) => ({ default: m.ProductivityPage })))
 const DatabasesPage = lazy(() => import('./db/DatabasesPage.tsx').then((m) => ({ default: m.DatabasesPage })))
 const FrameworksPage = lazy(() => import('./FrameworksPage.tsx').then((m) => ({ default: m.FrameworksPage })))
@@ -45,7 +46,7 @@ const TestingPage = tool('TestingPage')
 const PackagesPage = lazy(() => import('./PackagesPage.tsx').then((m) => ({ default: m.PackagesPage })))
 const OrmsPage = lazy(() => import('./OrmsPage.tsx').then((m) => ({ default: m.OrmsPage })))
 
-const TABS = ['languages', 'frontend', 'runtimes', 'packages', 'build', 'quality', 'testing', 'py-packaging', 'py-quality', 'py-types', 'frameworks', 'orms', 'databases', 'gui', 'editors', 'terminals', 'productivity', 'setup'] as const
+const TABS = ['languages', 'frontend', 'runtimes', 'packages', 'build', 'quality', 'testing', 'py-packaging', 'py-quality', 'py-types', 'frameworks', 'orms', 'databases', 'gui', 'editors', 'terminals', 'productivity', 'setup', 'setup-obsidian'] as const
 type Tab = (typeof TABS)[number]
 
 export default function App() {
@@ -242,6 +243,16 @@ export default function App() {
               <a href="https://github.com/andriyor/environment/blob/master/mac/Brewfile" target="_blank" rel="noopener noreferrer" className="underline decoration-axis underline-offset-4 hover:decoration-ink-2">Brewfile</a>, and the ones with a guide on this site link to it.
             </p>
           </>
+        ) : tab === 'setup-obsidian' ? (
+          <>
+            <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
+              My <span className="text-gc">Obsidian</span>, as configured.
+            </h1>
+            <p className="mt-5 max-w-2xl text-lg text-ink-2">
+              The theme, plugins and hotkeys behind my notes, journal and tasks, from the{' '}
+              <a href="https://github.com/andriyor/environment/tree/master/obsidian" target="_blank" rel="noopener noreferrer" className="underline decoration-axis underline-offset-4 hover:decoration-ink-2">config backup</a>. How Obsidian compares with other note apps is on the <a href="#productivity" className="underline decoration-axis underline-offset-4 hover:decoration-ink-2">Productivity</a> tab.
+            </p>
+          </>
         ) : tab === 'productivity' ? (
           <>
             <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
@@ -315,6 +326,8 @@ export default function App() {
         <ProductivityPage />
       ) : tab === 'setup' ? (
         <SetupPage />
+      ) : tab === 'setup-obsidian' ? (
+        <ObsidianSetupPage />
       ) : tab === 'databases' ? (
         <DatabasesPage />
       ) : tab === 'orms' ? (

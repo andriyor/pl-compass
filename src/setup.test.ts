@@ -32,3 +32,11 @@ test('setup.json never carries Brewfile comments', () => {
   assert.ok(!/remark|for work|"comment"/.test(json))
   assert.ok(JSON.parse(json).length >= 4)
 })
+
+test('obsidian-setup.json lists only grouped, enabled plugins', () => {
+  const o = JSON.parse(readFileSync(new URL('./obsidian-setup.json', import.meta.url), 'utf8'))
+  const plugins = o.groups.flatMap((g: { plugins: { id: string; author: string }[] }) => g.plugins)
+  assert.ok(plugins.length >= 20 && new Set(plugins.map((p: { id: string }) => p.id)).size === plugins.length, 'no plugin twice')
+  assert.ok(!plugins.some((p: { id: string }) => ['nldates-obsidian', 'todo-sidebar', 'obsidian-importer', 'find-unlinked-files', 'toggl-tasks'].includes(p.id)))
+  assert.ok(o.hotkeys.every((h: { keys: string[] }) => h.keys.length >= 2))
+})

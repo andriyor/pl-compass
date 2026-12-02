@@ -543,7 +543,7 @@
             "icon": {
               "img": "logos/setup/obsidian.png"
             },
-            "tab": "productivity"
+            "tab": "setup-obsidian"
           }
         ]
       },
