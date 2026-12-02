@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { siGithub } from 'simple-icons'
 import { FRAMEWORKS, TREE } from './frameworks.ts'
 import { FRONTS } from './frontends.ts'
+import { API_CLIENTS } from './apiclients.ts'
 import { GUIS } from './guis.ts'
 import { ORMS } from './orms.ts'
 import { PMS } from './packages.ts'
@@ -33,6 +34,7 @@ const TerminalsPage = lazy(() => import('./TerminalsPage.tsx').then((m) => ({ de
 const EditorsPage = lazy(() => import('./EditorsPage.tsx').then((m) => ({ default: m.EditorsPage })))
 const SetupPage = lazy(() => import('./SetupPage.tsx').then((m) => ({ default: m.SetupPage })))
 const ObsidianSetupPage = lazy(() => import('./SetupPage.tsx').then((m) => ({ default: m.ObsidianSetupPage })))
+const ApiClientsPage = lazy(() => import('./ApiClientsPage.tsx').then((m) => ({ default: m.ApiClientsPage })))
 const HomePage = lazy(() => import('./HomePage.tsx').then((m) => ({ default: m.HomePage })))
 const IosSetupPage = lazy(() => import('./SetupPage.tsx').then((m) => ({ default: m.IosSetupPage })))
 const HomelabPage = lazy(() => import('./SetupPage.tsx').then((m) => ({ default: m.HomelabPage })))
@@ -49,7 +51,7 @@ const TestingPage = tool('TestingPage')
 const PackagesPage = lazy(() => import('./PackagesPage.tsx').then((m) => ({ default: m.PackagesPage })))
 const OrmsPage = lazy(() => import('./OrmsPage.tsx').then((m) => ({ default: m.OrmsPage })))
 
-const TABS = ['home', 'languages', 'frontend', 'runtimes', 'packages', 'build', 'quality', 'testing', 'py-packaging', 'py-quality', 'py-types', 'frameworks', 'orms', 'databases', 'gui', 'editors', 'terminals', 'productivity', 'setup', 'setup-obsidian', 'setup-homelab', 'setup-ios'] as const
+const TABS = ['home', 'languages', 'frontend', 'runtimes', 'packages', 'build', 'quality', 'testing', 'py-packaging', 'py-quality', 'py-types', 'frameworks', 'orms', 'databases', 'gui', 'editors', 'terminals', 'api-clients', 'productivity', 'setup', 'setup-obsidian', 'setup-homelab', 'setup-ios'] as const
 type Tab = (typeof TABS)[number]
 
 export default function App() {
@@ -245,6 +247,15 @@ export default function App() {
               Terminal emulators ranked for macOS, which to pick on each OS, and the handful of engines nearly all of them are built on.
             </p>
           </>
+        ) : tab === 'api-clients' ? (
+          <>
+            <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
+              Send a request, keep it in <span className="text-gc">git</span>.
+            </h1>
+            <p className="mt-5 max-w-2xl text-lg text-ink-2">
+              {API_CLIENTS.length} API clients ranked by features and by how modern they are: which keep requests as plain files, which need an account, and how well an AI agent can drive them.
+            </p>
+          </>
         ) : tab === 'setup' ? (
           <>
             <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
@@ -355,6 +366,8 @@ export default function App() {
         <EditorsPage />
       ) : tab === 'terminals' ? (
         <TerminalsPage />
+      ) : tab === 'api-clients' ? (
+        <ApiClientsPage />
       ) : tab === 'productivity' ? (
         <ProductivityPage />
       ) : tab === 'setup' ? (

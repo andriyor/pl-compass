@@ -48,3 +48,11 @@ test('homelab.json leaves out adult and helper services and never carries compos
   assert.ok(!ids.some((id: string) => ['whisparr', 'stash', 'beszel-agent', 'karakeep-meilisearch'].includes(id)))
   assert.ok(!/ports|environment|volumes|\.env|oreh\.uk/.test(json))
 })
+
+test('apiclients.json carries only front matter facts, never the notes\' Ukrainian prose or subscription fields', () => {
+  const json = readFileSync(new URL('./apiclients.json', import.meta.url), 'utf8')
+  const clients = JSON.parse(json)
+  assert.ok(clients.length >= 15)
+  assert.ok(!/[\u0400-\u04FF]/.test(json), 'no Cyrillic text')
+  assert.ok(!/sub_|usd|sponsor/i.test(json))
+})

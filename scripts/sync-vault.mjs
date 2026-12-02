@@ -68,6 +68,13 @@ const EDITOR_META = new Set(['type', 'created', 'rank', 'stars', 'lang', 'native
 const terminals = []
 const TERM_NAMES = { alacritty: 'Alacritty', ghostty: 'Ghostty', wezterm: 'WezTerm', hyper: 'Hyper', tabby: 'Tabby', guake: 'Guake', tilda: 'Tilda', tilix: 'Tilix', konsole: 'Konsole', yakuake: 'Yakuake', 'gnome-terminal': 'GNOME Terminal', lxterminal: 'LXTerminal', 'mate-terminal': 'MATE Terminal', 'xfce4-terminal': 'Xfce Terminal', ptyxis: 'Ptyxis', 'deepin-terminal': 'Deepin Terminal', rex: 'Rex' }
 const TERM_FEATURES = ['tabs', 'split_tabs', 'search', 'vi_mode', 'context_menu', 'icon_support', 'image_preview', 'sixel', 'url_support', 'transparent', 'notifications', 'ssh_manager', 'dropdown', 'multiplexer', 'raspberry', 'cli', 'command_palette', 'floating_panes', 'remote', 'agent_status']
+// API clients: every `type: api-client` note. Only front matter is read: the notes' prose and subscription fields stay private.
+const apiClients = []
+const API_NAMES = { bruno: 'Bruno', yaak: 'Yaak', postman: 'Postman', insomnia: 'Insomnia', hoppscotch: 'Hoppscotch', requestly: 'Requestly', apidog: 'Apidog', paw: 'Paw', testfully: 'Testfully', Thunder: 'Thunder Client',
+  firecamp: 'Firecamp', insomnium: 'Insomnium', HTTPie: 'HTTPie', keyrunner: 'KeyRunner', Restfox: 'Restfox', apidash: 'API Dash', getapi: 'GetAPI', milkman: 'Milkman', NativeRest: 'NativeRest', zaku: 'Zaku', TinyRequest: 'TinyRequest' }
+const API_FEATURES = ['scripting', 'fs_in_script', 'request_chaining', 'save_response', 'mock_server', 'json_path_search', 'clickable_links', 'cli_tests', 'pro_version']
+// Shorthand in a note that reads badly on its own.
+const API_STORE = { 'the same structure': 'plain-text files, one per request, in the same folders as the app', '-': 'no local files' }
 const str = (v) => (v == null ? '' : Array.isArray(v) ? v.join(' · ') : String(v))
 
 for (const file of walk(root)) {
@@ -109,6 +116,29 @@ for (const file of walk(root)) {
       rankFit: fm.rank_fit ?? null,
       archived: fm.archived === true,
     })
+  }
+  if (fm?.type === 'api-client') {
+    const stem = basename(file, '.md')
+    if (typeof fm.rank_features !== 'number' || typeof fm.rank_modernity !== 'number') throw new Error(`${file}: needs rank_features and rank_modernity`)
+    apiClients.push({
+      id: stem.toLowerCase(),
+      name: API_NAMES[stem] ?? stem,
+      rankFeatures: fm.rank_features,
+      rankModernity: fm.rank_modernity,
+      // A star count only means something with a repo behind it (Postman's note counts a side repo).
+      stars: fm.repo && typeof fm.stars === 'number' ? fm.stars : null,
+      repo: str(fm.repo),
+      site: str(fm.site),
+      lang: str(fm.language),
+      platforms: Array.isArray(fm.platform) ? fm.platform : [],
+      openSource: fm.open_source === true,
+      local: fm.local === true,
+      native: fm.native === true,
+      store: API_STORE[str(fm.request_store)] ?? str(fm.request_store),
+      ai: str(fm.ai_agent),
+      features: Object.fromEntries(API_FEATURES.map((k) => [k, str(fm[k])])),
+    })
+    continue
   }
   if (fm?.type === 'terminal-emulator') {
     const stem = basename(file, '.md')
@@ -191,6 +221,9 @@ for (const file of walk(root)) {
     features: Object.fromEntries(kind.fields.map((k) => [k, fm[k] == null ? '' : Array.isArray(fm[k]) ? fm[k].join(' · ') : String(fm[k])])),
   })
 }
+apiClients.sort((a, b) => a.rankFeatures - b.rankFeatures)
+writeFileSync(new URL('../src/apiclients.json', import.meta.url), JSON.stringify(apiClients, null, 2) + '\n')
+console.log(`wrote ${apiClients.length} API client notes to src/apiclients.json`)
 terminals.sort((a, b) => (a.rankMac ?? 99) - (b.rankMac ?? 99) || (b.stars ?? 0) - (a.stars ?? 0))
 writeFileSync(new URL('../src/terminals.json', import.meta.url), JSON.stringify(terminals, null, 2) + '\n')
 console.log(`wrote ${terminals.length} terminal notes to src/terminals.json`)

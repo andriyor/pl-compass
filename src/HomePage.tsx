@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { siClickhouse, siObsidian, siPostgresql, siRedis, siSqlite, siTailscale, siThings, siTodoist } from 'simple-icons'
+import { siBruno, siClickhouse, siHoppscotch, siObsidian, siPostgresql, siPostman, siRedis, siSqlite, siTailscale, siThings, siTodoist, siYaak } from 'simple-icons'
 import { BrandIcon } from './BrandIcon.tsx'
 import { LangIcon } from './LangIcon.tsx'
 import type { LangId } from './languages.ts'
@@ -26,6 +26,7 @@ const ICONS: Record<string, Logo[]> = {
   gui: ['flutter', 'electron', 'tauri', 'qt'],
   editors: ['ed-zed', 'ed-vscode', 'ed-jetbrains-webstorm', 'ed-sublime'],
   terminals: ['tm-rex', 'tm-ghostty', 'tm-iterm2', 'tm-kitty'],
+  'api-clients': [si(siBruno), si(siYaak), si(siPostman), { path: siHoppscotch.path, color: '#f0efec' }],
   productivity: [si(siObsidian), si(siTodoist), si(siThings)],
   setup: [{ img: 'logos/setup/zed.png' }, { img: 'logos/rex.png' }, { img: 'logos/setup/raycast.png' }],
   'setup-obsidian': [{ img: 'logos/setup/obsidian.png' }],
@@ -57,6 +58,7 @@ const BLURB: Record<string, string> = {
   gui: 'Desktop, mobile and terminal UI libraries: how they draw and where they run.',
   editors: 'Code editors ranked for TypeScript and Markdown, and which one fits you.',
   terminals: 'Terminal emulators ranked for macOS, and the engines under them.',
+  'api-clients': 'Bruno, Yaak, Postman and the rest: features, plain-file storage and AI agents.',
   productivity: 'Tools for notes, tasks and habits, with time tracking only when there’s a reason.',
   setup: 'The Mac apps and CLI tools I use every day.',
   'setup-obsidian': 'The theme, plugins and hotkeys behind my notes and journal.',

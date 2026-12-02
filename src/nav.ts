@@ -49,6 +49,7 @@ export const TREE: Node[] = [
       { label: 'GUI', tab: 'gui' },
       { label: 'Editors', tab: 'editors' },
       { label: 'Terminals', tab: 'terminals' },
+      { label: 'API clients', tab: 'api-clients' },
     ],
   },
   { label: 'Productivity', tab: 'productivity' },

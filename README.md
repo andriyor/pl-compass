@@ -145,6 +145,16 @@ A fourth tab (`#gui`) covers 46 desktop, mobile, embedded and terminal UI librar
 4. **Rough memory and size.** Measured app size and memory for Electron, NW.js, Tauri, Wails, Neutralino and Flutter from [web-to-desktop-framework-comparison](https://github.com/Elanis/web-to-desktop-framework-comparison), plus labelled rough ranges per drawing style.
 5. **Age and attention.** Libraries whose main repo isn't on GitHub (Qt, GTK, PySide6, Tkinter) are left out.
 
+### API clients tab
+
+A tab (`#api-clients`) under Dev from every `type: api-client` note in the vault's `programs_tools/API` folder (the same notes as the `api-clients.base` view). `pnpm sync` reads only their front matter into `src/apiclients.json`, so the notes' prose and subscription fields stay private.
+
+1. **Ranked.** Our features ranking, with a detail panel: language, platforms, how requests are stored on disk, how AI agents can drive it, and the features recorded.
+2. **Features.** Scripting, files in scripts, request chaining, saved responses, mock server, JSONPath search, clickable links and CLI test runs for the clients that have them recorded.
+3. **Features against modernity.** Both rankings on one map, open source in blue.
+
+Logos: Simple Icons where one exists, otherwise each client's own app icon or favicon from its repo or site in `public/logos/api/`.
+
 ### My setup
 
 A top-level tab (`#setup`) next to Dev and Productivity: the tools and apps used day to day, from the [environment repo's Brewfile](https://github.com/andriyor/environment/blob/master/mac/Brewfile), grouped by its section banners and `# group` lines. `pnpm sync` reads it with `scripts/brewfile.mjs`. Comments are only used to drop work-only tools (`# for work`) and never reach the site; taps, VS Code extensions and commented-out entries are skipped. `HIDE` in `scripts/sync-brewfile.mjs` leaves out installed but rarely used tools, and `EXTRA` adds daily tools Homebrew doesn't install (uv, Rex, Raycast), `OWN_GROUPS` makes cards the Brewfile doesn't have (window management, smart home) and `MOVE` puts App Store apps into the group for their job. Each name links to the tool's GitHub repo, or its official site when it has none; rows show Homebrew's one-line description and GitHub stars. Links, descriptions and stars live in `scripts/setup-links.json`, refreshed from Homebrew and the GitHub API by `node scripts/brew-links.mjs` (the sync warns when a tool has no link). Mac apps use their own app icons (`public/logos/setup/`), CLI tools a Simple Icons logo where one exists, and tools with a guide tab link to it.
@@ -187,6 +197,7 @@ React, Vite, Tailwind CSS v4 and hand-written SVG, with no chart library, and a 
 | `scripts/sync-vault.mjs` | Reads the vault notes into `src/frameworks.json`, `src/frontends.json`, `src/orms.json`, `src/guis.json`, `src/packages.json`, `src/tools.json`, `src/pytools.json` and `src/databases.json` (only database notes marked `compass: true`) |
 | `scripts/sync-brewfile.mjs`, `scripts/brewfile.mjs` | Read the Brewfile into `src/setup.json` for the My setup tab |
 | `scripts/brew-links.mjs`, `scripts/setup-links.json` | GitHub-or-site link per Brewfile entry, from Homebrew plus hand-set fixes |
+| `src/apiclients.json`, `src/apiclients.ts`, `src/ApiClientsPage.tsx` | API client data from the vault and the API clients tab |
 | `scripts/sync-homelab.mjs`, `scripts/homelab-stars.json` | Reads the Pi's compose stacks into `src/homelab.json` for My setup → Home lab |
 | `scripts/sync-obsidian.mjs` | Reads the Obsidian backup and plugin manifests into `src/obsidian-setup.json` |
 | `src/orms.json`, `src/orms.ts`, `src/OrmsPage.tsx` | ORM data, its derived spectrum, type-safety and database views, and the ORMs tab |
