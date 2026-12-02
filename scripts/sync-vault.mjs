@@ -132,6 +132,7 @@ for (const file of walk(root)) {
       lastCommit: str(fm.last_commit),
       company: str(fm.company),
       platformsNote: str(fm.platforms_note),
+      availability: str(fm.availability),
       cons: str(fm.cons),
       review: str(fm.review),
       features: Object.fromEntries(TERM_FEATURES.filter((k) => fm[k] != null).map((k) => [k, str(fm[k])])),

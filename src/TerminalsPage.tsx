@@ -19,6 +19,7 @@ function Detail({ id }: { id: string }) {
     ['Engine', t.engine],
     ['GPU', t.gpu ? detail(t.gpu) || 'yes' : ''],
     ['Platforms', t.platformsNote || t.platforms.join(', ')],
+    ['Availability', t.availability],
     ['Licence', t.license],
     ['Config', t.config],
     ['Claude Code', t.claudeCompat],
@@ -66,8 +67,8 @@ function Detail({ id }: { id: string }) {
 
 const CHOICES: Choice[] = [
   { when: 'you want one good terminal on macOS or Linux', pick: ['tm-ghostty'], label: 'Ghostty', why: 'Fast, GPU-rendered, with a real native UI on each OS (AppKit on macOS, GTK on Linux), tabs, splits and search, and a simple config file.', main: true },
-  { when: 'you want tmux-style persistent sessions without tmux, across machines and your phone', pick: ['tm-rex'], label: 'Rex', why: 'From Ghostty’s creator, on libghostty: sessions live on a Rex server and survive closing the app, Lua config, a CLI for every action, a built-in Tailscale tunnel and an iOS app. Free but not open source, still in beta, and no keyboard copy mode yet.' },
-  { when: 'you run many AI coding agents side by side', pick: ['tm-cmux', 'tm-rex'], label: 'cmux, or Rex', why: 'Both show which agent is running, blocked or waiting and notify you when one needs you; cmux is open source, Rex adds persistent sessions.' },
+  { when: 'you want tmux-style persistent sessions without tmux, across machines and your phone', pick: ['tm-rex'], label: 'Rex', why: 'From Ghostty’s creator, on libghostty: sessions live on a Rex server and survive closing the app, Lua config, a CLI for every action, a built-in Tailscale tunnel and an iOS app for enrolled testers. Free but not open source, and not available to everyone yet: an invite-only beta via its mailing list. No keyboard copy mode yet.' },
+  { when: 'you run many AI coding agents side by side', pick: ['tm-cmux', 'tm-rex'], label: 'cmux, or Rex', why: 'Both show which agent is running, blocked or waiting and notify you when one needs you; cmux is open source and available now, Rex adds persistent sessions but is invite-only for now.' },
   { when: 'you want macOS power features: profiles, triggers, tmux integration', pick: ['tm-iterm2'], label: 'iTerm2', why: 'The long-time macOS favourite with the deepest settings, at the cost of speed and a busier UI.' },
   { when: 'you want the same config on macOS, Linux and Windows, with a multiplexer built in', pick: ['tm-wezterm'], label: 'WezTerm', why: 'Lua configuration, splits, tabs and SSH domains everywhere; the config can do almost anything.' },
   { when: 'you want the fastest minimal terminal and use tmux anyway', pick: ['tm-alacritty', 'tm-kitty'], label: 'Alacritty or kitty', why: 'Alacritty leaves tabs and splits to tmux by design; kitty adds layouts and its own image protocol.' },

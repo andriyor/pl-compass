@@ -20,7 +20,8 @@
     "site": "https://www.superlogical.com/",
     "lastCommit": "",
     "company": "Superlogical (Mitchell Hashimoto, creator of Ghostty and co-founder of HashiCorp)",
-    "platformsNote": "macOS client in public beta; servers also on Linux and Windows; iOS client in alpha per the review",
+    "platformsNote": "macOS app; servers on Linux, FreeBSD and Windows; iOS and Windows apps only for testers who enroll on Discord",
+    "availability": "invite-only beta: invites go out to the mailing list, testers download after logging in with Discord (superlogical.com/rex, 2026-12-02)",
     "cons": "UI does not scale with terminal font; new panes open at the configured font size; collapsed floating panes have confusing names",
     "review": "https://www.youtube.com/watch?v=DA1uyLPwuVQ (DevOps Toolbox, 2026-11-13)",
     "features": {
@@ -60,6 +61,7 @@
     "lastCommit": "",
     "company": "",
     "platformsNote": "",
+    "availability": "",
     "cons": "",
     "review": "",
     "features": {
@@ -92,6 +94,7 @@
     "lastCommit": "",
     "company": "",
     "platformsNote": "",
+    "availability": "",
     "cons": "",
     "review": "",
     "features": {
@@ -122,6 +125,7 @@
     "lastCommit": "",
     "company": "",
     "platformsNote": "",
+    "availability": "",
     "cons": "",
     "review": "",
     "features": {
@@ -156,6 +160,7 @@
     "lastCommit": "",
     "company": "",
     "platformsNote": "",
+    "availability": "",
     "cons": "",
     "review": "",
     "features": {
@@ -189,6 +194,7 @@
     "lastCommit": "",
     "company": "",
     "platformsNote": "",
+    "availability": "",
     "cons": "",
     "review": "",
     "features": {
@@ -223,6 +229,7 @@
     "lastCommit": "",
     "company": "",
     "platformsNote": "",
+    "availability": "",
     "cons": "",
     "review": "",
     "features": {
@@ -253,6 +260,7 @@
     "lastCommit": "",
     "company": "",
     "platformsNote": "",
+    "availability": "",
     "cons": "",
     "review": "",
     "features": {
@@ -287,6 +295,7 @@
     "lastCommit": "",
     "company": "",
     "platformsNote": "",
+    "availability": "",
     "cons": "",
     "review": "",
     "features": {
@@ -320,6 +329,7 @@
     "lastCommit": "",
     "company": "",
     "platformsNote": "",
+    "availability": "",
     "cons": "",
     "review": "",
     "features": {
@@ -353,6 +363,7 @@
     "lastCommit": "",
     "company": "",
     "platformsNote": "",
+    "availability": "",
     "cons": "",
     "review": "",
     "features": {
@@ -387,6 +398,7 @@
     "lastCommit": "",
     "company": "",
     "platformsNote": "",
+    "availability": "",
     "cons": "",
     "review": "",
     "features": {
@@ -415,6 +427,7 @@
     "lastCommit": "",
     "company": "",
     "platformsNote": "",
+    "availability": "",
     "cons": "",
     "review": "",
     "features": {
@@ -446,6 +459,7 @@
     "lastCommit": "",
     "company": "",
     "platformsNote": "",
+    "availability": "",
     "cons": "",
     "review": "",
     "features": {}
@@ -472,6 +486,7 @@
     "lastCommit": "",
     "company": "",
     "platformsNote": "",
+    "availability": "",
     "cons": "",
     "review": "",
     "features": {
@@ -504,6 +519,7 @@
     "lastCommit": "",
     "company": "",
     "platformsNote": "",
+    "availability": "",
     "cons": "",
     "review": "",
     "features": {
@@ -532,6 +548,7 @@
     "lastCommit": "2026-01",
     "company": "",
     "platformsNote": "",
+    "availability": "",
     "cons": "",
     "review": "",
     "features": {
@@ -558,6 +575,7 @@
     "lastCommit": "",
     "company": "",
     "platformsNote": "",
+    "availability": "",
     "cons": "",
     "review": "",
     "features": {}
@@ -586,6 +604,7 @@
     "lastCommit": "2026-10",
     "company": "",
     "platformsNote": "",
+    "availability": "",
     "cons": "",
     "review": "",
     "features": {
@@ -617,6 +636,7 @@
     "lastCommit": "2026-10",
     "company": "",
     "platformsNote": "",
+    "availability": "",
     "cons": "",
     "review": "",
     "features": {
@@ -647,6 +667,7 @@
     "lastCommit": "",
     "company": "",
     "platformsNote": "",
+    "availability": "",
     "cons": "",
     "review": "",
     "features": {
@@ -675,6 +696,7 @@
     "lastCommit": "",
     "company": "",
     "platformsNote": "",
+    "availability": "",
     "cons": "",
     "review": "",
     "features": {
@@ -703,6 +725,7 @@
     "lastCommit": "",
     "company": "",
     "platformsNote": "",
+    "availability": "",
     "cons": "",
     "review": "",
     "features": {
@@ -735,6 +758,7 @@
     "lastCommit": "",
     "company": "",
     "platformsNote": "",
+    "availability": "",
     "cons": "",
     "review": "",
     "features": {
@@ -763,6 +787,7 @@
     "lastCommit": "",
     "company": "",
     "platformsNote": "",
+    "availability": "",
     "cons": "",
     "review": "",
     "features": {
@@ -794,6 +819,7 @@
     "lastCommit": "",
     "company": "",
     "platformsNote": "",
+    "availability": "",
     "cons": "",
     "review": "",
     "features": {}
@@ -820,6 +846,7 @@
     "lastCommit": "",
     "company": "",
     "platformsNote": "",
+    "availability": "",
     "cons": "",
     "review": "",
     "features": {}
@@ -844,6 +871,7 @@
     "lastCommit": "",
     "company": "",
     "platformsNote": "",
+    "availability": "",
     "cons": "",
     "review": "",
     "features": {}
@@ -870,6 +898,7 @@
     "lastCommit": "",
     "company": "",
     "platformsNote": "",
+    "availability": "",
     "cons": "",
     "review": "",
     "features": {}
@@ -894,6 +923,7 @@
     "lastCommit": "",
     "company": "",
     "platformsNote": "",
+    "availability": "",
     "cons": "",
     "review": "",
     "features": {}
@@ -920,6 +950,7 @@
     "lastCommit": "",
     "company": "",
     "platformsNote": "",
+    "availability": "",
     "cons": "",
     "review": "",
     "features": {}

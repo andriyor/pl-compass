@@ -21,6 +21,7 @@ export type Terminal = {
   lastCommit: string
   company: string
   platformsNote: string
+  availability: string // empty when anyone can download it
   cons: string
   review: string
   features: Record<string, string>
