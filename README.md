@@ -1,6 +1,8 @@
 # Stack Compass
 
-A visual guide to picking each layer of a stack by the job, not by the hype: the programming language, the front-end library, the package manager, the back-end framework, the ORM, the database and the GUI toolkit, plus the personal tools around the work: notes, tasks, habits and time tracking. The repo is still called `pl-compass`, from when it covered languages only. The Databases tab was [db-compass](https://github.com/andriyor/db-compass) and the Productivity tab was [productivity-compass](https://github.com/andriyor/productivity-compass), both merged in with their history.
+**Live:** [pl-compass-pi.vercel.app](https://pl-compass-pi.vercel.app/), deployed by Vercel on every push to `master`.
+
+A visual guide to picking each layer of a stack by the job, not by the hype: the programming language, the front-end library, the package manager, the back-end framework, the ORM, the database and the GUI toolkit, plus the personal tools around the work: notes, tasks, habits and time tracking. The repo is still called `pl-compass`, from when it covered languages only. The Databases and Productivity tabs started as separate projects (db-compass and productivity-compass) and were merged in with their history.
 
 The Languages tab covers 19 languages: JavaScript, TypeScript, Python, PHP, Ruby and Julia; Go, Java, Kotlin, C# and Dart; Elixir and Haskell; Swift and Objective-C; and C, C++, Rust and Zig.
 
