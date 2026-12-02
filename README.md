@@ -148,6 +148,8 @@ A top-level tab (`#setup`) next to Dev and Productivity: the tools and apps used
 
 A second page, My setup → Obsidian (`#setup-obsidian`), comes from the environment repo's Obsidian backup (`obsidian/*.json`) and each plugin's `manifest.json` in the vault: the theme, the community plugins in daily use grouped by job (the `GROUPS` list in `scripts/sync-obsidian.mjs`, which fails if a listed plugin isn't enabled), changed hotkeys and the core plugins switched on. CSS snippets are left out.
 
+A third page, My setup → Home lab (`#setup-homelab`), comes from the environment repo's Raspberry Pi compose project (`raspbery/`): `scripts/sync-homelab.mjs` follows the `include:` list in `docker-compose.yml` (so `stacks/unused/` never shows) and makes a card per stack file. It reads only service names: never ports, env, volumes or comments. `SERVICES` holds each service's name, GitHub repo and one-line description, and the sync fails on a service missing from it; `HIDE` leaves out adult services and helper containers. Private repos are shown unlinked, services built from a patched fork carry a `fork` badge, and `node scripts/sync-homelab.mjs --stars` refreshes star counts into `scripts/homelab-stars.json`. Icons live in `public/logos/homelab/`.
+
 The Frameworks and ORMs tabs share one ecosystem filter and link to each other: a framework's panel links to the ORMs for its language, and an ORM's panel lists the frameworks that name it.
 
 The map positions and fit scores are hand-tuned for teaching, not benchmarks. Stars are of the linked compiler, runtime or spec repo, so they don't measure popularity.
@@ -180,6 +182,7 @@ React, Vite, Tailwind CSS v4 and hand-written SVG, with no chart library, and a 
 | `scripts/sync-vault.mjs` | Reads the vault notes into `src/frameworks.json`, `src/frontends.json`, `src/orms.json`, `src/guis.json`, `src/packages.json`, `src/tools.json`, `src/pytools.json` and `src/databases.json` (only database notes marked `compass: true`) |
 | `scripts/sync-brewfile.mjs`, `scripts/brewfile.mjs` | Read the Brewfile into `src/setup.json` for the My setup tab |
 | `scripts/brew-links.mjs`, `scripts/setup-links.json` | GitHub-or-site link per Brewfile entry, from Homebrew plus hand-set fixes |
+| `scripts/sync-homelab.mjs`, `scripts/homelab-stars.json` | Reads the Pi's compose stacks into `src/homelab.json` for My setup → Home lab |
 | `scripts/sync-obsidian.mjs` | Reads the Obsidian backup and plugin manifests into `src/obsidian-setup.json` |
 | `src/orms.json`, `src/orms.ts`, `src/OrmsPage.tsx` | ORM data, its derived spectrum, type-safety and database views, and the ORMs tab |
 | `src/guis.json`, `src/guis.ts`, `src/GuiPage.tsx` | GUI library data, its drawing groups and platform parsing, and the GUI tab |

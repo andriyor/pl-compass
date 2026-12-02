@@ -33,6 +33,7 @@ const TerminalsPage = lazy(() => import('./TerminalsPage.tsx').then((m) => ({ de
 const EditorsPage = lazy(() => import('./EditorsPage.tsx').then((m) => ({ default: m.EditorsPage })))
 const SetupPage = lazy(() => import('./SetupPage.tsx').then((m) => ({ default: m.SetupPage })))
 const ObsidianSetupPage = lazy(() => import('./SetupPage.tsx').then((m) => ({ default: m.ObsidianSetupPage })))
+const HomelabPage = lazy(() => import('./SetupPage.tsx').then((m) => ({ default: m.HomelabPage })))
 const ProductivityPage = lazy(() => import('./productivity/ProductivityPage.tsx').then((m) => ({ default: m.ProductivityPage })))
 const DatabasesPage = lazy(() => import('./db/DatabasesPage.tsx').then((m) => ({ default: m.DatabasesPage })))
 const FrameworksPage = lazy(() => import('./FrameworksPage.tsx').then((m) => ({ default: m.FrameworksPage })))
@@ -46,7 +47,7 @@ const TestingPage = tool('TestingPage')
 const PackagesPage = lazy(() => import('./PackagesPage.tsx').then((m) => ({ default: m.PackagesPage })))
 const OrmsPage = lazy(() => import('./OrmsPage.tsx').then((m) => ({ default: m.OrmsPage })))
 
-const TABS = ['languages', 'frontend', 'runtimes', 'packages', 'build', 'quality', 'testing', 'py-packaging', 'py-quality', 'py-types', 'frameworks', 'orms', 'databases', 'gui', 'editors', 'terminals', 'productivity', 'setup', 'setup-obsidian'] as const
+const TABS = ['languages', 'frontend', 'runtimes', 'packages', 'build', 'quality', 'testing', 'py-packaging', 'py-quality', 'py-types', 'frameworks', 'orms', 'databases', 'gui', 'editors', 'terminals', 'productivity', 'setup', 'setup-obsidian', 'setup-homelab'] as const
 type Tab = (typeof TABS)[number]
 
 export default function App() {
@@ -253,6 +254,16 @@ export default function App() {
               <a href="https://github.com/andriyor/environment/tree/master/obsidian" target="_blank" rel="noopener noreferrer" className="underline decoration-axis underline-offset-4 hover:decoration-ink-2">config backup</a>. How Obsidian compares with other note apps is on the <a href="#productivity" className="underline decoration-axis underline-offset-4 hover:decoration-ink-2">Productivity</a> tab.
             </p>
           </>
+        ) : tab === 'setup-homelab' ? (
+          <>
+            <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
+              A <span className="text-gc">Raspberry Pi</span> that runs the house.
+            </h1>
+            <p className="mt-5 max-w-2xl text-lg text-ink-2">
+              Home automation, media, DNS blocking, monitoring and my own small apps, all in Docker on one Pi, from the{' '}
+              <a href="https://github.com/andriyor/environment/tree/master/raspbery" target="_blank" rel="noopener noreferrer" className="underline decoration-axis underline-offset-4 hover:decoration-ink-2">compose files</a>.
+            </p>
+          </>
         ) : tab === 'productivity' ? (
           <>
             <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
@@ -328,6 +339,8 @@ export default function App() {
         <SetupPage />
       ) : tab === 'setup-obsidian' ? (
         <ObsidianSetupPage />
+      ) : tab === 'setup-homelab' ? (
+        <HomelabPage />
       ) : tab === 'databases' ? (
         <DatabasesPage />
       ) : tab === 'orms' ? (

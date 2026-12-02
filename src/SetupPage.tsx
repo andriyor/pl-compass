@@ -2,9 +2,10 @@ import { BrandIcon } from './BrandIcon.tsx'
 import { Section } from './Section.tsx'
 import data from './setup.json' with { type: 'json' }
 import obsidian from './obsidian-setup.json' with { type: 'json' }
+import homelab from './homelab.json' with { type: 'json' }
 
 // Generated from the environment repo's Brewfile by `pnpm sync`; edit the Brewfile, not the JSON.
-type Item = { id: string; kind: string; name: string; icon?: { img: string } | { path: string; color: string }; url?: string; desc?: string; stars?: number; tab?: string }
+type Item = { id: string; kind: string; name: string; icon?: { img: string } | { path: string; color: string }; url?: string; desc?: string; stars?: number; tab?: string; note?: string }
 export const SETUP = data as { title: string; groups: { title: string; items: Item[] }[] }[]
 export const SETUP_COUNT = SETUP.flatMap((s) => s.groups.flatMap((g) => g.items)).length
 
@@ -27,6 +28,7 @@ function Row({ i }: { i: Item }) {
           <span className="flex items-baseline gap-2 text-sm text-ink">
             <span className="truncate">{i.name}</span>
             {i.stars !== undefined && <span className="shrink-0 font-mono text-[11px] text-muted tabular-nums">{fmt(i.stars)}★</span>}
+            {i.note && <span className="shrink-0 rounded-full px-1.5 text-[10px] text-muted ring-1 ring-axis" title="built from my patched fork">{i.note}</span>}
           </span>
           {i.desc && <span className="block truncate text-xs text-muted" title={i.desc}>{i.desc}</span>}
         </span>
@@ -71,6 +73,26 @@ export function SetupPage() {
         )
       })}
     </>
+  )
+}
+
+// ---------- Home lab: generated from the environment repo's Raspberry Pi compose project ----------
+
+const LAB = homelab as { title: string; items: Item[] }[]
+export const SERVICE_COUNT = LAB.flatMap((g) => g.items).length
+
+export function HomelabPage() {
+  return (
+    <Section n="01" title="Services" lead={`${SERVICE_COUNT} services in one compose project, split into a stack file per job; my own apps build straight from their GitHub repos.`}>
+      <div className="gap-2 sm:columns-2 lg:columns-3">
+        {LAB.map((g) => (
+          <div key={g.title} className="mb-2 break-inside-avoid rounded-lg bg-surface p-3 ring-1 ring-white/10">
+            <p className="mb-1.5 flex items-baseline gap-2 px-2 text-sm font-medium text-ink">{g.title}<span className="text-xs font-normal text-muted">{g.items.length}</span></p>
+            <ul>{g.items.map((i) => <Row key={i.id} i={i} />)}</ul>
+          </div>
+        ))}
+      </div>
+    </Section>
   )
 }
 

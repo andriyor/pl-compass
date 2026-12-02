@@ -40,3 +40,11 @@ test('obsidian-setup.json lists only grouped, enabled plugins', () => {
   assert.ok(!plugins.some((p: { id: string }) => ['nldates-obsidian', 'todo-sidebar', 'obsidian-importer', 'find-unlinked-files', 'toggl-tasks'].includes(p.id)))
   assert.ok(o.hotkeys.every((h: { keys: string[] }) => h.keys.length >= 2))
 })
+
+test('homelab.json leaves out adult and helper services and never carries compose details', () => {
+  const json = readFileSync(new URL('./homelab.json', import.meta.url), 'utf8')
+  const ids = JSON.parse(json).flatMap((g: { items: { id: string }[] }) => g.items.map((i) => i.id))
+  assert.ok(ids.length >= 20)
+  assert.ok(!ids.some((id: string) => ['whisparr', 'stash', 'beszel-agent', 'karakeep-meilisearch'].includes(id)))
+  assert.ok(!/ports|environment|volumes|\.env|oreh\.uk/.test(json))
+})

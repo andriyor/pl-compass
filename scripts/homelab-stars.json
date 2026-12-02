@@ -1,0 +1,30 @@
+{
+  "asOf": "2026-12-02",
+  "stars": {
+    "andriyor/blog": 0,
+    "andriyor/airtable-wrapper": 0,
+    "andriyor/toggl-lock": 0,
+    "andriyor/toggl-wrapper": 0,
+    "andriyor/runway-budget": 2,
+    "home-assistant/core": 92681,
+    "influxdata/influxdb": 31842,
+    "jellyfin/jellyfin": 59996,
+    "calibrain/shelfmark": 4218,
+    "qbittorrent/qBittorrent": 42165,
+    "Prowlarr/Prowlarr": 7706,
+    "FlareSolverr/FlareSolverr": 16375,
+    "Radarr/Radarr": 14935,
+    "Lidarr/Lidarr": 5865,
+    "morpheus65535/bazarr": 4468,
+    "AdguardTeam/AdGuardHome": 39019,
+    "telemt/telemt": 5837,
+    "TwiN/gatus": 13018,
+    "getwud/wud": 4293,
+    "henrygd/beszel": 27800,
+    "gethomepage/homepage": 33918,
+    "glanceapp/glance": 38469,
+    "gtsteffaniak/filebrowser": 9462,
+    "d0ugal/glisk": 2,
+    "karakeep-app/karakeep": 31009
+  }
+}

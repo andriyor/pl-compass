@@ -1,0 +1,265 @@
+[
+  {
+    "title": "My own apps",
+    "items": [
+      {
+        "id": "blog",
+        "kind": "service",
+        "name": "Blog",
+        "url": "https://github.com/andriyor/blog",
+        "desc": "Personal blog"
+      },
+      {
+        "id": "runway",
+        "kind": "service",
+        "name": "Runway Budget",
+        "url": "https://github.com/andriyor/runway-budget",
+        "desc": "How long savings last, with Monobank sync"
+      }
+    ]
+  },
+  {
+    "title": "Home automation",
+    "items": [
+      {
+        "id": "homeassistant",
+        "kind": "service",
+        "name": "Home Assistant",
+        "icon": {
+          "img": "logos/homelab/homeassistant.png"
+        },
+        "url": "https://github.com/home-assistant/core",
+        "desc": "Home automation that runs locally",
+        "stars": 92681
+      },
+      {
+        "id": "influxdb",
+        "kind": "service",
+        "name": "InfluxDB",
+        "icon": {
+          "img": "logos/homelab/influxdb.png"
+        },
+        "url": "https://github.com/influxdata/influxdb",
+        "desc": "Long-term history for Home Assistant",
+        "stars": 31842
+      }
+    ]
+  },
+  {
+    "title": "Media",
+    "items": [
+      {
+        "id": "jellyfin",
+        "kind": "service",
+        "name": "Jellyfin",
+        "icon": {
+          "img": "logos/homelab/jellyfin.png"
+        },
+        "url": "https://github.com/jellyfin/jellyfin",
+        "desc": "Media server for films and music",
+        "stars": 59996
+      },
+      {
+        "id": "shelfmark",
+        "kind": "service",
+        "name": "Shelfmark",
+        "icon": {
+          "img": "logos/homelab/shelfmark.png"
+        },
+        "url": "https://github.com/calibrain/shelfmark",
+        "desc": "Search and download books",
+        "stars": 4218
+      }
+    ]
+  },
+  {
+    "title": "Downloads",
+    "items": [
+      {
+        "id": "qbittorrent",
+        "kind": "service",
+        "name": "qBittorrent",
+        "icon": {
+          "img": "logos/homelab/qbittorrent.png"
+        },
+        "url": "https://github.com/qbittorrent/qBittorrent",
+        "desc": "Download client with a web UI",
+        "stars": 42165
+      },
+      {
+        "id": "prowlarr",
+        "kind": "service",
+        "name": "Prowlarr",
+        "icon": {
+          "img": "logos/homelab/prowlarr.png"
+        },
+        "url": "https://github.com/Prowlarr/Prowlarr",
+        "desc": "Indexer manager for the *arr apps",
+        "stars": 7706
+      },
+      {
+        "id": "flaresolverr",
+        "kind": "service",
+        "name": "FlareSolverr",
+        "icon": {
+          "img": "logos/homelab/flaresolverr.png"
+        },
+        "url": "https://github.com/FlareSolverr/FlareSolverr",
+        "desc": "Gets indexers past Cloudflare checks",
+        "stars": 16375
+      },
+      {
+        "id": "radarr",
+        "kind": "service",
+        "name": "Radarr",
+        "icon": {
+          "img": "logos/homelab/radarr.png"
+        },
+        "url": "https://github.com/Radarr/Radarr",
+        "desc": "Finds and organises films",
+        "stars": 14935
+      },
+      {
+        "id": "bazarr",
+        "kind": "service",
+        "name": "Bazarr",
+        "icon": {
+          "img": "logos/homelab/bazarr.png"
+        },
+        "url": "https://github.com/morpheus65535/bazarr",
+        "desc": "Fetches subtitles",
+        "stars": 4468
+      }
+    ]
+  },
+  {
+    "title": "Network",
+    "items": [
+      {
+        "id": "adguardhome",
+        "kind": "service",
+        "name": "AdGuard Home",
+        "icon": {
+          "img": "logos/homelab/adguardhome.png"
+        },
+        "url": "https://github.com/AdguardTeam/AdGuardHome",
+        "desc": "Network-wide ad and tracker blocking DNS",
+        "stars": 39019
+      },
+      {
+        "id": "mtproto-proxy",
+        "kind": "service",
+        "name": "telemt",
+        "icon": {
+          "img": "logos/homelab/mtproto-proxy.png"
+        },
+        "url": "https://github.com/telemt/telemt",
+        "desc": "MTProto proxy for Telegram",
+        "stars": 5837
+      }
+    ]
+  },
+  {
+    "title": "Monitoring",
+    "items": [
+      {
+        "id": "gatus",
+        "kind": "service",
+        "name": "Gatus",
+        "icon": {
+          "img": "logos/homelab/gatus.png"
+        },
+        "url": "https://github.com/TwiN/gatus",
+        "desc": "Status page with uptime checks and alerts",
+        "stars": 13018
+      },
+      {
+        "id": "wud",
+        "kind": "service",
+        "name": "What’s Up Docker",
+        "icon": {
+          "img": "logos/homelab/wud.png"
+        },
+        "url": "https://github.com/getwud/wud",
+        "desc": "Tells when container images have updates",
+        "stars": 4293,
+        "note": "fork"
+      },
+      {
+        "id": "beszel",
+        "kind": "service",
+        "name": "Beszel",
+        "icon": {
+          "img": "logos/homelab/beszel.png"
+        },
+        "url": "https://github.com/henrygd/beszel",
+        "desc": "Host and container stats with history",
+        "stars": 27800,
+        "note": "fork"
+      },
+      {
+        "id": "homepage",
+        "kind": "service",
+        "name": "Homepage",
+        "icon": {
+          "img": "logos/homelab/homepage.png"
+        },
+        "url": "https://github.com/gethomepage/homepage",
+        "desc": "Start page linking every service",
+        "stars": 33918
+      },
+      {
+        "id": "glance",
+        "kind": "service",
+        "name": "Glance",
+        "icon": {
+          "img": "logos/homelab/glance.png"
+        },
+        "url": "https://github.com/glanceapp/glance",
+        "desc": "Dashboard of feeds and widgets",
+        "stars": 38469
+      }
+    ]
+  },
+  {
+    "title": "Files",
+    "items": [
+      {
+        "id": "filebrowser",
+        "kind": "service",
+        "name": "FileBrowser Quantum",
+        "icon": {
+          "img": "logos/homelab/filebrowser.png"
+        },
+        "url": "https://github.com/gtsteffaniak/filebrowser",
+        "desc": "Web file manager for the Pi’s disks",
+        "stars": 9462
+      },
+      {
+        "id": "glisk",
+        "kind": "service",
+        "name": "glisk",
+        "url": "https://github.com/d0ugal/glisk",
+        "desc": "Disk usage as a zoomable sunburst",
+        "stars": 2,
+        "note": "fork"
+      }
+    ]
+  },
+  {
+    "title": "Tools",
+    "items": [
+      {
+        "id": "karakeep",
+        "kind": "service",
+        "name": "Karakeep",
+        "icon": {
+          "img": "logos/homelab/karakeep.png"
+        },
+        "url": "https://github.com/karakeep-app/karakeep",
+        "desc": "Bookmarks, notes and images with AI tagging",
+        "stars": 31009
+      }
+    ]
+  }
+]
