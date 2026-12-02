@@ -1,5 +1,5 @@
 import {
-  siAlacritty, siDeepin, siGhostty, siGnometerminal, siHyper, siIterm2, siKitty, siWarp, siWezterm, siXfce,
+  siApple, siAlacritty, siDeepin, siGhostty, siGnometerminal, siHyper, siIterm2, siKitty, siWarp, siWezterm, siXfce,
   siApachenetbeanside, siCursor, siEclipseide, siGnome, siJetbrains, siKde, siLapce, siNotepadplusplus, siSublimetext, siWebstorm, siWindsurf,
   siAstral, siBlack, siMeta, siPdm, siPoetry, siPypi, siRuff, siUv,
   siAvaloniaui, siElectron, siFlutter, siGtk, siIced, siJetpackcompose, siJuce, siLvgl, siNeutralinojs, siPython, siQt, siRatatui, siRaylib, siSlint, siTauri, siTextual, siWails, siZedindustries,
@@ -55,6 +55,10 @@ export const LOGOS: Record<string, { path: string; color: string } | { img: stri
   'tm-warp': of(siWarp), 'tm-iterm2': of(siIterm2, '#f0efec'), 'tm-gnome-terminal': of(siGnometerminal, '#c0bfbc'), 'tm-konsole': of(siKde), 'tm-yakuake': of(siKde),
   'tm-rex': { img: 'logos/rex.png' }, // the Rex app icon from superlogical.com
   // app icons from each project's repo: cmux (AppIcon), muxy (packaging/macos), Tabby (app/assets/logo.svg), electerm (electerm-resource)
+  // icons from each project's repo (GitHub, GNOME/KDE GitLab, Codeberg); Terminal.app uses Apple's logo
+  'tm-windows-terminal': { img: 'logos/windows-terminal.png' }, 'tm-tilix': { img: 'logos/tilix.svg' }, 'tm-guake': { img: 'logos/guake.png' }, 'tm-tty7': { img: 'logos/tty7.svg' },
+  'tm-termy': { img: 'logos/termy.png' }, 'tm-lxterminal': { img: 'logos/lxterminal.png' }, 'tm-black-box': { img: 'logos/black-box.svg' }, 'tm-ptyxis': { img: 'logos/ptyxis.svg' },
+  'tm-foot': { img: 'logos/foot.svg' }, 'tm-kwi': { img: 'logos/kwi.svg' }, 'tm-terminal-app': of(siApple, '#f0efec'),
   'tm-cmux': { img: 'logos/cmux.png' }, 'tm-muxy': { img: 'logos/muxy.png' }, 'tm-tabby': { img: 'logos/tabby.svg' }, 'tm-electerm': { img: 'logos/electerm.png' },
   'tm-xfce4-terminal': of(siXfce), 'tm-deepin-terminal': of(siDeepin), 'tm-gnome-console': of(siGnome),
   biome: of(siBiome), prettier: of(siPrettier), nvm: of(siNvm), mocha: of(siMocha), vitest: of(siVitest), jest: of(siJest), jasmine: of(siJasmine), chai: of(siChai),
