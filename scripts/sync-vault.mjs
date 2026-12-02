@@ -63,7 +63,7 @@ const PY_LANG = { python: 'Python', rust: 'Rust' }
 // Editors: every `type: editor` note goes on the site; ranks and feature values are the note author's own.
 const editors = []
 const EDITOR_NAMES = { 'jetbrains-webstorm': 'WebStorm', vscode: 'VS Code', zed: 'Zed', kate: 'Kate', lapce: 'Lapce', eclipse: 'Eclipse', pulsar: 'Pulsar', 'lite-xl': 'Lite XL', geany: 'Geany', codelite: 'CodeLite', KomodoEdit: 'Komodo Edit', ninja: 'NINJA-IDE', cursor: 'Cursor', windsurf: 'Windsurf', kiro: 'Kiro', antigravity: 'Antigravity', sublime: 'Sublime Text', nova: 'Nova', notepadqq: 'Notepadqq', 'gnome-builder': 'GNOME Builder', pluma: 'Pluma', atom: 'Atom', brackets: 'Brackets', lite: 'lite', oni2: 'Onivim 2', LightTable: 'Light Table' }
-const EDITOR_META = new Set(['type', 'created', 'rank', 'stars', 'lang', 'native', 'terminal_engine', 'platforms', 'open_source', 'archived', 'paid', 'ai', 'require_login', 'company', 'why_not', 'repo', 'site', 'last_update', 'supported_langs', 'sub_usd_month', 'sub_active', 'sub_reason', 'first_release', 'first_release_approx', 'ended'])
+const EDITOR_META = new Set(['type', 'created', 'rank', 'stars', 'lang', 'native', 'terminal_engine', 'platforms', 'open_source', 'archived', 'paid', 'ai', 'require_login', 'kind', 'company', 'why_not', 'repo', 'site', 'last_update', 'supported_langs', 'sub_usd_month', 'sub_active', 'sub_reason', 'first_release', 'first_release_approx', 'ended'])
 // Terminal emulators: every `type: terminal-emulator` note; `rank_mac` and `verdict` are the note author's own.
 const terminals = []
 const TERM_NAMES = { alacritty: 'Alacritty', ghostty: 'Ghostty', wezterm: 'WezTerm', hyper: 'Hyper', tabby: 'Tabby', guake: 'Guake', tilda: 'Tilda', tilix: 'Tilix', konsole: 'Konsole', yakuake: 'Yakuake', 'gnome-terminal': 'GNOME Terminal', lxterminal: 'LXTerminal', 'mate-terminal': 'MATE Terminal', 'xfce4-terminal': 'Xfce Terminal', ptyxis: 'Ptyxis', 'deepin-terminal': 'Deepin Terminal', rex: 'Rex' }
@@ -155,6 +155,7 @@ for (const file of walk(root)) {
       paid: str(fm.paid),
       ai: str(fm.ai),
       requireLogin: str(fm.require_login),
+      kind: str(fm.kind),
       company: str(fm.company),
       whyNot: str(fm.why_not),
       repo: str(fm.repo),

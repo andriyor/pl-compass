@@ -15,6 +15,7 @@ export type Editor = {
   paid: string
   ai: string
   requireLogin: string
+  kind: string // ide, code editor, text editor or ai editor
   company: string
   whyNot: string
   repo: string
@@ -59,3 +60,63 @@ export const GROUPS: { title: string; keys: string[] }[] = [
 ]
 const LABEL: Record<string, string> = { lsp: 'LSP', http_client: 'HTTP client', svg_preview: 'SVG preview', html_preview: 'HTML preview', vcs: 'Version control', github_integration: 'GitHub integration', github_actions: 'GitHub Actions', eslint: 'ESLint', eslint_rule_link: 'ESLint rule links', ts_show_usage: 'TS show usages', ts_auto_import_paste: 'TS auto-import on paste', js_inline_variable: 'JS inline variable', md_preview: 'Markdown preview', md_preview_auto_open: 'Preview opens automatically', md_checkbox: 'Checkboxes', md_alert: 'Alerts (> [!NOTE])', md_go_to_reference: 'Go to reference' }
 export const label = (k: string) => LABEL[k] ?? (k.charAt(0).toUpperCase() + k.slice(1)).replace(/_/g, ' ').replace(/^Git /, 'Git: ').replace(/^Merge /, 'Merge: ').replace(/^Md /, '')
+
+// ---------- "Which one for me?" ----------
+export type Os = 'mac' | 'linux' | 'windows'
+export type Answers = {
+  os: Os[] // every OS the editor must run on
+  focus: 'typescript' | 'ide' | 'light' | 'ai' | 'text'
+  forced: 'no' | 'any' // "no": nothing that requires an account or is built around AI
+  open: 'yes' | 'any'
+  price: 'free' | 'any'
+}
+export type Scored = { e: Editor; score: number; why: string[] }
+const yes = (v: string) => v.trim().startsWith('+')
+// Free means no price recorded, "-", or a free tier ("free tier, Pro 20$ month").
+export const isFree = (e: Editor) => !e.paid || e.paid === '-' || /^free/i.test(e.paid)
+const isNative = (e: Editor) => e.native.includes('native')
+
+export function recommend(a: Answers): Scored[] {
+  const out: Scored[] = []
+  for (const e of EDITORS) {
+    if (e.archived || e.rank === null) continue
+    if (!a.os.every((o) => e.platforms.includes(o))) continue
+    if (a.forced === 'no' && (yes(e.requireLogin) || e.kind === 'ai editor')) continue
+    if (a.open === 'yes' && !e.openSource) continue
+    if (a.price === 'free' && !isFree(e)) continue
+    let score = 50
+    const why: string[] = []
+    const add = (n: number, w: string) => {
+      score += n
+      why.push((n > 0 ? '+ ' : '− ') + w)
+    }
+    // The notes rank editors for day-to-day TypeScript and Markdown; that ranking leads for that focus and nudges the others.
+    add(Math.round((29 - e.rank) * (a.focus === 'typescript' ? 2 : 0.6)), `#${e.rank} in the notes’ ranking`)
+    const f = (k: string) => level(e.features[k] ?? '')
+    if (a.focus === 'ide') {
+      if (e.kind === 'ide') add(30, 'a full IDE')
+      for (const [k, w] of [['debugging', 'debugger'], ['testing', 'test runner'], ['database', 'database tools'], ['http_client', 'HTTP client']] as const) if (f(k) === 2) add(5, `${w} built in`)
+      if (e.kind === 'text editor') add(-15, 'a plain text editor')
+    }
+    if (a.focus === 'light') {
+      if (isNative(e)) add(15, 'native app')
+      if (e.native.includes('electron')) add(-20, 'Electron, heavier')
+      if (e.kind === 'text editor') add(8, 'small and simple')
+      if (e.kind === 'ide') add(-12, 'a full IDE, heavier')
+    }
+    if (a.focus === 'ai') {
+      if (yes(e.ai)) add(25, 'AI built in')
+      if (e.kind === 'ai editor') add(25, 'built around AI agents')
+    }
+    if (a.focus === 'text') {
+      if (e.kind === 'text editor') add(30, 'a focused text editor')
+      else if (e.kind === 'code editor') add(10, 'a light code editor')
+      else add(-15, `${e.kind === 'ide' ? 'a full IDE' : 'built around AI'}, more than you need`)
+      if (isNative(e)) add(5, 'native app')
+    }
+    // For the TypeScript focus the notes' ranking is the answer, so stars don't reorder it.
+    if (e.stars && a.focus !== 'typescript') add(Math.round(Math.log10(e.stars) * 2), `${e.stars >= 1000 ? Math.round(e.stars / 100) / 10 + 'k' : e.stars} stars`)
+    out.push({ e, score, why })
+  }
+  return out.sort((x, y) => y.score - x.score || (x.e.rank ?? 99) - (y.e.rank ?? 99))
+}

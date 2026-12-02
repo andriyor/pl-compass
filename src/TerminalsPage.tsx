@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { BrandIcon } from './BrandIcon.tsx'
 import { Section } from './Section.tsx'
-import { ENGINES, TERM, TERMINALS, detail, engineOf, level, recommend, verdictTone, type Answers, type Os } from './terminals.ts'
+import { ENGINES, TERM, TERMINALS, detail, engineOf, level, recommend, verdictTone, type Answers } from './terminals.ts'
 import { Chooser, type Choice } from './ToolConcepts.tsx'
-import { Chip as BaseChip, DetailStack, type Pick } from './Picker.tsx'
+import { Chip as BaseChip, DetailStack, FitList, Questions, type Pick, type Question } from './Picker.tsx'
 
 const Logo = ({ id, size = 20 }: { id: string; size?: number }) => <BrandIcon id={`tm-${id}`} name={TERM[id].name} size={size} />
 const TONE = { ok: 'bg-[#199e70]/20 text-[#5fc49c]', fail: 'bg-[#d95926]/20 text-[#e5794d]', check: 'bg-[#3987e5]/20 text-[#86b6ef]', '': 'bg-raised text-muted' }
@@ -83,26 +83,18 @@ const CHOICES: Choice[] = [
   { when: 'you mostly manage SSH and SFTP connections', pick: ['tm-tabby', 'tm-electerm'], label: 'Tabby or electerm', why: 'Saved hosts, SFTP and serial in a GUI; Electron-based, so heavier than native terminals.' },
 ]
 
-const OSES: [Os, string][] = [['mac', 'macOS'], ['linux', 'Linux'], ['windows', 'Windows']]
-type Single = Exclude<keyof Answers, 'os'>
-const QUESTIONS: { key: Single; label: string; options: [Answers[Single], string][] }[] = [
-  { key: 'focus', label: 'What matters most?', options: [['speed', 'Fast and minimal'], ['features', 'Tabs, splits, search'], ['agents', 'AI agents in many panes'], ['remote', 'Sessions that survive and follow me'], ['ssh', 'Saved SSH hosts'], ['dropdown', 'Drop-down on a hotkey']] },
+const QUESTIONS: Question<Answers>[] = [
+  { key: 'focus', wide: true, label: 'What matters most?', options: [['speed', 'Fast and minimal'], ['features', 'Tabs, splits, search'], ['agents', 'AI agents in many panes'], ['remote', 'Sessions that survive and follow me'], ['ssh', 'Saved SSH hosts'], ['dropdown', 'Drop-down on a hotkey']] },
   { key: 'open', label: 'Open source?', options: [['yes', 'Required'], ['any', 'Don’t care']] },
   { key: 'electron', label: 'Electron?', options: [['no', 'Native only'], ['ok', 'Electron is fine']] },
 ]
 
 export function TerminalsPage() {
   const [answers, setAnswers] = useState<Answers>({ os: ['mac'], focus: 'features', open: 'any', electron: 'ok' })
-  // At least one OS stays selected; picking several keeps only terminals that run on all of them.
-  const toggleOs = (o: Os) => {
-    const next = answers.os.includes(o) ? answers.os.filter((x) => x !== o) : [...answers.os, o]
-    if (next.length) setAnswers({ ...answers, os: OSES.map(([k]) => k).filter((k) => next.includes(k)) })
-  }
   const results = recommend(answers)
   const top = results.slice(0, 12)
   const ids = TERMINALS.map((t) => t.id)
   const [picked, setPicked] = useState(results[0]?.t.id ?? ids[0])
-  const best = results[0]?.score ?? 1
   const pick = (id: string) => setPicked(id.replace(/^tm-/, ''))
   const MUST = [
     { k: 'tabs', label: 'Tabs' },
@@ -114,62 +106,9 @@ export function TerminalsPage() {
   return (
     <>
       <Section n="01" title="Which one for me?" lead="Answer four questions; the list re-ranks as you go. Scores come from the notes: platforms, licence, the features recorded for each terminal and, on macOS, the notes’ own ranking.">
-        <div className="mb-5 grid gap-x-8 gap-y-3 rounded-xl bg-surface p-4 ring-1 ring-white/10 md:grid-cols-2">
-          <div className="md:col-span-2">
-            <p className="mb-1.5 text-xs tracking-wide text-muted uppercase">Which OS? <span className="normal-case tracking-normal">pick one or more, to use the same terminal everywhere</span></p>
-            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Operating systems">
-              {OSES.map(([o, label]) => {
-                const on = answers.os.includes(o)
-                return (
-                  <button key={o} role="checkbox" aria-checked={on} onClick={() => toggleOs(o)} className={`rounded-full border px-3 py-1 text-sm transition ${on ? 'border-ink bg-ink text-page' : 'border-axis text-ink-2 hover:border-muted'}`}>
-                    {on ? '✓ ' : ''}{label}
-                  </button>
-                )
-              })}
-            </div>
-          </div>
-          {QUESTIONS.map((q) => (
-            <div key={q.key} className={q.key === 'focus' ? 'md:col-span-2' : ''}>
-              <p className="mb-1.5 text-xs tracking-wide text-muted uppercase">{q.label}</p>
-              <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label={q.label}>
-                {q.options.map(([v, label]) => {
-                  const on = answers[q.key] === v
-                  return (
-                    <button key={v} role="radio" aria-checked={on} onClick={() => setAnswers({ ...answers, [q.key]: v })} className={`rounded-full border px-3 py-1 text-sm transition ${on ? 'border-ink bg-ink text-page' : 'border-axis text-ink-2 hover:border-muted'}`}>
-                      {label}
-                    </button>
-                  )
-                })}
-              </div>
-            </div>
-          ))}
-        </div>
+        <Questions answers={answers} onChange={setAnswers} questions={QUESTIONS} osHint="pick one or more, to use the same terminal everywhere" />
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
-          <ol className="space-y-1" aria-live="polite">
-            {top.map(({ t, score, why }, i) => {
-              const on = t.id === picked
-              return (
-                <li key={t.id}>
-                  <button onMouseEnter={() => setPicked(t.id)} onFocus={() => setPicked(t.id)} onClick={() => setPicked(t.id)} className={`grid w-full grid-cols-[1.5rem_1fr_5rem] items-center gap-3 rounded-lg px-2.5 py-2 text-left text-sm transition ${on ? 'bg-surface ring-2 ring-ink' : 'bg-surface/50 ring-1 ring-white/5 hover:bg-surface'}`}>
-                    <span className="font-mono text-xs text-muted tabular-nums">{i + 1}</span>
-                    <span className="min-w-0">
-                      <span className="flex items-center gap-2.5 text-ink">
-                        <Logo id={t.id} />
-                        <span className="truncate">{t.name}</span>
-                        {i === 0 && <span className="rounded-full bg-[#3987e5] px-2 py-0.5 text-[10px] font-semibold tracking-wide text-[#0b0b0b] uppercase">best fit</span>}
-                      </span>
-                      <span className="mt-0.5 block truncate text-xs text-muted">{why.filter((w) => w.startsWith('+')).slice(0, 3).map((w) => w.slice(2)).join(' · ') || 'no matching features recorded'}</span>
-                    </span>
-                    <span className="h-1.5 rounded-full bg-raised">
-                      <span className="block h-full rounded-full bg-[#3987e5] transition-all duration-300" style={{ width: `${Math.max(6, (score / best) * 100)}%` }} />
-                    </span>
-                  </button>
-                </li>
-              )
-            })}
-            {!top.length && <li className="rounded-lg bg-surface p-4 text-sm text-muted">No terminal in the notes matches all four answers. Try “Don’t care” or “Electron is fine”.</li>}
-            {results.length > top.length && <li className="px-2.5 pt-1 text-xs text-muted">{results.length - top.length} more match with lower scores.</li>}
-          </ol>
+          <FitList fits={results.map(({ t, score, why }) => ({ id: t.id, name: t.name, icon: `tm-${t.id}`, score, why }))} selected={picked} onPick={setPicked} empty="No terminal in the notes matches all four answers. Try “Don’t care” or “Electron is fine”." />
           <DetailStack ids={ids} selected={picked}>{(id) => <Detail id={id} />}</DetailStack>
         </div>
       </Section>

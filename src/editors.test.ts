@@ -17,3 +17,18 @@ test('feature levels follow the +/- convention', () => {
   assert.equal(level('works only inside tsconfig'), 3)
   assert.ok(GROUPS.every((g) => g.keys.length))
 })
+
+test('recommend filters by OS, licence, price and forced AI, and ranks by focus', async () => {
+  const { recommend, isFree } = await import('./editors.ts')
+  const base = { os: ['mac'], focus: 'typescript', forced: 'any', open: 'any', price: 'any' } as const
+  const ids = (a: Partial<typeof base> | object) => recommend({ ...base, ...a } as never).map((s) => s.e.id)
+  assert.deepEqual(ids({}).slice(0, 3), ['zed', 'jetbrains-webstorm', 'vscode'])
+  assert.ok(recommend({ ...base, os: ['mac', 'linux', 'windows'] }).every((s) => ['mac', 'linux', 'windows'].every((o) => s.e.platforms.includes(o))))
+  assert.ok(!ids({}).includes('notepads') && ids({ os: ['windows'] }).includes('notepads'))
+  assert.equal(ids({ focus: 'ide' })[0], 'jetbrains-webstorm')
+  assert.equal(ids({ focus: 'ai' })[0], 'cursor')
+  assert.ok(!ids({ forced: 'no' }).some((id) => ['cursor', 'windsurf', 'kiro', 'antigravity'].includes(id)) && ids({ forced: 'no' }).includes('zed'))
+  assert.ok(recommend({ ...base, price: 'free' }).every((s) => isFree(s.e)) && !ids({ price: 'free' }).includes('sublime'))
+  assert.ok(recommend({ ...base, open: 'yes' }).every((s) => s.e.openSource))
+  assert.ok(!ids({}).some((id) => ['atom', 'textmate'].includes(id)), 'archived editors are never suggested')
+})

@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { BrandIcon } from './BrandIcon.tsx'
-import { BUILT, EDITOR, EDITORS, GROUPS, built, detail, label, level, ranked } from './editors.ts'
+import { BUILT, EDITOR, EDITORS, GROUPS, built, detail, label, level, ranked, recommend, type Answers } from './editors.ts'
 import { Section } from './Section.tsx'
 import { Chooser, type Choice } from './ToolConcepts.tsx'
-import { Chip as BaseChip, DetailStack, type Pick } from './Picker.tsx'
+import { Chip as BaseChip, DetailStack, FitList, Questions, type Pick, type Question } from './Picker.tsx'
 
 const Logo = ({ id, size = 16 }: { id: string; size?: number }) => <BrandIcon id={`ed-${id}`} name={EDITOR[id].name} size={size} />
 const fmt = (n: number) => (n >= 1000 ? `${Math.round(n / 100) / 10}k` : String(n))
@@ -57,7 +57,7 @@ function Detail({ id }: { id: string }) {
 }
 
 const CHOICES: Choice[] = [
-  { when: 'you want a fast, native, modern editor', pick: ['ed-zed'], label: 'Zed', why: 'Rust, GPU-rendered, starts instantly; built-in AI and collaboration. You can’t remove the sign-in button or fully switch off AI, which some companies forbid.', main: true },
+  { when: 'you want a fast, native, modern editor', pick: ['ed-zed'], label: 'Zed', why: 'Rust, GPU-rendered, starts instantly; built-in AI and collaboration. Both can be switched off: disable_ai turns off every AI feature and title_bar.show_sign_in hides the sign-in button.', main: true },
   { when: 'you want the deepest TypeScript refactoring and built-in Git, database and HTTP tools', pick: ['ed-jetbrains-webstorm'], label: 'WebStorm', why: 'A full IDE: safe renames, usages, local history, merge tool and coverage built in. Free for non-commercial use since 2024.' },
   { when: 'you need an extension for everything', pick: ['ed-vscode'], label: 'VS Code', why: 'The biggest extension ecosystem and the default most guides assume; many features come from plugins rather than the core.' },
   { when: 'you want an AI agent at the centre of the editor', pick: ['ed-cursor', 'ed-windsurf'], label: 'Cursor, Windsurf, Kiro or Antigravity', why: 'VS Code forks built around AI agents. Closed source and need an account; your extensions mostly carry over.' },
@@ -129,6 +129,29 @@ const SUCCESSOR: Record<string, string> = {
   lite: 'Lite XL continues it.',
 }
 
+const QUESTIONS: Question<Answers>[] = [
+  { key: 'focus', wide: true, label: 'What do you need most?', options: [['typescript', 'TypeScript and Markdown, day to day'], ['ide', 'A full IDE: debugger, tests, database'], ['light', 'Light and fast'], ['ai', 'AI agents'], ['text', 'Simple text editing']] },
+  { key: 'forced', label: 'Accounts and AI?', options: [['no', 'Nothing forced on me'], ['any', 'Don’t care']] },
+  { key: 'open', label: 'Open source?', options: [['yes', 'Required'], ['any', 'Don’t care']] },
+  { key: 'price', label: 'Price?', options: [['free', 'Free only'], ['any', 'Paying is fine']] },
+]
+
+function WhichForMe() {
+  const [answers, setAnswers] = useState<Answers>({ os: ['mac'], focus: 'typescript', forced: 'any', open: 'any', price: 'any' })
+  const results = recommend(answers)
+  const [picked, setPicked] = useState(results[0]?.e.id ?? 'zed')
+  return (
+    <>
+      <Questions answers={answers} onChange={setAnswers} questions={QUESTIONS} osHint="pick one or more, to use the same editor everywhere" />
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+        <FitList fits={results.map(({ e, score, why }) => ({ id: e.id, name: e.name, icon: `ed-${e.id}`, score, why }))} selected={picked} onPick={setPicked} empty="No editor in the notes matches all your answers. Try “Don’t care” or “Paying is fine”." />
+        <DetailStack ids={ranked().map((e) => e.id)} selected={picked}>{(id) => <Detail id={id} />}</DetailStack>
+      </div>
+      <p className="mt-3 text-xs text-muted">“Nothing forced on me” leaves out editors that need an account or are built around AI (Cursor, Windsurf, Kiro, Antigravity). Zed stays in: its AI and sign-in can be switched off. Free includes free tiers.</p>
+    </>
+  )
+}
+
 export function EditorsPage() {
   const list = ranked()
   const ids = EDITORS.map((e) => e.id)
@@ -162,11 +185,15 @@ export function EditorsPage() {
         </div>
       </Section>
 
-      <Section n="02" title="Which one should I use?" lead="Short answer: Zed if you want speed and can live with its account and AI, WebStorm for the deepest TypeScript tooling, VS Code for the widest ecosystem. Find your situation below.">
+      <Section n="02" title="Which one for me?" lead="Answer five questions; the list re-ranks as you go. Scores come from the notes: platforms, licence, price, how each editor is built, the features recorded for it and the notes’ own ranking.">
+        <WhichForMe />
+      </Section>
+
+      <Section n="03" title="At a glance" lead="The same advice as a table. Short answer: Zed if you want speed, WebStorm for the deepest TypeScript tooling, VS Code for the widest ecosystem. Find your situation below.">
         <Chooser items={CHOICES} nameOf={(id) => EDITOR[id.replace(/^ed-/, '')]?.name} note={<>Most of the difference is in the details: how Git diffs look, whether usages and renames are safe, how Markdown previews. The head-to-head below compares exactly those for the top three.</>} selected={`ed-${picked}`} onPick={pick} />
       </Section>
 
-      <Section n="03" title="How it’s built" lead="Electron editors share a browser engine and a huge plugin world but use more memory; native editors start faster and feel lighter. The AI editors (Cursor, Windsurf, Kiro, Antigravity) are VS Code forks, so Electron too.">
+      <Section n="04" title="How it’s built" lead="Electron editors share a browser engine and a huge plugin world but use more memory; native editors start faster and feel lighter. The AI editors (Cursor, Windsurf, Kiro, Antigravity) are VS Code forks, so Electron too.">
         <div className="grid gap-2 md:grid-cols-3">
           {BUILT.map((b, i) => {
             const items = EDITORS.filter((e) => built(e) === i && !e.archived)
@@ -182,7 +209,7 @@ export function EditorsPage() {
         <p className="mt-3 text-xs text-muted">Editors whose notes don’t record how they’re built are left out here.</p>
       </Section>
 
-      <Section n="04" title="Head to head" lead="VS Code, Zed and WebStorm on the details that matter day to day, as recorded in the notes. Hover a cell for the note behind it.">
+      <Section n="05" title="Head to head" lead="VS Code, Zed and WebStorm on the details that matter day to day, as recorded in the notes. Hover a cell for the note behind it.">
         <div className="space-y-4">
           {GROUPS.map((g) => {
             const keys = g.keys.filter((k) => h2h.filter((id) => EDITOR[id].features[k]).length >= 2)
@@ -235,11 +262,11 @@ export function EditorsPage() {
         </div>
       </Section>
 
-      <Section n="05" title="History" lead="Thirty years of editors. Each era had its winner: NetBeans and Eclipse, then Notepad++ and Sublime Text, then Atom and VS Code on Electron, now native Rust editors and AI forks of VS Code.">
+      <Section n="06" title="History" lead="Thirty years of editors. Each era had its winner: NetBeans and Eclipse, then Notepad++ and Sublime Text, then Atom and VS Code on Electron, now native Rust editors and AI forks of VS Code.">
         <History selected={picked} onPick={setPicked} />
       </Section>
 
-      <Section n="06" title="Archived" lead="Editors that stopped. Their ideas mostly live on somewhere else.">
+      <Section n="07" title="Archived" lead="Editors that stopped. Their ideas mostly live on somewhere else.">
         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
           {EDITORS.filter((e) => e.archived).map((e) => (
             <div key={e.id} className="rounded-lg bg-surface p-3 ring-1 ring-white/10">
