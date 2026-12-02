@@ -4,6 +4,9 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import * as si from 'simple-icons'
 import { parseBrewfile } from './brewfile.mjs'
 
+// GitHub repo or official site per entry, saved by scripts/brew-links.mjs.
+const LINKS = JSON.parse(readFileSync(new URL('./setup-links.json', import.meta.url), 'utf8'))
+
 const file = process.argv[3] ?? new URL('../../environment/mac/Brewfile', import.meta.url).pathname
 // Display names for ids that don't title-case well; App Store apps carry their own name.
 const NAMES = {
@@ -28,10 +31,10 @@ const TABS = { uv: 'py-packaging', rex: 'terminals', 'visual-studio-code': 'edit
 
 // Installed but rarely used: left off the page. Whole groups go by title.
 const HIDE = new Set(['bun', 'deno', 'go', 'pyenv', 'neovim', 'micro', 'zed@preview', 'codex', 'postman', 'scrcpy', 'another-redis-desktop-manager', 'tableplus',
-  'iterm2', 'ghostty', 'cmake', 'coreutils', 'difftastic', 'git-quick-stats', 'lazygit', 'sublime-merge', 'television', 'fastfetch', 'ghost-complete', 'insync', 'pearcleaner', 'timing', 'pika', 'audio-hijack', 'loopback', 'cava', 'mas-1470584107', 'mas-937984704', 'mas-1432182561'])
+  'iterm2', 'ghostty', 'sqlite', 'postgresql@14', 'cmake', 'coreutils', 'difftastic', 'git-quick-stats', 'lazygit', 'sublime-merge', 'television', 'fastfetch', 'ghost-complete', 'insync', 'pearcleaner', 'timing', 'pika', 'audio-hijack', 'loopback', 'cava', 'mas-1470584107', 'mas-937984704', 'mas-1432182561'])
 const HIDE_GROUPS = new Set(['communication', 'media'])
-// Used daily but not installed by Homebrew: uv from its installer, Rex from its invite-only beta.
-const EXTRA = { languages: [{ kind: 'other', id: 'uv', name: 'uv' }], emulators: [{ kind: 'other', id: 'rex', name: 'Rex' }] }
+// Used daily but not installed by Homebrew: uv from its installer, Rex from its invite-only beta, Raycast from its site.
+const EXTRA = { languages: [{ kind: 'other', id: 'uv', name: 'uv' }], emulators: [{ kind: 'other', id: 'rex', name: 'Rex' }], productivity: [{ kind: 'other', id: 'raycast', name: 'Raycast' }] }
 // Groups made on the site: their tools move here from wherever the Brewfile lists them, placed after `after`.
 const OWN_GROUPS = [
   { section: 'macOS', title: 'window management', after: 'menu bar and windows', ids: ['mas-1596283165', 'contexts', 'rectangle'] },
@@ -80,9 +83,11 @@ const sections = parsed.map((s) => ({
     .filter((g) => !HIDE_GROUPS.has(g.title))
     .map((g) => ({
       title: RENAME[g.title] ?? g.title,
-      items: [...(EXTRA[g.title] ?? []), ...g.items.filter((i) => !HIDE.has(i.id))].map((i) => ({ id: i.id, kind: i.kind, name: i.name ?? NAMES[i.id] ?? title(i.id), icon: iconOf(i.id), tab: TABS[i.id] })),
+      items: [...(EXTRA[g.title] ?? []), ...g.items.filter((i) => !HIDE.has(i.id))].map((i) => ({ id: i.id, kind: i.kind, name: i.name ?? NAMES[i.id] ?? title(i.id), icon: iconOf(i.id), url: LINKS[i.id], tab: TABS[i.id] })),
     }))
     .filter((g) => g.items.length),
 })).filter((s) => s.groups.length)
 writeFileSync(new URL('../src/setup.json', import.meta.url), JSON.stringify(sections, null, 2) + '\n')
+const missing = sections.flatMap((s) => s.groups.flatMap((g) => g.items)).filter((i) => !i.url).map((i) => i.id)
+if (missing.length) console.warn(`no link for ${missing.join(', ')}: run node scripts/brew-links.mjs`)
 console.log(`wrote ${sections.flatMap((s) => s.groups.flatMap((g) => g.items)).length} Brewfile entries to src/setup.json`)
