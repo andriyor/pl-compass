@@ -192,7 +192,8 @@ React, Vite, Tailwind CSS v4 and hand-written SVG, with no chart library, and a 
 | `src/pytools.json`, `src/PyToolPages.tsx` | Python tooling data (merged into `tools.ts` with `py-` categories) and the three Python pages |
 | `src/editors.json`, `src/editors.ts`, `src/EditorsPage.tsx` | Editor data and the Editors tab |
 | `src/terminals.json`, `src/terminals.ts`, `src/TerminalsPage.tsx` | Terminal data and the Terminals tab |
-| `src/SiteNav.tsx` | The navigation tree; add a language or page here |
+| `src/nav.ts`, `src/SiteNav.tsx` | The navigation tree (add a language or page in `nav.ts`) and the nav rows drawn from it |
+| `src/HomePage.tsx` | The landing page at `/`: a card per page, following the nav tree, with a one-line blurb each |
 | `src/brands.ts`, `src/BrandIcon.tsx` | Tool and package-manager logos, with a letter badge when Simple Icons has none |
 | `src/productivity/` | The Productivity tab: `tools.ts`, `recommend.ts` (chooser scoring), `sections/`, `ToolIcon.tsx` (incl. hand-drawn logos), `ProductivityPage.tsx` |
 | `src/db/` | The Databases tab: `tools.ts` (tool data), `recommend.ts` (chooser), `databases.ts` (types for `src/databases.json`), `sections/`, `DatabasesPage.tsx` |

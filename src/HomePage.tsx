@@ -1,0 +1,137 @@
+import type { ReactNode } from 'react'
+import { siClickhouse, siObsidian, siPostgresql, siRedis, siSqlite, siThings, siTodoist } from 'simple-icons'
+import { BrandIcon } from './BrandIcon.tsx'
+import { LangIcon } from './LangIcon.tsx'
+import type { LangId } from './languages.ts'
+import { Section } from './Section.tsx'
+import { TREE, type Node } from './nav.ts'
+
+// A few logos per card (symbols, not wordmarks, which shrink to nothing at this size): a LOGOS key, a language, or a logo given directly (Simple Icons or an image in public/).
+type Logo = string | { lang: LangId } | { path: string; color: string } | { img: string }
+const si = (i: { path: string; hex: string }) => ({ path: i.path, color: `#${i.hex}` })
+const ICONS: Record<string, Logo[]> = {
+  languages: [{ lang: 'ts' }, { lang: 'python' }, { lang: 'rust' }, { lang: 'swift' }],
+  frontend: ['react', 'vue', 'svelte', 'solid'],
+  runtimes: ['js-node', 'deno', 'bun'],
+  packages: ['npm', 'pnpm', 'yarn', 'bun-install'],
+  build: ['vite', 'esbuild', 'rolldown', 'swc'],
+  quality: ['eslint', 'prettier', 'biome', 'oxlint'],
+  testing: ['vitest', 'jest', 'mocha'],
+  'py-packaging': ['uv', 'poetry', 'pdm', 'pip'],
+  'py-quality': ['ruff'],
+  'py-types': ['ty', 'pyrefly'],
+  frameworks: ['nest', 'fastapi', 'spring-boot', 'rails'],
+  orms: ['prisma', 'drizzle', 'typeorm', 'hibernate'],
+  databases: [si(siSqlite), si(siPostgresql), si(siRedis), si(siClickhouse)],
+  gui: ['flutter', 'electron', 'tauri', 'qt'],
+  editors: ['ed-zed', 'ed-vscode', 'ed-jetbrains-webstorm', 'ed-sublime'],
+  terminals: ['tm-rex', 'tm-ghostty', 'tm-iterm2', 'tm-kitty'],
+  productivity: [si(siObsidian), si(siTodoist), si(siThings)],
+  setup: [{ img: 'logos/setup/zed.png' }, { img: 'logos/rex.png' }, { img: 'logos/setup/raycast.png' }],
+  'setup-obsidian': [{ img: 'logos/setup/obsidian.png' }],
+  'setup-homelab': [{ img: 'logos/homelab/homeassistant.png' }, { img: 'logos/homelab/jellyfin.png' }, { img: 'logos/homelab/adguardhome.png' }],
+}
+// Each logo sits on the same tile, so glyphs and app icons (which carry their own padding) read as one size.
+const Icon = ({ l }: { l: Logo }) => (
+  <span className="grid size-7 place-items-center rounded-md bg-raised ring-1 ring-white/10">
+    {typeof l === 'string' ? <BrandIcon id={l} name={l} size={18} /> : 'lang' in l ? <LangIcon id={l.lang} size={18} /> : <BrandIcon id="" name="" size={'img' in l ? 22 : 18} logo={l} />}
+  </span>
+)
+
+// One line per page; the cards follow the nav tree, so a new tab only needs a line here.
+const BLURB: Record<string, string> = {
+  languages: 'Nineteen languages on one map: speed, learning curve, memory model and what each is for.',
+  frontend: 'Front-end libraries and meta-frameworks: what builds on what and how each updates the page.',
+  runtimes: 'Node, Deno and Bun, TypeScript runners and version managers.',
+  packages: 'npm, pnpm, Yarn and Bun: how dependencies land on disk, and monorepo support.',
+  build: 'Bundlers, compilers and parsers, and how much of the toolchain is now native.',
+  quality: 'Linters and formatters, from ESLint and Prettier to the Rust tools replacing them.',
+  testing: 'Test runners and libraries: what each includes and where it runs.',
+  'py-packaging': 'Python package and version managers, and which to pick for an app or a library.',
+  'py-quality': 'From Pylint, Flake8 and Black to Ruff, which now does most of their work.',
+  'py-types': 'mypy, Pyright and the Rust-based type checkers: editor, CI and maturity.',
+  frameworks: 'Web frameworks across languages: what each is built on and what comes in the box.',
+  orms: 'ORMs, query builders and SQL tools: how much SQL you write and how far types protect you.',
+  databases: 'When to reach for SQLite, PostgreSQL, ClickHouse and friends, and how they fit together.',
+  gui: 'Desktop, mobile and terminal UI libraries: how they draw and where they run.',
+  editors: 'Code editors ranked for TypeScript and Markdown, and which one fits you.',
+  terminals: 'Terminal emulators ranked for macOS, and the engines under them.',
+  productivity: 'Tools for notes, tasks and habits, with time tracking only when there’s a reason.',
+  setup: 'The Mac apps and CLI tools I use every day.',
+  'setup-obsidian': 'The theme, plugins and hotkeys behind my notes and journal.',
+  'setup-homelab': 'The services a Raspberry Pi runs at home, in Docker.',
+}
+
+// Every page under a node, with the labels between the node and the page (Languages, JavaScript) as its trail.
+const leaves = (n: Node, trail: string[] = []): { tab: string; label: string; trail: string[] }[] =>
+  n.tab ? [{ tab: n.tab, label: n.label, trail }] : n.children!.flatMap((c) => leaves(c, c.tab ? trail : [...trail, c.label]))
+
+// Pages grouped by their nearest branch (JavaScript, Python, Back end); pages sitting right under the section share `rest`.
+const groups = (top: Node, rest: string) => {
+  const out = new Map<string, ReturnType<typeof leaves>>()
+  for (const l of leaves(top)) {
+    const title = l.trail.at(-1) ?? rest
+    out.set(title, [...(out.get(title) ?? []), l])
+  }
+  return [...out]
+}
+
+const LEADS: Record<string, string> = {
+  Dev: 'The language, its tooling, the back end, the database and the tools you write it in.',
+  Productivity: 'The personal tools around the work.',
+  'My setup': 'What I actually chose and run, generated from my config files.',
+}
+// Heading for the pages that sit directly under a section, when it has groups too.
+const REST: Record<string, string> = { Dev: 'Data, UI and tools' }
+// Group heading icons: the language's logo, or a plain line icon (code brackets, a server, a wrench) for the others.
+const line = (d: string) => (
+  <svg viewBox="0 0 24 24" width={14} height={14} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d={d} />
+  </svg>
+)
+const GROUP_ICONS: Record<string, ReactNode> = {
+  Languages: line('m16 18 6-6-6-6M8 6l-6 6 6 6'),
+  JavaScript: <LangIcon id="js" size={14} />,
+  Python: <LangIcon id="python" size={14} />,
+  'Back end': line('M3 5h18v6H3zM3 13h18v6H3zM7 8h.01M7 16h.01'),
+  'Data, UI and tools': line('M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z'),
+}
+
+export function HomePage({ go }: { go: (tab: string) => void }) {
+  return (
+    <>
+      {TREE.map((top, n) => {
+        const gs = groups(top, REST[top.label] ?? '')
+        return (
+          <Section key={top.label} n={String(n + 1).padStart(2, '0')} title={top.label} lead={LEADS[top.label]}>
+            <div className="space-y-6">
+              {gs.map(([title, ls]) => (
+                <div key={title}>
+                  {gs.length > 1 && <h3 className="mb-2 flex items-center gap-2 text-[11px] font-medium tracking-[0.14em] text-muted uppercase">{GROUP_ICONS[title]}{title}</h3>}
+                  <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                    {ls.map((l) => (
+                      <li key={l.tab}>
+                        <a
+                          href={`#${l.tab}`}
+                          onClick={(e) => {
+                            e.preventDefault()
+                            go(l.tab)
+                          }}
+                          className="block h-full rounded-lg bg-surface p-4 ring-1 ring-white/10 transition hover:bg-raised hover:ring-white/20"
+                        >
+                          <span className="mb-2 flex gap-1.5">{ICONS[l.tab]?.map((i, k) => <Icon key={k} l={i} />)}</span>
+                          <span className="block text-sm font-medium text-ink">{l.label} →</span>
+                          <span className="mt-1 block text-xs text-ink-2">{BLURB[l.tab]}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </Section>
+        )
+      })}
+    </>
+  )
+}

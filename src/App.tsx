@@ -33,6 +33,7 @@ const TerminalsPage = lazy(() => import('./TerminalsPage.tsx').then((m) => ({ de
 const EditorsPage = lazy(() => import('./EditorsPage.tsx').then((m) => ({ default: m.EditorsPage })))
 const SetupPage = lazy(() => import('./SetupPage.tsx').then((m) => ({ default: m.SetupPage })))
 const ObsidianSetupPage = lazy(() => import('./SetupPage.tsx').then((m) => ({ default: m.ObsidianSetupPage })))
+const HomePage = lazy(() => import('./HomePage.tsx').then((m) => ({ default: m.HomePage })))
 const HomelabPage = lazy(() => import('./SetupPage.tsx').then((m) => ({ default: m.HomelabPage })))
 const ProductivityPage = lazy(() => import('./productivity/ProductivityPage.tsx').then((m) => ({ default: m.ProductivityPage })))
 const DatabasesPage = lazy(() => import('./db/DatabasesPage.tsx').then((m) => ({ default: m.DatabasesPage })))
@@ -47,7 +48,7 @@ const TestingPage = tool('TestingPage')
 const PackagesPage = lazy(() => import('./PackagesPage.tsx').then((m) => ({ default: m.PackagesPage })))
 const OrmsPage = lazy(() => import('./OrmsPage.tsx').then((m) => ({ default: m.OrmsPage })))
 
-const TABS = ['languages', 'frontend', 'runtimes', 'packages', 'build', 'quality', 'testing', 'py-packaging', 'py-quality', 'py-types', 'frameworks', 'orms', 'databases', 'gui', 'editors', 'terminals', 'productivity', 'setup', 'setup-obsidian', 'setup-homelab'] as const
+const TABS = ['home', 'languages', 'frontend', 'runtimes', 'packages', 'build', 'quality', 'testing', 'py-packaging', 'py-quality', 'py-types', 'frameworks', 'orms', 'databases', 'gui', 'editors', 'terminals', 'productivity', 'setup', 'setup-obsidian', 'setup-homelab'] as const
 type Tab = (typeof TABS)[number]
 
 export default function App() {
@@ -55,7 +56,7 @@ export default function App() {
   const [active, setActive] = useState<LangId>('ts')
   const scores = recommend(answers)
   // The tab lives in the URL hash (#frameworks, #orms) so it can be linked to.
-  const fromHash = (): Tab => (TABS.includes(location.hash.slice(1) as Tab) ? (location.hash.slice(1) as Tab) : 'languages')
+  const fromHash = (): Tab => (TABS.includes(location.hash.slice(1) as Tab) ? (location.hash.slice(1) as Tab) : 'home')
   const [tab, setTab] = useState<Tab>(fromHash)
   // One ecosystem filter shared by the Frameworks and ORMs tabs, so links between them land filtered.
   const [group, setGroup] = useState('All')
@@ -65,7 +66,7 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
   const go = (t: Tab) => {
-    history.replaceState(null, '', t === 'languages' ? location.pathname + location.search : `#${t}`)
+    history.replaceState(null, '', t === 'home' ? location.pathname + location.search : `#${t}`)
     setTab(t)
     window.scrollTo({ top: 0 })
   }
@@ -85,7 +86,7 @@ export default function App() {
         <div className="flex flex-wrap items-start justify-between gap-3 text-sm font-medium tracking-wide text-muted sm:items-center">
           {/* On phones the name sits above the nav, so the nav and its menus start at the page margin. */}
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
-            <p>STACK COMPASS</p>
+            <a href="./" onClick={(e) => { e.preventDefault(); go('home') }} className="hover:text-ink" aria-current={tab === 'home' ? 'page' : undefined}>STACK COMPASS</a>
             <SiteNav tab={tab} go={(t) => go(t as Tab)} />
           </div>
           <a
@@ -105,7 +106,16 @@ export default function App() {
           </a>
         </div>
         <SubNav tab={tab} go={(t) => go(t as Tab)} />
-        {tab === 'languages' ? (
+        {tab === 'home' ? (
+          <>
+            <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
+              Choose each layer of a stack by the <span className="text-gc">job</span>.
+            </h1>
+            <p className="mt-5 max-w-2xl text-lg text-ink-2">
+              Visual guides for picking languages, tooling, frameworks, databases and the apps around the work, and the setup I ended up with.
+            </p>
+          </>
+        ) : tab === 'languages' ? (
           <>
         <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
               Pick the language by the <span className="text-gc">job</span>,
@@ -307,7 +317,9 @@ export default function App() {
       </header>
 
       <Suspense fallback={<p className="py-14 text-sm text-muted">Loading…</p>}>
-      {tab === 'frameworks' ? (
+      {tab === 'home' ? (
+        <HomePage go={(t) => go(t as Tab)} />
+      ) : tab === 'frameworks' ? (
         <FrameworksPage group={group} onGroup={setGroup} onOrms={ormsFor} />
       ) : tab === 'frontend' ? (
         <FrontendPage />
