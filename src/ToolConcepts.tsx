@@ -4,7 +4,7 @@ import { ToolChip } from './ToolsPage.tsx'
 import { TOOL, TOOLS, inCat } from './tools.ts'
 
 type Pick = { selected: string; onPick: (id: string) => void }
-const Chips = ({ ids, selected, onPick }: Pick & { ids: string[] }) => (
+export const Chips = ({ ids, selected, onPick }: Pick & { ids: string[] }) => (
   <div className="flex flex-wrap gap-1.5">
     {ids.filter((id) => TOOL[id]).map((id) => <ToolChip key={id} id={id} selected={selected} onPick={onPick} />)}
   </div>

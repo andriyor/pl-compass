@@ -3,19 +3,12 @@ import { BrandIcon } from './BrandIcon.tsx'
 import { Section } from './Section.tsx'
 import { ENGINES, TERM, TERMINALS, detail, engineOf, level, recommend, verdictTone, type Answers, type Os } from './terminals.ts'
 import { Chooser, type Choice } from './ToolConcepts.tsx'
+import { Chip as BaseChip, DetailStack, type Pick } from './Picker.tsx'
 
 const Logo = ({ id, size = 20 }: { id: string; size?: number }) => <BrandIcon id={`tm-${id}`} name={TERM[id].name} size={size} />
 const TONE = { ok: 'bg-[#199e70]/20 text-[#5fc49c]', fail: 'bg-[#d95926]/20 text-[#e5794d]', check: 'bg-[#3987e5]/20 text-[#86b6ef]', '': 'bg-raised text-muted' }
 
-function Chip({ id, selected, onPick }: { id: string; selected: string; onPick: (id: string) => void }) {
-  const on = id === selected
-  return (
-    <button onMouseEnter={() => onPick(id)} onFocus={() => onPick(id)} onClick={() => onPick(id)} className={`inline-flex items-center gap-1.5 rounded-full py-1 pr-2.5 pl-2 text-xs transition ${on ? 'bg-surface text-ink ring-2 ring-ink' : 'bg-surface/80 text-ink-2 ring-1 ring-white/10 hover:text-ink'}`}>
-      <Logo id={id} size={16} />
-      {TERM[id].name}
-    </button>
-  )
-}
+const Chip = ({ id, ...p }: Pick & { id: string }) => <BaseChip id={id} name={TERM[id].name} icon={`tm-${id}`} {...p} />
 
 function Detail({ id }: { id: string }) {
   const t = TERM[id]
@@ -177,14 +170,7 @@ export function TerminalsPage() {
             {!top.length && <li className="rounded-lg bg-surface p-4 text-sm text-muted">No terminal in the notes matches all four answers. Try “Don’t care” or “Electron is fine”.</li>}
             {results.length > top.length && <li className="px-2.5 pt-1 text-xs text-muted">{results.length - top.length} more match with lower scores.</li>}
           </ol>
-          {/* All panels share one grid cell so hovering never moves the page. */}
-          <div className="grid lg:sticky lg:top-6 lg:self-start" aria-live="polite">
-            {ids.map((id) => (
-              <div key={id} className={`[grid-area:1/1] ${id === picked ? '' : 'invisible'}`} aria-hidden={id !== picked}>
-                <Detail id={id} />
-              </div>
-            ))}
-          </div>
+          <DetailStack ids={ids} selected={picked}>{(id) => <Detail id={id} />}</DetailStack>
         </div>
       </Section>
 

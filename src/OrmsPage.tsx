@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { FW } from './frameworks.ts'
 import { BrandIcon } from './BrandIcon.tsx'
+import { Chip as BaseChip, type Pick } from './Picker.tsx'
 
 // The Go ORM "Bun" shares its id with the Bun runtime in the logo map, so it gets its own key.
 const iconId = (id: string) => (id === 'bun' ? 'bun-orm' : id)
@@ -14,21 +15,7 @@ const mark = (v: string) => (v.startsWith('+-') ? 'â—' : v.startsWith('+') ? 'â
 const tone = (v: string) => (v.startsWith('+-') ? 'text-ink-2' : v.startsWith('+') ? 'text-[#5fc49c]' : 'text-muted')
 const clean = (v: string) => v.replace(/^[+-]+\s*/, '')
 
-function Chip({ id, selected, onPick }: { id: string; selected: string; onPick: (id: string) => void }) {
-  const o = ORM[id]
-  const on = id === selected
-  return (
-    <button
-      onMouseEnter={() => onPick(id)}
-      onFocus={() => onPick(id)}
-      onClick={() => onPick(id)}
-      className={`inline-flex items-center gap-1.5 rounded-full py-1 pr-2.5 pl-2 text-xs transition ${on ? 'bg-surface text-ink ring-2 ring-ink' : 'bg-surface/80 text-ink-2 ring-1 ring-white/10 hover:text-ink'}`}
-    >
-      <BrandIcon id={iconId(o.id)} name={o.name} size={16} />
-      {o.name}
-    </button>
-  )
-}
+const Chip = ({ id, ...p }: Pick & { id: string }) => <BaseChip id={id} name={ORM[id].name} icon={iconId(id)} {...p} />
 
 function Detail({ id, onFrameworks }: { id: string; onFrameworks: (lang: string) => void }) {
   const o = ORM[id]

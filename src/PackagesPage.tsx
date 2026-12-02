@@ -5,6 +5,7 @@ import { BOX, LAYOUTS, PM, PMS, detail, level } from './packages.ts'
 import { Section } from './Section.tsx'
 import { Chooser, type Choice } from './ToolConcepts.tsx'
 import { StarsTimeline } from './StarsTimeline.tsx'
+import { DetailStack } from './Picker.tsx'
 
 const CELL = {
   [-1]: { bg: 'transparent', ink: '#52514e', mark: '·', word: 'not noted' },
@@ -310,14 +311,7 @@ export function PackagesPage() {
               )
             })}
           </ol>
-          {/* Every panel sits in one grid cell and only the selected one shows, so the cell keeps the tallest panel's height and hovering never moves the page. */}
-          <div className="grid lg:sticky lg:top-6 lg:self-start" aria-live="polite">
-            {PMS.map((p) => p.id).map((id) => (
-              <div key={id} className={`[grid-area:1/1] ${id === picked ? '' : 'invisible'}`} aria-hidden={id !== picked}>
-                <Detail id={id} />
-              </div>
-            ))}
-          </div>
+          <DetailStack ids={PMS.map((p) => p.id)} selected={picked}>{(id) => <Detail id={id} />}</DetailStack>
         </div>
       </Section>
 

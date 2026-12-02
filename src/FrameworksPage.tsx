@@ -9,6 +9,7 @@ import { StarsTimeline } from './StarsTimeline.tsx'
 import { PythonServers } from './PythonServers.tsx'
 import { Section } from './Section.tsx'
 import { Chooser, type Choice } from './ToolConcepts.tsx'
+import { DetailStack } from './Picker.tsx'
 
 const ALL = 'All'
 // On the Python timeline, colour by the server model from the WSGI / ASGI section.
@@ -171,14 +172,7 @@ export function FrameworksPage({ group, onGroup, onOrms }: { group: string; onGr
               </div>
             ))}
           </div>
-          {/* All panels share one grid cell so the area keeps the tallest height and hovering never moves the page. */}
-          <div className="grid lg:sticky lg:top-6 lg:self-start" aria-live="polite">
-            {visible.map((id) => (
-              <div key={id} className={`[grid-area:1/1] ${id === selected ? '' : 'invisible'}`} aria-hidden={id !== selected}>
-                <Detail id={id} onOrms={onOrms} />
-              </div>
-            ))}
-          </div>
+          <DetailStack ids={visible} selected={selected}>{(id) => <Detail id={id} onOrms={onOrms} />}</DetailStack>
         </div>
       </Section>
 

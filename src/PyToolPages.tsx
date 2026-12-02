@@ -1,14 +1,9 @@
 import { BrandIcon } from './BrandIcon.tsx'
-import { Chooser, type Choice } from './ToolConcepts.tsx'
-import { ToolChip, ToolsPage } from './ToolsPage.tsx'
+import { Chips, Chooser, type Choice } from './ToolConcepts.tsx'
+import type { Pick } from './Picker.tsx'
+import { ToolsPage } from './ToolsPage.tsx'
 import { TOOL, inCat } from './tools.ts'
 
-type Pick = { selected: string; onPick: (id: string) => void }
-const Chips = ({ ids, selected, onPick }: Pick & { ids: string[] }) => (
-  <div className="flex flex-wrap gap-1.5">
-    {ids.filter((id) => TOOL[id]).map((id) => <ToolChip key={id} id={id} selected={selected} onPick={onPick} />)}
-  </div>
-)
 
 // ---------- Packaging ----------
 const PKG_CHOICES: Choice[] = [

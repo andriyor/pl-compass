@@ -6,6 +6,7 @@ import { LANGS } from './languages.ts'
 import { Section } from './Section.tsx'
 import { StarsTimeline, type TimelineItem } from './StarsTimeline.tsx'
 import { Chooser, type Choice } from './ToolConcepts.tsx'
+import { Chip as BaseChip, DetailStack, type Pick } from './Picker.tsx'
 
 const ALL = 'All'
 const CELL = [
@@ -15,21 +16,7 @@ const CELL = [
 ]
 const word = ['no', 'partly', 'yes']
 
-function Chip({ id, selected, onPick }: { id: string; selected: string; onPick: (id: string) => void }) {
-  const g = GUI[id]
-  const on = id === selected
-  return (
-    <button
-      onMouseEnter={() => onPick(id)}
-      onFocus={() => onPick(id)}
-      onClick={() => onPick(id)}
-      className={`inline-flex items-center gap-1.5 rounded-full py-1 pr-2.5 pl-2 text-xs transition ${on ? 'bg-surface text-ink ring-2 ring-ink' : 'bg-surface/80 text-ink-2 ring-1 ring-white/10 hover:text-ink'}`}
-    >
-      <BrandIcon id={g.id} name={g.name} size={16} />
-      {g.name}
-    </button>
-  )
-}
+const Chip = ({ id, ...p }: Pick & { id: string }) => <BaseChip id={id} name={GUI[id].name} {...p} />
 
 function Detail({ id }: { id: string }) {
   const g = GUI[id]
@@ -137,14 +124,7 @@ export function GuiPage({ group, onGroup }: { group: string; onGroup: (g: string
               )
             })}
           </div>
-          {/* All panels share one grid cell so the area keeps the tallest height and hovering never moves the page. */}
-          <div className="grid lg:sticky lg:top-6 lg:self-start" aria-live="polite">
-            {visible.map((id) => (
-              <div key={id} className={`[grid-area:1/1] ${id === selected ? '' : 'invisible'}`} aria-hidden={id !== selected}>
-                <Detail id={id} />
-              </div>
-            ))}
-          </div>
+          <DetailStack ids={visible} selected={selected}>{(id) => <Detail id={id} />}</DetailStack>
         </div>
       </Section>
 

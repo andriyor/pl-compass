@@ -3,21 +3,13 @@ import { BrandIcon } from './BrandIcon.tsx'
 import { BUILT, EDITOR, EDITORS, GROUPS, built, detail, label, level, ranked } from './editors.ts'
 import { Section } from './Section.tsx'
 import { Chooser, type Choice } from './ToolConcepts.tsx'
+import { Chip as BaseChip, DetailStack, type Pick } from './Picker.tsx'
 
 const Logo = ({ id, size = 16 }: { id: string; size?: number }) => <BrandIcon id={`ed-${id}`} name={EDITOR[id].name} size={size} />
 const fmt = (n: number) => (n >= 1000 ? `${Math.round(n / 100) / 10}k` : String(n))
 const yes = (v: string) => v.trim().startsWith('+')
 
-function Chip({ id, selected, onPick }: { id: string; selected: string; onPick: (id: string) => void }) {
-  const e = EDITOR[id]
-  const on = id === selected
-  return (
-    <button onMouseEnter={() => onPick(id)} onFocus={() => onPick(id)} onClick={() => onPick(id)} className={`inline-flex items-center gap-1.5 rounded-full py-1 pr-2.5 pl-2 text-xs transition ${on ? 'bg-surface text-ink ring-2 ring-ink' : 'bg-surface/80 text-ink-2 ring-1 ring-white/10 hover:text-ink'}`}>
-      <Logo id={id} size={16} />
-      {e.name}
-    </button>
-  )
-}
+const Chip = ({ id, ...p }: Pick & { id: string }) => <BaseChip id={id} name={EDITOR[id].name} icon={`ed-${id}`} {...p} />
 
 function Detail({ id }: { id: string }) {
   const e = EDITOR[id]
@@ -166,14 +158,7 @@ export function EditorsPage() {
               )
             })}
           </ol>
-          {/* All panels share one grid cell so hovering never moves the page. */}
-          <div className="grid lg:sticky lg:top-6 lg:self-start" aria-live="polite">
-            {ids.map((id) => (
-              <div key={id} className={`[grid-area:1/1] ${id === picked ? '' : 'invisible'}`} aria-hidden={id !== picked}>
-                <Detail id={id} />
-              </div>
-            ))}
-          </div>
+          <DetailStack ids={ids} selected={picked}>{(id) => <Detail id={id} />}</DetailStack>
         </div>
       </Section>
 

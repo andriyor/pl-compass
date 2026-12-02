@@ -3,24 +3,11 @@ import { BrandIcon } from './BrandIcon.tsx'
 import { Section } from './Section.tsx'
 import { StarsTimeline, type TimelineItem } from './StarsTimeline.tsx'
 import { CATS, TOOL, inCat, isNative, type Tool } from './tools.ts'
+import { Chip, DetailStack, type Pick } from './Picker.tsx'
 
 const Icon = ({ t, size = 16 }: { t: Tool; size?: number }) => <BrandIcon id={t.id} name={t.name} size={size} />
 
-export function ToolChip({ id, selected, onPick }: { id: string; selected: string; onPick: (id: string) => void }) {
-  const t = TOOL[id]
-  const on = id === selected
-  return (
-    <button
-      onMouseEnter={() => onPick(id)}
-      onFocus={() => onPick(id)}
-      onClick={() => onPick(id)}
-      className={`inline-flex items-center gap-1.5 rounded-full py-1 pr-2.5 pl-2 text-xs transition ${on ? 'bg-surface text-ink ring-2 ring-ink' : 'bg-surface/80 text-ink-2 ring-1 ring-white/10 hover:text-ink'}`}
-    >
-      <Icon t={t} />
-      {t.name}
-    </button>
-  )
-}
+export const ToolChip = ({ id, ...p }: Pick & { id: string }) => <Chip id={id} name={TOOL[id].name} {...p} />
 
 function Detail({ id }: { id: string }) {
   const t = TOOL[id]
@@ -124,14 +111,7 @@ export function ToolsPage({ cats, first, concepts, timelineNote }: { cats: strin
               )
             })}
           </div>
-          {/* Every panel sits in one grid cell and only the selected one shows, so the cell keeps the tallest panel's height and hovering never moves the page. */}
-          <div className="grid lg:sticky lg:top-6 lg:self-start" aria-live="polite">
-            {ids.map((id) => (
-              <div key={id} className={`[grid-area:1/1] ${id === selected ? '' : 'invisible'}`} aria-hidden={id !== selected}>
-                <Detail id={id} />
-              </div>
-            ))}
-          </div>
+          <DetailStack ids={ids} selected={selected}>{(id) => <Detail id={id} />}</DetailStack>
         </div>
       </Section>
 
