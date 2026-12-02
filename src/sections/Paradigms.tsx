@@ -332,7 +332,7 @@ export function Paradigms({ active, onActive }: { active: LangId; onActive: (id:
         </div>
         <aside className="rounded-xl bg-surface p-5 ring-1 ring-white/10" aria-live="polite">
           <div className="flex items-center gap-2">
-            <LangIcon id={active} size={22} />
+            <LangIcon id={active} size={32} />
             <h3 className="text-lg font-semibold">{LANGS[active].name}</h3>
           </div>
           <dl className="mt-5 space-y-3 text-sm">

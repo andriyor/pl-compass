@@ -160,7 +160,7 @@ export function Landscape({ marker }: { marker: { x: number; y: number } }) {
             className="size-3 rounded-full"
             style={swatch(active)}
           />
-          <ToolIcon id={active} size={20} />
+          <ToolIcon id={active} size={32} />
           <h3 className="text-lg font-semibold">{tool.name}</h3>
         </div>
         <p className="mt-1 text-xs uppercase tracking-wide text-muted">{tool.kind}</p>

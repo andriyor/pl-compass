@@ -40,7 +40,7 @@ function Detail({ id }: { id: string }) {
   return (
     <aside className="h-full rounded-xl bg-surface p-5 ring-1 ring-white/10">
       <div className="flex items-center gap-2">
-        <PmIcon id={p.id} size={22} />
+        <PmIcon id={p.id} size={32} />
         <h3 className="text-lg font-semibold">{p.name}</h3>
         <span className="ml-auto font-mono text-sm text-muted">{p.year}</span>
       </div>
@@ -212,7 +212,7 @@ function Speed({ selected, onPick }: { selected: string; onPick: (id: string) =>
                   className={`grid w-full grid-cols-[11.5rem_1fr_4rem] items-center gap-3 rounded-md px-2 py-1 text-left text-sm ${on ? 'bg-raised ring-1 ring-ink' : ''} ${r.id ? 'cursor-pointer' : 'cursor-default'}`}
                 >
                   <span className="flex items-center gap-2 truncate text-ink-2">
-                    {r.id ? <PmIcon id={r.id} size={14} /> : <span className="inline-block w-3.5" />}
+                    {r.id ? <PmIcon id={r.id} size={16} /> : <span className="inline-block w-3.5" />}
                     {r.label}
                   </span>
                   <span className="h-3 rounded-full bg-raised">
@@ -298,7 +298,7 @@ export function PackagesPage() {
                     className={`grid w-full grid-cols-[7rem_1fr_2rem] items-center gap-3 rounded-lg px-3 py-2 text-left transition ${on ? 'bg-surface ring-2 ring-ink' : 'bg-surface/60 ring-1 ring-white/5 hover:bg-surface'}`}
                   >
                     <span className="flex items-center gap-2 text-sm text-ink">
-                      <PmIcon id={p.id} size={14} />
+                      <PmIcon id={p.id} size={20} />
                       {p.name}
                     </span>
                     <span className="h-2.5 rounded-full bg-raised">
@@ -352,7 +352,7 @@ export function PackagesPage() {
                     <tr key={p.id} tabIndex={0} onMouseEnter={() => setPicked(p.id)} onFocus={() => setPicked(p.id)} className="cursor-pointer">
                       <td className={`py-1 pr-3 whitespace-nowrap ${on ? 'text-ink' : 'text-ink-2'}`}>
                         <span className="flex items-center gap-2">
-                          <PmIcon id={p.id} size={14} />
+                          <PmIcon id={p.id} size={20} />
                           {p.name}
                         </span>
                       </td>

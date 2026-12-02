@@ -34,7 +34,7 @@ export function FwEaseSpeed({ ids, selected, onPick }: { ids: string[]; selected
                         onClick={() => onPick(f.id)}
                         className={`inline-flex items-center gap-1 rounded-full py-0.5 pr-2 pl-1.5 text-xs transition ${on ? 'bg-surface text-ink ring-2 ring-ink' : 'bg-surface/80 text-ink-2 ring-1 ring-white/10 hover:text-ink'}`}
                       >
-                        <BrandIcon id={f.id} name={f.name} size={12} />
+                        <BrandIcon id={f.id} name={f.name} size={16} />
                         {f.name}
                       </button>
                     )

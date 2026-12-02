@@ -111,7 +111,7 @@ export function Chooser({ answers, onChange }: { answers: Answers; onChange: (a:
           {scores.map((s) => (
             <li key={s.id} className="grid grid-cols-[8rem_1fr_2.5rem] items-center gap-3 text-sm">
               <span className="flex items-center gap-2 text-ink-2">
-                <ToolIcon id={s.id} size={14} />
+                <ToolIcon id={s.id} size={16} />
                 {TOOLS[s.id].name}
               </span>
               <span className="h-3 rounded-full bg-grid">

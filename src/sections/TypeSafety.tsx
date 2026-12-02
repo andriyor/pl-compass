@@ -79,7 +79,7 @@ export function TypeSafety({ active, onActive }: { active: LangId; onActive: (id
                           onClick={() => onActive(id)}
                           className={`flex items-center gap-1.5 rounded-full py-1 pr-2.5 pl-2 text-xs transition ${on ? 'bg-surface text-ink ring-2 ring-ink' : 'bg-surface/80 text-ink-2 ring-1 ring-white/10 hover:text-ink'} `}
                         >
-                          <LangIcon id={id} size={13} />
+                          <LangIcon id={id} size={16} />
                           {g.name}
                           {g.nullSafe !== 'no' && (
                             <span title={g.nullSafe === 'yes' ? 'null safe' : 'null safety opt-in'} className={`grid size-3.5 place-items-center rounded-full text-[9px] font-bold ${g.nullSafe === 'yes' ? 'bg-[#199e70] text-white' : 'ring-1 ring-[#199e70] text-[#5fc49c]'}`}>
@@ -108,7 +108,7 @@ export function TypeSafety({ active, onActive }: { active: LangId; onActive: (id
 
       <aside className="rounded-xl bg-surface p-5 ring-1 ring-white/10" aria-live="polite">
         <div className="flex items-center gap-2">
-          <LangIcon id={active} size={22} />
+          <LangIcon id={active} size={32} />
           <h3 className="text-lg font-semibold">{l.name}</h3>
         </div>
         <p className="mt-1 text-xs uppercase tracking-wide text-muted">

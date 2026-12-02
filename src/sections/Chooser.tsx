@@ -90,7 +90,7 @@ export function Chooser({ answers, scores, onChange, onPick, onFrameworks }: { a
       <div className="rounded-xl bg-surface p-5 ring-1 ring-white/10">
         <p className="text-xs uppercase tracking-wide text-muted">Recommendation</p>
         <p className="mt-1 flex items-center gap-3 text-3xl font-semibold">
-          <LangIcon id={first.id} size={28} />
+          <LangIcon id={first.id} size={32} />
           {LANGS[first.id].name}
         </p>
         {topNote && <ViaNote note={topNote} className="mt-3" />}
@@ -105,7 +105,7 @@ export function Chooser({ answers, scores, onChange, onPick, onFrameworks }: { a
             <li key={s.id}>
               <button onClick={() => onPick(s.id)} className="grid w-full grid-cols-[8rem_1fr_2.5rem] items-center gap-3 text-left text-sm">
                 <span className="flex items-center gap-2 text-ink-2">
-                  <LangIcon id={s.id} size={14} />
+                  <LangIcon id={s.id} size={16} />
                   {LANGS[s.id].name}
                 </span>
                 <span className="h-3 rounded-full bg-grid">

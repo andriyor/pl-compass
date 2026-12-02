@@ -24,7 +24,7 @@ function Chip({ id, selected, onPick, small }: { id: string; selected: string; o
       onClick={() => onPick(id)}
       className={`inline-flex items-center gap-1.5 rounded-full py-1 pr-2.5 pl-2 transition ${small ? 'text-[11px]' : 'text-xs'} ${on ? 'bg-surface text-ink ring-2 ring-ink' : 'bg-surface/80 text-ink-2 ring-1 ring-white/10 hover:text-ink'}`}
     >
-      <BrandIcon id={f.id} name={f.name} size={12} />
+      <BrandIcon id={f.id} name={f.name} size={16} />
       {f.name}
       {!small && <span className="text-[10px] text-muted tabular-nums">{fmtStars(f.stars)}</span>}
     </button>
@@ -37,7 +37,7 @@ function Detail({ id }: { id: string }) {
   return (
     <aside className="h-full rounded-xl bg-surface p-5 ring-1 ring-white/10">
       <div className="flex items-center gap-2">
-        <BrandIcon id={f.id} name={f.name} size={22} />
+        <BrandIcon id={f.id} name={f.name} size={32} />
         <h3 className="text-lg font-semibold">{f.name}</h3>
         <span className="ml-auto font-mono text-sm text-muted">{f.year}</span>
       </div>
@@ -211,7 +211,7 @@ export function FrontendPage() {
                         <tr key={id} tabIndex={0} onMouseEnter={() => setPicked(id)} onFocus={() => setPicked(id)} className="cursor-pointer">
                           <td className={`py-1 pr-3 whitespace-nowrap ${on ? 'text-ink' : 'text-ink-2'}`}>
                             <span className="flex items-center gap-2">
-                              <BrandIcon id={f.id} name={f.name} size={14} />
+                              <BrandIcon id={f.id} name={f.name} size={20} />
                               {parentOf(f) && <span className="text-muted">↳</span>}
                               {f.name}
                             </span>

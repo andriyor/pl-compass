@@ -4,7 +4,7 @@ import { Section } from './Section.tsx'
 import { StarsTimeline, type TimelineItem } from './StarsTimeline.tsx'
 import { CATS, TOOL, inCat, isNative, type Tool } from './tools.ts'
 
-const Icon = ({ t, size = 12 }: { t: Tool; size?: number }) => <BrandIcon id={t.id} name={t.name} size={size} />
+const Icon = ({ t, size = 16 }: { t: Tool; size?: number }) => <BrandIcon id={t.id} name={t.name} size={size} />
 
 export function ToolChip({ id, selected, onPick }: { id: string; selected: string; onPick: (id: string) => void }) {
   const t = TOOL[id]
@@ -34,7 +34,7 @@ function Detail({ id }: { id: string }) {
   return (
     <aside className="h-full rounded-xl bg-surface p-5 ring-1 ring-white/10">
       <div className="flex items-center gap-2">
-        <Icon t={t} size={22} />
+        <Icon t={t} size={32} />
         <h3 className="text-lg font-semibold">{t.name}</h3>
         <span className="ml-auto font-mono text-sm text-muted">{t.year}</span>
       </div>

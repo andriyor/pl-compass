@@ -105,7 +105,7 @@ export function Landscape({ marker }: { marker: { x: number; y: number } }) {
 
       <aside className="rounded-xl bg-surface p-5 ring-1 ring-white/10" aria-live="polite">
         <div className="flex items-center gap-2">
-          <ToolIcon id={active} size={20} />
+          <ToolIcon id={active} size={32} />
           <h3 className="text-lg font-semibold">{tool.name}</h3>
         </div>
         <p className="mt-1 text-xs uppercase tracking-wide text-muted">

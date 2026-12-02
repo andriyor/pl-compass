@@ -189,7 +189,7 @@ export function ErrorHandling({ active, onActive }: { active: LangId; onActive: 
             {m.langs.map((id) => (
               <li key={id}>
                 <button onMouseEnter={() => onActive(id)} onFocus={() => onActive(id)} className={`flex items-center gap-1.5 rounded-full py-1 pr-2.5 pl-2 text-xs transition ${id === active ? 'bg-raised text-ink ring-2 ring-ink' : 'bg-raised text-ink-2 ring-1 ring-white/10 hover:text-ink'}`}>
-                  <LangIcon id={id} size={13} />
+                  <LangIcon id={id} size={16} />
                   {LANGS[id].name}
                 </button>
               </li>

@@ -115,7 +115,7 @@ export function ProductivityPage() {
                 ) : best && (
                   <>
                     <p className="mt-2 flex items-center gap-2 text-xl font-semibold">
-                      <ToolIcon id={best.id} size={22} />
+                      <ToolIcon id={best.id} size={32} />
                       {TOOLS[best.id].name}
                     </p>
                     <p className="mt-2 text-sm text-ink-2">{TOOLS[best.id].tagline}</p>

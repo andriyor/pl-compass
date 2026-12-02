@@ -51,7 +51,7 @@ function Bars({ title, rows }: { title: string; rows: { id: string; v?: number; 
         {rows.map(({ id, v, note, hatch }) => (
           <li key={id} className="grid grid-cols-[8.5rem_1fr_4.5rem] items-center gap-3 text-sm">
             <span className="flex items-center gap-2 text-ink-2">
-              <BrandIcon id={id} name={GUI[id].name} size={13} />
+              <BrandIcon id={id} name={GUI[id].name} size={16} />
               {GUI[id].name}
             </span>
             <span className="relative h-3.5 rounded-sm bg-grid">

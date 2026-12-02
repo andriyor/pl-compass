@@ -125,7 +125,7 @@ export function LangMap({ marker, active, onActive }: { marker: { x: number; y: 
 
       <aside className="rounded-xl bg-surface p-5 ring-1 ring-white/10" aria-live="polite">
         <div className="flex items-center gap-2">
-          <LangIcon id={active} size={22} />
+          <LangIcon id={active} size={32} />
           <h3 className="text-lg font-semibold">{l.name}</h3>
           <span className="ml-auto font-mono text-sm text-muted">{l.year}</span>
         </div>

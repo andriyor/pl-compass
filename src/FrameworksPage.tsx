@@ -40,7 +40,7 @@ function FwChip({ id, on, inPath, onPick }: { id: string; on: boolean; inPath: b
       onFocus={() => onPick(id)}
       className={`inline-flex items-center gap-1.5 rounded-full py-1 pr-2.5 pl-2 text-sm transition ${on ? 'bg-surface text-ink ring-2 ring-ink' : inPath ? 'bg-raised text-ink ring-1 ring-[#3987e5]' : 'bg-raised text-ink-2 ring-1 ring-white/10 hover:text-ink'}`}
     >
-      <BrandIcon id={f.id} name={f.name} size={13} />
+      <BrandIcon id={f.id} name={f.name} size={16} />
       {f.name}
       <span className="text-xs text-muted tabular-nums">{fmtStars(f.stars)}</span>
     </button>
@@ -70,7 +70,7 @@ function Detail({ id, onOrms }: { id: string; onOrms: (lang: string) => void }) 
   return (
     <aside className="h-full rounded-xl bg-surface p-5 ring-1 ring-white/10">
       <div className="flex items-center gap-2">
-        <BrandIcon id={f.id} name={f.name} size={22} />
+        <BrandIcon id={f.id} name={f.name} size={32} />
         <h3 className="text-lg font-semibold">{f.name}</h3>
         <span className="ml-auto font-mono text-sm text-muted">{f.year}</span>
       </div>
@@ -162,7 +162,7 @@ export function FrameworksPage({ group, onGroup, onOrms }: { group: string; onGr
             {groups.map((g) => (
               <div key={g.title} className={`rounded-xl bg-surface p-4 ring-1 ring-white/10 ${g.roots.length > 2 || group !== ALL ? 'sm:col-span-2' : ''}`}>
                 <p className="mb-2 flex items-center gap-2 text-sm font-medium text-ink">
-                  {g.langs.map((l) => <LangIcon key={l} id={l} size={14} />)}
+                  {g.langs.map((l) => <LangIcon key={l} id={l} size={16} />)}
                   {g.title}
                 </p>
                 <div className="-ml-2">
@@ -218,7 +218,7 @@ export function FrameworksPage({ group, onGroup, onOrms }: { group: string; onGr
                         <tr key={f.id} tabIndex={0} onMouseEnter={() => setPicked(f.id)} onFocus={() => setPicked(f.id)} className="cursor-pointer">
                           <td className={`py-1 pr-3 whitespace-nowrap transition-colors ${on ? 'text-ink' : 'text-ink-2'}`}>
                             <span className="flex items-center gap-2">
-                              <BrandIcon id={f.id} name={f.name} size={14} />
+                              <BrandIcon id={f.id} name={f.name} size={20} />
                               {f.name}
                             </span>
                           </td>

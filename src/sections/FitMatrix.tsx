@@ -57,7 +57,7 @@ export function FitMatrix({ domain, active, onActive }: { domain: Domain; active
                   <tr key={id} tabIndex={0} onMouseEnter={() => onActive(id)} onFocus={() => onActive(id)} className="cursor-pointer">
                     <td className={`py-1 pr-3 transition-colors ${on ? 'text-ink' : 'text-ink-2'}`}>
                       <span className="flex items-center gap-2">
-                        <LangIcon id={id} size={14} />
+                        <LangIcon id={id} size={16} />
                         {LANGS[id].name}
                       </span>
                     </td>
@@ -91,7 +91,7 @@ export function FitMatrix({ domain, active, onActive }: { domain: Domain; active
               <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink">
                 {n.langs.map((id) => (
                   <span key={id} className="flex items-center gap-1.5">
-                    <LangIcon id={id} size={14} />
+                    <LangIcon id={id} size={16} />
                     {LANGS[id].name}
                   </span>
                 ))}

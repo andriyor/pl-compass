@@ -200,7 +200,7 @@ export function TypeInference({ active, onActive }: { active: LangId; onActive: 
                       onClick={() => onActive(id)}
                       className={`flex items-center gap-1.5 rounded-full py-1 pr-2.5 pl-2 text-xs transition ${id === active ? 'bg-surface text-ink ring-2 ring-ink' : 'bg-surface/80 text-ink-2 ring-1 ring-white/10 hover:text-ink'}`}
                     >
-                      <LangIcon id={id} size={13} />
+                      <LangIcon id={id} size={16} />
                       {LANGS[id].name}
                     </button>
                   </li>

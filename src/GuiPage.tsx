@@ -25,7 +25,7 @@ function Chip({ id, selected, onPick }: { id: string; selected: string; onPick: 
       onClick={() => onPick(id)}
       className={`inline-flex items-center gap-1.5 rounded-full py-1 pr-2.5 pl-2 text-xs transition ${on ? 'bg-surface text-ink ring-2 ring-ink' : 'bg-surface/80 text-ink-2 ring-1 ring-white/10 hover:text-ink'}`}
     >
-      <BrandIcon id={g.id} name={g.name} size={12} />
+      <BrandIcon id={g.id} name={g.name} size={16} />
       {g.name}
     </button>
   )
@@ -37,7 +37,7 @@ function Detail({ id }: { id: string }) {
   return (
     <aside className="h-full rounded-xl bg-surface p-5 ring-1 ring-white/10">
       <div className="flex items-center gap-2">
-        <BrandIcon id={g.id} name={g.name} size={22} />
+        <BrandIcon id={g.id} name={g.name} size={32} />
         <h3 className="text-lg font-semibold">{g.name}</h3>
         {g.year && <span className="ml-auto font-mono text-sm text-muted">{g.year}</span>}
       </div>
@@ -179,7 +179,7 @@ export function GuiPage({ group, onGroup }: { group: string; onGroup: (g: string
                         <tr key={g.id} tabIndex={0} onMouseEnter={() => setPicked(g.id)} onFocus={() => setPicked(g.id)} className="cursor-pointer">
                           <td className={`py-1 pr-3 whitespace-nowrap ${on ? 'text-ink' : 'text-ink-2'}`}>
                             <span className="flex items-center gap-2">
-                              <BrandIcon id={g.id} name={g.name} size={14} />
+                              <BrandIcon id={g.id} name={g.name} size={20} />
                               {g.name}
                             </span>
                           </td>

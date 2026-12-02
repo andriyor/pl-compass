@@ -30,7 +30,7 @@ export function Traits({ active, onActive }: { active: LangId; onActive: (id: La
                   >
                     <td className="py-1.5 pr-4 pl-2">
                       <span className="flex items-center gap-2 whitespace-nowrap">
-                        <LangIcon id={id} size={14} />
+                        <LangIcon id={id} size={16} />
                         {l.name}
                       </span>
                     </td>

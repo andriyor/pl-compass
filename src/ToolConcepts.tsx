@@ -437,7 +437,7 @@ export function Chooser({ items, note, selected, onPick, nameOf = (id) => TOOL[i
                 </p>
                 <div>
                   <p className="flex flex-wrap items-center gap-2 text-[15px] font-semibold text-ink">
-                    {c.pick.filter((id) => nameOf(id)).map((id) => <BrandIcon key={id} id={id} name={nameOf(id) ?? id} size={18} />)}
+                    {c.pick.filter((id) => nameOf(id)).map((id) => <BrandIcon key={id} id={id} name={nameOf(id) ?? id} size={20} />)}
                     {c.label}
                     {c.main && <span className="rounded-full bg-[#3987e5] px-2 py-0.5 text-[10px] font-semibold tracking-wide text-[#0b0b0b] uppercase">default</span>}
                   </p>
@@ -492,7 +492,7 @@ export function TestRoles({ selected, onPick }: Pick) {
                 <tr key={r.name} tabIndex={r.ids.length ? 0 : -1} onMouseEnter={() => r.ids[0] && onPick(r.ids[0])} onFocus={() => r.ids[0] && onPick(r.ids[0])} className={r.ids.length ? 'cursor-pointer' : ''}>
                   <td className={`py-1 pr-3 whitespace-nowrap ${on ? 'text-ink' : 'text-ink-2'}`}>
                     <span className="flex items-center gap-1.5">
-                      {r.ids.filter((id) => TOOL[id]).map((id) => <BrandIcon key={id} id={id} name={TOOL[id].name} size={14} />)}
+                      {r.ids.filter((id) => TOOL[id]).map((id) => <BrandIcon key={id} id={id} name={TOOL[id].name} size={16} />)}
                       {r.name}
                     </span>
                   </td>

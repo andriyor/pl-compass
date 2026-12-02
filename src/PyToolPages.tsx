@@ -87,7 +87,7 @@ function Replaced(p: Pick) {
             </span>
             <span className="text-muted" aria-hidden>→</span>
             <span className="flex items-center gap-2">
-              {TOOL.ruff && <BrandIcon id="ruff" name="Ruff" size={14} />}
+              {TOOL.ruff && <BrandIcon id="ruff" name="Ruff" size={16} />}
               <code className="font-mono text-xs text-ink">{r.now}</code>
             </span>
           </li>

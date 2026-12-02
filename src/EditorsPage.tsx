@@ -4,7 +4,7 @@ import { BUILT, EDITOR, EDITORS, GROUPS, built, detail, label, level, ranked } f
 import { Section } from './Section.tsx'
 import { Chooser, type Choice } from './ToolConcepts.tsx'
 
-const Logo = ({ id, size = 14 }: { id: string; size?: number }) => <BrandIcon id={`ed-${id}`} name={EDITOR[id].name} size={size} />
+const Logo = ({ id, size = 16 }: { id: string; size?: number }) => <BrandIcon id={`ed-${id}`} name={EDITOR[id].name} size={size} />
 const fmt = (n: number) => (n >= 1000 ? `${Math.round(n / 100) / 10}k` : String(n))
 const yes = (v: string) => v.trim().startsWith('+')
 
@@ -13,7 +13,7 @@ function Chip({ id, selected, onPick }: { id: string; selected: string; onPick: 
   const on = id === selected
   return (
     <button onMouseEnter={() => onPick(id)} onFocus={() => onPick(id)} onClick={() => onPick(id)} className={`inline-flex items-center gap-1.5 rounded-full py-1 pr-2.5 pl-2 text-xs transition ${on ? 'bg-surface text-ink ring-2 ring-ink' : 'bg-surface/80 text-ink-2 ring-1 ring-white/10 hover:text-ink'}`}>
-      <Logo id={id} size={12} />
+      <Logo id={id} size={16} />
       {e.name}
     </button>
   )
@@ -36,7 +36,7 @@ function Detail({ id }: { id: string }) {
   return (
     <aside className="h-full rounded-xl bg-surface p-5 ring-1 ring-white/10">
       <div className="flex items-center gap-2">
-        <Logo id={id} size={22} />
+        <Logo id={id} size={32} />
         <h3 className="text-lg font-semibold">{e.name}</h3>
         {e.rank !== null && <span className="ml-auto font-mono text-sm text-muted">#{e.rank}</span>}
       </div>
@@ -211,7 +211,7 @@ export function EditorsPage() {
                         <th className="pb-2 text-left text-xs font-medium tracking-wide text-muted uppercase">{g.title}</th>
                         {h2h.map((id) => (
                           <th key={id} className="w-[22%] pb-2 text-center text-xs font-medium text-ink-2">
-                            <span className="inline-flex items-center gap-1.5"><Logo id={id} size={13} />{EDITOR[id].name}</span>
+                            <span className="inline-flex items-center gap-1.5"><Logo id={id} size={20} />{EDITOR[id].name}</span>
                           </th>
                         ))}
                       </tr>

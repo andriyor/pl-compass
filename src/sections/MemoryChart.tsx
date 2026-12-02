@@ -88,7 +88,7 @@ export function MemoryChart({ active, onActive }: { active: LangId; onActive: (i
         {sel ? (
           <>
             <div className="flex items-center gap-2">
-              <LangIcon id={sel.id} size={22} />
+              <LangIcon id={sel.id} size={32} />
               <h3 className="text-lg font-semibold">{LANGS[sel.id].name}</h3>
             </div>
             <p className="mt-1 text-xs uppercase tracking-wide text-muted">{sel.runtime}</p>
