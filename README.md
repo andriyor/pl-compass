@@ -138,9 +138,10 @@ The fit scores are hand-tuned guidance, not research or medical advice.
 A fourth tab (`#gui`) covers 46 desktop, mobile, embedded and terminal UI libraries:
 
 1. **How it draws.** Bundled browser (Electron), system webview (Tauri, Wails), runs in a browser (NiceGUI), native widgets (MAUI, Toga), classic toolkits (Qt, GTK, Tkinter), own renderer (Flutter, Avalonia, Slint), immediate mode (Dear ImGui, egui) and terminal (Ratatui, Textual).
-2. **Where it runs.** Windows, macOS, Linux, mobile, web and embedded.
-3. **Rough memory and size.** Measured app size and memory for Electron, NW.js, Tauri, Wails, Neutralino and Flutter from [web-to-desktop-framework-comparison](https://github.com/Elanis/web-to-desktop-framework-comparison), plus labelled rough ranges per drawing style.
-4. **Age and attention.** Libraries whose main repo isn't on GitHub (Qt, GTK, PySide6, Tkinter) are left out.
+2. **Toolkit, own renderer, immediate mode.** Splits two questions the groups mix: who draws a button (a webview, native widgets, a classic toolkit or an own renderer, shown as layer stacks from your code to the screen) and when UI code runs (retained, declarative and immediate mode, with a code sample each, a clickable rebuild counter, a ticking frame counter, a comparison table and a note on hybrids like gpui, Dear PyGui and QML).
+3. **Where it runs.** Windows, macOS, Linux, mobile, web and embedded.
+4. **Rough memory and size.** Measured app size and memory for Electron, NW.js, Tauri, Wails, Neutralino and Flutter from [web-to-desktop-framework-comparison](https://github.com/Elanis/web-to-desktop-framework-comparison), plus labelled rough ranges per drawing style.
+5. **Age and attention.** Libraries whose main repo isn't on GitHub (Qt, GTK, PySide6, Tkinter) are left out.
 
 ### My setup
 

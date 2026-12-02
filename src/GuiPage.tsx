@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { GuiFootprint } from './GuiFootprint.tsx'
+import { GuiModes } from './GuiModes.tsx'
 import { DRAWS, GUI, GUI_GROUPS, TARGETS, draws, groupIds, targets } from './guis.ts'
 import { BrandIcon } from './BrandIcon.tsx'
 import { LANGS } from './languages.ts'
@@ -128,11 +129,15 @@ export function GuiPage({ group, onGroup }: { group: string; onGroup: (g: string
         </div>
       </Section>
 
-      <Section n="02" title="Which one should I use?" lead="Short answer: Tauri if you know web development, Flutter for mobile plus desktop, and whatever toolkit fits the language your team already writes. Find your situation below.">
+      <Section n="02" title="Toolkit, own renderer, immediate mode" lead="The groups above mix two questions: who draws the controls, and when your UI code runs. Retained, declarative and immediate mode answer the second one.">
+        <GuiModes />
+      </Section>
+
+      <Section n="03" title="Which one should I use?" lead="Short answer: Tauri if you know web development, Flutter for mobile plus desktop, and whatever toolkit fits the language your team already writes. Find your situation below.">
         <GuiChooser selected={selected} onPick={setPicked} />
       </Section>
 
-      <Section n="03" title="Where it runs" lead="Desktop operating systems, mobile, the web and embedded screens. Partly means experimental, community-supported or possible with extra work.">
+      <Section n="04" title="Where it runs" lead="Desktop operating systems, mobile, the web and embedded screens. Partly means experimental, community-supported or possible with extra work.">
         <div className="rounded-xl bg-surface p-4 ring-1 ring-white/10">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[720px] border-separate border-spacing-[2px] text-sm">
@@ -181,11 +186,11 @@ export function GuiPage({ group, onGroup }: { group: string; onGroup: (g: string
         </div>
       </Section>
 
-      <Section n="04" title="Rough memory and size" lead="What the drawing choice costs. Measured numbers exist only for the web-to-desktop group; for the rest, a rough range per drawing style.">
+      <Section n="05" title="Rough memory and size" lead="What the drawing choice costs. Measured numbers exist only for the web-to-desktop group; for the rest, a rough range per drawing style.">
         <GuiFootprint visible={visible} />
       </Section>
 
-      <Section n="05" title="Age and attention" lead="When each library first shipped against the stars on its repo. Webview-based Tauri overtook most of the field within a few years; Qt, GTK, PySide6 and Tkinter are left out because their main repos aren’t on GitHub.">
+      <Section n="06" title="Age and attention" lead="When each library first shipped against the stars on its repo. Webview-based Tauri overtook most of the field within a few years; Qt, GTK, PySide6 and Tkinter are left out because their main repos aren’t on GitHub.">
         <StarsTimeline items={dated} selected={dated.some((g) => g.id === selected) ? selected : dated[0]?.id} onPick={setPicked} icon={(id, x, y) => <BrandIcon id={id} name={GUI[id].name} size={12} x={x} y={y} />} />
         <p className="mt-2 text-xs text-muted">gpui’s stars are the whole Zed editor’s.</p>
       </Section>
