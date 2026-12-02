@@ -3,7 +3,7 @@ import {
   FileCode2, FileText, FlaskConical, FolderOpen, GitBranch, Hash, History, House, Inbox, LayoutDashboard, LayoutPanelTop, ListTree, Lock, Paintbrush, Palette, PanelTop, PenLine, PenTool,
   Presentation, RefreshCw, Search, Shapes, Slash, Smile, Square, SquareTerminal, Table2, Tags, Terminal, Waypoints, Wrench, Zap, type LucideIcon,
 } from 'lucide-react'
-import { siObsidian } from 'simple-icons'
+import { siObsidian, siTailscale } from 'simple-icons'
 import { BrandIcon } from './BrandIcon.tsx'
 import { Section } from './Section.tsx'
 import data from './setup.json' with { type: 'json' }
@@ -79,6 +79,28 @@ export function SetupPage() {
         )
       })}
     </>
+  )
+}
+
+// ---------- iOS: hand-kept, since the phone has no config file to read; stars as of 2026-12-02 ----------
+
+const IOS: { title: string; items: Item[] }[] = [
+  { title: 'Built by me', items: [{ id: 'klipschcontrol', kind: 'app', name: 'KlipschControl', icon: { img: 'logos/ios/klipschcontrol.png' }, url: 'https://github.com/andriyor/KlipschControl', desc: 'Fast remote for Klipsch The Fives, Sevens and Nines over Bluetooth LE' }] },
+  { title: 'Network', items: [{ id: 'tailscale', kind: 'app', name: 'Tailscale', icon: { path: siTailscale.path, color: '#f0efec' }, url: 'https://github.com/tailscale/tailscale', desc: 'WireGuard mesh VPN: reaches the home lab from anywhere', stars: 40098 }] },
+]
+
+export function IosSetupPage() {
+  return (
+    <Section n="01" title="Apps" lead="The iPhone apps I rely on beyond the defaults: one I built, and the VPN that keeps the home lab in reach.">
+      <div className="gap-2 sm:columns-2 lg:columns-3">
+        {IOS.map((g) => (
+          <div key={g.title} className="mb-2 break-inside-avoid rounded-lg bg-surface p-3 ring-1 ring-white/10">
+            <p className="mb-1.5 flex items-baseline gap-2 px-2 text-sm font-medium text-ink">{g.title}<span className="text-xs font-normal text-muted">{g.items.length}</span></p>
+            <ul>{g.items.map((i) => <Row key={i.id} i={i} />)}</ul>
+          </div>
+        ))}
+      </div>
+    </Section>
   )
 }
 

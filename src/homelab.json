@@ -6,6 +6,9 @@
         "id": "blog",
         "kind": "service",
         "name": "Blog",
+        "icon": {
+          "img": "logos/homelab/blog.svg"
+        },
         "url": "https://github.com/andriyor/blog",
         "desc": "Personal blog"
       },
@@ -13,6 +16,9 @@
         "id": "runway",
         "kind": "service",
         "name": "Runway Budget",
+        "icon": {
+          "img": "logos/homelab/runway.png"
+        },
         "url": "https://github.com/andriyor/runway-budget",
         "desc": "How long savings last, with Monobank sync"
       }
@@ -196,17 +202,6 @@
         "desc": "Host and container stats with history",
         "stars": 27800,
         "note": "fork"
-      },
-      {
-        "id": "homepage",
-        "kind": "service",
-        "name": "Homepage",
-        "icon": {
-          "img": "logos/homelab/homepage.png"
-        },
-        "url": "https://github.com/gethomepage/homepage",
-        "desc": "Start page linking every service",
-        "stars": 33918
       },
       {
         "id": "glance",

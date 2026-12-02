@@ -12,7 +12,7 @@ const yml = (path) => parse(readFileSync(new URL(path, dir), 'utf8'))
 // Card per stack file, in this order; stacks/unused/ isn't included by docker-compose.yml, so it never shows.
 const TITLES = { apps: 'My own apps', home: 'Home automation', media: 'Media', arr: 'Downloads', network: 'Network', monitoring: 'Monitoring', files: 'Files', tools: 'Tools' }
 // Adult services, helper containers (the agent and search index behind another service) own apps not worth showing and rarely used services stay off the page.
-const HIDE = new Set(['whisparr', 'stash', 'beszel-agent', 'karakeep-meilisearch', 'airtable', 'toggl-lock', 'toggl-wrapper', 'archivegram', 'lidarr'])
+const HIDE = new Set(['whisparr', 'stash', 'beszel-agent', 'karakeep-meilisearch', 'airtable', 'toggl-lock', 'toggl-wrapper', 'archivegram', 'lidarr', 'homepage'])
 // Name, GitHub repo (null for a private one: shown unlinked) and a one-line description per service; `fork` marks one built from my patched fork.
 const SERVICES = {
   blog: ['Blog', 'andriyor/blog', 'Personal blog'],
@@ -31,7 +31,6 @@ const SERVICES = {
   gatus: ['Gatus', 'TwiN/gatus', 'Status page with uptime checks and alerts'],
   wud: ['What’s Up Docker', 'getwud/wud', 'Tells when container images have updates', 'fork'],
   beszel: ['Beszel', 'henrygd/beszel', 'Host and container stats with history', 'fork'],
-  homepage: ['Homepage', 'gethomepage/homepage', 'Start page linking every service'],
   glance: ['Glance', 'glanceapp/glance', 'Dashboard of feeds and widgets'],
   filebrowser: ['FileBrowser Quantum', 'gtsteffaniak/filebrowser', 'Web file manager for the Pi’s disks'],
   glisk: ['glisk', 'd0ugal/glisk', 'Disk usage as a zoomable sunburst', 'fork'],
@@ -57,7 +56,11 @@ if (process.argv.includes('--stars')) {
 }
 const STARS = existsSync(starsFile) ? JSON.parse(readFileSync(starsFile, 'utf8')).stars : {}
 
-const icon = (id) => (existsSync(new URL(`../public/logos/homelab/${id}.png`, import.meta.url)) ? { img: `logos/homelab/${id}.png` } : undefined)
+// An image in public/logos/homelab/: a service's own icon (Runway's is its app icon), or one drawn for it (the blog's pen).
+const icon = (id) => {
+  const f = ['png', 'svg'].map((ext) => `logos/homelab/${id}.${ext}`).find((p) => existsSync(new URL(`../public/${p}`, import.meta.url)))
+  return f ? { img: f } : undefined
+}
 const groups = Object.keys(TITLES)
   .map((key) => stacks.find((s) => s.key === key))
   .filter((s) => s?.ids.length)

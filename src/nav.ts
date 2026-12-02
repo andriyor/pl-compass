@@ -59,6 +59,7 @@ export const TREE: Node[] = [
       { label: 'Mac', tab: 'setup' },
       { label: 'Obsidian', tab: 'setup-obsidian' },
       { label: 'Home lab', tab: 'setup-homelab' },
+      { label: 'iOS', tab: 'setup-ios' },
     ],
   },
 ]

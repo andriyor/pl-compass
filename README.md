@@ -153,6 +153,8 @@ A second page, My setup → Obsidian (`#setup-obsidian`), comes from the environ
 
 A third page, My setup → Home lab (`#setup-homelab`), comes from the environment repo's Raspberry Pi compose project (`raspbery/`): `scripts/sync-homelab.mjs` follows the `include:` list in `docker-compose.yml` (so `stacks/unused/` never shows) and makes a card per stack file. It reads only service names: never ports, env, volumes or comments. `SERVICES` holds each service's name, GitHub repo and one-line description, and the sync fails on a service missing from it; `HIDE` leaves out adult services and helper containers. Private repos are shown unlinked, services built from a patched fork carry a `fork` badge, and `node scripts/sync-homelab.mjs --stars` refreshes star counts into `scripts/homelab-stars.json`. Icons live in `public/logos/homelab/`.
 
+My setup → iOS (`#setup-ios`) is a short hand-kept list in `src/SetupPage.tsx` (the phone has no config file to read): KlipschControl, my own speaker remote, and Tailscale. Its stars are typed in, so refresh them by hand.
+
 The Frameworks and ORMs tabs share one ecosystem filter and link to each other: a framework's panel links to the ORMs for its language, and an ORM's panel lists the frameworks that name it.
 
 The map positions and fit scores are hand-tuned for teaching, not benchmarks. Stars are of the linked compiler, runtime or spec repo, so they don't measure popularity.

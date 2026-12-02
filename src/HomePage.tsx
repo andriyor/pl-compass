@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { siClickhouse, siObsidian, siPostgresql, siRedis, siSqlite, siThings, siTodoist } from 'simple-icons'
+import { siClickhouse, siObsidian, siPostgresql, siRedis, siSqlite, siTailscale, siThings, siTodoist } from 'simple-icons'
 import { BrandIcon } from './BrandIcon.tsx'
 import { LangIcon } from './LangIcon.tsx'
 import type { LangId } from './languages.ts'
@@ -30,6 +30,7 @@ const ICONS: Record<string, Logo[]> = {
   setup: [{ img: 'logos/setup/zed.png' }, { img: 'logos/rex.png' }, { img: 'logos/setup/raycast.png' }],
   'setup-obsidian': [{ img: 'logos/setup/obsidian.png' }],
   'setup-homelab': [{ img: 'logos/homelab/homeassistant.png' }, { img: 'logos/homelab/jellyfin.png' }, { img: 'logos/homelab/adguardhome.png' }],
+  'setup-ios': [{ img: 'logos/ios/klipschcontrol.png' }, { path: siTailscale.path, color: '#f0efec' }],
 }
 // Each logo sits on the same tile, so glyphs and app icons (which carry their own padding) read as one size.
 const Icon = ({ l }: { l: Logo }) => (
@@ -60,6 +61,7 @@ const BLURB: Record<string, string> = {
   setup: 'The Mac apps and CLI tools I use every day.',
   'setup-obsidian': 'The theme, plugins and hotkeys behind my notes and journal.',
   'setup-homelab': 'The services a Raspberry Pi runs at home, in Docker.',
+  'setup-ios': 'The iPhone apps I rely on: one I built, and Tailscale.',
 }
 
 // Every page under a node, with the labels between the node and the page (Languages, JavaScript) as its trail.
@@ -79,7 +81,7 @@ const groups = (top: Node, rest: string) => {
 const LEADS: Record<string, string> = {
   Dev: 'The language, its tooling, the back end, the database and the tools you write it in.',
   Productivity: 'The personal tools around the work.',
-  'My setup': 'What I actually chose and run, generated from my config files.',
+  'My setup': 'What I actually chose and run, mostly generated from my config files.',
 }
 // Heading for the pages that sit directly under a section, when it has groups too.
 const REST: Record<string, string> = { Dev: 'Data, UI and tools' }
