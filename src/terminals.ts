@@ -15,7 +15,6 @@ export type Terminal = {
   gpu: string
   config: string
   verdict: string
-  whyNot: string
   claudeCompat: string
   repo: string
   site: string

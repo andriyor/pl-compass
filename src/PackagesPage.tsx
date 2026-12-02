@@ -149,7 +149,7 @@ function Layouts() {
           )
         })}
       </div>
-      <p className="text-xs text-muted">“Isolated” in the notes means each workspace package sees only its own dependencies; pnpm and the symlinked layouts give you that by default.</p>
+      <p className="text-xs text-muted">“Isolated” here means each workspace package sees only its own dependencies; pnpm and the symlinked layouts give you that by default.</p>
     </div>
   )
 }
@@ -274,7 +274,7 @@ const PmChooser = ({ selected, onPick }: { selected: string; onPick: (id: string
   <Chooser
     items={PM_CHOICES}
     nameOf={(id) => PM[id]?.name}
-    note={<>The newer managers (aube, nub, upm) move fast; check their notes before betting a big repo on them. Switching is cheap: delete node_modules and the lockfile, run the new install, and commit the new lockfile.</>}
+    note={<>The newer managers (aube, nub, upm) move fast; check their changelogs before betting a big repo on them. Switching is cheap: delete node_modules and the lockfile, run the new install, and commit the new lockfile.</>}
     selected={selected}
     onPick={onPick}
   />
@@ -327,7 +327,7 @@ export function PackagesPage() {
         <Layouts />
       </Section>
 
-      <Section n="05" title="What’s in the box" lead="Workspace, safety and update features, as recorded in the notes. A dot means the note doesn’t say yet. Hover a row for details.">
+      <Section n="05" title="What’s in the box" lead="Workspace, safety and update features. A dot means not recorded yet. Hover a row for details.">
         <div className="rounded-xl bg-surface p-4 ring-1 ring-white/10">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[760px] border-separate border-spacing-[2px] text-sm">
@@ -367,7 +367,7 @@ export function PackagesPage() {
               </tbody>
             </table>
           </div>
-          <p className="mt-3 text-xs text-muted">✓ yes · ◐ partly, experimental or through another tool · – no · · not in the note yet</p>
+          <p className="mt-3 text-xs text-muted">✓ yes · ◐ partly, experimental or through another tool · – no · · not recorded yet</p>
         </div>
       </Section>
 

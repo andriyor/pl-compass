@@ -103,7 +103,7 @@ export function GuiPage({ group, onGroup }: { group: string; onGroup: (g: string
           </button>
         ))}
       </div>
-      {!known && <p className="mt-3 text-sm text-muted">No GUI libraries for {group} in the vault yet, so all of them are shown.</p>}
+      {!known && <p className="mt-3 text-sm text-muted">No GUI libraries for {group} listed yet, so all of them are shown.</p>}
 
       <Section n="01" title="How it draws" lead="The real dividing line between GUI libraries is how pixels reach the screen. It decides app size, memory use, whether the app looks native, and how far it travels: a bundled browser is heavy but identical everywhere, native widgets look right but differ per OS.">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">

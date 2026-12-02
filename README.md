@@ -38,7 +38,7 @@ Navigation is a tree with no menus: **Dev** (Languages → All languages, JavaSc
 
 A tab (`#editors`) under Dev, built from every `type: editor` note in the vault:
 
-1. **Ranked.** The notes' own ranking, with a detail panel: what it's written in, how it's built, terminal engine, platforms, AI, login and the "why not" note.
+1. **Ranked.** The notes' own ranking, with a detail panel: what it's written in, how it's built, terminal engine, platforms, AI and login.
 2. **Which one should I use?** Zed, WebStorm, VS Code, the AI forks, light text editors, Java IDEs, Atom's successors.
 3. **How it's built.** Electron, cross-platform native and platform native.
 4. **Head to head.** VS Code, Zed and WebStorm on the Features, Git, JS/TS and Markdown fields of `editors.base`.

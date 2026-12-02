@@ -39,12 +39,6 @@ function Detail({ id }: { id: string }) {
           </div>
         ))}
       </dl>
-      {t.whyNot && (
-        <p className="mt-4 rounded-lg bg-raised p-3 text-sm text-ink-2">
-          <span className="mb-1 block text-xs tracking-wide text-muted uppercase">Why not</span>
-          {t.whyNot.length > 260 ? t.whyNot.slice(0, 257).trimEnd() + '…' : t.whyNot}
-        </p>
-      )}
       {t.cons && (
         <p className="mt-3 text-sm text-ink-2">
           <span className="mb-1 block text-xs tracking-wide text-muted uppercase">Rough edges</span>
@@ -105,10 +99,10 @@ export function TerminalsPage() {
 
   return (
     <>
-      <Section n="01" title="Which one for me?" lead="Answer four questions; the list re-ranks as you go. Scores come from the notes: platforms, licence, the features recorded for each terminal and, on macOS, the notes’ own ranking.">
+      <Section n="01" title="Which one for me?" lead="Answer four questions; the list re-ranks as you go. Scores use platforms, licence, the features recorded for each terminal and, on macOS, our ranking of the macOS terminals.">
         <Questions answers={answers} onChange={setAnswers} questions={QUESTIONS} osHint="pick one or more, to use the same terminal everywhere" />
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
-          <FitList fits={results.map(({ t, score, why }) => ({ id: t.id, name: t.name, icon: `tm-${t.id}`, score, why }))} selected={picked} onPick={setPicked} empty="No terminal in the notes matches all four answers. Try “Don’t care” or “Electron is fine”." />
+          <FitList fits={results.map(({ t, score, why }) => ({ id: t.id, name: t.name, icon: `tm-${t.id}`, score, why }))} selected={picked} onPick={setPicked} empty="No terminal matches all four answers. Try “Don’t care” or “Electron is fine”." />
           <DetailStack ids={ids} selected={picked}>{(id) => <Detail id={id} />}</DetailStack>
         </div>
       </Section>
@@ -132,7 +126,7 @@ export function TerminalsPage() {
         </div>
       </Section>
 
-      <Section n="04" title="The must-haves" lead="Your current top matches against the basic features, as recorded in the notes. Hover a cell for the note behind it.">
+      <Section n="04" title="The must-haves" lead="Your current top matches against the basic features. Hover a cell for the details.">
         <div className="rounded-xl bg-surface p-4 ring-1 ring-white/10">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[620px] border-separate border-spacing-[2px] text-sm">
@@ -168,7 +162,7 @@ export function TerminalsPage() {
                         ][lv + 1]
                         return (
                           <td key={i} className="p-0">
-                            <div title={d || 'not in the note'} className="rounded-[4px] py-1 text-center text-xs" style={{ background: c.bg, color: c.ink, filter: on ? 'none' : 'brightness(0.85)' }}>{c.mark}</div>
+                            <div title={d || 'not recorded'} className="rounded-[4px] py-1 text-center text-xs" style={{ background: c.bg, color: c.ink, filter: on ? 'none' : 'brightness(0.85)' }}>{c.mark}</div>
                           </td>
                         )
                       })}
@@ -178,7 +172,7 @@ export function TerminalsPage() {
               </tbody>
             </table>
           </div>
-          <p className="mt-3 text-xs text-muted">✓ yes · ◐ partly · – no · · not in the note</p>
+          <p className="mt-3 text-xs text-muted">✓ yes · ◐ partly · – no · · not recorded</p>
         </div>
       </Section>
     </>

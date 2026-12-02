@@ -40,12 +40,6 @@ function Detail({ id }: { id: string }) {
           </div>
         ))}
       </dl>
-      {e.whyNot && (
-        <p className="mt-4 rounded-lg bg-raised p-3 text-sm text-ink-2">
-          <span className="mb-1 block text-xs tracking-wide text-muted uppercase">Why not</span>
-          {e.whyNot.length > 280 ? e.whyNot.slice(0, 277).trimEnd() + '…' : e.whyNot}
-        </p>
-      )}
       {e.stars !== null && <p className="mt-4 text-sm text-ink-2">{e.stars.toLocaleString('en')} stars</p>}
       {(e.site || e.repo) && (
         <a href={e.site || e.repo} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-sm text-ink-2 underline decoration-axis underline-offset-2 hover:decoration-ink-2">
@@ -144,7 +138,7 @@ function WhichForMe() {
     <>
       <Questions answers={answers} onChange={setAnswers} questions={QUESTIONS} osHint="pick one or more, to use the same editor everywhere" />
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
-        <FitList fits={results.map(({ e, score, why }) => ({ id: e.id, name: e.name, icon: `ed-${e.id}`, score, why }))} selected={picked} onPick={setPicked} empty="No editor in the notes matches all your answers. Try “Don’t care” or “Paying is fine”." />
+        <FitList fits={results.map(({ e, score, why }) => ({ id: e.id, name: e.name, icon: `ed-${e.id}`, score, why }))} selected={picked} onPick={setPicked} empty="No editor matches all your answers. Try “Don’t care” or “Paying is fine”." />
         <DetailStack ids={ranked().map((e) => e.id)} selected={picked}>{(id) => <Detail id={id} />}</DetailStack>
       </div>
       <p className="mt-3 text-xs text-muted">“Nothing forced on me” leaves out editors that need an account or are built around AI (Cursor, Windsurf, Kiro, Antigravity). Zed stays in: its AI and sign-in can be switched off. Free includes free tiers.</p>
@@ -161,7 +155,7 @@ export function EditorsPage() {
 
   return (
     <>
-      <Section n="01" title="Ranked" lead="Editors ranked by how well they fit day-to-day TypeScript and Markdown work, from the notes. Pick one to see what it’s built on and why it isn’t higher.">
+      <Section n="01" title="Ranked" lead="Editors ranked by how well they fit day-to-day TypeScript and Markdown work. Pick one to see what it’s built on.">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
           <ol className="grid gap-1 sm:grid-cols-2">
             {list.map((e) => {
@@ -185,7 +179,7 @@ export function EditorsPage() {
         </div>
       </Section>
 
-      <Section n="02" title="Which one for me?" lead="Answer five questions; the list re-ranks as you go. Scores come from the notes: platforms, licence, price, how each editor is built, the features recorded for it and the notes’ own ranking.">
+      <Section n="02" title="Which one for me?" lead="Answer five questions; the list re-ranks as you go. Scores use platforms, licence, price, how each editor is built, the features recorded for it and the ranking above.">
         <WhichForMe />
       </Section>
 
@@ -206,10 +200,10 @@ export function EditorsPage() {
             )
           })}
         </div>
-        <p className="mt-3 text-xs text-muted">Editors whose notes don’t record how they’re built are left out here.</p>
+        <p className="mt-3 text-xs text-muted">Editors with no record of how they’re built are left out here.</p>
       </Section>
 
-      <Section n="05" title="Head to head" lead="VS Code, Zed and WebStorm on the details that matter day to day, as recorded in the notes. Hover a cell for the note behind it.">
+      <Section n="05" title="Head to head" lead="VS Code, Zed and WebStorm on the details that matter day to day, Hover a cell for the details.">
         <div className="space-y-4">
           {GROUPS.map((g) => {
             const keys = g.keys.filter((k) => h2h.filter((id) => EDITOR[id].features[k]).length >= 2)
@@ -244,7 +238,7 @@ export function EditorsPage() {
                             ][lv + 1]
                             return (
                               <td key={id} className="p-0">
-                                <div title={detail(v) || 'not in the note'} className="truncate rounded-[4px] px-2 py-1 text-center text-xs" style={{ background: cell.bg, color: cell.ink }}>
+                                <div title={detail(v) || 'not recorded'} className="truncate rounded-[4px] px-2 py-1 text-center text-xs" style={{ background: cell.bg, color: cell.ink }}>
                                   {cell.mark}
                                 </div>
                               </td>
@@ -258,7 +252,7 @@ export function EditorsPage() {
               </div>
             )
           })}
-          <p className="text-xs text-muted">✓ built in · ◐ partly or via a plugin · – missing · note: a remark, hover to read · · not in the note</p>
+          <p className="text-xs text-muted">✓ built in · ◐ partly or via a plugin · – missing · note: a remark, hover to read · · not recorded</p>
         </div>
       </Section>
 

@@ -17,7 +17,6 @@ export type Editor = {
   requireLogin: string
   kind: string // ide, code editor, text editor or ai editor
   company: string
-  whyNot: string
   repo: string
   site: string
   lastUpdate: string
@@ -91,7 +90,7 @@ export function recommend(a: Answers): Scored[] {
       why.push((n > 0 ? '+ ' : '− ') + w)
     }
     // The notes rank editors for day-to-day TypeScript and Markdown; that ranking leads for that focus and nudges the others.
-    add(Math.round((29 - e.rank) * (a.focus === 'typescript' ? 2 : 0.6)), `#${e.rank} in the notes’ ranking`)
+    add(Math.round((29 - e.rank) * (a.focus === 'typescript' ? 2 : 0.6)), `#${e.rank} in our ranking`)
     const f = (k: string) => level(e.features[k] ?? '')
     if (a.focus === 'ide') {
       if (e.kind === 'ide') add(30, 'a full IDE')

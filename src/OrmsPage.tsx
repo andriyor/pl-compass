@@ -87,7 +87,7 @@ export function OrmsPage({ group, onGroup, onFrameworks }: { group: string; onGr
           </button>
         ))}
       </div>
-      {!known && <p className="mt-3 text-sm text-muted">No ORMs for {group} in the vault yet, so all of them are shown.</p>}
+      {!known && <p className="mt-3 text-sm text-muted">No ORMs for {group} listed yet, so all of them are shown.</p>}
 
       <Section n="01" title="How much SQL you write" lead="ORMs differ most in how far they keep you from SQL: from models that save themselves to tools where you write the SQL and they check it. Further right means more control and less magic.">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
