@@ -43,13 +43,22 @@ export const LOGOS: Record<string, { path: string; color: string } | { img: stri
   avalonia: of(siAvaloniaui), lvgl: of(siLvgl, '#9aa5ab'), slint: of(siSlint), ratatui: of(siRatatui, '#f0efec'), 'compose-multiplatform': of(siJetpackcompose), maui: of(siDotnet, '#8b6cf0'),
   'react-native-windows': of(siReact), 'react-native-macos': of(siReact), juce: of(siJuce), neutralinojs: of(siNeutralinojs), gtk: of(siGtk), 'gtk4-rs': of(siGtk), qt: of(siQt), pyside6: of(siQt),
   raygui: of(siRaylib, '#f0efec'), tkinter: of(siPython),
+  // GUI logos from each project's GitHub org avatar or repo; Druid and Xilem share Linebender's, Toga BeeWare's. Dear ImGui and CEF Python have none.
+  ...Object.fromEntries(['dioxus', 'electrobun', 'flet', 'fyne', 'gio', 'kivy', 'nicegui', 'nuklear', 'nw-js', 'pysimplegui', 'relm4', 'toga', 'uno-platform', 'webview', 'pywebview', 'dear-pygui', 'go-app']
+    .map((id) => [id, { img: `logos/gui-${id}.png` }])),
+  druid: { img: 'logos/gui-linebender.png' }, xilem: { img: 'logos/gui-linebender.png' }, egui: { img: 'logos/gui-egui.svg' }, azul: { img: 'logos/gui-azul.svg' },
   // Python: pip uses the PyPI logo, ty its maker Astral's, Pyrefly and Pyre Meta's
   ruff: of(siRuff), uv: of(siUv), poetry: of(siPoetry), pdm: of(siPdm), pip: of(siPypi, '#73a6d9'), black: of(siBlack, '#f0efec'),
   ty: of(siAstral, '#d7ff64'), pyrefly: of(siMeta, '#3b8ef0'), 'pyre-check': of(siMeta, '#3b8ef0'),
-  // editors, keyed `ed-<id>` (VS Code has no Simple Icons logo); Kate uses KDE's, GNOME Builder GNOME's, Fleet JetBrains'
+  // editors, keyed `ed-<id>`; Kate uses KDE's, GNOME Builder GNOME's, Fleet JetBrains'
   'ed-zed': of(siZedindustries, '#4a85f0'), 'ed-jetbrains-webstorm': of(siWebstorm, '#21d789'), 'ed-eclipse': of(siEclipseide, '#a68cf0'), 'ed-netbeans': of(siApachenetbeanside),
   'ed-sublime': of(siSublimetext), 'ed-notepad': of(siNotepadplusplus), 'ed-cursor': of(siCursor, '#f0efec'), 'ed-windsurf': of(siWindsurf, '#58e5bb'), 'ed-lapce': of(siLapce),
   'ed-kate': of(siKde), 'ed-gnome-builder': of(siGnome), 'ed-fleet': of(siJetbrains, '#f0efec'),
+  // app icons from each editor's repo, or its site for VS Code, Kiro, Antigravity and Nova; Pluma uses MATE's
+  ...Object.fromEntries(['vscode', 'codeedit', 'coteditor', 'komodoedit', 'ninja', 'notepads', 'atom', 'textmate', 'lighttable', 'lite', 'oni2', 'antigravity', 'nova', 'pluma']
+    .map((id) => [`ed-${id}`, { img: `logos/ed-${id}.png` }])),
+  ...Object.fromEntries(['pulsar', 'lite-xl', 'cudatext', 'geany', 'codelite', 'notepadnext', 'notepadqq', 'brackets', 'kiro']
+    .map((id) => [`ed-${id}`, { img: `logos/ed-${id}.svg` }])),
   // terminals, keyed `tm-<id>`; desktop terminals use their desktop's logo (Konsole, Yakuake → KDE; Xfce Terminal → XFCE; GNOME Console → GNOME)
   'tm-alacritty': of(siAlacritty), 'tm-ghostty': of(siGhostty, '#6b82ff'), 'tm-kitty': of(siKitty, '#f0efec'), 'tm-wezterm': of(siWezterm, '#8a86ff'), 'tm-hyper': of(siHyper, '#f0efec'),
   'tm-warp': of(siWarp), 'tm-iterm2': of(siIterm2, '#f0efec'), 'tm-gnome-terminal': of(siGnometerminal, '#c0bfbc'), 'tm-konsole': of(siKde), 'tm-yakuake': of(siKde),
