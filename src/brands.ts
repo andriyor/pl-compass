@@ -1,4 +1,5 @@
 import {
+  siAlacritty, siDeepin, siGhostty, siGnometerminal, siHyper, siIterm2, siKitty, siWarp, siWezterm, siXfce,
   siApachenetbeanside, siCursor, siEclipseide, siGnome, siJetbrains, siKde, siLapce, siNotepadplusplus, siSublimetext, siWebstorm, siWindsurf,
   siAstral, siBlack, siMeta, siPdm, siPoetry, siPypi, siRuff, siUv,
   siAvaloniaui, siElectron, siFlutter, siGtk, siIced, siJetpackcompose, siJuce, siLvgl, siNeutralinojs, siPython, siQt, siRatatui, siRaylib, siSlint, siTauri, siTextual, siWails, siZedindustries,
@@ -15,7 +16,8 @@ type Icon = { path: string; hex: string }
 const of = (i: Icon, color = `#${i.hex}`) => ({ path: i.path, color })
 const BUN = of(siBun, '#fbf0df')
 const DENO = of(siDeno, '#f0efec')
-export const LOGOS: Record<string, { path: string; color: string }> = {
+// A logo is a Simple Icons path, or an image file in public/logos/ for products Simple Icons lacks.
+export const LOGOS: Record<string, { path: string; color: string } | { img: string }> = {
   // package managers
   npm: of(siNpm), pnpm: of(siPnpm), yarn: of(siYarn), 'bun-install': BUN, upm: of(siUnjs),
   // JS tools
@@ -48,5 +50,12 @@ export const LOGOS: Record<string, { path: string; color: string }> = {
   'ed-zed': of(siZedindustries, '#4a85f0'), 'ed-jetbrains-webstorm': of(siWebstorm, '#21d789'), 'ed-eclipse': of(siEclipseide, '#a68cf0'), 'ed-netbeans': of(siApachenetbeanside),
   'ed-sublime': of(siSublimetext), 'ed-notepad': of(siNotepadplusplus), 'ed-cursor': of(siCursor, '#f0efec'), 'ed-windsurf': of(siWindsurf, '#58e5bb'), 'ed-lapce': of(siLapce),
   'ed-kate': of(siKde), 'ed-gnome-builder': of(siGnome), 'ed-fleet': of(siJetbrains, '#f0efec'),
+  // terminals, keyed `tm-<id>`; desktop terminals use their desktop's logo (Konsole, Yakuake → KDE; Xfce Terminal → XFCE; GNOME Console → GNOME)
+  'tm-alacritty': of(siAlacritty), 'tm-ghostty': of(siGhostty, '#6b82ff'), 'tm-kitty': of(siKitty, '#f0efec'), 'tm-wezterm': of(siWezterm, '#8a86ff'), 'tm-hyper': of(siHyper, '#f0efec'),
+  'tm-warp': of(siWarp), 'tm-iterm2': of(siIterm2, '#f0efec'), 'tm-gnome-terminal': of(siGnometerminal, '#c0bfbc'), 'tm-konsole': of(siKde), 'tm-yakuake': of(siKde),
+  'tm-rex': { img: 'logos/rex.png' }, // the Rex app icon from superlogical.com
+  // app icons from each project's repo: cmux (AppIcon), muxy (packaging/macos), Tabby (app/assets/logo.svg), electerm (electerm-resource)
+  'tm-cmux': { img: 'logos/cmux.png' }, 'tm-muxy': { img: 'logos/muxy.png' }, 'tm-tabby': { img: 'logos/tabby.svg' }, 'tm-electerm': { img: 'logos/electerm.png' },
+  'tm-xfce4-terminal': of(siXfce), 'tm-deepin-terminal': of(siDeepin), 'tm-gnome-console': of(siGnome),
   biome: of(siBiome), prettier: of(siPrettier), nvm: of(siNvm), mocha: of(siMocha), vitest: of(siVitest), jest: of(siJest), jasmine: of(siJasmine), chai: of(siChai),
 }

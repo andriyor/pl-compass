@@ -5,7 +5,9 @@ export function BrandIcon({ id, name, size = 14, x, y }: { id: string; name: str
   const logo = LOGOS[id]
   return (
     <svg x={x} y={y} width={size} height={size} viewBox="0 0 24 24" aria-hidden className="pointer-events-none shrink-0">
-      {logo ? (
+      {logo && 'img' in logo ? (
+        <image href={logo.img} width={24} height={24} />
+      ) : logo ? (
         <path d={logo.path} fill={logo.color} />
       ) : (
         <>

@@ -64,6 +64,10 @@ const PY_LANG = { python: 'Python', rust: 'Rust' }
 const editors = []
 const EDITOR_NAMES = { 'jetbrains-webstorm': 'WebStorm', vscode: 'VS Code', zed: 'Zed', kate: 'Kate', lapce: 'Lapce', eclipse: 'Eclipse', pulsar: 'Pulsar', 'lite-xl': 'Lite XL', geany: 'Geany', codelite: 'CodeLite', KomodoEdit: 'Komodo Edit', ninja: 'NINJA-IDE', cursor: 'Cursor', windsurf: 'Windsurf', kiro: 'Kiro', antigravity: 'Antigravity', sublime: 'Sublime Text', nova: 'Nova', notepadqq: 'Notepadqq', 'gnome-builder': 'GNOME Builder', pluma: 'Pluma', atom: 'Atom', brackets: 'Brackets', lite: 'lite', oni2: 'Onivim 2', LightTable: 'Light Table' }
 const EDITOR_META = new Set(['type', 'created', 'rank', 'stars', 'lang', 'native', 'terminal_engine', 'platforms', 'open_source', 'archived', 'paid', 'ai', 'require_login', 'company', 'why_not', 'repo', 'site', 'last_update', 'supported_langs', 'sub_usd_month', 'sub_active', 'sub_reason', 'first_release', 'first_release_approx', 'ended'])
+// Terminal emulators: every `type: terminal-emulator` note; `rank_mac` and `verdict` are the note author's own.
+const terminals = []
+const TERM_NAMES = { alacritty: 'Alacritty', ghostty: 'Ghostty', wezterm: 'WezTerm', hyper: 'Hyper', tabby: 'Tabby', guake: 'Guake', tilda: 'Tilda', tilix: 'Tilix', konsole: 'Konsole', yakuake: 'Yakuake', 'gnome-terminal': 'GNOME Terminal', lxterminal: 'LXTerminal', 'mate-terminal': 'MATE Terminal', 'xfce4-terminal': 'Xfce Terminal', ptyxis: 'Ptyxis', 'deepin-terminal': 'Deepin Terminal', rex: 'Rex' }
+const TERM_FEATURES = ['tabs', 'split_tabs', 'search', 'vi_mode', 'context_menu', 'icon_support', 'image_preview', 'sixel', 'url_support', 'transparent', 'notifications', 'ssh_manager', 'dropdown', 'multiplexer', 'raspberry', 'cli', 'command_palette', 'floating_panes', 'remote', 'agent_status']
 const str = (v) => (v == null ? '' : Array.isArray(v) ? v.join(' · ') : String(v))
 
 for (const file of walk(root)) {
@@ -105,6 +109,35 @@ for (const file of walk(root)) {
       rankFit: fm.rank_fit ?? null,
       archived: fm.archived === true,
     })
+  }
+  if (fm?.type === 'terminal-emulator') {
+    const stem = basename(file, '.md')
+    terminals.push({
+      id: stem.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-+$/, ''),
+      name: TERM_NAMES[stem] ?? stem,
+      rankMac: typeof fm.rank_mac === 'number' ? fm.rank_mac : null,
+      stars: typeof fm.stars === 'number' ? fm.stars : null,
+      lang: str(fm.lang),
+      gui: str(fm.gui),
+      engine: str(fm.engine),
+      nativeApp: fm.native_app === true,
+      license: str(fm.license),
+      platforms: Array.isArray(fm.platforms) ? fm.platforms : [],
+      gpu: str(fm.gpu),
+      config: str(fm.config),
+      verdict: str(fm.verdict),
+      whyNot: str(fm.why_not),
+      claudeCompat: str(fm.claude_compat),
+      repo: str(fm.repo),
+      site: str(fm.site),
+      lastCommit: str(fm.last_commit),
+      company: str(fm.company),
+      platformsNote: str(fm.platforms_note),
+      cons: str(fm.cons),
+      review: str(fm.review),
+      features: Object.fromEntries(TERM_FEATURES.filter((k) => fm[k] != null).map((k) => [k, str(fm[k])])),
+    })
+    continue
   }
   if (fm?.type === 'editor') {
     const stem = basename(file, '.md')
@@ -158,6 +191,9 @@ for (const file of walk(root)) {
     features: Object.fromEntries(kind.fields.map((k) => [k, fm[k] == null ? '' : Array.isArray(fm[k]) ? fm[k].join(' · ') : String(fm[k])])),
   })
 }
+terminals.sort((a, b) => (a.rankMac ?? 99) - (b.rankMac ?? 99) || (b.stars ?? 0) - (a.stars ?? 0))
+writeFileSync(new URL('../src/terminals.json', import.meta.url), JSON.stringify(terminals, null, 2) + '\n')
+console.log(`wrote ${terminals.length} terminal notes to src/terminals.json`)
 editors.sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99) || (b.stars ?? 0) - (a.stars ?? 0))
 writeFileSync(new URL('../src/editors.json', import.meta.url), JSON.stringify(editors, null, 2) + '\n')
 console.log(`wrote ${editors.length} editor notes to src/editors.json`)

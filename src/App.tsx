@@ -29,6 +29,7 @@ const py = (name: 'PyPackagingPage' | 'PyQualityPage' | 'PyTypesPage') => lazy((
 const PyPackagingPage = py('PyPackagingPage')
 const PyQualityPage = py('PyQualityPage')
 const PyTypesPage = py('PyTypesPage')
+const TerminalsPage = lazy(() => import('./TerminalsPage.tsx').then((m) => ({ default: m.TerminalsPage })))
 const EditorsPage = lazy(() => import('./EditorsPage.tsx').then((m) => ({ default: m.EditorsPage })))
 const ProductivityPage = lazy(() => import('./productivity/ProductivityPage.tsx').then((m) => ({ default: m.ProductivityPage })))
 const DatabasesPage = lazy(() => import('./db/DatabasesPage.tsx').then((m) => ({ default: m.DatabasesPage })))
@@ -43,7 +44,7 @@ const TestingPage = tool('TestingPage')
 const PackagesPage = lazy(() => import('./PackagesPage.tsx').then((m) => ({ default: m.PackagesPage })))
 const OrmsPage = lazy(() => import('./OrmsPage.tsx').then((m) => ({ default: m.OrmsPage })))
 
-const TABS = ['languages', 'frontend', 'runtimes', 'packages', 'build', 'quality', 'testing', 'py-packaging', 'py-quality', 'py-types', 'frameworks', 'orms', 'databases', 'gui', 'editors', 'productivity'] as const
+const TABS = ['languages', 'frontend', 'runtimes', 'packages', 'build', 'quality', 'testing', 'py-packaging', 'py-quality', 'py-types', 'frameworks', 'orms', 'databases', 'gui', 'editors', 'terminals', 'productivity'] as const
 type Tab = (typeof TABS)[number]
 
 export default function App() {
@@ -221,6 +222,15 @@ export default function App() {
               Code editors and IDEs ranked for everyday TypeScript and Markdown work: how each is built, which to pick, and how VS Code, Zed and WebStorm compare on the details.
             </p>
           </>
+        ) : tab === 'terminals' ? (
+          <>
+            <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
+              Same shell, a different <span className="text-gc">window</span>.
+            </h1>
+            <p className="mt-5 max-w-2xl text-lg text-ink-2">
+              Terminal emulators ranked for macOS, which to pick on each OS, and the handful of engines nearly all of them are built on.
+            </p>
+          </>
         ) : tab === 'productivity' ? (
           <>
             <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
@@ -288,6 +298,8 @@ export default function App() {
         <PyTypesPage />
       ) : tab === 'editors' ? (
         <EditorsPage />
+      ) : tab === 'terminals' ? (
+        <TerminalsPage />
       ) : tab === 'productivity' ? (
         <ProductivityPage />
       ) : tab === 'databases' ? (

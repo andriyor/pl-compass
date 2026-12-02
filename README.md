@@ -45,6 +45,15 @@ A tab (`#editors`) under Dev, built from every `type: editor` note in the vault:
 5. **History.** Each editor's lifespan from first release to today or the year it stopped, coloured by how it's built.
 6. **Archived.** Editors that stopped, and what continues them.
 
+### Terminals tab
+
+A tab (`#terminals`) under Dev, built from every `type: terminal-emulator` note:
+
+1. **Which one for me?** Four questions (OS, what matters most, open source, Electron) re-rank every terminal live, with the reasons behind each score and a detail panel. Scores use the notes' platforms, licence and recorded features, plus `rank_mac` on macOS.
+2. **At a glance.** The same advice as a table: Ghostty by default, Rex, cmux, iTerm2, WezTerm, Alacritty or kitty, Windows Terminal, Linux desktop and drop-down terminals, SSH managers.
+3. **The engine underneath.** Terminals grouped by engine: libghostty, alacritty_terminal, xterm.js, VTE, Konsole/Qt, own.
+4. **The must-haves.** Your current top matches against native app, open source, tabs, splits, search and notifications.
+
 ### Python tabs
 
 Three pages under Dev → Languages → Python, built from the vault's `type: py-tool` notes, the Python package-manager notes, and any note tagged `py_tool` (uv, mise, asdf), all marked `compass: true`:
@@ -170,6 +179,7 @@ React, Vite, Tailwind CSS v4 and hand-written SVG, with no chart library, and a 
 | `src/tools.json`, `src/tools.ts`, `src/ToolsPage.tsx`, `src/ToolConcepts.tsx`, `src/JsToolPages.tsx` | JS tooling data, the shared tab frame, the concept sections and the four tabs |
 | `src/pytools.json`, `src/PyToolPages.tsx` | Python tooling data (merged into `tools.ts` with `py-` categories) and the three Python pages |
 | `src/editors.json`, `src/editors.ts`, `src/EditorsPage.tsx` | Editor data and the Editors tab |
+| `src/terminals.json`, `src/terminals.ts`, `src/TerminalsPage.tsx` | Terminal data and the Terminals tab |
 | `src/SiteNav.tsx` | The navigation tree; add a language or page here |
 | `src/brands.ts`, `src/BrandIcon.tsx` | Tool and package-manager logos, with a letter badge when Simple Icons has none |
 | `src/productivity/` | The Productivity tab: `tools.ts`, `recommend.ts` (chooser scoring), `sections/`, `ToolIcon.tsx` (incl. hand-drawn logos), `ProductivityPage.tsx` |
