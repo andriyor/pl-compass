@@ -1,3 +1,9 @@
+import {
+  Activity, ArrowUpLeft, ArrowUpRight, Bookmark, Calculator, Calendar, CalendarCheck, CalendarDays, CalendarRange, ChartColumn, ChartLine, ChevronsRight, CircleCheck, Combine, Eye, EyeOff,
+  FileCode2, FileText, FlaskConical, FolderOpen, GitBranch, Hash, History, House, Inbox, LayoutDashboard, LayoutPanelTop, ListTree, Lock, Paintbrush, Palette, PanelTop, PenLine, PenTool,
+  Presentation, RefreshCw, Search, Shapes, Slash, Smile, Square, SquareTerminal, Table2, Tags, Terminal, Waypoints, Wrench, Zap, type LucideIcon,
+} from 'lucide-react'
+import { siObsidian } from 'simple-icons'
 import { BrandIcon } from './BrandIcon.tsx'
 import { Section } from './Section.tsx'
 import data from './setup.json' with { type: 'json' }
@@ -102,12 +108,26 @@ type Plugin = { id: string; name: string; author: string; description: string; u
 const OB = obsidian as { appearance: { theme: string; mode: string; accent: string; fonts: string[]; size: number }; groups: { title: string; plugins: Plugin[] }[]; core: string[]; hotkeys: { label: string; keys: string[] }[] }
 export const PLUGIN_COUNT = OB.groups.flatMap((g) => g.plugins).length
 
+// Lucide icons, the set Obsidian itself draws its UI with: one per plugin group, community plugin and core plugin.
+const GROUP_ICON: Record<string, LucideIcon> = { 'Finding things': Search, 'Tasks and calendar': CalendarCheck, 'Capture and templates': Inbox, Tracking: ChartLine,
+  'Tabs and workspace': LayoutPanelTop, 'Vault upkeep': Wrench, 'Look and commands': Paintbrush, 'Drawing and maths': Shapes }
+const PLUGIN_ICON: Record<string, LucideIcon> = { 'darlal-switcher-plus': Search, 'editor-breadcrumbs': ChevronsRight, waypoint: Waypoints, 'obsidian-tasks-plugin': CircleCheck,
+  'big-calendar': Calendar, 'calendar-plus': CalendarRange, 'tasks-calendar-wrapper': CalendarDays, quickadd: Zap, 'templater-obsidian': FileCode2, 'life-tracker': Activity,
+  'view-count': Eye, 'obsidian-vault-statistics-plugin': ChartColumn, mononote: Square, 'tab-limit': PanelTop, 'new-tab-default-page': House, 'lock-drag-and-drop': Lock,
+  'obsidian-git': GitBranch, 'obsidian42-brat': FlaskConical, 'show-hidden-files': EyeOff, 'obsidian-style-settings': Palette, 'obsidian-icon-folder': Smile, cmdr: SquareTerminal,
+  'obsidian-excalidraw-plugin': PenTool, numerals: Calculator }
+const CORE_ICON: Record<string, LucideIcon> = { Files: FolderOpen, Search, 'Quick switcher': ChevronsRight, 'Graph view': Waypoints, Backlinks: ArrowUpLeft, Canvas: LayoutDashboard,
+  'Outgoing links': ArrowUpRight, Tags, 'Page preview': Eye, 'Daily notes': CalendarDays, Templates: FileText, 'Note composer': Combine, 'Command palette': Terminal,
+  'Slash commands': Slash, 'Editing status': PenLine, Bookmarks: Bookmark, Outline: ListTree, 'Word count': Hash, Slides: Presentation, 'File recovery': History, Sync: RefreshCw, Bases: Table2 }
+const Lucide = ({ icon: Icon, size = 16, className = 'text-muted' }: { icon?: LucideIcon; size?: number; className?: string }) => (Icon ? <Icon size={size} strokeWidth={1.75} className={`shrink-0 ${className}`} aria-hidden /> : null)
+
 export function ObsidianSetupPage() {
   const a = OB.appearance
   return (
     <>
       <Section n="01" title="Look" lead={`The ${a.theme} theme in ${a.mode} mode, one accent colour and a monospaced font for everything.`}>
         <div className="flex flex-wrap items-center gap-x-8 gap-y-3 rounded-xl bg-surface p-4 ring-1 ring-white/10 text-sm">
+          <BrandIcon id="obsidian" name="Obsidian" size={28} logo={{ path: siObsidian.path, color: `#${siObsidian.hex}` }} />
           <span className="flex items-center gap-2 text-ink"><span className="size-5 rounded-full ring-1 ring-white/20" style={{ background: a.accent }} />Accent <code className="font-mono text-xs text-muted">{a.accent}</code></span>
           <span className="text-ink-2">Theme <b className="font-medium text-ink">{a.theme}</b>, {a.mode}</span>
           <span className="text-ink-2">Font <b className="font-medium text-ink">{a.fonts[0]}</b> at {a.size} px{a.fonts.length > 1 && <span className="text-muted">, falling back to {list(a.fonts.slice(1))}</span>}</span>
@@ -118,16 +138,19 @@ export function ObsidianSetupPage() {
         <div className="gap-2 sm:columns-2 lg:columns-3">
           {OB.groups.map((g) => (
             <div key={g.title} className="mb-2 break-inside-avoid rounded-lg bg-surface p-3 ring-1 ring-white/10">
-              <p className="mb-1.5 flex items-baseline gap-2 px-2 text-sm font-medium text-ink">{g.title}<span className="text-xs font-normal text-muted">{g.plugins.length}</span></p>
+              <p className="mb-1.5 flex items-center gap-2 px-2 text-sm font-medium text-ink"><Lucide icon={GROUP_ICON[g.title]} className="text-ink-2" />{g.title}<span className="text-xs font-normal text-muted">{g.plugins.length}</span></p>
               <ul>
                 {g.plugins.map((p) => (
                   <li key={p.id}>
-                    <a href={p.url} target="_blank" rel="noopener noreferrer" className="block rounded-md px-2 py-1.5 hover:bg-raised">
+                    <a href={p.url} target="_blank" rel="noopener noreferrer" className="flex gap-2.5 rounded-md px-2 py-1.5 hover:bg-raised">
+                      <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-md bg-raised ring-1 ring-white/10"><Lucide icon={PLUGIN_ICON[p.id]} className="text-[#a78bfa]" /></span>
+                      <span className="min-w-0">
                       <span className="flex items-baseline gap-2 text-sm text-ink">
                         {p.name}
                         {p.author === 'me' ? <span className="rounded-full bg-[#3987e5] px-1.5 py-px text-[10px] font-semibold tracking-wide text-[#0b0b0b] uppercase">mine</span> : <span className="truncate text-xs text-muted">{p.author}</span>}
                       </span>
                       <span className="mt-0.5 line-clamp-2 text-xs text-ink-2">{p.description}</span>
+                      </span>
                     </a>
                   </li>
                 ))}
@@ -150,7 +173,7 @@ export function ObsidianSetupPage() {
 
       <Section n="04" title="Core plugins" lead={`The ${OB.core.length} built-in plugins switched on, Bases and Sync among them.`}>
         <div className="flex flex-wrap gap-1.5">
-          {OB.core.map((c) => <span key={c} className="rounded-full bg-surface px-2.5 py-1 text-xs text-ink-2 ring-1 ring-white/10">{c}</span>)}
+          {OB.core.map((c) => <span key={c} className="inline-flex items-center gap-1.5 rounded-full bg-surface py-1 pr-2.5 pl-2 text-xs text-ink-2 ring-1 ring-white/10"><Lucide icon={CORE_ICON[c]} size={14} />{c}</span>)}
         </div>
       </Section>
     </>

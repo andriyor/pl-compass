@@ -166,7 +166,7 @@ pnpm sync      # re-read the vault notes and the Brewfile into src/*.json
 
 ## Built with
 
-React, Vite, Tailwind CSS v4 and hand-written SVG, with no chart library, and a colour-blind-checked palette. On the Languages tab the three hues that stay distinguishable go to the memory models: blue for garbage collected, orange for manual, green for ownership. Reference counting is a grey outline. Logos come from [Simple Icons](https://simpleicons.org).
+React, Vite, Tailwind CSS v4 and hand-written SVG, with no chart library, and a colour-blind-checked palette. On the Languages tab the three hues that stay distinguishable go to the memory models: blue for garbage collected, orange for manual, green for ownership. Reference counting is a grey outline. Logos come from [Simple Icons](https://simpleicons.org); the Obsidian setup page uses [Lucide](https://lucide.dev) line icons, the set Obsidian draws its own UI with.
 
 ## Where things live
 

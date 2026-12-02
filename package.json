@@ -12,6 +12,7 @@
     "sync": "node scripts/sync-vault.mjs && node scripts/sync-brewfile.mjs && node scripts/sync-obsidian.mjs && node scripts/sync-homelab.mjs"
   },
   "dependencies": {
+    "lucide-react": "^1.85.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "simple-icons": "^16.38.0"
