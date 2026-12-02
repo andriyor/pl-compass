@@ -1,4 +1,4 @@
-// The site is a tree: purpose (Dev, Productivity), then area, then language, then pages.
+// The site is a tree: purpose (Dev, Productivity, My setup), then area, then language, then pages.
 // Every level is a row of tabs, no menus: the rows below appear for the branch you're in.
 // To add a language (Python), add a node next to JavaScript under Languages.
 // `level` names what the row of children chooses (Area, Language, Topic, Page).
@@ -52,6 +52,7 @@ const TREE: Node[] = [
     ],
   },
   { label: 'Productivity', tab: 'productivity' },
+  { label: 'My setup', tab: 'setup' },
 ]
 
 const firstTab = (n: Node): string => n.tab ?? firstTab(n.children![0])

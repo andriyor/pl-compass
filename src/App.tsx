@@ -31,6 +31,7 @@ const PyQualityPage = py('PyQualityPage')
 const PyTypesPage = py('PyTypesPage')
 const TerminalsPage = lazy(() => import('./TerminalsPage.tsx').then((m) => ({ default: m.TerminalsPage })))
 const EditorsPage = lazy(() => import('./EditorsPage.tsx').then((m) => ({ default: m.EditorsPage })))
+const SetupPage = lazy(() => import('./SetupPage.tsx').then((m) => ({ default: m.SetupPage })))
 const ProductivityPage = lazy(() => import('./productivity/ProductivityPage.tsx').then((m) => ({ default: m.ProductivityPage })))
 const DatabasesPage = lazy(() => import('./db/DatabasesPage.tsx').then((m) => ({ default: m.DatabasesPage })))
 const FrameworksPage = lazy(() => import('./FrameworksPage.tsx').then((m) => ({ default: m.FrameworksPage })))
@@ -44,7 +45,7 @@ const TestingPage = tool('TestingPage')
 const PackagesPage = lazy(() => import('./PackagesPage.tsx').then((m) => ({ default: m.PackagesPage })))
 const OrmsPage = lazy(() => import('./OrmsPage.tsx').then((m) => ({ default: m.OrmsPage })))
 
-const TABS = ['languages', 'frontend', 'runtimes', 'packages', 'build', 'quality', 'testing', 'py-packaging', 'py-quality', 'py-types', 'frameworks', 'orms', 'databases', 'gui', 'editors', 'terminals', 'productivity'] as const
+const TABS = ['languages', 'frontend', 'runtimes', 'packages', 'build', 'quality', 'testing', 'py-packaging', 'py-quality', 'py-types', 'frameworks', 'orms', 'databases', 'gui', 'editors', 'terminals', 'productivity', 'setup'] as const
 type Tab = (typeof TABS)[number]
 
 export default function App() {
@@ -231,6 +232,16 @@ export default function App() {
               Terminal emulators ranked for macOS, which to pick on each OS, and the handful of engines nearly all of them are built on.
             </p>
           </>
+        ) : tab === 'setup' ? (
+          <>
+            <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
+              What’s actually <span className="text-gc">on my Mac</span>.
+            </h1>
+            <p className="mt-5 max-w-2xl text-lg text-ink-2">
+              The other tabs are about choosing; this one is what I chose and use day to day, most of it installed from my{' '}
+              <a href="https://github.com/andriyor/environment/blob/master/mac/Brewfile" target="_blank" rel="noopener noreferrer" className="underline decoration-axis underline-offset-4 hover:decoration-ink-2">Brewfile</a>, and the ones with a guide on this site link to it.
+            </p>
+          </>
         ) : tab === 'productivity' ? (
           <>
             <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
@@ -302,6 +313,8 @@ export default function App() {
         <TerminalsPage />
       ) : tab === 'productivity' ? (
         <ProductivityPage />
+      ) : tab === 'setup' ? (
+        <SetupPage />
       ) : tab === 'databases' ? (
         <DatabasesPage />
       ) : tab === 'orms' ? (

@@ -142,6 +142,10 @@ A fourth tab (`#gui`) covers 46 desktop, mobile, embedded and terminal UI librar
 3. **Rough memory and size.** Measured app size and memory for Electron, NW.js, Tauri, Wails, Neutralino and Flutter from [web-to-desktop-framework-comparison](https://github.com/Elanis/web-to-desktop-framework-comparison), plus labelled rough ranges per drawing style.
 4. **Age and attention.** Libraries whose main repo isn't on GitHub (Qt, GTK, PySide6, Tkinter) are left out.
 
+### My setup
+
+A top-level tab (`#setup`) next to Dev and Productivity: the tools and apps used day to day, from the [environment repo's Brewfile](https://github.com/andriyor/environment/blob/master/mac/Brewfile), grouped by its section banners and `# group` lines. `pnpm sync` reads it with `scripts/brewfile.mjs`. Comments are only used to drop work-only tools (`# for work`) and never reach the site; taps, VS Code extensions and commented-out entries are skipped. `HIDE` in `scripts/sync-brewfile.mjs` leaves out installed but rarely used tools, and `EXTRA` adds daily tools Homebrew doesn't install (uv, Rex), `OWN_GROUPS` makes cards the Brewfile doesn't have (window management, smart home) and `MOVE` puts App Store apps into the group for their job. Mac apps use their own app icons (`public/logos/setup/`), CLI tools a Simple Icons logo where one exists, and tools with a guide tab link to it.
+
 The Frameworks and ORMs tabs share one ecosystem filter and link to each other: a framework's panel links to the ORMs for its language, and an ORM's panel lists the frameworks that name it.
 
 The map positions and fit scores are hand-tuned for teaching, not benchmarks. Stars are of the linked compiler, runtime or spec repo, so they don't measure popularity.
@@ -153,7 +157,7 @@ pnpm install
 pnpm dev       # http://localhost:5173
 pnpm test      # scoring heuristics (node:test, needs Node ≥ 22.18)
 pnpm build
-pnpm sync      # re-read the framework, front-end, ORM, GUI and database notes from the Obsidian vault into src/*.json
+pnpm sync      # re-read the vault notes and the Brewfile into src/*.json
 ```
 
 ## Built with
@@ -172,6 +176,7 @@ React, Vite, Tailwind CSS v4 and hand-written SVG, with no chart library, and a 
 | `src/frameworks.ts` | Framework types and the hand-made "built on" family tree |
 | `src/FrameworksPage.tsx` | The Frameworks tab |
 | `scripts/sync-vault.mjs` | Reads the vault notes into `src/frameworks.json`, `src/frontends.json`, `src/orms.json`, `src/guis.json`, `src/packages.json`, `src/tools.json`, `src/pytools.json` and `src/databases.json` (only database notes marked `compass: true`) |
+| `scripts/sync-brewfile.mjs`, `scripts/brewfile.mjs` | Read the Brewfile into `src/setup.json` for the My setup tab |
 | `src/orms.json`, `src/orms.ts`, `src/OrmsPage.tsx` | ORM data, its derived spectrum, type-safety and database views, and the ORMs tab |
 | `src/guis.json`, `src/guis.ts`, `src/GuiPage.tsx` | GUI library data, its drawing groups and platform parsing, and the GUI tab |
 | `src/frontends.json`, `src/frontends.ts`, `src/FrontendPage.tsx` | Front-end data, its nesting, rendering groups and the Front-end tab |
