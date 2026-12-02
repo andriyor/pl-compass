@@ -613,6 +613,37 @@
     }
   },
   {
+    "id": "agterm",
+    "name": "agterm",
+    "rankMac": null,
+    "stars": 788,
+    "lang": "swift",
+    "gui": "AppKit + libghostty",
+    "engine": "libghostty",
+    "nativeApp": true,
+    "license": "MIT",
+    "platforms": [
+      "mac"
+    ],
+    "gpu": "+ libghostty",
+    "config": "",
+    "verdict": "",
+    "claudeCompat": "built for agents: status hooks for Claude Code, Codex and others, an agent skill, agtermctl control API",
+    "repo": "https://github.com/umputun/agterm",
+    "site": "https://agterm.com/",
+    "lastCommit": "",
+    "company": "",
+    "platformsNote": "",
+    "availability": "",
+    "cons": "",
+    "review": "",
+    "features": {
+      "tabs": "+ vertical: named workspaces and sessions in a sidebar",
+      "split_tabs": "+ side by side or top and bottom",
+      "notifications": "+ per-session agent status (active, blocked, done), agtermctl notify"
+    }
+  },
+  {
     "id": "termy",
     "name": "termy",
     "rankMac": null,
