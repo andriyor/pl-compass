@@ -4,7 +4,7 @@ import data from './setup.json' with { type: 'json' }
 import obsidian from './obsidian-setup.json' with { type: 'json' }
 
 // Generated from the environment repo's Brewfile by `pnpm sync`; edit the Brewfile, not the JSON.
-type Item = { id: string; kind: string; name: string; icon?: { img: string } | { path: string; color: string }; url?: string; tab?: string }
+type Item = { id: string; kind: string; name: string; icon?: { img: string } | { path: string; color: string }; url?: string; desc?: string; stars?: number; tab?: string }
 export const SETUP = data as { title: string; groups: { title: string; items: Item[] }[] }[]
 export const SETUP_COUNT = SETUP.flatMap((s) => s.groups.flatMap((g) => g.items)).length
 
@@ -15,14 +15,21 @@ const list = (xs: string[]) => (xs.length < 2 ? xs[0] ?? '' : xs.at(-1)!.include
 
 const host = (u: string) => (u.includes('github.com/') ? 'GitHub' : new URL(u).hostname.replace(/^www\./, ''))
 
-// The name opens the tool's GitHub repo or site; tools with a guide on this site get a second link to it.
+const fmt = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1)}k` : String(n))
+
+// The name opens the tool's GitHub repo or site, with Homebrew's one-line description and GitHub stars; tools with a guide here get a second link.
 function Row({ i }: { i: Item }) {
   return (
     <li className="flex items-center gap-1 rounded-md hover:bg-raised">
-      <a href={i.url} target="_blank" rel="noopener noreferrer" title={i.url && host(i.url)} className="flex min-w-0 flex-1 items-center gap-2.5 px-2 py-1.5 text-sm text-ink">
+      <a href={i.url} target="_blank" rel="noopener noreferrer" title={i.url && host(i.url)} className="flex min-w-0 flex-1 items-center gap-2.5 px-2 py-1.5">
         <BrandIcon id={i.id} name={i.name} size={20} logo={i.icon} />
-        <span className="truncate">{i.name}</span>
-        {i.url?.includes('github.com/') && <span className="text-[10px] text-muted">GitHub</span>}
+        <span className="min-w-0 flex-1">
+          <span className="flex items-baseline gap-2 text-sm text-ink">
+            <span className="truncate">{i.name}</span>
+            {i.stars !== undefined && <span className="shrink-0 font-mono text-[11px] text-muted tabular-nums">{fmt(i.stars)}★</span>}
+          </span>
+          {i.desc && <span className="block truncate text-xs text-muted" title={i.desc}>{i.desc}</span>}
+        </span>
       </a>
       {i.tab && <a href={`#${i.tab}`} className="shrink-0 px-2 text-xs text-muted hover:text-ink-2">guide →</a>}
     </li>

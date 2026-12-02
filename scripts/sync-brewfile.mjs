@@ -4,8 +4,9 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import * as si from 'simple-icons'
 import { parseBrewfile } from './brewfile.mjs'
 
-// GitHub repo or official site per entry, saved by scripts/brew-links.mjs.
-const LINKS = JSON.parse(readFileSync(new URL('./setup-links.json', import.meta.url), 'utf8'))
+// Link, description and stars per entry, saved by scripts/brew-links.mjs.
+const META = JSON.parse(readFileSync(new URL('./setup-links.json', import.meta.url), 'utf8'))
+const LINKS = META.tools
 
 const file = process.argv[3] ?? new URL('../../environment/mac/Brewfile', import.meta.url).pathname
 // Display names for ids that don't title-case well; App Store apps carry their own name.
@@ -83,7 +84,7 @@ const sections = parsed.map((s) => ({
     .filter((g) => !HIDE_GROUPS.has(g.title))
     .map((g) => ({
       title: RENAME[g.title] ?? g.title,
-      items: [...(EXTRA[g.title] ?? []), ...g.items.filter((i) => !HIDE.has(i.id))].map((i) => ({ id: i.id, kind: i.kind, name: i.name ?? NAMES[i.id] ?? title(i.id), icon: iconOf(i.id), url: LINKS[i.id], tab: TABS[i.id] })),
+      items: [...(EXTRA[g.title] ?? []), ...g.items.filter((i) => !HIDE.has(i.id))].map((i) => ({ id: i.id, kind: i.kind, name: i.name ?? NAMES[i.id] ?? title(i.id), icon: iconOf(i.id), url: LINKS[i.id]?.url, desc: LINKS[i.id]?.desc, stars: LINKS[i.id]?.stars, tab: TABS[i.id] })),
     }))
     .filter((g) => g.items.length),
 })).filter((s) => s.groups.length)

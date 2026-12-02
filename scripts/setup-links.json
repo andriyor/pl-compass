@@ -1,107 +1,489 @@
 {
-  "another-redis-desktop-manager": "https://github.com/qishibo/AnotherRedisDesktopManager",
-  "audio-hijack": "https://rogueamoeba.com/audiohijack/",
-  "bat": "https://github.com/sharkdp/bat",
-  "bruno": "https://github.com/usebruno/bruno",
-  "bun": "https://github.com/oven-sh/bun",
-  "cava": "https://github.com/karlstav/cava",
-  "claude-code@latest": "https://github.com/anthropics/claude-code",
-  "cleanshot": "https://cleanshot.com/",
-  "cmake": "https://github.com/Kitware/CMake",
-  "codex": "https://github.com/openai/codex",
-  "commander-one": "https://mac.eltima.com/file-manager.html",
-  "contexts": "https://contexts.co/",
-  "coreutils": "https://www.gnu.org/software/coreutils/",
-  "curl": "https://github.com/curl/curl",
-  "db-browser-for-sqlite": "https://github.com/sqlitebrowser/sqlitebrowser",
-  "dbeaver-community": "https://github.com/dbeaver/dbeaver",
-  "deno": "https://github.com/denoland/deno",
-  "difftastic": "https://github.com/Wilfred/difftastic",
-  "eagle": "https://eagle.cool/",
-  "espanso": "https://github.com/espanso/espanso",
-  "eza": "https://github.com/eza-community/eza",
-  "fastfetch": "https://github.com/fastfetch-cli/fastfetch",
-  "fd": "https://github.com/sharkdp/fd",
-  "firefox": "https://www.mozilla.org/firefox/",
-  "firefox@developer-edition": "https://www.mozilla.org/firefox/developer/",
-  "fnm": "https://github.com/Schniz/fnm",
-  "font-cascadia-code": "https://github.com/microsoft/cascadia-code",
-  "font-fira-code": "https://github.com/tonsky/FiraCode",
-  "font-hack-nerd-font": "https://github.com/ryanoasis/nerd-fonts",
-  "font-jetbrains-mono": "https://github.com/JetBrains/JetBrainsMono",
-  "font-jetbrains-mono-nerd-font": "https://github.com/ryanoasis/nerd-fonts",
-  "font-martian-mono": "https://github.com/evilmartians/mono",
-  "font-monaspace": "https://github.com/githubnext/monaspace",
-  "fzf": "https://github.com/junegunn/fzf",
-  "gh": "https://github.com/cli/cli",
-  "ghost-complete": "https://github.com/stanmarek/ghost-complete",
-  "ghostty": "https://github.com/ghostty-org/ghostty",
-  "git": "https://github.com/git/git",
-  "git-quick-stats": "https://github.com/git-quick-stats/git-quick-stats",
-  "go": "https://github.com/golang/go",
-  "hammerspoon": "https://github.com/Hammerspoon/hammerspoon",
-  "insync": "https://www.insynchq.com/",
-  "iterm2": "https://github.com/gnachman/iTerm2",
-  "jq": "https://github.com/jqlang/jq",
-  "karabiner-elements": "https://github.com/pqrs-org/Karabiner-Elements",
-  "lazygit": "https://github.com/jesseduffield/lazygit",
-  "little-snitch": "https://www.obdev.at/products/littlesnitch/index.html",
-  "logi-options+": "https://www.logitech.com/en-us/software/logi-options-plus.html",
-  "lookaway": "https://lookaway.com/",
-  "loopback": "https://rogueamoeba.com/loopback/",
-  "lunar": "https://lunar.fyi/",
-  "mas": "https://github.com/mas-cli/mas",
-  "mas-1099568401": "https://www.home-assistant.io/",
-  "mas-1432182561": "https://cascadea.app/",
-  "mas-1470584107": "https://sindresorhus.com/dato",
-  "mas-1596283165": "https://lowtechguys.com/rcmd/",
-  "mas-1607635845": "https://sindresorhus.com/velja",
-  "mas-411643860": "https://daisydiskapp.com/",
-  "mas-937984704": "https://apps.apple.com/app/id937984704",
-  "micro": "https://github.com/micro-editor/micro",
-  "microsoft-edge": "https://www.microsoft.com/edge",
-  "neovim": "https://github.com/neovim/neovim",
-  "nginx": "https://github.com/nginx/nginx",
-  "obs": "https://github.com/obsproject/obs-studio",
-  "obsidian": "https://obsidian.md/",
-  "pearcleaner": "https://github.com/alienator88/Pearcleaner",
-  "pika": "https://github.com/superhighfives/pika",
-  "postgresql@14": "https://www.postgresql.org/",
-  "postman": "https://www.postman.com/",
-  "processspy": "https://process-spy.app/",
-  "pyenv": "https://github.com/pyenv/pyenv",
-  "raycast": "https://www.raycast.com/",
-  "rectangle": "https://github.com/rxhanson/Rectangle",
-  "redis": "https://github.com/redis/redis",
-  "rex": "https://www.superlogical.com/rex",
-  "ripgrep": "https://github.com/BurntSushi/ripgrep",
-  "rsync": "https://github.com/RsyncProject/rsync",
-  "scrcpy": "https://github.com/Genymobile/scrcpy",
-  "session-manager-plugin": "https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-install-plugin.html",
-  "sheldon": "https://github.com/rossmacarthur/sheldon",
-  "soundsource": "https://rogueamoeba.com/soundsource/",
-  "spotifast": "https://github.com/crmne/spotifast",
-  "spotify": "https://www.spotify.com/",
-  "sqlite": "https://sqlite.org/index.html",
-  "starship": "https://github.com/starship/starship",
-  "stats": "https://github.com/exelban/stats",
-  "stow": "https://www.gnu.org/software/stow/",
-  "sublime-merge": "https://www.sublimemerge.com/",
-  "sublime-text": "https://www.sublimetext.com/",
-  "swiftbar": "https://github.com/swiftbar/SwiftBar",
-  "tableplus": "https://tableplus.com/",
-  "telegram": "https://macos.telegram.org/",
-  "television": "https://github.com/alexpasmantier/television",
-  "thaw": "https://github.com/thaw-app/Thaw",
-  "timing": "https://timingapp.com/",
-  "tokei": "https://github.com/XAMPPRocky/tokei",
-  "uv": "https://github.com/astral-sh/uv",
-  "viber": "https://www.viber.com/",
-  "visual-studio-code": "https://github.com/microsoft/vscode",
-  "vlc": "https://www.videolan.org/vlc/",
-  "yt-dlp": "https://github.com/yt-dlp/yt-dlp",
-  "zed": "https://github.com/zed-industries/zed",
-  "zed@preview": "https://github.com/zed-industries/zed",
-  "zoom": "https://www.zoom.us/",
-  "zoxide": "https://github.com/ajeetdsouza/zoxide"
+  "asOf": "2026-12-02",
+  "tools": {
+    "another-redis-desktop-manager": {
+      "url": "https://github.com/qishibo/AnotherRedisDesktopManager",
+      "desc": "Redis desktop manager",
+      "stars": 34858
+    },
+    "audio-hijack": {
+      "url": "https://rogueamoeba.com/audiohijack/",
+      "desc": "Records audio from any application"
+    },
+    "bat": {
+      "url": "https://github.com/sharkdp/bat",
+      "desc": "Clone of cat(1) with syntax highlighting and Git integration",
+      "stars": 61687
+    },
+    "bruno": {
+      "url": "https://github.com/usebruno/bruno",
+      "desc": "Open source IDE for exploring and testing APIs",
+      "stars": 48705
+    },
+    "bun": {
+      "url": "https://github.com/oven-sh/bun",
+      "desc": "Incredibly fast JavaScript runtime, bundler, test runner, and package manager",
+      "stars": 97176
+    },
+    "cava": {
+      "url": "https://github.com/karlstav/cava",
+      "desc": "Console-based Audio Visualizer for ALSA",
+      "stars": 6570
+    },
+    "claude-code@latest": {
+      "url": "https://github.com/anthropics/claude-code",
+      "desc": "Terminal-based AI coding assistant",
+      "stars": 157864
+    },
+    "cleanshot": {
+      "url": "https://cleanshot.com/",
+      "desc": "Screen capturing tool"
+    },
+    "cmake": {
+      "url": "https://github.com/Kitware/CMake",
+      "desc": "Cross-platform make",
+      "stars": 8177
+    },
+    "codex": {
+      "url": "https://github.com/openai/codex",
+      "desc": "OpenAI's coding agent that runs in your terminal",
+      "stars": 137083
+    },
+    "commander-one": {
+      "url": "https://mac.eltima.com/file-manager.html",
+      "desc": "Two-panel file manager"
+    },
+    "contexts": {
+      "url": "https://contexts.co/",
+      "desc": "Allows switching between application windows"
+    },
+    "coreutils": {
+      "url": "https://www.gnu.org/software/coreutils/",
+      "desc": "GNU File, Shell, and Text utilities"
+    },
+    "curl": {
+      "url": "https://github.com/curl/curl",
+      "desc": "Get a file from an HTTP, HTTPS or FTP server",
+      "stars": 43790
+    },
+    "db-browser-for-sqlite": {
+      "url": "https://github.com/sqlitebrowser/sqlitebrowser",
+      "desc": "Browser for SQLite databases",
+      "stars": 24856
+    },
+    "dbeaver-community": {
+      "url": "https://github.com/dbeaver/dbeaver",
+      "desc": "Universal database tool and SQL client",
+      "stars": 52602
+    },
+    "deno": {
+      "url": "https://github.com/denoland/deno",
+      "desc": "Secure runtime for JavaScript and TypeScript",
+      "stars": 109106
+    },
+    "difftastic": {
+      "url": "https://github.com/Wilfred/difftastic",
+      "desc": "Diff that understands syntax",
+      "stars": 26333
+    },
+    "eagle": {
+      "url": "https://eagle.cool/",
+      "desc": "Electronic design automation software"
+    },
+    "espanso": {
+      "url": "https://github.com/espanso/espanso",
+      "desc": "Cross-platform Text Expander written in Rust",
+      "stars": 14869
+    },
+    "eza": {
+      "url": "https://github.com/eza-community/eza",
+      "desc": "Modern, maintained replacement for ls",
+      "stars": 24207
+    },
+    "fastfetch": {
+      "url": "https://github.com/fastfetch-cli/fastfetch",
+      "desc": "Like neofetch, but much faster because written mostly in C",
+      "stars": 25524
+    },
+    "fd": {
+      "url": "https://github.com/sharkdp/fd",
+      "desc": "Simple, fast and user-friendly alternative to find",
+      "stars": 45355
+    },
+    "firefox": {
+      "url": "https://www.mozilla.org/firefox/",
+      "desc": "Web browser"
+    },
+    "firefox@developer-edition": {
+      "url": "https://www.mozilla.org/firefox/developer/",
+      "desc": "Web browser"
+    },
+    "fnm": {
+      "url": "https://github.com/Schniz/fnm",
+      "desc": "Fast and simple Node.js version manager",
+      "stars": 27566
+    },
+    "font-cascadia-code": {
+      "url": "https://github.com/microsoft/cascadia-code",
+      "desc": "Monospaced typeface with programming ligatures for terminals and editors",
+      "stars": 27976
+    },
+    "font-fira-code": {
+      "url": "https://github.com/tonsky/FiraCode",
+      "desc": "Monospaced coding typeface with ligatures for programming operators",
+      "stars": 82225
+    },
+    "font-hack-nerd-font": {
+      "url": "https://github.com/ryanoasis/nerd-fonts",
+      "desc": "Hack patched with Nerd Fonts developer icons",
+      "stars": 65364
+    },
+    "font-jetbrains-mono": {
+      "url": "https://github.com/JetBrains/JetBrainsMono",
+      "desc": "Monospaced coding face with a tall lowercase and programming ligatures",
+      "stars": 13233
+    },
+    "font-jetbrains-mono-nerd-font": {
+      "url": "https://github.com/ryanoasis/nerd-fonts",
+      "desc": "JetBrains Mono patched with Nerd Fonts developer icons",
+      "stars": 65364
+    },
+    "font-martian-mono": {
+      "url": "https://github.com/evilmartians/mono",
+      "desc": "Monospaced typeface for Latin and Cyrillic",
+      "stars": 2761
+    },
+    "font-monaspace": {
+      "url": "https://github.com/githubnext/monaspace",
+      "desc": "Five monospaced coding families with matching character widths",
+      "stars": 19892
+    },
+    "fzf": {
+      "url": "https://github.com/junegunn/fzf",
+      "desc": "Command-line fuzzy finder written in Go",
+      "stars": 84731
+    },
+    "gh": {
+      "url": "https://github.com/cli/cli",
+      "desc": "GitHub command-line tool",
+      "stars": 47427
+    },
+    "ghost-complete": {
+      "url": "https://github.com/stanmarek/ghost-complete",
+      "desc": "Ghost-text completions in the terminal",
+      "stars": 353
+    },
+    "ghostty": {
+      "url": "https://github.com/ghostty-org/ghostty",
+      "desc": "Terminal emulator that uses platform-native UI and GPU acceleration",
+      "stars": 64713
+    },
+    "git": {
+      "url": "https://github.com/git/git",
+      "desc": "Distributed revision control system",
+      "stars": 64598
+    },
+    "git-quick-stats": {
+      "url": "https://github.com/git-quick-stats/git-quick-stats",
+      "desc": "Simple and efficient way to access statistics in git",
+      "stars": 7015
+    },
+    "go": {
+      "url": "https://github.com/golang/go",
+      "desc": "Open source programming language to build simple/reliable/efficient software",
+      "stars": 140067
+    },
+    "hammerspoon": {
+      "url": "https://github.com/Hammerspoon/hammerspoon",
+      "desc": "Desktop automation application",
+      "stars": 16519
+    },
+    "insync": {
+      "url": "https://www.insynchq.com/",
+      "desc": "Manage your Google Drive and OneDrive files"
+    },
+    "iterm2": {
+      "url": "https://github.com/gnachman/iTerm2",
+      "desc": "Terminal emulator as alternative to Apple's Terminal app",
+      "stars": 18354
+    },
+    "jq": {
+      "url": "https://github.com/jqlang/jq",
+      "desc": "Lightweight and flexible command-line JSON processor",
+      "stars": 36542
+    },
+    "karabiner-elements": {
+      "url": "https://github.com/pqrs-org/Karabiner-Elements",
+      "desc": "Keyboard customiser",
+      "stars": 23198
+    },
+    "lazygit": {
+      "url": "https://github.com/jesseduffield/lazygit",
+      "desc": "Simple terminal UI for git commands",
+      "stars": 84235
+    },
+    "little-snitch": {
+      "url": "https://www.obdev.at/products/littlesnitch/index.html",
+      "desc": "Host-based application firewall"
+    },
+    "logi-options+": {
+      "url": "https://www.logitech.com/en-us/software/logi-options-plus.html",
+      "desc": "Software for Logitech devices"
+    },
+    "lookaway": {
+      "url": "https://lookaway.com/",
+      "desc": "Break time reminder app"
+    },
+    "loopback": {
+      "url": "https://rogueamoeba.com/loopback/",
+      "desc": "Cable-free audio router"
+    },
+    "lunar": {
+      "url": "https://lunar.fyi/",
+      "desc": "Adaptive brightness for external displays"
+    },
+    "mas": {
+      "url": "https://github.com/mas-cli/mas",
+      "desc": "Mac App Store command-line interface",
+      "stars": 12448
+    },
+    "mas-1099568401": {
+      "url": "https://www.home-assistant.io/",
+      "desc": "Companion app for Home Assistant"
+    },
+    "mas-1432182561": {
+      "url": "https://cascadea.app/",
+      "desc": "Custom CSS for Safari"
+    },
+    "mas-1470584107": {
+      "url": "https://sindresorhus.com/dato",
+      "desc": "Calendar and time zones in the menu bar"
+    },
+    "mas-1596283165": {
+      "url": "https://lowtechguys.com/rcmd/",
+      "desc": "Switch apps instantly with the right ⌘ key"
+    },
+    "mas-1607635845": {
+      "url": "https://sindresorhus.com/velja",
+      "desc": "Pick which browser opens each link"
+    },
+    "mas-411643860": {
+      "url": "https://daisydiskapp.com/",
+      "desc": "See what fills your disk"
+    },
+    "mas-937984704": {
+      "url": "https://apps.apple.com/app/id937984704",
+      "desc": "Keep the Mac awake"
+    },
+    "micro": {
+      "url": "https://github.com/micro-editor/micro",
+      "desc": "Modern and intuitive terminal-based text editor",
+      "stars": 30050
+    },
+    "microsoft-edge": {
+      "url": "https://www.microsoft.com/edge",
+      "desc": "Multi-platform web browser"
+    },
+    "neovim": {
+      "url": "https://github.com/neovim/neovim",
+      "desc": "Ambitious Vim-fork focused on extensibility and agility",
+      "stars": 104158
+    },
+    "nginx": {
+      "url": "https://github.com/nginx/nginx",
+      "desc": "HTTP(S) server and reverse proxy, and IMAP/POP3 proxy server",
+      "stars": 34222
+    },
+    "obs": {
+      "url": "https://github.com/obsproject/obs-studio",
+      "desc": "Open-source software for live streaming and screen recording",
+      "stars": 80429
+    },
+    "obsidian": {
+      "url": "https://obsidian.md/",
+      "desc": "Knowledge base that works on top of a local folder of plain text Markdown files"
+    },
+    "pearcleaner": {
+      "url": "https://github.com/alienator88/Pearcleaner",
+      "desc": "Utility to uninstall apps and remove leftover files from old/uninstalled apps",
+      "stars": 15226
+    },
+    "pika": {
+      "url": "https://github.com/superhighfives/pika",
+      "desc": "Colour picker for colours onscreen",
+      "stars": 2632
+    },
+    "postgresql@14": {
+      "url": "https://www.postgresql.org/",
+      "desc": "Object-relational database system"
+    },
+    "postman": {
+      "url": "https://www.postman.com/",
+      "desc": "Collaboration platform for API development"
+    },
+    "processspy": {
+      "url": "https://process-spy.app/",
+      "desc": "Process monitor"
+    },
+    "pyenv": {
+      "url": "https://github.com/pyenv/pyenv",
+      "desc": "Python version management",
+      "stars": 45190
+    },
+    "raycast": {
+      "url": "https://www.raycast.com/",
+      "desc": "Launcher with extensions for everything"
+    },
+    "rectangle": {
+      "url": "https://github.com/rxhanson/Rectangle",
+      "desc": "Move and resize windows using keyboard shortcuts or snap areas",
+      "stars": 30381
+    },
+    "redis": {
+      "url": "https://github.com/redis/redis",
+      "desc": "Persistent key-value database, with built-in net interface",
+      "stars": 77918
+    },
+    "rex": {
+      "url": "https://www.superlogical.com/rex",
+      "desc": "Terminal with sessions that survive, from Ghostty’s creator"
+    },
+    "ripgrep": {
+      "url": "https://github.com/BurntSushi/ripgrep",
+      "desc": "Search tool like grep and The Silver Searcher",
+      "stars": 70671
+    },
+    "rsync": {
+      "url": "https://github.com/RsyncProject/rsync",
+      "desc": "Utility that provides fast incremental file transfer",
+      "stars": 5394
+    },
+    "scrcpy": {
+      "url": "https://github.com/Genymobile/scrcpy",
+      "desc": "Display and control your Android device",
+      "stars": 156359
+    },
+    "session-manager-plugin": {
+      "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-install-plugin.html",
+      "desc": "Plugin for AWS CLI to start and end sessions that connect to managed instances"
+    },
+    "sheldon": {
+      "url": "https://github.com/rossmacarthur/sheldon",
+      "desc": "Fast, configurable, shell plugin manager",
+      "stars": 1607
+    },
+    "soundsource": {
+      "url": "https://rogueamoeba.com/soundsource/",
+      "desc": "Sound and audio controller"
+    },
+    "spotifast": {
+      "url": "https://github.com/crmne/spotifast",
+      "desc": "Native Spotify client",
+      "stars": 11052
+    },
+    "spotify": {
+      "url": "https://www.spotify.com/",
+      "desc": "Music streaming service"
+    },
+    "sqlite": {
+      "url": "https://sqlite.org/index.html",
+      "desc": "Command-line interface for SQLite"
+    },
+    "starship": {
+      "url": "https://github.com/starship/starship",
+      "desc": "Cross-shell prompt for astronauts",
+      "stars": 61090
+    },
+    "stats": {
+      "url": "https://github.com/exelban/stats",
+      "desc": "System monitor for the menu bar",
+      "stars": 43800
+    },
+    "stow": {
+      "url": "https://www.gnu.org/software/stow/",
+      "desc": "Organize software neatly under a single directory tree (e.g. /usr/local)"
+    },
+    "sublime-merge": {
+      "url": "https://www.sublimemerge.com/",
+      "desc": "Git client"
+    },
+    "sublime-text": {
+      "url": "https://www.sublimetext.com/",
+      "desc": "Text editor for code, markup and prose"
+    },
+    "swiftbar": {
+      "url": "https://github.com/swiftbar/SwiftBar",
+      "desc": "Menu bar customization tool",
+      "stars": 4847
+    },
+    "tableplus": {
+      "url": "https://tableplus.com/",
+      "desc": "Native GUI tool for relational databases"
+    },
+    "telegram": {
+      "url": "https://macos.telegram.org/",
+      "desc": "Messaging app with a focus on speed and security"
+    },
+    "television": {
+      "url": "https://github.com/alexpasmantier/television",
+      "desc": "General purpose fuzzy finder TUI",
+      "stars": 6454
+    },
+    "thaw": {
+      "url": "https://github.com/thaw-app/Thaw",
+      "desc": "Menu bar manager",
+      "stars": 13008
+    },
+    "timing": {
+      "url": "https://timingapp.com/",
+      "desc": "Automatic time and productivity tracking app"
+    },
+    "tokei": {
+      "url": "https://github.com/XAMPPRocky/tokei",
+      "desc": "Program that allows you to count code, quickly",
+      "stars": 15181
+    },
+    "uv": {
+      "url": "https://github.com/astral-sh/uv",
+      "desc": "Python package and project manager",
+      "stars": 92879
+    },
+    "viber": {
+      "url": "https://www.viber.com/",
+      "desc": "Calling and messaging application focusing on security"
+    },
+    "visual-studio-code": {
+      "url": "https://github.com/microsoft/vscode",
+      "desc": "Open-source code editor",
+      "stars": 196020
+    },
+    "vlc": {
+      "url": "https://www.videolan.org/vlc/",
+      "desc": "Multimedia player"
+    },
+    "yt-dlp": {
+      "url": "https://github.com/yt-dlp/yt-dlp",
+      "desc": "Feature-rich command-line audio/video downloader",
+      "stars": 212333
+    },
+    "zed": {
+      "url": "https://github.com/zed-industries/zed",
+      "desc": "Multiplayer code editor",
+      "stars": 96203
+    },
+    "zed@preview": {
+      "url": "https://github.com/zed-industries/zed",
+      "desc": "Multiplayer code editor",
+      "stars": 96203
+    },
+    "zoom": {
+      "url": "https://www.zoom.us/",
+      "desc": "Video communication and virtual meeting platform"
+    },
+    "zoxide": {
+      "url": "https://github.com/ajeetdsouza/zoxide",
+      "desc": "Shell extension to navigate your filesystem faster",
+      "stars": 40948
+    }
+  }
 }
