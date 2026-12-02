@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { BrandIcon } from './BrandIcon.tsx'
 import { Section } from './Section.tsx'
-import { ENGINES, TERM, TERMINALS, detail, engineOf, level, recommend, verdictTone, type Answers } from './terminals.ts'
+import { ENGINES, TERM, TERMINALS, detail, engineOf, level, recommend, verdictTone, type Answers, type Os } from './terminals.ts'
 import { Chooser, type Choice } from './ToolConcepts.tsx'
 
 const Logo = ({ id, size = 20 }: { id: string; size?: number }) => <BrandIcon id={`tm-${id}`} name={TERM[id].name} size={size} />
@@ -90,15 +90,21 @@ const CHOICES: Choice[] = [
   { when: 'you mostly manage SSH and SFTP connections', pick: ['tm-tabby', 'tm-electerm'], label: 'Tabby or electerm', why: 'Saved hosts, SFTP and serial in a GUI; Electron-based, so heavier than native terminals.' },
 ]
 
-const QUESTIONS: { key: keyof Answers; label: string; options: [Answers[keyof Answers], string][] }[] = [
-  { key: 'os', label: 'Which OS?', options: [['mac', 'macOS'], ['linux', 'Linux'], ['windows', 'Windows']] },
+const OSES: [Os, string][] = [['mac', 'macOS'], ['linux', 'Linux'], ['windows', 'Windows']]
+type Single = Exclude<keyof Answers, 'os'>
+const QUESTIONS: { key: Single; label: string; options: [Answers[Single], string][] }[] = [
   { key: 'focus', label: 'What matters most?', options: [['speed', 'Fast and minimal'], ['features', 'Tabs, splits, search'], ['agents', 'AI agents in many panes'], ['remote', 'Sessions that survive and follow me'], ['ssh', 'Saved SSH hosts'], ['dropdown', 'Drop-down on a hotkey']] },
   { key: 'open', label: 'Open source?', options: [['yes', 'Required'], ['any', 'Don’t care']] },
   { key: 'electron', label: 'Electron?', options: [['no', 'Native only'], ['ok', 'Electron is fine']] },
 ]
 
 export function TerminalsPage() {
-  const [answers, setAnswers] = useState<Answers>({ os: 'mac', focus: 'features', open: 'any', electron: 'ok' })
+  const [answers, setAnswers] = useState<Answers>({ os: ['mac'], focus: 'features', open: 'any', electron: 'ok' })
+  // At least one OS stays selected; picking several keeps only terminals that run on all of them.
+  const toggleOs = (o: Os) => {
+    const next = answers.os.includes(o) ? answers.os.filter((x) => x !== o) : [...answers.os, o]
+    if (next.length) setAnswers({ ...answers, os: OSES.map(([k]) => k).filter((k) => next.includes(k)) })
+  }
   const results = recommend(answers)
   const top = results.slice(0, 12)
   const ids = TERMINALS.map((t) => t.id)
@@ -116,6 +122,19 @@ export function TerminalsPage() {
     <>
       <Section n="01" title="Which one for me?" lead="Answer four questions; the list re-ranks as you go. Scores come from the notes: platforms, licence, the features recorded for each terminal and, on macOS, the notes’ own ranking.">
         <div className="mb-5 grid gap-x-8 gap-y-3 rounded-xl bg-surface p-4 ring-1 ring-white/10 md:grid-cols-2">
+          <div className="md:col-span-2">
+            <p className="mb-1.5 text-xs tracking-wide text-muted uppercase">Which OS? <span className="normal-case tracking-normal">pick one or more, to use the same terminal everywhere</span></p>
+            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Operating systems">
+              {OSES.map(([o, label]) => {
+                const on = answers.os.includes(o)
+                return (
+                  <button key={o} role="checkbox" aria-checked={on} onClick={() => toggleOs(o)} className={`rounded-full border px-3 py-1 text-sm transition ${on ? 'border-ink bg-ink text-page' : 'border-axis text-ink-2 hover:border-muted'}`}>
+                    {on ? '✓ ' : ''}{label}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
           {QUESTIONS.map((q) => (
             <div key={q.key} className={q.key === 'focus' ? 'md:col-span-2' : ''}>
               <p className="mb-1.5 text-xs tracking-wide text-muted uppercase">{q.label}</p>

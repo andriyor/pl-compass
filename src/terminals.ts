@@ -55,8 +55,9 @@ export const level = (v: string): -1 | 0 | 1 | 2 => {
 export const detail = (v: string) => v.replace(/^[+-]+\s*/, '')
 
 // ---------- "Which one for me?" ----------
+export type Os = 'mac' | 'linux' | 'windows'
 export type Answers = {
-  os: 'mac' | 'linux' | 'windows'
+  os: Os[] // every OS the terminal must run on
   focus: 'speed' | 'features' | 'agents' | 'remote' | 'ssh' | 'dropdown'
   open: 'yes' | 'any'
   electron: 'no' | 'ok'
@@ -70,7 +71,7 @@ export type Scored = { t: Terminal; score: number; why: string[] }
 export function recommend(a: Answers): Scored[] {
   const out: Scored[] = []
   for (const t of TERMINALS) {
-    if (!platformsOf(t).includes(a.os)) continue
+    if (!a.os.every((o) => platformsOf(t).includes(o))) continue
     if (a.open === 'yes' && !isOpenSource(t)) continue
     if (a.electron === 'no' && !t.nativeApp) continue
     let score = 50
@@ -114,13 +115,14 @@ export function recommend(a: Answers): Scored[] {
     }
     if (a.focus === 'dropdown' && has(t, 'dropdown')) add(35, 'drop-down on a hotkey')
     if (a.focus !== 'features' && a.focus !== 'agents') for (const k of basics) if (basic(k) === 2) add(2, `${{ tabs: 'tabs', split_tabs: 'splits', search: 'search' }[k]} built in`)
-    if (a.os === 'mac' && t.rankMac !== null) {
+    const mac = a.os.includes('mac')
+    if (mac && t.rankMac !== null) {
       if (/^out/i.test(t.verdict)) add(-10, 'ruled out in the macOS ranking')
       else add(Math.round((14 - t.rankMac) * 1.5), `#${t.rankMac} in the macOS ranking`)
     }
     // On macOS the notes' own ranking already judges the ranked terminals; stars only separate the unranked ones,
     // so a closed app with no public repo (Rex) isn't penalised for having no stars.
-    const ranked = a.os === 'mac' && t.rankMac !== null
+    const ranked = mac && t.rankMac !== null
     if (t.stars && !ranked) add(Math.round(Math.log10(t.stars) * 2), `${t.stars >= 1000 ? Math.round(t.stars / 100) / 10 + 'k' : t.stars} stars`)
     out.push({ t, score, why })
   }
