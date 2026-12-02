@@ -17,7 +17,7 @@ const MANUAL = {
   'visual-studio-code': 'https://github.com/microsoft/vscode', ghostty: 'https://github.com/ghostty-org/ghostty', 'zed@preview': 'https://github.com/zed-industries/zed',
   iterm2: 'https://github.com/gnachman/iTerm2', 'dbeaver-community': 'https://github.com/dbeaver/dbeaver', obs: 'https://github.com/obsproject/obs-studio',
   'claude-code@latest': 'https://github.com/anthropics/claude-code', go: 'https://github.com/golang/go', eagle: 'https://eagle.cool/', obsidian: 'https://obsidian.md/',
-  lookaway: 'https://lookaway.com/', 'microsoft-edge': 'https://www.microsoft.com/edge',
+  lookaway: 'https://lookaway.com/', 'microsoft-edge': 'https://www.microsoft.com/edge', 'google-chrome': 'https://www.google.com/chrome/',
 }
 const gh = (u) => {
   const m = (u ?? '').match(/github\.com\/([^/]+)\/([^/#?]+)/)
@@ -27,7 +27,7 @@ const gh = (u) => {
 const DESC = {
   'mas-1099568401': 'Companion app for Home Assistant', 'mas-1596283165': 'Switch apps instantly with the right ⌘ key', 'mas-1607635845': 'Pick which browser opens each link',
   'mas-411643860': 'See what fills your disk', 'mas-1470584107': 'Calendar and time zones in the menu bar', 'mas-1432182561': 'Custom CSS for Safari', 'mas-937984704': 'Keep the Mac awake',
-  uv: 'Python package and project manager', rex: 'Terminal with sessions that survive, from Ghostty’s creator', raycast: 'Launcher with extensions for everything',
+  uv: 'Python package and project manager', rex: 'Terminal with sessions that survive, from Ghostty’s creator', raycast: 'Launcher with extensions for everything', 'google-chrome': 'Web browser from Google',
   spotifast: 'Native Spotify client', 'ghost-complete': 'Ghost-text completions in the terminal',
 }
 // Taps brew refuses to read until trusted; they get MANUAL links and DESC text instead.

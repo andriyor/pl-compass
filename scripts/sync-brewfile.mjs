@@ -31,20 +31,20 @@ const TABS = { uv: 'py-packaging', rex: 'terminals', 'visual-studio-code': 'edit
   bun: 'runtimes', deno: 'runtimes', fnm: 'runtimes', pyenv: 'py-packaging', sqlite: 'databases', 'postgresql@14': 'databases', redis: 'databases', obsidian: 'setup-obsidian', timing: 'productivity' }
 
 // Installed but rarely used: left off the page. Whole groups go by title.
-const HIDE = new Set(['bun', 'deno', 'go', 'pyenv', 'neovim', 'micro', 'zed@preview', 'codex', 'postman', 'scrcpy', 'another-redis-desktop-manager', 'tableplus',
+const HIDE = new Set(['spotifast', 'firefox', 'firefox@developer-edition', 'processspy', 'hammerspoon', 'swiftbar', 'font-hack-nerd-font', 'font-fira-code', 'font-martian-mono', 'font-monaspace', 'font-cascadia-code', 'tokei', 'rsync', 'fd', 'ripgrep', 'eza', 'yt-dlp', 'redis', 'nginx', 'git', 'session-manager-plugin', 'visual-studio-code', 'sublime-text', 'bun', 'deno', 'go', 'pyenv', 'neovim', 'micro', 'zed@preview', 'codex', 'postman', 'scrcpy', 'another-redis-desktop-manager', 'tableplus',
   'iterm2', 'ghostty', 'sqlite', 'postgresql@14', 'cmake', 'coreutils', 'difftastic', 'git-quick-stats', 'lazygit', 'sublime-merge', 'television', 'fastfetch', 'ghost-complete', 'insync', 'pearcleaner', 'timing', 'pika', 'audio-hijack', 'loopback', 'cava', 'mas-1470584107', 'mas-937984704', 'mas-1432182561'])
 const HIDE_GROUPS = new Set(['communication', 'media'])
-// Used daily but not installed by Homebrew: uv from its installer, Rex from its invite-only beta, Raycast from its site.
-const EXTRA = { languages: [{ kind: 'other', id: 'uv', name: 'uv' }], emulators: [{ kind: 'other', id: 'rex', name: 'Rex' }], productivity: [{ kind: 'other', id: 'raycast', name: 'Raycast' }] }
+// Used daily but not installed by Homebrew (or listed only as a work line): uv from its installer, Rex from its invite-only beta, Raycast from its site, Chrome.
+const EXTRA = { languages: [{ kind: 'other', id: 'uv', name: 'uv' }], emulators: [{ kind: 'other', id: 'rex', name: 'Rex' }], productivity: [{ kind: 'other', id: 'raycast', name: 'Raycast' }], browsers: [{ kind: 'other', id: 'google-chrome', name: 'Google Chrome' }] }
 // Groups made on the site: their tools move here from wherever the Brewfile lists them, placed after `after`.
 const OWN_GROUPS = [
   { section: 'macOS', title: 'window management', after: 'menu bar and windows', ids: ['mas-1596283165', 'contexts', 'rectangle'] },
   { section: 'Apps', title: 'smart home', after: 'audio', ids: ['mas-1099568401'] },
 ]
 // App Store apps join the group they belong to, so the page groups by job, not by where an app came from.
-const MOVE = { 'mas-1607635845': 'browsers', 'mas-411643860': 'system' }
+const MOVE = { gh: 'dev tools', 'mas-1607635845': 'browsers', 'mas-411643860': 'system' }
 // What's left of a group once its tools moved out.
-const RENAME = { 'menu bar and windows': 'menu bar' }
+const RENAME = { 'databases and services': 'databases', 'menu bar and windows': 'menu bar' }
 const EXTRA_ICONS = { rex: { img: 'logos/rex.png' } }
 
 const bySlug = new Map(Object.values(si).map((i) => [i.slug, i]))

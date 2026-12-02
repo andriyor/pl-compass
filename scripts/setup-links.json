@@ -193,6 +193,10 @@
       "desc": "Open source programming language to build simple/reliable/efficient software",
       "stars": 140067
     },
+    "google-chrome": {
+      "url": "https://www.google.com/chrome/",
+      "desc": "Web browser from Google"
+    },
     "hammerspoon": {
       "url": "https://github.com/Hammerspoon/hammerspoon",
       "desc": "Desktop automation application",
