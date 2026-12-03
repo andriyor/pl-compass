@@ -1,17 +1,16 @@
 import { useState } from 'react'
 import { BrandIcon } from './BrandIcon.tsx'
-import { DetailStack } from './Picker.tsx'
+import { DetailStack, FitList, Questions, type Question } from './Picker.tsx'
 import { Section } from './Section.tsx'
-import data from './filemanagers.json' with { type: 'json' }
+import { FILE_MANAGER as BY_ID, FILE_MANAGERS, recommend, type Answers, type FileManager } from './filemanagers.ts'
 
-// Generated from the Obsidian vault by `pnpm sync` (every `type: file-manager` note); edit the notes, not the JSON.
-export type FileManager = (typeof data)[number]
-export const FILE_MANAGERS = data as FileManager[]
-const BY_ID = Object.fromEntries(FILE_MANAGERS.map((f) => [f.id, f]))
+const Logo = ({ f, size = 20 }: { f: FileManager; size?: number }) => <BrandIcon id={`fm-${f.id}`} name={f.name} size={size} />
 
-// App icons from the apps or their sites, in public/logos/fm/.
-const IMG = new Set(['commander-one', 'forklift', 'octal', 'nimble-commander', 'cocoatech', 'marta', 'mucommander', 'doublecmd', 'tilde', 'finder', 'fileside'])
-const Logo = ({ f, size = 20 }: { f: FileManager; size?: number }) => <BrandIcon id={`fm-${f.id}`} name={f.name} size={size} logo={IMG.has(f.id) ? { img: `logos/fm/${f.id}.png` } : undefined} />
+const QUESTIONS: Question<Answers>[] = [
+  { key: 'focus', wide: true, label: 'What do you do most?', options: [['servers', 'Work on servers over SFTP'], ['cleanup', 'Find what fills the disk'], ['archives', 'Open archives like folders'], ['keyboard', 'Move files between two panes']] },
+  { key: 'price', label: 'Price?', options: [['free', 'Free only'], ['any', 'Paid is fine']] },
+  { key: 'open', label: 'Open source?', options: [['yes', 'Required'], ['any', 'Don’t care']] },
+]
 
 const MACOS = { native: 'native app', cross: 'cross-platform', no: 'no macOS build' } as const
 const REQS = [
@@ -62,11 +61,22 @@ function Detail({ id }: { id: string }) {
 }
 
 export function FileManagersPage() {
+  const [answers, setAnswers] = useState<Answers>({ os: ['mac'], focus: 'servers', price: 'any', open: 'any' })
+  const results = recommend(answers)
   const [selected, setSelected] = useState(FILE_MANAGERS[0].id)
+  const ids = FILE_MANAGERS.map((f) => f.id)
   const mac = FILE_MANAGERS.filter((f) => f.macos !== 'no')
   return (
     <>
-      <Section n="01" title="Ranked" lead="Desktop file managers ranked for my Mac. A native macOS app scores 2 and a cross-platform one 1, plus a point each for dual pane, SFTP, archives as folders and recursive folder size. Ties go to the maintained app. Pick one for the details.">
+      <Section n="01" title="Which one for me?" lead="Answer four questions; the list re-ranks as you go. Scores use platforms, price, licence, the requirements recorded for each app and, on macOS, my ranking below.">
+        <Questions answers={answers} onChange={setAnswers} questions={QUESTIONS} osHint="pick one or more, to use the same file manager everywhere" />
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+          <FitList fits={results.map(({ f, score, why }) => ({ id: f.id, name: f.name, icon: `fm-${f.id}`, score, why }))} selected={selected} onPick={setSelected} empty="No file manager matches all four answers. Try “Paid is fine” or “Don’t care”." />
+          <DetailStack ids={ids} selected={selected}>{(id) => <Detail id={id} />}</DetailStack>
+        </div>
+      </Section>
+
+      <Section n="02" title="Ranked" lead="Desktop file managers ranked for my Mac. A native macOS app scores 2 and a cross-platform one 1, plus a point each for dual pane, SFTP, archives as folders and recursive folder size. Ties go to the maintained app. Pick one for the details.">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
           <ol className="space-y-1">
             {FILE_MANAGERS.map((f) => {
@@ -86,11 +96,11 @@ export function FileManagersPage() {
               )
             })}
           </ol>
-          <DetailStack ids={FILE_MANAGERS.map((f) => f.id)} selected={selected}>{(id) => <Detail id={id} />}</DetailStack>
+          <DetailStack ids={ids} selected={selected}>{(id) => <Detail id={id} />}</DetailStack>
         </div>
       </Section>
 
-      <Section n="02" title="Requirements" lead={`The ${mac.length} that run on macOS, against the four requirements. A dash means not there or not checked yet.`}>
+      <Section n="03" title="Requirements" lead={`The ${mac.length} that run on macOS, against the four requirements. A dash means not there or not checked yet.`}>
         <div className="overflow-x-auto rounded-xl bg-surface p-4 ring-1 ring-white/10">
           <table className="w-full min-w-[560px] border-separate border-spacing-[2px] text-sm">
             <thead>

@@ -159,8 +159,9 @@ Logos: Simple Icons where one exists, otherwise each client's own app icon or fa
 
 A tab (`#file-managers`) under Dev from every `type: file-manager` note in the vault's `programs_tools/file-manager` folder (the same notes as the `file-managers.base` view). `pnpm sync` reads only their front matter into `src/filemanagers.json`.
 
-1. **Ranked.** The vault's `rank`, with the same score as the base: native macOS app 2, cross-platform 1, plus a point each for dual pane, SFTP, archives and folder size.
-2. **Requirements.** The four requirements for the apps that run on macOS.
+1. **Which one for me?** OS, what you do most (SFTP, disk cleanup, archives, two panes), price and licence; the list re-ranks as you answer. Logic in `src/filemanagers.ts`.
+2. **Ranked.** The vault's `rank`, with the same score as the base: native macOS app 2, cross-platform 1, plus a point each for dual pane, SFTP, archives and folder size.
+3. **Requirements.** The four requirements for the apps that run on macOS.
 
 Logos: each app's own icon, from the installed app, its site or its repo, in `public/logos/fm/`.
 
@@ -207,7 +208,7 @@ React, Vite, Tailwind CSS v4 and hand-written SVG, with no chart library, and a 
 | `scripts/sync-brewfile.mjs`, `scripts/brewfile.mjs` | Read the Brewfile into `src/setup.json` for the My setup tab |
 | `scripts/brew-links.mjs`, `scripts/setup-links.json` | GitHub-or-site link per Brewfile entry, from Homebrew plus hand-set fixes |
 | `src/apiclients.json`, `src/apiclients.ts`, `src/ApiClientsPage.tsx` | API client data from the vault and the API clients tab |
-| `src/filemanagers.json`, `src/FileManagersPage.tsx` | File manager data from the vault and the File managers tab |
+| `src/filemanagers.json`, `src/filemanagers.ts`, `src/FileManagersPage.tsx` | File manager data from the vault and the File managers tab |
 | `scripts/sync-homelab.mjs`, `scripts/homelab-stars.json` | Reads the Pi's compose stacks into `src/homelab.json` for My setup → Home lab |
 | `scripts/sync-obsidian.mjs` | Reads the Obsidian backup and plugin manifests into `src/obsidian-setup.json` |
 | `src/orms.json`, `src/orms.ts`, `src/OrmsPage.tsx` | ORM data, its derived spectrum, type-safety and database views, and the ORMs tab |

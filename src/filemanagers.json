@@ -16,7 +16,10 @@
     "stars": null,
     "repo": "",
     "site": "https://mac.eltima.com/file-manager.html",
-    "lang": ""
+    "lang": "",
+    "platforms": [
+      "mac"
+    ]
   },
   {
     "id": "forklift",
@@ -35,7 +38,10 @@
     "stars": null,
     "repo": "",
     "site": "https://binarynights.com/",
-    "lang": ""
+    "lang": "",
+    "platforms": [
+      "mac"
+    ]
   },
   {
     "id": "octal",
@@ -54,7 +60,10 @@
     "stars": null,
     "repo": "",
     "site": "https://octal.tools/",
-    "lang": ""
+    "lang": "",
+    "platforms": [
+      "mac"
+    ]
   },
   {
     "id": "nimble-commander",
@@ -73,7 +82,10 @@
     "stars": 774,
     "repo": "https://github.com/mikekazakov/nimble-commander",
     "site": "",
-    "lang": "C++"
+    "lang": "C++",
+    "platforms": [
+      "mac"
+    ]
   },
   {
     "id": "cocoatech",
@@ -92,7 +104,10 @@
     "stars": null,
     "repo": "",
     "site": "https://www.cocoatech.io/",
-    "lang": ""
+    "lang": "",
+    "platforms": [
+      "mac"
+    ]
   },
   {
     "id": "marta",
@@ -111,7 +126,10 @@
     "stars": null,
     "repo": "",
     "site": "https://marta.sh/",
-    "lang": ""
+    "lang": "",
+    "platforms": [
+      "mac"
+    ]
   },
   {
     "id": "mucommander",
@@ -130,7 +148,12 @@
     "stars": 1297,
     "repo": "https://github.com/mucommander/mucommander",
     "site": "http://www.mucommander.com/",
-    "lang": ""
+    "lang": "",
+    "platforms": [
+      "mac",
+      "windows",
+      "linux"
+    ]
   },
   {
     "id": "doublecmd",
@@ -149,7 +172,12 @@
     "stars": 4855,
     "repo": "https://github.com/doublecmd/doublecmd",
     "site": "https://doublecmd.sourceforge.io/",
-    "lang": "Pascal"
+    "lang": "Pascal",
+    "platforms": [
+      "linux",
+      "windows",
+      "mac"
+    ]
   },
   {
     "id": "tilde",
@@ -168,7 +196,10 @@
     "stars": null,
     "repo": "",
     "site": "https://tildeformac.com/",
-    "lang": ""
+    "lang": "",
+    "platforms": [
+      "mac"
+    ]
   },
   {
     "id": "finder",
@@ -187,7 +218,10 @@
     "stars": null,
     "repo": "",
     "site": "",
-    "lang": ""
+    "lang": "",
+    "platforms": [
+      "mac"
+    ]
   },
   {
     "id": "fileside",
@@ -206,7 +240,11 @@
     "stars": null,
     "repo": "",
     "site": "https://www.fileside.app/",
-    "lang": ""
+    "lang": "",
+    "platforms": [
+      "mac",
+      "windows"
+    ]
   },
   {
     "id": "fman",
@@ -225,7 +263,12 @@
     "stars": null,
     "repo": "",
     "site": "https://fman.io/",
-    "lang": ""
+    "lang": "",
+    "platforms": [
+      "mac",
+      "windows",
+      "linux"
+    ]
   },
   {
     "id": "file-commander",
@@ -244,7 +287,12 @@
     "stars": 458,
     "repo": "https://github.com/VioletGiraffe/file-commander",
     "site": "",
-    "lang": "C++"
+    "lang": "C++",
+    "platforms": [
+      "linux",
+      "windows",
+      "mac"
+    ]
   },
   {
     "id": "freeman",
@@ -263,12 +311,83 @@
     "stars": 300,
     "repo": "https://github.com/matthew-matvei/freeman",
     "site": "",
-    "lang": "TypeScript"
+    "lang": "TypeScript",
+    "platforms": [
+      "mac",
+      "windows",
+      "linux"
+    ]
+  },
+  {
+    "id": "altap-salamander",
+    "name": "Altap Salamander",
+    "rank": 15,
+    "score": 4,
+    "macos": "no",
+    "dualPane": true,
+    "sftp": true,
+    "archive": true,
+    "folderSize": true,
+    "maintained": true,
+    "inUse": false,
+    "openSource": true,
+    "price": 0,
+    "stars": 392,
+    "repo": "https://github.com/OpenSalamander/salamander",
+    "site": "https://www.altap.cz/",
+    "lang": "C++",
+    "platforms": [
+      "windows"
+    ]
+  },
+  {
+    "id": "multi-commander",
+    "name": "Multi Commander",
+    "rank": 16,
+    "score": 4,
+    "macos": "no",
+    "dualPane": true,
+    "sftp": true,
+    "archive": true,
+    "folderSize": true,
+    "maintained": true,
+    "inUse": false,
+    "openSource": false,
+    "price": 0,
+    "stars": null,
+    "repo": "",
+    "site": "https://multicommander.com/",
+    "lang": "",
+    "platforms": [
+      "windows"
+    ]
+  },
+  {
+    "id": "freecommander",
+    "name": "FreeCommander",
+    "rank": 17,
+    "score": 4,
+    "macos": "no",
+    "dualPane": true,
+    "sftp": true,
+    "archive": true,
+    "folderSize": true,
+    "maintained": true,
+    "inUse": false,
+    "openSource": false,
+    "price": 0,
+    "stars": null,
+    "repo": "",
+    "site": "https://freecommander.com/",
+    "lang": "",
+    "platforms": [
+      "windows"
+    ]
   },
   {
     "id": "quokka",
     "name": "Quokka",
-    "rank": 15,
+    "rank": 18,
     "score": 3,
     "macos": "no",
     "dualPane": true,
@@ -282,12 +401,59 @@
     "stars": 4,
     "repo": "https://github.com/Natterum/quokka-file-manager",
     "site": "",
-    "lang": "Rust"
+    "lang": "Rust",
+    "platforms": [
+      "windows"
+    ]
+  },
+  {
+    "id": "total-commander",
+    "name": "Total Commander",
+    "rank": 19,
+    "score": 3,
+    "macos": "no",
+    "dualPane": true,
+    "sftp": false,
+    "archive": true,
+    "folderSize": true,
+    "maintained": true,
+    "inUse": false,
+    "openSource": false,
+    "price": 49,
+    "stars": null,
+    "repo": "",
+    "site": "https://www.ghisler.com/",
+    "lang": "",
+    "platforms": [
+      "windows"
+    ]
+  },
+  {
+    "id": "directory-opus",
+    "name": "Directory Opus",
+    "rank": 20,
+    "score": 3,
+    "macos": "no",
+    "dualPane": true,
+    "sftp": false,
+    "archive": true,
+    "folderSize": true,
+    "maintained": true,
+    "inUse": false,
+    "openSource": false,
+    "price": null,
+    "stars": null,
+    "repo": "",
+    "site": "https://www.gpsoft.com.au/",
+    "lang": "C++",
+    "platforms": [
+      "windows"
+    ]
   },
   {
     "id": "sunflower",
     "name": "Sunflower",
-    "rank": 16,
+    "rank": 21,
     "score": 2,
     "macos": "no",
     "dualPane": true,
@@ -301,12 +467,15 @@
     "stars": 452,
     "repo": "https://github.com/MeanEYE/Sunflower",
     "site": "https://sunflower-fm.org/",
-    "lang": "Python"
+    "lang": "Python",
+    "platforms": [
+      "linux"
+    ]
   },
   {
     "id": "krusader",
     "name": "Krusader",
-    "rank": 17,
+    "rank": 22,
     "score": 2,
     "macos": "no",
     "dualPane": true,
@@ -320,12 +489,15 @@
     "stars": 185,
     "repo": "https://github.com/KDE/krusader",
     "site": "https://krusader.org/",
-    "lang": "C++"
+    "lang": "C++",
+    "platforms": [
+      "linux"
+    ]
   },
   {
     "id": "dolphin",
     "name": "Dolphin",
-    "rank": 18,
+    "rank": 23,
     "score": 2,
     "macos": "no",
     "dualPane": true,
@@ -339,12 +511,59 @@
     "stars": 59,
     "repo": "https://invent.kde.org/system/dolphin",
     "site": "",
-    "lang": "C++"
+    "lang": "C++",
+    "platforms": [
+      "linux"
+    ]
+  },
+  {
+    "id": "xyplorer",
+    "name": "XYplorer",
+    "rank": 24,
+    "score": 2,
+    "macos": "no",
+    "dualPane": true,
+    "sftp": false,
+    "archive": false,
+    "folderSize": true,
+    "maintained": true,
+    "inUse": false,
+    "openSource": false,
+    "price": 35,
+    "stars": null,
+    "repo": "",
+    "site": "https://www.xyplorer.com/",
+    "lang": "",
+    "platforms": [
+      "windows"
+    ]
+  },
+  {
+    "id": "onecommander",
+    "name": "OneCommander",
+    "rank": 25,
+    "score": 2,
+    "macos": "no",
+    "dualPane": true,
+    "sftp": false,
+    "archive": false,
+    "folderSize": true,
+    "maintained": true,
+    "inUse": false,
+    "openSource": false,
+    "price": 0,
+    "stars": null,
+    "repo": "",
+    "site": "https://onecommander.com/",
+    "lang": "",
+    "platforms": [
+      "windows"
+    ]
   },
   {
     "id": "files",
     "name": "Files",
-    "rank": 19,
+    "rank": 26,
     "score": 1,
     "macos": "no",
     "dualPane": true,
@@ -358,12 +577,15 @@
     "stars": 46825,
     "repo": "https://github.com/files-community/Files",
     "site": "",
-    "lang": "C#"
+    "lang": "C#",
+    "platforms": [
+      "windows"
+    ]
   },
   {
     "id": "farmanager",
     "name": "Far Manager",
-    "rank": 20,
+    "rank": 27,
     "score": 1,
     "macos": "no",
     "dualPane": true,
@@ -377,12 +599,15 @@
     "stars": 2271,
     "repo": "https://github.com/FarGroup/FarManager",
     "site": "",
-    "lang": "C++"
+    "lang": "C++",
+    "platforms": [
+      "windows"
+    ]
   },
   {
     "id": "polo",
     "name": "Polo",
-    "rank": 21,
+    "rank": 28,
     "score": 1,
     "macos": "no",
     "dualPane": true,
@@ -396,12 +621,15 @@
     "stars": 624,
     "repo": "https://github.com/teejee2008/polo",
     "site": "",
-    "lang": "Vala"
+    "lang": "Vala",
+    "platforms": [
+      "linux"
+    ]
   },
   {
     "id": "pcmanfm-qt",
     "name": "PCManFM-Qt",
-    "rank": 22,
+    "rank": 29,
     "score": 1,
     "macos": "no",
     "dualPane": true,
@@ -415,12 +643,15 @@
     "stars": 580,
     "repo": "https://github.com/lxqt/pcmanfm-qt",
     "site": "",
-    "lang": ""
+    "lang": "",
+    "platforms": [
+      "linux"
+    ]
   },
   {
     "id": "spacefm",
     "name": "SpaceFM",
-    "rank": 23,
+    "rank": 30,
     "score": 1,
     "macos": "no",
     "dualPane": true,
@@ -434,12 +665,15 @@
     "stars": 527,
     "repo": "https://github.com/IgnorantGuru/spacefm",
     "site": "http://ignorantguru.github.io/spacefm/",
-    "lang": ""
+    "lang": "",
+    "platforms": [
+      "linux"
+    ]
   },
   {
     "id": "4pane",
     "name": "4Pane",
-    "rank": 24,
+    "rank": 31,
     "score": 1,
     "macos": "no",
     "dualPane": true,
@@ -453,12 +687,15 @@
     "stars": null,
     "repo": "",
     "site": "https://www.4pane.co.uk/index.html",
-    "lang": ""
+    "lang": "",
+    "platforms": [
+      "linux"
+    ]
   },
   {
     "id": "sigma-file-manager",
     "name": "Sigma File Manager",
-    "rank": 25,
+    "rank": 32,
     "score": 0,
     "macos": "no",
     "dualPane": false,
@@ -472,12 +709,16 @@
     "stars": 7020,
     "repo": "https://github.com/aleksey-hoffman/sigma-file-manager",
     "site": "",
-    "lang": "TypeScript"
+    "lang": "TypeScript",
+    "platforms": [
+      "windows",
+      "linux"
+    ]
   },
   {
     "id": "kodexplorer",
     "name": "KodExplorer",
-    "rank": 26,
+    "rank": 33,
     "score": 0,
     "macos": "no",
     "dualPane": false,
@@ -491,12 +732,15 @@
     "stars": 6403,
     "repo": "https://github.com/kalcaddle/KodExplorer",
     "site": "",
-    "lang": "php js"
+    "lang": "php js",
+    "platforms": [
+      "web"
+    ]
   },
   {
     "id": "elfinder",
     "name": "elFinder",
-    "rank": 27,
+    "rank": 34,
     "score": 0,
     "macos": "no",
     "dualPane": false,
@@ -510,12 +754,15 @@
     "stars": 4815,
     "repo": "https://github.com/Studio-42/elFinder",
     "site": "",
-    "lang": "PHP"
+    "lang": "PHP",
+    "platforms": [
+      "web"
+    ]
   },
   {
     "id": "filegator",
     "name": "FileGator",
-    "rank": 28,
+    "rank": 35,
     "score": 0,
     "macos": "no",
     "dualPane": false,
@@ -529,12 +776,15 @@
     "stars": 3095,
     "repo": "https://github.com/filegator/filegator",
     "site": "",
-    "lang": "PHP"
+    "lang": "PHP",
+    "platforms": [
+      "web"
+    ]
   },
   {
     "id": "nautilus",
     "name": "Nautilus",
-    "rank": 29,
+    "rank": 36,
     "score": 0,
     "macos": "no",
     "dualPane": false,
@@ -548,6 +798,31 @@
     "stars": 261,
     "repo": "https://gitlab.gnome.org/GNOME/nautilus",
     "site": "",
-    "lang": "C"
+    "lang": "C",
+    "platforms": [
+      "linux"
+    ]
+  },
+  {
+    "id": "explorerpp",
+    "name": "Explorer++",
+    "rank": 37,
+    "score": 0,
+    "macos": "no",
+    "dualPane": false,
+    "sftp": false,
+    "archive": false,
+    "folderSize": false,
+    "maintained": true,
+    "inUse": false,
+    "openSource": true,
+    "price": 0,
+    "stars": 3400,
+    "repo": "https://github.com/derceg/explorerplusplus",
+    "site": "",
+    "lang": "C++",
+    "platforms": [
+      "windows"
+    ]
   }
 ]

@@ -70,5 +70,8 @@ export const LOGOS: Record<string, { path: string; color: string } | { img: stri
   'tm-foot': { img: 'logos/foot.svg' }, 'tm-kwi': { img: 'logos/kwi.svg' }, 'tm-terminal-app': of(siApple, '#f0efec'),
   'tm-cmux': { img: 'logos/cmux.png' }, 'tm-agterm': { img: 'logos/agterm.png' }, 'tm-muxy': { img: 'logos/muxy.png' }, 'tm-tabby': { img: 'logos/tabby.svg' }, 'tm-electerm': { img: 'logos/electerm.png' },
   'tm-xfce4-terminal': of(siXfce), 'tm-deepin-terminal': of(siDeepin), 'tm-gnome-console': of(siGnome),
+  // File managers: app icons from the installed apps, their sites or repos.
+  ...Object.fromEntries(['commander-one', 'forklift', 'octal', 'nimble-commander', 'cocoatech', 'marta', 'mucommander', 'doublecmd', 'tilde', 'finder', 'fileside', 'freeman', 'altap-salamander', 'quokka', 'files', 'spacefm', 'sigma-file-manager', 'kodexplorer', 'elfinder', 'krusader', 'onecommander', 'explorerpp', 'total-commander', 'directory-opus', 'xyplorer'].map((id) => [`fm-${id}`, { img: `logos/fm/${id}.png` }])),
+  ...Object.fromEntries(['file-commander', 'sunflower', 'farmanager', 'polo', 'pcmanfm-qt', 'filegator', 'nautilus', 'dolphin'].map((id) => [`fm-${id}`, { img: `logos/fm/${id}.svg` }])),
   biome: of(siBiome), prettier: of(siPrettier), nvm: of(siNvm), mocha: of(siMocha), vitest: of(siVitest), jest: of(siJest), jasmine: of(siJasmine), chai: of(siChai),
 }

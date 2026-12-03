@@ -148,7 +148,7 @@ for (const file of walk(root)) {
     if (typeof fm.rank !== 'number' || !['native', 'cross', 'no'].includes(fm.macos)) throw new Error(`${file}: needs rank and macos (native, cross or no)`)
     const yes = (k) => fm[k] === true
     fileManagers.push({
-      id: stem.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+      id: stem.toLowerCase().replace(/\+/g, 'p').replace(/[^a-z0-9]+/g, '-'),
       name: FM_NAMES[stem] ?? stem,
       rank: fm.rank,
       // Same score as the vault's file-managers.base: macOS native 2 / cross 1, then a point per requirement met.
@@ -166,6 +166,7 @@ for (const file of walk(root)) {
       repo: str(fm.repo),
       site: str(fm.homepage),
       lang: str(fm.language),
+      platforms: Array.isArray(fm.platform) ? fm.platform.map((p) => (p === 'macos' ? 'mac' : p)) : [],
     })
     continue
   }

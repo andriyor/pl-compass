@@ -27,7 +27,7 @@ const ICONS: Record<string, Logo[]> = {
   editors: ['ed-zed', 'ed-vscode', 'ed-jetbrains-webstorm', 'ed-sublime'],
   terminals: ['tm-rex', 'tm-ghostty', 'tm-iterm2', 'tm-kitty'],
   'api-clients': [si(siBruno), si(siYaak), si(siPostman), { path: siHoppscotch.path, color: '#f0efec' }],
-  'file-managers': [{ img: 'logos/fm/commander-one.png' }, { img: 'logos/fm/forklift.png' }, { img: 'logos/fm/octal.png' }, { img: 'logos/fm/finder.png' }],
+  'file-managers': ['fm-commander-one', 'fm-forklift', 'fm-octal', 'fm-finder'],
   productivity: [si(siObsidian), si(siTodoist), si(siThings)],
   setup: [{ img: 'logos/setup/zed.png' }, { img: 'logos/rex.png' }, { img: 'logos/setup/raycast.png' }],
   'setup-obsidian': [{ img: 'logos/setup/obsidian.png' }],
