@@ -56,3 +56,11 @@ test('apiclients.json carries only front matter facts, never the notes\' Ukraini
   assert.ok(!/[\u0400-\u04FF]/.test(json), 'no Cyrillic text')
   assert.ok(!/sub_|usd|sponsor/i.test(json))
 })
+
+test('filemanagers.json carries only front matter facts, never the notes\' prose', () => {
+  const json = readFileSync(new URL('./filemanagers.json', import.meta.url), 'utf8')
+  const fms = JSON.parse(json)
+  assert.ok(fms.length >= 25)
+  assert.ok(!/[\u0400-\u04FF]/.test(json), 'no Cyrillic text')
+  assert.deepEqual(fms.map((f) => f.rank), [...fms.map((f) => f.rank)].sort((a, b) => a - b), 'sorted by rank')
+})

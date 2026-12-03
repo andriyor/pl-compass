@@ -3,6 +3,7 @@ import { siGithub } from 'simple-icons'
 import { FRAMEWORKS, TREE } from './frameworks.ts'
 import { FRONTS } from './frontends.ts'
 import { API_CLIENTS } from './apiclients.ts'
+import FILE_MANAGERS from './filemanagers.json' with { type: 'json' }
 import { GUIS } from './guis.ts'
 import { ORMS } from './orms.ts'
 import { PMS } from './packages.ts'
@@ -34,6 +35,7 @@ const TerminalsPage = lazy(() => import('./TerminalsPage.tsx').then((m) => ({ de
 const EditorsPage = lazy(() => import('./EditorsPage.tsx').then((m) => ({ default: m.EditorsPage })))
 const SetupPage = lazy(() => import('./SetupPage.tsx').then((m) => ({ default: m.SetupPage })))
 const ObsidianSetupPage = lazy(() => import('./SetupPage.tsx').then((m) => ({ default: m.ObsidianSetupPage })))
+const FileManagersPage = lazy(() => import('./FileManagersPage.tsx').then((m) => ({ default: m.FileManagersPage })))
 const ApiClientsPage = lazy(() => import('./ApiClientsPage.tsx').then((m) => ({ default: m.ApiClientsPage })))
 const HomePage = lazy(() => import('./HomePage.tsx').then((m) => ({ default: m.HomePage })))
 const IosSetupPage = lazy(() => import('./SetupPage.tsx').then((m) => ({ default: m.IosSetupPage })))
@@ -51,7 +53,7 @@ const TestingPage = tool('TestingPage')
 const PackagesPage = lazy(() => import('./PackagesPage.tsx').then((m) => ({ default: m.PackagesPage })))
 const OrmsPage = lazy(() => import('./OrmsPage.tsx').then((m) => ({ default: m.OrmsPage })))
 
-const TABS = ['home', 'languages', 'frontend', 'runtimes', 'packages', 'build', 'quality', 'testing', 'py-packaging', 'py-quality', 'py-types', 'frameworks', 'orms', 'databases', 'gui', 'editors', 'terminals', 'api-clients', 'productivity', 'setup', 'setup-obsidian', 'setup-homelab', 'setup-ios'] as const
+const TABS = ['home', 'languages', 'frontend', 'runtimes', 'packages', 'build', 'quality', 'testing', 'py-packaging', 'py-quality', 'py-types', 'frameworks', 'orms', 'databases', 'gui', 'editors', 'terminals', 'api-clients', 'file-managers', 'productivity', 'setup', 'setup-obsidian', 'setup-homelab', 'setup-ios'] as const
 type Tab = (typeof TABS)[number]
 
 export default function App() {
@@ -247,6 +249,15 @@ export default function App() {
               Terminal emulators ranked for macOS, which to pick on each OS, and the handful of engines nearly all of them are built on.
             </p>
           </>
+        ) : tab === 'file-managers' ? (
+          <>
+            <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
+              Two panes, one <span className="text-gc">keyboard</span>.
+            </h1>
+            <p className="mt-5 max-w-2xl text-lg text-ink-2">
+              {FILE_MANAGERS.length} desktop file managers ranked for my Mac: native first, then dual pane, SFTP, archives as folders and folder sizes.
+            </p>
+          </>
         ) : tab === 'api-clients' ? (
           <>
             <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
@@ -366,6 +377,8 @@ export default function App() {
         <EditorsPage />
       ) : tab === 'terminals' ? (
         <TerminalsPage />
+      ) : tab === 'file-managers' ? (
+        <FileManagersPage />
       ) : tab === 'api-clients' ? (
         <ApiClientsPage />
       ) : tab === 'productivity' ? (

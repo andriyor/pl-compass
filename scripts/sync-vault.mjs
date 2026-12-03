@@ -75,6 +75,9 @@ const API_NAMES = { bruno: 'Bruno', yaak: 'Yaak', postman: 'Postman', insomnia: 
 const API_FEATURES = ['scripting', 'fs_in_script', 'request_chaining', 'save_response', 'mock_server', 'json_path_search', 'clickable_links', 'cli_tests', 'pro_version']
 // Shorthand in a note that reads badly on its own.
 const API_STORE = { 'the same structure': 'plain-text files, one per request, in the same folders as the app', '-': 'no local files' }
+// File managers: every `type: file-manager` note. Front matter only; `rank` and the requirement fields are the note author's own.
+const fileManagers = []
+const FM_NAMES = { cocoatech: 'Path Finder', 'nimble-commander': 'Nimble Commander', doublecmd: 'Double Commander', mucommander: 'muCommander', marta: 'Marta', finder: 'Finder', fman: 'fman', fileside: 'Fileside', 'file-commander': 'File Commander', freeman: 'Freeman', dolphin: 'Dolphin', nautilus: 'Nautilus', krusader: 'Krusader', polo: 'Polo', 'sigma-file-manager': 'Sigma File Manager', 'pcmanfm-qt': 'PCManFM-Qt', filegator: 'FileGator', '4pane': '4Pane', FarManager: 'Far Manager' }
 const str = (v) => (v == null ? '' : Array.isArray(v) ? v.join(' · ') : String(v))
 
 for (const file of walk(root)) {
@@ -137,6 +140,32 @@ for (const file of walk(root)) {
       store: API_STORE[str(fm.request_store)] ?? str(fm.request_store),
       ai: str(fm.ai_agent),
       features: Object.fromEntries(API_FEATURES.map((k) => [k, str(fm[k])])),
+    })
+    continue
+  }
+  if (fm?.type === 'file-manager') {
+    const stem = basename(file, '.md')
+    if (typeof fm.rank !== 'number' || !['native', 'cross', 'no'].includes(fm.macos)) throw new Error(`${file}: needs rank and macos (native, cross or no)`)
+    const yes = (k) => fm[k] === true
+    fileManagers.push({
+      id: stem.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+      name: FM_NAMES[stem] ?? stem,
+      rank: fm.rank,
+      // Same score as the vault's file-managers.base: macOS native 2 / cross 1, then a point per requirement met.
+      score: { native: 2, cross: 1, no: 0 }[fm.macos] + ['dual_pane', 'sftp', 'archive', 'folder_size'].filter(yes).length,
+      macos: fm.macos,
+      dualPane: yes('dual_pane'),
+      sftp: yes('sftp'),
+      archive: yes('archive'),
+      folderSize: yes('folder_size'),
+      maintained: fm.maintained !== false,
+      inUse: yes('in_use'),
+      openSource: yes('open_source'),
+      price: typeof fm.price_usd === 'number' ? fm.price_usd : null,
+      stars: fm.repo && typeof fm.stars === 'number' ? fm.stars : null,
+      repo: str(fm.repo),
+      site: str(fm.homepage),
+      lang: str(fm.language),
     })
     continue
   }
@@ -224,6 +253,9 @@ for (const file of walk(root)) {
 apiClients.sort((a, b) => a.rankFeatures - b.rankFeatures)
 writeFileSync(new URL('../src/apiclients.json', import.meta.url), JSON.stringify(apiClients, null, 2) + '\n')
 console.log(`wrote ${apiClients.length} API client notes to src/apiclients.json`)
+fileManagers.sort((a, b) => a.rank - b.rank)
+writeFileSync(new URL('../src/filemanagers.json', import.meta.url), JSON.stringify(fileManagers, null, 2) + '\n')
+console.log(`wrote ${fileManagers.length} file manager notes to src/filemanagers.json`)
 terminals.sort((a, b) => (a.rankMac ?? 99) - (b.rankMac ?? 99) || (b.stars ?? 0) - (a.stars ?? 0))
 writeFileSync(new URL('../src/terminals.json', import.meta.url), JSON.stringify(terminals, null, 2) + '\n')
 console.log(`wrote ${terminals.length} terminal notes to src/terminals.json`)
