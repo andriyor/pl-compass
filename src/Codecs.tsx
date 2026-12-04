@@ -11,7 +11,7 @@ const CODECS: Codec[] = [
   { id: 'aac-256', name: 'AAC 256 kbps', where: 'iTunes Store, YouTube Music, Bluetooth', kbps: 256, cutoff: 19500, raise: 3 },
   { id: 'mp3-320', name: 'MP3 320 kbps', where: 'Best-quality MP3', kbps: 320, cutoff: 20000, raise: 2 },
   { id: 'vorbis-320', name: 'Ogg Vorbis 320 kbps', where: 'Spotify “Very high”, librespot', kbps: 320, cutoff: null, raise: 1 },
-  { id: 'flac', name: 'FLAC', where: 'Lossless: Spotify Lossless, Jellyfin rips', kbps: 900, cutoff: null, raise: 0, lossless: true },
+  { id: 'flac', name: 'FLAC', where: 'Lossless: Jellyfin rips; Spotify Lossless outside Ukraine', kbps: 900, cutoff: null, raise: 0, lossless: true },
 ]
 
 // One moment of a song: bass, a loud vocal note and its quiet neighbours, cymbals up high.

@@ -304,7 +304,7 @@ export default function App() {
               Same song, different <span className="text-gc">path</span>.
             </h1>
             <p className="mt-5 max-w-2xl text-lg text-ink-2">
-              Ways to get music to the Pi’s speaker, raspotify, Music Assistant and AirPlay, and what each hop does to the sound.
+              Ways to get music to the Pi’s speaker, raspotify, Music Assistant and AirPlay, and what each hop does to the sound, for a Spotify account in Ukraine.
             </p>
           </>
         ) : tab === 'setup-ios' ? (

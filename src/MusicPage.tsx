@@ -53,16 +53,16 @@ const SETUPS: Setup[] = [
     id: 'ma-soloist',
     name: 'Music Assistant + Soloist → Squeezelite',
     hops: [
-      { at: 'Spotify', format: 'Lossless, up to 24-bit / 44.1 kHz', kind: 'lossless' },
+      { at: 'Spotify', format: 'Very high, 320 kbps (no Lossless in Ukraine)', kind: 'lossy' },
       { at: 'Soloist in Music Assistant', format: 'decoded to PCM', kind: 'pcm' },
-      { at: 'Music Assistant → Squeezelite', format: 'lossless over the LAN', kind: 'lossless' },
-      { at: 'IQaudIO DAC', format: 'up to 24-bit / 44.1 kHz', kind: 'pcm' },
+      { at: 'Music Assistant → Squeezelite', format: 'exact copy of the decoded stream', kind: 'lossless' },
+      { at: 'IQaudIO DAC', format: '16-bit / 44.1 kHz', kind: 'pcm' },
     ],
-    best: 'Spotify Lossless, 24-bit',
-    lossless: true,
+    best: '320 kbps, like the rest',
+    lossless: false,
     extraHops: 1,
     more: true,
-    catch: 'Needs a personal Spotify API key; Spotify’s terms don’t clearly allow it.',
+    catch: 'Its Lossless (24-bit) only works where Spotify offers it, not in Ukraine yet (Dec 2026). Needs a personal Spotify API key; Spotify’s terms don’t clearly allow it.',
   },
   {
     id: 'ma-airplay',
@@ -137,7 +137,7 @@ export function MusicPage() {
         </div>
       </Section>
 
-      <Section n="02" title="Side by side" lead="What reaches the DAC in each setup, and what you pay for it.">
+      <Section n="02" title="Side by side" lead="What reaches the DAC in each setup, and what you pay for it, with a Spotify account in Ukraine, where Spotify Lossless isn’t offered yet.">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[760px] border-separate border-spacing-y-[2px] text-sm">
             <thead>
