@@ -49,7 +49,7 @@ const SETUPS: Setup[] = [
   {
     id: 'ma-engine',
     group: 'pi',
-    name: 'Music Assistant + go-librespot / Soloist → Sendspin',
+    name: 'Spotify Connect: Music Assistant + go-librespot / Soloist → Sendspin',
     hops: [
       { at: 'Spotify', format: '320 kbps (Vorbis for go-librespot; no Lossless in Ukraine)', kind: 'lossy' },
       { at: 'go-librespot / Soloist in Music Assistant', format: 'decoded to PCM', kind: 'pcm' },
@@ -77,6 +77,23 @@ const SETUPS: Setup[] = [
     extraHops: 1,
     more: true,
     catch: 'AirPlay itself is lossless but capped at 16-bit; it can only pass on what the source gives, so Spotify stays 320 kbps.',
+  },
+  {
+    id: 'ma-spotify',
+    group: 'pi',
+    name: 'Music Assistant’s Spotify provider (librespot) → Sendspin',
+    hops: [
+      { at: 'Spotify', format: 'Ogg Vorbis 320 kbps', kind: 'lossy' },
+      { at: 'Music Assistant’s Spotify provider (librespot)', format: 'decoded to PCM', kind: 'pcm' },
+      { at: 'Music Assistant → Sendspin', format: 'FLAC/PCM: exact copy of the decoded Vorbis', kind: 'lossless' },
+      { at: 'IQaudIO DAC', format: '16-bit / 44.1 kHz', kind: 'pcm' },
+    ],
+    note: 'You pick the music in Music Assistant’s app or web UI, or Home Assistant asks for it (a dashboard card, an automation, a voice command). Music Assistant fetches each track itself, one librespot run per track (Soloist if chosen at setup), so no Spotify Connect device is involved. Home Assistant has no audio output of its own, so this is how it plays on the Pi.',
+    best: 'Vorbis 320 kbps',
+    lossless: false,
+    extraHops: 1,
+    more: true,
+    catch: 'You pick music in Music Assistant or Home Assistant, not in the Spotify app.',
   },
   {
     id: 'ma-local',
