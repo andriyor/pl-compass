@@ -154,6 +154,7 @@ const ENGINES: [string, ReactNode, ReactNode, ReactNode][] = [
   ['Terms', 'Unofficial, but widely used for years', 'Unofficial, like raspotify', 'Music Assistant’s docs say Spotify’s terms don’t clearly allow it'],
   ['Breakage risk', 'Spotify protocol changes sometimes break it until it’s patched', 'The same as raspotify', <>Lower for Spotify changes, but on my Pi it froze silently after any interruption until the plugin was reloaded; my <Ext href="https://github.com/music-assistant/server/pull/8549">pending fix</Ext> stops that</>],
   ['Account', 'Meant for Premium accounts made before Dec 2024; mine works', 'Meant for accounts made before Dec 2024', 'Any Premium account'],
+  ['MPRIS (D-Bus, media keys)', <>Not yet: an MPRIS pull request is open in librespot (<Ext href="https://github.com/librespot-org/librespot/pull/1778">#1778</Ext>), not merged</>, <><Ext href="https://github.com/devgianlu/go-librespot">Yes</Ext>, with <code>mpris_enabled: true</code>, when run on its own; Music Assistant leaves it off and drives go-librespot through its API</>, 'Not that I found'],
   ['Plays more than Spotify', 'No', 'Yes, through Music Assistant: Jellyfin, radio, AirPlay groups', 'Yes, the same'],
 ]
 
