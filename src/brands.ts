@@ -7,6 +7,7 @@ import {
   siActix, siAdonisjs, siAiohttp, siDjango, siDotnet, siExpress, siFalcon, siFastapi, siFastify, siFlask, siFresh, siGin, siHono, siKoa, siKtor, siLaravel, siNestjs, siPhoenixframework, siQuarkus, siRocket, siRubyonrails, siSanic, siSpringboot, siSymfony, siTrpc,
   siAlpinedotjs, siAngular, siAstro, siAurelia, siEmberdotjs, siHtmx, siLit, siMarko, siNextdotjs, siNuxt, siPreact, siQwik, siReact, siReactrouter, siSolid, siStencil, siSvelte, siVuedotjs,
   siBabel, siBiome, siBun, siChai, siCloudflareworkers, siDeno, siEsbuild, siEslint, siJasmine, siJest, siMocha, siNodedotjs, siNpm, siNvm, siOxc,
+  siApplemusic, siDeezer, siSoundcloud, siSpotify, siTidal, siYoutubemusic,
   siPnpm, siPostcss, siPrettier, siRolldown, siRollupdotjs, siSwc, siTsnode, siTurbo, siTypescript, siUnjs, siVite, siVitest, siWebpack, siYarn,
 } from 'simple-icons'
 
@@ -18,6 +19,9 @@ const BUN = of(siBun, '#fbf0df')
 const DENO = of(siDeno, '#f0efec')
 // A logo is a Simple Icons path, or an image file in public/logos/ for products Simple Icons lacks.
 export const LOGOS: Record<string, { path: string; color: string } | { img: string }> = {
+  // music services (Qobuz has no Simple Icons logo)
+  'music-spotify': of(siSpotify), 'music-apple-music': of(siApplemusic), 'music-deezer': of(siDeezer), 'music-youtube-music': of(siYoutubemusic),
+  'music-soundcloud': of(siSoundcloud), 'music-tidal': of(siTidal, '#f0efec'),
   // package managers
   npm: of(siNpm), pnpm: of(siPnpm), yarn: of(siYarn), 'bun-install': BUN, upm: of(siUnjs),
   // JS tools

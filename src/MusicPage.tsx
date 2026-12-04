@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { BrandIcon } from './BrandIcon.tsx'
 import { Codecs } from './Codecs.tsx'
 import { Section } from './Section.tsx'
 
@@ -103,6 +104,18 @@ const SETUPS: Setup[] = [
 const Ext = ({ href, children }: { href: string; children: ReactNode }) => (
   <a href={href} target="_blank" rel="noopener noreferrer" className="underline decoration-axis underline-offset-2 hover:text-ink">{children}</a>
 )
+
+// Music services, from my music-service notes (Obsidian base), plus what Music Assistant's provider streams. As of Dec 2026.
+type Service = { name: string; href: string; pick?: boolean; ukraine: ReactNode; lossless: ReactNode; ma: ReactNode; pi: ReactNode; verdict: ReactNode }
+const SERVICES: Service[] = [
+  { name: 'Spotify', href: 'https://www.spotify.com', pick: true, ukraine: 'Yes', lossless: 'Not in Ukraine (as of June 2026)', ma: 'Vorbis 320 kbps', pi: 'raspotify, go-librespot or Soloist', verdict: 'Pay for it: the widest device support and the best recommendations and playlists' },
+  { name: 'Apple Music', href: 'https://music.apple.com', ukraine: 'Yes', lossless: 'Yes, ALAC in Apple’s own apps', ma: 'AAC 256 kbps: the provider plays the lossy stream', pi: 'AirPlay from an Apple device (shairport-sync)', verdict: 'Comes with Apple TV; cleaner UI and lyrics; use it when lossless matters, on Apple devices' },
+  { name: 'Deezer', href: 'https://www.deezer.com', ukraine: 'Listed', lossless: 'Unclear: HiFi reported missing in Ukraine (April 2025)', ma: 'FLAC if the account has lossless, otherwise MP3', pi: 'Only through Music Assistant', verdict: 'Check HiFi in the app before paying' },
+  { name: 'YouTube Music', href: 'https://music.youtube.com', ukraine: 'Yes, in YouTube Premium (179 UAH a month since late 2026)', lossless: 'No', ma: 'AAC; the provider is in beta', pi: 'Only through Music Assistant', verdict: 'Not in my notes yet; worth it only if paying for YouTube Premium anyway' },
+  { name: 'SoundCloud', href: 'https://soundcloud.com', ukraine: 'Not checked', lossless: 'No, 256 kbps AAC at best', ma: 'MP3', pi: 'Only through Music Assistant', verdict: 'For tracks missing elsewhere' },
+  { name: 'Tidal', href: 'https://tidal.com', ukraine: 'No', lossless: 'Yes, FLAC', ma: 'FLAC', pi: <>Through Music Assistant, or <Ext href="https://github.com/GioF71/tidal-connect">tidal-connect</Ext></>, verdict: 'Best fit on paper, not usable in Ukraine' },
+  { name: 'Qobuz', href: 'https://www.qobuz.com', ukraine: 'No, and it can’t be paid for from here', lossless: 'Yes, FLAC up to hi-res', ma: 'FLAC', pi: 'Only through Music Assistant', verdict: 'Not in its 26 countries' },
+]
 
 const PLAYERS: [string, ReactNode, ReactNode][] = [
   ['What it is', <><Ext href="https://github.com/ralph-irving/squeezelite">Squeezelite</Ext>: a player for Logitech’s Squeezebox (slimproto) protocol</>, <><Ext href="https://www.sendspin-audio.com">Sendspin</Ext>: Music Assistant’s own open protocol, from 2025</>],
@@ -243,11 +256,48 @@ export function MusicPage() {
         <p className="mt-3 max-w-3xl text-sm text-ink-2"><b className="text-ink">Why not librespot in Music Assistant?</b> It was, until June 2026 (<Ext href="https://github.com/music-assistant/server/pull/4384">PR #4384</Ext>). librespot has no control API: Music Assistant read its state from environment variables and log lines, and could only send play, pause or volume through Spotify’s Web API, which led to playback not starting and volume drifting. go-librespot’s local REST and WebSocket API lets Music Assistant drive it directly. Its slower skips above come from how Music Assistant paces the audio, not from go-librespot itself. librespot is still bundled for playing Spotify tracks from inside Music Assistant, one track at a time, where no remote control is needed. raspotify never hits the problem, since the Spotify app controls it and Music Assistant isn’t involved.</p>
       </Section>
 
-      <Section n="05" title="How lossy codecs throw sound away" lead="MP3, AAC and Vorbis all shrink music the same way: drop what your ears probably won’t notice. Pick a codec to see what goes from one moment of a song.">
+      <Section n="05" title="Which music service" lead="What I want from one: it works and can be paid for from Ukraine, plays on many devices including the Pi, has good recommendations and playlists, a clean UI with good lyrics, lossless, and a desktop app. No service has all of it here.">
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[900px] border-separate border-spacing-y-[2px] text-sm">
+            <thead>
+              <tr className="text-left text-xs font-medium text-muted">
+                <th className="pb-2 font-medium">Service</th>
+                <th className="pb-2 font-medium">In Ukraine</th>
+                <th className="pb-2 font-medium">Lossless</th>
+                <th className="pb-2 font-medium">Through Music Assistant</th>
+                <th className="pb-2 font-medium">On the Pi</th>
+                <th className="pb-2 font-medium">Verdict</th>
+              </tr>
+            </thead>
+            <tbody>
+              {SERVICES.map((v) => (
+                <tr key={v.name} className="bg-surface">
+                  <td className="rounded-l-md p-2.5 text-ink">
+                    <span className="inline-flex items-center gap-2">
+                      <BrandIcon id={`music-${v.name.toLowerCase().replaceAll(' ', '-')}`} name={v.name} size={16} />
+                      <Ext href={v.href}>{v.name}</Ext>
+                    </span>
+                    {v.pick && <span className="ml-1 rounded bg-raised px-1.5 py-0.5 text-xs font-normal text-own">my pick</span>}
+                  </td>
+                  <td className="p-2.5 text-ink-2">{v.ukraine}</td>
+                  <td className="p-2.5 text-ink-2">{v.lossless}</td>
+                  <td className="p-2.5 text-ink-2">{v.ma}</td>
+                  <td className="p-2.5 text-ink-2">{v.pi}</td>
+                  <td className="rounded-r-md p-2.5 text-ink-2">{v.verdict}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-4 max-w-3xl text-sm text-ink-2">Lossless on Spotify needed two things that were both missing: Ukraine is not a <Ext href="https://community.spotify.com/t5/Music-Discussion/Spotify-LossLess-in-Ukraine/td-p/7338824">Lossless market</Ext>, and <Ext href="https://github.com/librespot-org/librespot/issues/1580">librespot has no lossless support</Ext>. Soloist removes the second; the first still stands. Apple Music is lossless in Apple’s apps, but Music Assistant plays its AAC stream, so on the Pi it’s no better than Spotify.</p>
+        <p className="mt-3 max-w-3xl text-sm text-ink-2">Music Assistant only plays the quality the account gets: Deezer’s FLAC needs HiFi on the account, and Tidal and Qobuz can’t be used from Ukraine at all. Google Play Music, once on this list, <Ext href="https://techcrunch.com/2020/08/05/google-play-music-to-shut-down-starting-in-september-will-disappear-by-december">shut down in 2020</Ext>.</p>
+      </Section>
+
+      <Section n="06" title="How lossy codecs throw sound away" lead="MP3, AAC and Vorbis all shrink music the same way: drop what your ears probably won’t notice. Pick a codec to see what goes from one moment of a song.">
         <Codecs />
       </Section>
 
-      <Section n="06" title="What you can actually hear" lead="The format is rarely the weak link. Roughly in order of how much each one changes the sound:">
+      <Section n="07" title="What you can actually hear" lead="The format is rarely the weak link. Roughly in order of how much each one changes the sound:">
         <ol className="max-w-3xl list-decimal space-y-3 pl-5 text-ink-2">
           <li><b className="text-ink">Speakers and the room.</b> They change the sound far more than any step above.</li>
           <li><b className="text-ink">Loudness normalization.</b> On in both raspotify and the Spotify Connect plugin. It turns loud masters down; switch it off for untouched levels.</li>
