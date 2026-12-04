@@ -12,6 +12,7 @@ type Setup = {
   id: string
   name: string
   now?: boolean
+  group: keyof typeof GROUPS
   hops: Hop[]
   note?: string // shown under the path
   best: string
@@ -21,9 +22,16 @@ type Setup = {
   catch: string
 }
 
+const GROUPS = {
+  direct: 'Straight to the DAC',
+  pi: 'Through Music Assistant to the Pi speaker',
+  other: 'Through Music Assistant to another speaker',
+}
+
 const SETUPS: Setup[] = [
   {
     id: 'raspotify',
+    group: 'direct',
     name: 'Standalone engine: raspotify (librespot), go-librespot or Soloist',
     now: true,
     hops: [
@@ -40,6 +48,7 @@ const SETUPS: Setup[] = [
   },
   {
     id: 'ma-engine',
+    group: 'pi',
     name: 'Music Assistant + go-librespot / Soloist → Sendspin',
     hops: [
       { at: 'Spotify', format: '320 kbps (Vorbis for go-librespot; no Lossless in Ukraine)', kind: 'lossy' },
@@ -55,6 +64,7 @@ const SETUPS: Setup[] = [
   },
   {
     id: 'ma-airplay',
+    group: 'other',
     name: 'Music Assistant → AirPlay speaker (Bedroom)',
     hops: [
       { at: 'Spotify or your files', format: 'Spotify: Vorbis 320 kbps · FLAC: lossless', kind: 'either' },
@@ -70,6 +80,7 @@ const SETUPS: Setup[] = [
   },
   {
     id: 'ma-local',
+    group: 'pi',
     name: 'Jellyfin / local FLAC via Music Assistant → Sendspin',
     hops: [
       { at: 'Your files', format: 'FLAC, often 16-bit, sometimes hi-res', kind: 'lossless' },
@@ -187,25 +198,32 @@ export function MusicPage() {
             <span key={k.label} className="flex items-center gap-2"><span className={`size-2.5 rounded-full ${k.dot}`} />{k.label}</span>
           ))}
         </div>
-        <div className="flex flex-col gap-3">
-          {SETUPS.map((s) => (
-            <div key={s.id} className="rounded-lg bg-surface p-4 ring-1 ring-white/10">
-              <p className="mb-3 flex flex-wrap items-baseline gap-2 text-sm font-medium text-ink">
-                {s.name}
-                {s.now && <span className="rounded bg-raised px-1.5 py-0.5 text-xs font-normal text-ink-2">now</span>}
-              </p>
-              <ol className="flex flex-col gap-2 md:flex-row md:items-stretch">
-                {s.hops.map((h, i) => (
-                  <li key={h.at} className="flex items-center gap-2 md:flex-1">
-                    <div className="flex-1 rounded-md bg-raised p-2.5 ring-1 ring-white/5">
-                      <p className="flex items-center gap-2 text-xs text-muted"><span className={`size-2 shrink-0 rounded-full ${KIND[h.kind].dot}`} />{h.at}</p>
-                      <p className={`mt-1 text-sm ${KIND[h.kind].text}`}>{h.format}</p>
-                    </div>
-                    {i < s.hops.length - 1 && <span aria-hidden="true" className="text-muted max-md:hidden">→</span>}
-                  </li>
-                ))}
-              </ol>
-              {s.note && <p className="mt-3 max-w-3xl text-xs text-ink-2">{s.note}</p>}
+        <div className="flex flex-col gap-8">
+          {Object.entries(GROUPS).map(([g, label]) => (
+            <div key={g}>
+              <h3 className="mb-3 text-xs font-medium uppercase tracking-wide text-muted">{label}</h3>
+              <div className="flex flex-col gap-3">
+              {SETUPS.filter((s) => s.group === g).map((s) => (
+                <div key={s.id} className="rounded-lg bg-surface p-4 ring-1 ring-white/10">
+                  <p className="mb-3 flex flex-wrap items-baseline gap-2 text-sm font-medium text-ink">
+                    {s.name}
+                    {s.now && <span className="rounded bg-raised px-1.5 py-0.5 text-xs font-normal text-ink-2">now</span>}
+                  </p>
+                  <ol className="flex flex-col gap-2 md:flex-row md:items-stretch">
+                    {s.hops.map((h, i) => (
+                      <li key={h.at} className="flex items-center gap-2 md:flex-1">
+                        <div className="flex-1 rounded-md bg-raised p-2.5 ring-1 ring-white/5">
+                          <p className="flex items-center gap-2 text-xs text-muted"><span className={`size-2 shrink-0 rounded-full ${KIND[h.kind].dot}`} />{h.at}</p>
+                          <p className={`mt-1 text-sm ${KIND[h.kind].text}`}>{h.format}</p>
+                        </div>
+                        {i < s.hops.length - 1 && <span aria-hidden="true" className="text-muted max-md:hidden">→</span>}
+                      </li>
+                    ))}
+                  </ol>
+                  {s.note && <p className="mt-3 max-w-3xl text-xs text-ink-2">{s.note}</p>}
+                </div>
+              ))}
+              </div>
             </div>
           ))}
         </div>
