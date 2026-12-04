@@ -154,6 +154,17 @@ const Yes = ({ on }: { on: boolean | 'flac' }) =>
   on === 'flac' ? <span className="text-ink-2">With FLAC files</span> : <span className={on ? 'text-own' : 'text-muted'}>{on ? 'Yes' : 'No'}</span>
 
 // Comparison table, one column per option; `pick` marks my choice.
+// A side question, collapsed so the tables stay the main read.
+const Why = ({ q, children }: { q: string; children: ReactNode }) => (
+  <details className="group mt-3 max-w-3xl rounded-md bg-surface ring-1 ring-white/5">
+    <summary className="flex cursor-pointer list-none items-center gap-2 p-3 text-sm font-medium text-ink [&::-webkit-details-marker]:hidden">
+      <span aria-hidden="true" className="text-muted transition-transform group-open:rotate-90">›</span>
+      {q}
+    </summary>
+    <p className="px-3 pb-3 pl-7 text-sm text-ink-2">{children}</p>
+  </details>
+)
+
 const Compare = ({ cols, pick, rows }: { cols: string[]; pick: number; rows: [string, ...ReactNode[]][] }) => (
   <div className="overflow-x-auto">
     <table className="w-full min-w-[640px] border-separate border-spacing-y-[2px] text-sm">
@@ -209,7 +220,7 @@ export function MusicPage() {
                   </li>
                 ))}
               </ol>
-              {s.note && <p className="mt-3 text-xs text-ink-2">{s.note}</p>}
+              {s.note && <p className="mt-3 max-w-3xl text-xs text-ink-2">{s.note}</p>}
             </div>
           ))}
         </div>
@@ -246,15 +257,15 @@ export function MusicPage() {
 
       <Section n="03" title="Squeezelite or Sendspin" lead="The Music Assistant setups need a player on the Pi to drive the DAC. Both are lossless, so they sound the same; Squeezelite is the safe legacy option; Sendspin is the protocol Music Assistant is building on, with track info and artwork on top. Set it to a lossless format, since it also offers compressed ones.">
         <Compare cols={['Squeezelite', 'Sendspin']} pick={1} rows={PLAYERS} />
-        <p className="mt-4 max-w-3xl text-sm text-ink-2"><b className="text-ink">Why a player at all?</b> Music Assistant doesn’t play audio itself. It’s a server that streams to players over the network, and it has no output for the sound card next to it, so to Music Assistant the DAC on the same Pi is just another network player, and Sendspin is what makes it one. Soloist or go-librespot only feed audio into Music Assistant, as a source like a radio station or a Jellyfin track: the path is Spotify app → engine → Music Assistant → Sendspin → DAC. raspotify skips all of that, since librespot plays straight into the DAC, which is also why its skips are faster: there’s no Music Assistant pipeline or Sendspin buffer to fill. The longer path is what makes the Pi speaker a full Music Assistant player, with Jellyfin, grouping with Bedroom, and one queue and volume for everything.</p>
+        <Why q="Why a player at all?">Music Assistant doesn’t play audio itself. It’s a server that streams to players over the network, and it has no output for the sound card next to it, so to Music Assistant the DAC on the same Pi is just another network player, and Sendspin is what makes it one. Soloist or go-librespot only feed audio into Music Assistant, as a source like a radio station or a Jellyfin track: the path is Spotify app → engine → Music Assistant → Sendspin → DAC. raspotify skips all of that, since librespot plays straight into the DAC, which is also why its skips are faster: there’s no Music Assistant pipeline or Sendspin buffer to fill. The longer path is what makes the Pi speaker a full Music Assistant player, with Jellyfin, grouping with Bedroom, and one queue and volume for everything.</Why>
         <p className="mt-3 max-w-3xl text-sm text-ink-2">If the Local Audio app proves flaky on the Pi, Squeezelite is a drop-in fallback: both only feed the same DAC, so nothing else in the chain changes.</p>
       </Section>
 
       <Section n="04" title="raspotify, go-librespot or Soloist" lead="Three ways to play Spotify on the Pi: raspotify on its own, or Music Assistant’s Spotify Connect plugin with the community go-librespot engine or Spotify’s official Soloist. With a Spotify account in Ukraine all three get the same 320 kbps stream, so Soloist’s main advantage, Lossless, doesn’t apply yet.">
         <Compare cols={['raspotify (librespot)', 'Music Assistant + go-librespot', 'Music Assistant + Soloist']} pick={0} rows={ENGINES} />
         <p className="mt-4 max-w-3xl text-sm text-ink-2">Soloist becomes worth it if Spotify launches Lossless in Ukraine, if librespot stops working with my account, or if I want the Pi speaker in Music Assistant anyway, for Jellyfin or grouping with Bedroom. go-librespot needs no API key, but its skips are the slowest of the three.</p>
-        <p className="mt-3 max-w-3xl text-sm text-ink-2"><b className="text-ink">Why not librespot in Music Assistant?</b> It was, until June 2026 (<Ext href="https://github.com/music-assistant/server/pull/4384">PR #4384</Ext>). librespot has no control API: Music Assistant read its state from environment variables and log lines, and could only send play, pause or volume through Spotify’s Web API, which led to playback not starting and volume drifting. go-librespot’s local REST and WebSocket API lets Music Assistant drive it directly. Its slower skips above come from how Music Assistant paces the audio, not from go-librespot itself. librespot is still bundled for playing Spotify tracks from inside Music Assistant, one track at a time, where no remote control is needed. raspotify never hits the problem, since the Spotify app controls it and Music Assistant isn’t involved.</p>
-        <p className="mt-3 max-w-3xl text-sm text-ink-2"><b className="text-ink">Why not Soloist on its own, without Music Assistant?</b> It would skip about as fast as raspotify (it reports the new track in about 0.45 s, against raspotify’s 0.3 s; the extra 1 to 3 s comes from Music Assistant and Sendspin), and as Spotify’s own client it survives protocol changes that break librespot. But with a Spotify account in Ukraine it gets the same 320 kbps, so it sounds no better. It has no direct audio output, so it needs PulseAudio or PipeWire on the Pi holding the DAC, which raspotify and Sendspin now share by releasing it when idle: that could break the setup that works. Its builds expire after 90 days, which Music Assistant handles but a standalone install leaves to me. Worth it only if Spotify Lossless reaches Ukraine or librespot stops working, and even then Soloist inside Music Assistant covers both.</p>
+        <Why q="Why not librespot in Music Assistant?">It was, until June 2026 (<Ext href="https://github.com/music-assistant/server/pull/4384">PR #4384</Ext>). librespot has no control API: Music Assistant read its state from environment variables and log lines, and could only send play, pause or volume through Spotify’s Web API, which led to playback not starting and volume drifting. go-librespot’s local REST and WebSocket API lets Music Assistant drive it directly. Its slower skips above come from how Music Assistant paces the audio, not from go-librespot itself. librespot is still bundled for playing Spotify tracks from inside Music Assistant, one track at a time, where no remote control is needed. raspotify never hits the problem, since the Spotify app controls it and Music Assistant isn’t involved.</Why>
+        <Why q="Why not Soloist on its own, without Music Assistant?">It would skip about as fast as raspotify (it reports the new track in about 0.45 s, against raspotify’s 0.3 s; the extra 1 to 3 s comes from Music Assistant and Sendspin), and as Spotify’s own client it survives protocol changes that break librespot. But with a Spotify account in Ukraine it gets the same 320 kbps, so it sounds no better. It has no direct audio output, so it needs PulseAudio or PipeWire on the Pi holding the DAC, which raspotify and Sendspin now share by releasing it when idle: that could break the setup that works. Its builds expire after 90 days, which Music Assistant handles but a standalone install leaves to me. Worth it only if Spotify Lossless reaches Ukraine or librespot stops working, and even then Soloist inside Music Assistant covers both.</Why>
       </Section>
 
       <Section n="05" title="Which music service" lead="What I want from one: it works and can be paid for from Ukraine, plays on many devices including the Pi, has good recommendations and playlists, a clean UI with good lyrics, lossless, and a desktop app. No service has all of it here.">
@@ -273,7 +284,7 @@ export function MusicPage() {
             <tbody>
               {SERVICES.map((v) => (
                 <tr key={v.name} className="bg-surface">
-                  <td className="rounded-l-md p-2.5 text-ink">
+                  <td className="rounded-l-md p-2.5 whitespace-nowrap text-ink">
                     <span className="inline-flex items-center gap-2">
                       <BrandIcon id={`music-${v.name.toLowerCase().replaceAll(' ', '-')}`} name={v.name} size={16} />
                       <Ext href={v.href}>{v.name}</Ext>
