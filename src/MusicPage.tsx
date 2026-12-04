@@ -12,6 +12,7 @@ type Setup = {
   name: string
   now?: boolean
   hops: Hop[]
+  note?: string // shown under the path
   best: string
   lossless: boolean | 'flac' // 'flac': only when the source is your own lossless files
   extraHops: number
@@ -22,13 +23,14 @@ type Setup = {
 const SETUPS: Setup[] = [
   {
     id: 'raspotify',
-    name: 'raspotify (librespot)',
+    name: 'Standalone engine: raspotify (librespot), go-librespot or Soloist',
     now: true,
     hops: [
       { at: 'Spotify', format: 'Ogg Vorbis 320 kbps', kind: 'lossy' },
-      { at: 'librespot on the Pi', format: 'decoded to PCM', kind: 'pcm' },
+      { at: 'Engine on the Pi (librespot now)', format: 'decoded to PCM', kind: 'pcm' },
       { at: 'IQaudIO DAC', format: '16-bit / 44.1 kHz', kind: 'pcm' },
     ],
+    note: 'raspotify is what runs now. go-librespot or Soloist running on their own, outside Music Assistant, take the same path: the engine decodes the stream and plays it on the DAC, with no server or player in between. go-librespot can use ALSA like librespot; Soloist has no direct audio output, so it needs a PulseAudio or PipeWire server in front of the DAC. With a Spotify account in Ukraine all three get the same 320 kbps.',
     best: 'Vorbis 320 kbps',
     lossless: false,
     extraHops: 0,
@@ -194,6 +196,7 @@ export function MusicPage() {
                   </li>
                 ))}
               </ol>
+              {s.note && <p className="mt-3 text-xs text-ink-2">{s.note}</p>}
             </div>
           ))}
         </div>
