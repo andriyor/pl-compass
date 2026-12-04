@@ -354,7 +354,11 @@ export function MusicPage() {
         </ol>
       </Section>
 
-      <Section n="08" title="Terms" lead="The words used on this page, in plain terms.">
+      <Section n="08" title="Lyrics and meanings" lead="Synced lyrics with what each line means, beside the player, without switching to Genius in another tab.">
+        <p className="max-w-3xl text-sm text-ink-2"><Ext href="https://liner-lyrics.pages.dev/">Liner</Ext> is a free browser extension for <Ext href="https://chromewebstore.google.com/detail/liner/fdohongbfbkokpbhilhommlimlilnnan">Chrome</Ext> and <Ext href="https://addons.mozilla.org/firefox/addon/liner/">Firefox</Ext>. It docks a panel next to the Spotify web player (also YouTube Music, Apple Music, Tidal and SoundCloud) with lyrics that follow the song line by line. Lines with a Genius annotation are highlighted, and tapping one shows its meaning under it, translated if you like. It only works with players in the browser, not the Spotify desktop app, so play Spotify at open.spotify.com and pop the panel out into its own window if needed. Spotify’s own lyrics are synced but have no meanings.</p>
+      </Section>
+
+      <Section n="09" title="Terms" lead="The words used on this page, in plain terms.">
         <dl className="grid max-w-3xl gap-x-6 gap-y-3 rounded-lg bg-surface p-4 text-sm ring-1 ring-white/10 sm:grid-cols-[max-content_1fr]">
           {TERMS.map(([t, d]) => (
             <Fragment key={t}>
