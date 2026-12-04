@@ -32,6 +32,7 @@ const ICONS: Record<string, Logo[]> = {
   setup: [{ img: 'logos/setup/zed.png' }, { img: 'logos/rex.png' }, { img: 'logos/setup/raycast.png' }],
   'setup-obsidian': [{ img: 'logos/setup/obsidian.png' }],
   'setup-homelab': [{ img: 'logos/homelab/homeassistant.png' }, { img: 'logos/homelab/jellyfin.png' }, { img: 'logos/homelab/adguardhome.png' }],
+  'setup-music': [{ img: 'logos/homelab/jellyfin.png' }],
   'setup-ios': [{ img: 'logos/ios/klipschcontrol.png' }, { path: siTailscale.path, color: '#f0efec' }],
 }
 // Each logo sits on the same tile, so glyphs and app icons (which carry their own padding) read as one size.
@@ -65,6 +66,7 @@ const BLURB: Record<string, string> = {
   setup: 'The Mac apps and CLI tools I use every day.',
   'setup-obsidian': 'The theme, plugins and hotkeys behind my notes and journal.',
   'setup-homelab': 'The services a Raspberry Pi runs at home, in Docker.',
+  'setup-music': 'raspotify, Music Assistant and AirPlay: what each hop does to the sound.',
   'setup-ios': 'The iPhone apps I rely on: one I built, and Tailscale.',
 }
 

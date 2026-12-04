@@ -39,6 +39,7 @@ const FileManagersPage = lazy(() => import('./FileManagersPage.tsx').then((m) =>
 const ApiClientsPage = lazy(() => import('./ApiClientsPage.tsx').then((m) => ({ default: m.ApiClientsPage })))
 const HomePage = lazy(() => import('./HomePage.tsx').then((m) => ({ default: m.HomePage })))
 const IosSetupPage = lazy(() => import('./SetupPage.tsx').then((m) => ({ default: m.IosSetupPage })))
+const MusicPage = lazy(() => import('./MusicPage.tsx').then((m) => ({ default: m.MusicPage })))
 const HomelabPage = lazy(() => import('./SetupPage.tsx').then((m) => ({ default: m.HomelabPage })))
 const ProductivityPage = lazy(() => import('./productivity/ProductivityPage.tsx').then((m) => ({ default: m.ProductivityPage })))
 const DatabasesPage = lazy(() => import('./db/DatabasesPage.tsx').then((m) => ({ default: m.DatabasesPage })))
@@ -53,7 +54,7 @@ const TestingPage = tool('TestingPage')
 const PackagesPage = lazy(() => import('./PackagesPage.tsx').then((m) => ({ default: m.PackagesPage })))
 const OrmsPage = lazy(() => import('./OrmsPage.tsx').then((m) => ({ default: m.OrmsPage })))
 
-const TABS = ['home', 'languages', 'frontend', 'runtimes', 'packages', 'build', 'quality', 'testing', 'py-packaging', 'py-quality', 'py-types', 'frameworks', 'orms', 'databases', 'gui', 'editors', 'terminals', 'api-clients', 'file-managers', 'productivity', 'setup', 'setup-obsidian', 'setup-homelab', 'setup-ios'] as const
+const TABS = ['home', 'languages', 'frontend', 'runtimes', 'packages', 'build', 'quality', 'testing', 'py-packaging', 'py-quality', 'py-types', 'frameworks', 'orms', 'databases', 'gui', 'editors', 'terminals', 'api-clients', 'file-managers', 'productivity', 'setup', 'setup-obsidian', 'setup-homelab', 'setup-music', 'setup-ios'] as const
 type Tab = (typeof TABS)[number]
 
 export default function App() {
@@ -297,6 +298,15 @@ export default function App() {
               <a href="https://github.com/andriyor/environment/tree/master/raspbery" target="_blank" rel="noopener noreferrer" className="underline decoration-axis underline-offset-4 hover:decoration-ink-2">compose files</a>.
             </p>
           </>
+        ) : tab === 'setup-music' ? (
+          <>
+            <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
+              Same song, different <span className="text-gc">path</span>.
+            </h1>
+            <p className="mt-5 max-w-2xl text-lg text-ink-2">
+              Ways to get music to the Pi’s speaker, raspotify, Music Assistant and AirPlay, and what each hop does to the sound.
+            </p>
+          </>
         ) : tab === 'setup-ios' ? (
           <>
             <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
@@ -389,6 +399,8 @@ export default function App() {
         <ObsidianSetupPage />
       ) : tab === 'setup-homelab' ? (
         <HomelabPage />
+      ) : tab === 'setup-music' ? (
+        <MusicPage />
       ) : tab === 'setup-ios' ? (
         <IosSetupPage />
       ) : tab === 'databases' ? (
