@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { Fragment, type ReactNode } from 'react'
 import { BrandIcon } from './BrandIcon.tsx'
 import { Codecs } from './Codecs.tsx'
 import { Section } from './Section.tsx'
@@ -169,6 +169,19 @@ const Yes = ({ on }: { on: boolean | 'flac' }) =>
 
 // Comparison table, one column per option; `pick` marks my choice.
 // A side question, collapsed so the tables stay the main read.
+const TERMS: [string, string][] = [
+  ['PCM', 'Raw, uncompressed audio: a list of sample values the DAC turns into sound. Every format is decoded to PCM before it plays.'],
+  ['16-bit / 44.1 kHz', 'PCM resolution: 44,100 samples a second, each a 16-bit number. That is CD quality; 24-bit / 96 kHz and up is “hi-res”.'],
+  ['Lossy', 'Compression that throws away sound judged hard to hear, to make files small: Ogg Vorbis, MP3, AAC. What is dropped never comes back.'],
+  ['Lossless', 'Compression that keeps every sample, like a zip file: FLAC, ALAC. Decoding gives back the exact PCM it started from.'],
+  ['kbps', 'Kilobits per second, how much data a stream uses. For lossy formats, more usually means closer to the original; 320 kbps is Spotify’s top lossy quality.'],
+  ['Ogg Vorbis', 'The lossy format Spotify streams to librespot and go-librespot.'],
+  ['FLAC / ALAC', 'Lossless formats. FLAC is the open one used by Jellyfin and Sendspin; ALAC is Apple’s, used by AirPlay.'],
+  ['DAC', 'Digital-to-analog converter: the chip that turns PCM into the voltage that drives the speaker. Here, the IQaudIO board on the Pi.'],
+  ['Engine', 'The program that logs in to Spotify and fetches and decodes tracks: librespot (raspotify), go-librespot or Soloist.'],
+  ['Spotify Connect', 'Spotify’s remote-control protocol: the device shows up in the Spotify app, and the app tells it what to play.'],
+]
+
 const Why = ({ q, children }: { q: string; children: ReactNode }) => (
   <details className="group mt-3 max-w-3xl rounded-md bg-surface ring-1 ring-white/5">
     <summary className="flex cursor-pointer list-none items-center gap-2 p-3 text-sm font-medium text-ink [&::-webkit-details-marker]:hidden">
@@ -338,6 +351,17 @@ export function MusicPage() {
           <li><b className="text-ink">Lossy vs lossless.</b> Vorbis 320 kbps against lossless is hard to tell apart on most systems, even in blind tests.</li>
           <li><b className="text-ink">Extra hops.</b> Lossless hops over the LAN don’t change the sound; they add a little delay and one more thing that can break.</li>
         </ol>
+      </Section>
+
+      <Section n="08" title="Terms" lead="The words used on this page, in plain terms.">
+        <dl className="grid max-w-3xl gap-x-6 gap-y-3 rounded-lg bg-surface p-4 text-sm ring-1 ring-white/10 sm:grid-cols-[max-content_1fr]">
+          {TERMS.map(([t, d]) => (
+            <Fragment key={t}>
+              <dt className="font-medium text-ink">{t}</dt>
+              <dd className="text-ink-2">{d}</dd>
+            </Fragment>
+          ))}
+        </dl>
       </Section>
     </>
   )
