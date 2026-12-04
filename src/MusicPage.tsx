@@ -50,6 +50,7 @@ const SETUPS: Setup[] = [
     id: 'ma-engine',
     group: 'pi',
     name: 'Spotify Connect: Music Assistant + go-librespot / Soloist → Sendspin',
+    now: true,
     hops: [
       { at: 'Spotify', format: '320 kbps (Vorbis for go-librespot; no Lossless in Ukraine)', kind: 'lossy' },
       { at: 'go-librespot / Soloist in Music Assistant', format: 'decoded to PCM', kind: 'pcm' },
@@ -63,28 +64,12 @@ const SETUPS: Setup[] = [
     catch: 'Sounds the same as raspotify. go-librespot and Soloist differ in account limits and setup: see 04.',
   },
   {
-    id: 'ma-airplay',
-    group: 'other',
-    name: 'Music Assistant → AirPlay speaker (Bedroom)',
-    hops: [
-      { at: 'Spotify or your files', format: 'Spotify: Vorbis 320 kbps · FLAC: lossless', kind: 'either' },
-      { at: 'Music Assistant', format: 'decoded to PCM', kind: 'pcm' },
-      { at: 'AirPlay', format: 'ALAC 16-bit / 44.1 kHz', kind: 'lossless' },
-      { at: 'Speaker', format: '16-bit / 44.1 kHz', kind: 'pcm' },
-    ],
-    best: 'Spotify: 320 kbps · FLAC: CD quality',
-    lossless: 'flac',
-    extraHops: 1,
-    more: true,
-    catch: 'AirPlay itself is lossless but capped at 16-bit; it can only pass on what the source gives, so Spotify stays 320 kbps.',
-  },
-  {
     id: 'ma-spotify',
     group: 'pi',
     name: 'Music Assistant’s Spotify provider (librespot) → Sendspin',
     hops: [
       { at: 'Spotify', format: 'Ogg Vorbis 320 kbps', kind: 'lossy' },
-      { at: 'Music Assistant’s Spotify provider (librespot)', format: 'decoded to PCM', kind: 'pcm' },
+      { at: 'Music Assistant (librespot fetches, Music Assistant decodes)', format: 'decoded to PCM', kind: 'pcm' },
       { at: 'Music Assistant → Sendspin', format: 'FLAC/PCM: exact copy of the decoded Vorbis', kind: 'lossless' },
       { at: 'IQaudIO DAC', format: '16-bit / 44.1 kHz', kind: 'pcm' },
     ],
@@ -93,7 +78,7 @@ const SETUPS: Setup[] = [
     lossless: false,
     extraHops: 1,
     more: true,
-    catch: 'You pick music in Music Assistant or Home Assistant, not in the Spotify app.',
+    catch: 'You pick music in Music Assistant or Home Assistant, not in the Spotify app. Like go-librespot, librespot doesn’t work for Spotify accounts made since Dec 2024; Soloist does.',
   },
   {
     id: 'ma-local',
@@ -110,6 +95,22 @@ const SETUPS: Setup[] = [
     extraHops: 1,
     more: true,
     catch: 'Only as good as the files: a FLAC ripped from an MP3 is still an MP3.',
+  },
+  {
+    id: 'ma-airplay',
+    group: 'other',
+    name: 'Music Assistant → AirPlay speaker (Bedroom)',
+    hops: [
+      { at: 'Spotify or your files', format: 'Spotify: Vorbis 320 kbps · FLAC: lossless', kind: 'either' },
+      { at: 'Music Assistant', format: 'decoded to PCM', kind: 'pcm' },
+      { at: 'AirPlay', format: 'ALAC 16-bit / 44.1 kHz', kind: 'lossless' },
+      { at: 'Speaker', format: '16-bit / 44.1 kHz', kind: 'pcm' },
+    ],
+    best: 'Spotify: 320 kbps · FLAC: CD quality',
+    lossless: 'flac',
+    extraHops: 1,
+    more: true,
+    catch: 'AirPlay itself is lossless but capped at 16-bit; it can only pass on what the source gives, so Spotify stays 320 kbps.',
   },
 ]
 
