@@ -61,7 +61,7 @@ const SETUPS: Setup[] = [
     lossless: false,
     extraHops: 1,
     more: true,
-    catch: 'Sounds the same as raspotify. go-librespot and Soloist differ in account limits and setup: see 04.',
+    catch: 'Sounds the same as raspotify. go-librespot and Soloist differ in account limits and setup: see 02.',
   },
   {
     id: 'ma-spotify',
@@ -223,7 +223,51 @@ const Compare = ({ cols, pick, rows }: { cols: string[]; pick: number; rows: [st
 export function MusicPage() {
   return (
     <>
-      <Section n="01" title="Signal paths" lead="Every hop from the service to the speaker. Once a step is lossy, nothing later brings the detail back: a lossless hop after it, like FLAC to Sendspin, only copies the already-lossy audio exactly.">
+      <Section n="01" title="Which music service" lead="What I want from one: it works and can be paid for from Ukraine, plays on many devices including the Pi, has good recommendations and playlists, a clean UI with good lyrics, lossless, and a desktop app. No service has all of it here.">
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[900px] border-separate border-spacing-y-[2px] text-sm">
+            <thead>
+              <tr className="text-left text-xs font-medium text-muted">
+                <th className="pb-2 font-medium">Service</th>
+                <th className="pb-2 font-medium">In Ukraine</th>
+                <th className="pb-2 font-medium">Lossless</th>
+                <th className="pb-2 font-medium">Through Music Assistant</th>
+                <th className="pb-2 font-medium">On the Pi</th>
+                <th className="pb-2 font-medium">Verdict</th>
+              </tr>
+            </thead>
+            <tbody>
+              {SERVICES.map((v) => (
+                <tr key={v.name} className="bg-surface">
+                  <td className="rounded-l-md p-2.5 whitespace-nowrap text-ink">
+                    <span className="inline-flex items-center gap-2">
+                      <BrandIcon id={`music-${v.name.toLowerCase().replaceAll(' ', '-')}`} name={v.name} size={16} />
+                      <Ext href={v.href}>{v.name}</Ext>
+                    </span>
+                    {v.pick && <span className="ml-1 rounded bg-raised px-1.5 py-0.5 text-xs font-normal text-own">my pick</span>}
+                  </td>
+                  <td className="p-2.5 text-ink-2">{v.ukraine}</td>
+                  <td className="p-2.5 text-ink-2">{v.lossless}</td>
+                  <td className="p-2.5 text-ink-2">{v.ma}</td>
+                  <td className="p-2.5 text-ink-2">{v.pi}</td>
+                  <td className="rounded-r-md p-2.5 text-ink-2">{v.verdict}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-4 max-w-3xl text-sm text-ink-2">Lossless on Spotify needed two things that were both missing: Ukraine is not a <Ext href="https://community.spotify.com/t5/Music-Discussion/Spotify-LossLess-in-Ukraine/td-p/7338824">Lossless market</Ext>, and <Ext href="https://github.com/librespot-org/librespot/issues/1580">librespot has no lossless support</Ext>. Soloist removes the second; the first still stands. Apple Music is lossless in Apple’s apps, but Music Assistant plays its AAC stream, so on the Pi it’s no better than Spotify.</p>
+        <p className="mt-3 max-w-3xl text-sm text-ink-2">Music Assistant only plays the quality the account gets: Deezer’s FLAC needs HiFi on the account, and Tidal and Qobuz can’t be used from Ukraine at all. Google Play Music, once on this list, <Ext href="https://techcrunch.com/2020/08/05/google-play-music-to-shut-down-starting-in-september-will-disappear-by-december">shut down in 2020</Ext>.</p>
+      </Section>
+
+      <Section n="02" title="raspotify, go-librespot or Soloist" lead="Three ways to play Spotify on the Pi: raspotify on its own, or Music Assistant’s Spotify Connect plugin with the community go-librespot engine or Spotify’s official Soloist. With a Spotify account in Ukraine all three get the same 320 kbps stream, so Soloist’s main advantage, Lossless, doesn’t apply yet.">
+        <Compare cols={['raspotify (librespot)', 'Music Assistant + go-librespot', 'Music Assistant + Soloist']} pick={0} rows={ENGINES} />
+        <p className="mt-4 max-w-3xl text-sm text-ink-2">Soloist becomes worth it if Spotify launches Lossless in Ukraine, if librespot stops working with my account, or if I want the Pi speaker in Music Assistant anyway, for Jellyfin or grouping with Bedroom. go-librespot needs no API key, but its skips are the slowest of the three.</p>
+        <Why q="Why not librespot in Music Assistant?">It was, until June 2026 (<Ext href="https://github.com/music-assistant/server/pull/4384">PR #4384</Ext>). librespot has no control API: Music Assistant read its state from environment variables and log lines, and could only send play, pause or volume through Spotify’s Web API, which led to playback not starting and volume drifting. go-librespot’s local REST and WebSocket API lets Music Assistant drive it directly. Its slower skips above come from how Music Assistant paces the audio, not from go-librespot itself. librespot is still bundled for playing Spotify tracks from inside Music Assistant, one track at a time, where no remote control is needed. raspotify never hits the problem, since the Spotify app controls it and Music Assistant isn’t involved.</Why>
+        <Why q="Why not Soloist on its own, without Music Assistant?">It would skip about as fast as raspotify (it reports the new track in about 0.45 s, against raspotify’s 0.3 s; the extra 1 to 3 s comes from Music Assistant and Sendspin), and as Spotify’s own client it survives protocol changes that break librespot. But with a Spotify account in Ukraine it gets the same 320 kbps, so it sounds no better. It has no direct audio output, so it needs PulseAudio or PipeWire on the Pi holding the DAC, which raspotify and Sendspin now share by releasing it when idle: that could break the setup that works. Its builds expire after 90 days, which Music Assistant handles but a standalone install leaves to me. Worth it only if Spotify Lossless reaches Ukraine or librespot stops working, and even then Soloist inside Music Assistant covers both.</Why>
+      </Section>
+
+      <Section n="03" title="Signal paths" lead="Every hop from the service to the speaker. Once a step is lossy, nothing later brings the detail back: a lossless hop after it, like FLAC to Sendspin, only copies the already-lossy audio exactly.">
         <div className="mb-6 flex flex-wrap gap-4 text-xs text-ink-2">
           {Object.values(KIND).map((k) => (
             <span key={k.label} className="flex items-center gap-2"><span className={`size-2.5 rounded-full ${k.dot}`} />{k.label}</span>
@@ -260,7 +304,7 @@ export function MusicPage() {
         </div>
       </Section>
 
-      <Section n="02" title="Side by side" lead="What reaches the DAC in each setup, and what you pay for it, with a Spotify account in Ukraine, where Spotify Lossless isn’t offered yet.">
+      <Section n="04" title="Side by side" lead="What reaches the DAC in each setup, and what you pay for it, with a Spotify account in Ukraine, where Spotify Lossless isn’t offered yet.">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[760px] border-separate border-spacing-y-[2px] text-sm">
             <thead>
@@ -289,54 +333,10 @@ export function MusicPage() {
         </div>
       </Section>
 
-      <Section n="03" title="Squeezelite or Sendspin" lead="The Music Assistant setups need a player on the Pi to drive the DAC. Both are lossless, so they sound the same; Squeezelite is the safe legacy option; Sendspin is the protocol Music Assistant is building on, with track info and artwork on top. Set it to a lossless format, since it also offers compressed ones.">
+      <Section n="05" title="Squeezelite or Sendspin" lead="The Music Assistant setups need a player on the Pi to drive the DAC. Both are lossless, so they sound the same; Squeezelite is the safe legacy option; Sendspin is the protocol Music Assistant is building on, with track info and artwork on top. Set it to a lossless format, since it also offers compressed ones.">
         <Compare cols={['Squeezelite', 'Sendspin']} pick={1} rows={PLAYERS} />
         <Why q="Why a player at all?">Music Assistant doesn’t play audio itself. It’s a server that streams to players over the network, and it has no output for the sound card next to it, so to Music Assistant the DAC on the same Pi is just another network player, and Sendspin is what makes it one. Soloist or go-librespot only feed audio into Music Assistant, as a source like a radio station or a Jellyfin track: the path is Spotify app → engine → Music Assistant → Sendspin → DAC. raspotify skips all of that, since librespot plays straight into the DAC, which is also why its skips are faster: there’s no Music Assistant pipeline or Sendspin buffer to fill. The longer path is what makes the Pi speaker a full Music Assistant player, with Jellyfin, grouping with Bedroom, and one queue and volume for everything.</Why>
         <p className="mt-3 max-w-3xl text-sm text-ink-2">If the Local Audio app proves flaky on the Pi, Squeezelite is a drop-in fallback: both only feed the same DAC, so nothing else in the chain changes.</p>
-      </Section>
-
-      <Section n="04" title="raspotify, go-librespot or Soloist" lead="Three ways to play Spotify on the Pi: raspotify on its own, or Music Assistant’s Spotify Connect plugin with the community go-librespot engine or Spotify’s official Soloist. With a Spotify account in Ukraine all three get the same 320 kbps stream, so Soloist’s main advantage, Lossless, doesn’t apply yet.">
-        <Compare cols={['raspotify (librespot)', 'Music Assistant + go-librespot', 'Music Assistant + Soloist']} pick={0} rows={ENGINES} />
-        <p className="mt-4 max-w-3xl text-sm text-ink-2">Soloist becomes worth it if Spotify launches Lossless in Ukraine, if librespot stops working with my account, or if I want the Pi speaker in Music Assistant anyway, for Jellyfin or grouping with Bedroom. go-librespot needs no API key, but its skips are the slowest of the three.</p>
-        <Why q="Why not librespot in Music Assistant?">It was, until June 2026 (<Ext href="https://github.com/music-assistant/server/pull/4384">PR #4384</Ext>). librespot has no control API: Music Assistant read its state from environment variables and log lines, and could only send play, pause or volume through Spotify’s Web API, which led to playback not starting and volume drifting. go-librespot’s local REST and WebSocket API lets Music Assistant drive it directly. Its slower skips above come from how Music Assistant paces the audio, not from go-librespot itself. librespot is still bundled for playing Spotify tracks from inside Music Assistant, one track at a time, where no remote control is needed. raspotify never hits the problem, since the Spotify app controls it and Music Assistant isn’t involved.</Why>
-        <Why q="Why not Soloist on its own, without Music Assistant?">It would skip about as fast as raspotify (it reports the new track in about 0.45 s, against raspotify’s 0.3 s; the extra 1 to 3 s comes from Music Assistant and Sendspin), and as Spotify’s own client it survives protocol changes that break librespot. But with a Spotify account in Ukraine it gets the same 320 kbps, so it sounds no better. It has no direct audio output, so it needs PulseAudio or PipeWire on the Pi holding the DAC, which raspotify and Sendspin now share by releasing it when idle: that could break the setup that works. Its builds expire after 90 days, which Music Assistant handles but a standalone install leaves to me. Worth it only if Spotify Lossless reaches Ukraine or librespot stops working, and even then Soloist inside Music Assistant covers both.</Why>
-      </Section>
-
-      <Section n="05" title="Which music service" lead="What I want from one: it works and can be paid for from Ukraine, plays on many devices including the Pi, has good recommendations and playlists, a clean UI with good lyrics, lossless, and a desktop app. No service has all of it here.">
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[900px] border-separate border-spacing-y-[2px] text-sm">
-            <thead>
-              <tr className="text-left text-xs font-medium text-muted">
-                <th className="pb-2 font-medium">Service</th>
-                <th className="pb-2 font-medium">In Ukraine</th>
-                <th className="pb-2 font-medium">Lossless</th>
-                <th className="pb-2 font-medium">Through Music Assistant</th>
-                <th className="pb-2 font-medium">On the Pi</th>
-                <th className="pb-2 font-medium">Verdict</th>
-              </tr>
-            </thead>
-            <tbody>
-              {SERVICES.map((v) => (
-                <tr key={v.name} className="bg-surface">
-                  <td className="rounded-l-md p-2.5 whitespace-nowrap text-ink">
-                    <span className="inline-flex items-center gap-2">
-                      <BrandIcon id={`music-${v.name.toLowerCase().replaceAll(' ', '-')}`} name={v.name} size={16} />
-                      <Ext href={v.href}>{v.name}</Ext>
-                    </span>
-                    {v.pick && <span className="ml-1 rounded bg-raised px-1.5 py-0.5 text-xs font-normal text-own">my pick</span>}
-                  </td>
-                  <td className="p-2.5 text-ink-2">{v.ukraine}</td>
-                  <td className="p-2.5 text-ink-2">{v.lossless}</td>
-                  <td className="p-2.5 text-ink-2">{v.ma}</td>
-                  <td className="p-2.5 text-ink-2">{v.pi}</td>
-                  <td className="rounded-r-md p-2.5 text-ink-2">{v.verdict}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="mt-4 max-w-3xl text-sm text-ink-2">Lossless on Spotify needed two things that were both missing: Ukraine is not a <Ext href="https://community.spotify.com/t5/Music-Discussion/Spotify-LossLess-in-Ukraine/td-p/7338824">Lossless market</Ext>, and <Ext href="https://github.com/librespot-org/librespot/issues/1580">librespot has no lossless support</Ext>. Soloist removes the second; the first still stands. Apple Music is lossless in Apple’s apps, but Music Assistant plays its AAC stream, so on the Pi it’s no better than Spotify.</p>
-        <p className="mt-3 max-w-3xl text-sm text-ink-2">Music Assistant only plays the quality the account gets: Deezer’s FLAC needs HiFi on the account, and Tidal and Qobuz can’t be used from Ukraine at all. Google Play Music, once on this list, <Ext href="https://techcrunch.com/2020/08/05/google-play-music-to-shut-down-starting-in-september-will-disappear-by-december">shut down in 2020</Ext>.</p>
       </Section>
 
       <Section n="06" title="How lossy codecs throw sound away" lead="MP3, AAC and Vorbis all shrink music the same way: drop what your ears probably won’t notice. Pick a codec to see what goes from one moment of a song.">
