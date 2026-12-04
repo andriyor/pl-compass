@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Codecs } from './Codecs.tsx'
 import { Section } from './Section.tsx'
 
@@ -12,7 +13,7 @@ type Setup = {
   now?: boolean
   hops: Hop[]
   best: string
-  lossless: boolean
+  lossless: boolean | 'flac' // 'flac': only when the source is your own lossless files
   extraHops: number
   more: boolean // plays more than Spotify (Jellyfin, radio, local files)
   catch: string
@@ -36,11 +37,11 @@ const SETUPS: Setup[] = [
   },
   {
     id: 'ma-librespot',
-    name: 'Music Assistant + go-librespot → Squeezelite',
+    name: 'Music Assistant + go-librespot → Sendspin',
     hops: [
       { at: 'Spotify', format: 'Ogg Vorbis 320 kbps', kind: 'lossy' },
       { at: 'go-librespot in Music Assistant', format: 'decoded to PCM', kind: 'pcm' },
-      { at: 'Music Assistant → Squeezelite', format: 'exact copy of the decoded Vorbis', kind: 'lossless' },
+      { at: 'Music Assistant → Sendspin', format: 'FLAC/PCM: exact copy of the decoded Vorbis', kind: 'lossless' },
       { at: 'IQaudIO DAC', format: '16-bit / 44.1 kHz', kind: 'pcm' },
     ],
     best: 'Vorbis 320 kbps',
@@ -51,11 +52,11 @@ const SETUPS: Setup[] = [
   },
   {
     id: 'ma-soloist',
-    name: 'Music Assistant + Soloist → Squeezelite',
+    name: 'Music Assistant + Soloist → Sendspin',
     hops: [
       { at: 'Spotify', format: 'Very high, 320 kbps (no Lossless in Ukraine)', kind: 'lossy' },
       { at: 'Soloist in Music Assistant', format: 'decoded to PCM', kind: 'pcm' },
-      { at: 'Music Assistant → Squeezelite', format: 'exact copy of the decoded stream', kind: 'lossless' },
+      { at: 'Music Assistant → Sendspin', format: 'FLAC/PCM: exact copy of the decoded stream', kind: 'lossless' },
       { at: 'IQaudIO DAC', format: '16-bit / 44.1 kHz', kind: 'pcm' },
     ],
     best: '320 kbps, like the rest',
@@ -68,24 +69,24 @@ const SETUPS: Setup[] = [
     id: 'ma-airplay',
     name: 'Music Assistant → AirPlay speaker (Bedroom)',
     hops: [
-      { at: 'Any source', format: 'lossy or lossless, as the source gives it', kind: 'either' },
+      { at: 'Spotify or your files', format: 'Spotify: Vorbis 320 kbps · FLAC: lossless', kind: 'either' },
       { at: 'Music Assistant', format: 'decoded to PCM', kind: 'pcm' },
       { at: 'AirPlay', format: 'ALAC 16-bit / 44.1 kHz', kind: 'lossless' },
       { at: 'Speaker', format: '16-bit / 44.1 kHz', kind: 'pcm' },
     ],
-    best: 'CD quality (16-bit)',
-    lossless: true,
+    best: 'Spotify: 320 kbps · FLAC: CD quality',
+    lossless: 'flac',
     extraHops: 1,
     more: true,
-    catch: 'Lossless, but capped at 16-bit, so 24-bit sources lose their extra bits.',
+    catch: 'AirPlay itself is lossless but capped at 16-bit; it can only pass on what the source gives, so Spotify stays 320 kbps.',
   },
   {
     id: 'ma-local',
-    name: 'Jellyfin / local FLAC via Music Assistant → Squeezelite',
+    name: 'Jellyfin / local FLAC via Music Assistant → Sendspin',
     hops: [
       { at: 'Your files', format: 'FLAC, often 16-bit, sometimes hi-res', kind: 'lossless' },
       { at: 'Music Assistant', format: 'decoded, resampled only if the player needs it', kind: 'pcm' },
-      { at: 'Music Assistant → Squeezelite', format: 'lossless over the LAN', kind: 'lossless' },
+      { at: 'Music Assistant → Sendspin', format: 'FLAC/PCM: lossless over the LAN', kind: 'lossless' },
       { at: 'IQaudIO DAC', format: 'up to 24-bit / 192 kHz', kind: 'pcm' },
     ],
     best: 'The file itself',
@@ -96,6 +97,35 @@ const SETUPS: Setup[] = [
   },
 ]
 
+// The player that would put Music Assistant's audio on the Pi's DAC. As of Dec 2026.
+const PLAYERS: [string, string, string][] = [
+  ['What it is', 'Player for Logitech’s Squeezebox (slimproto) protocol', 'Music Assistant’s own open protocol, from 2025'],
+  ['Maturity', 'Over 10 years old, on countless Pis; in Debian (apt install squeezelite)', 'New; the Pi client (Music Assistant’s Local Audio app) is marked experimental'],
+  ['In Music Assistant', 'Built-in provider, switched on by hand; the docs call it legacy support', 'Built in, nothing to set up; the browser players already use it'],
+  ['Audio', 'Lossless (FLAC or PCM)', 'Lossless or compressed, as the client asks; many ask for 16-bit'],
+  ['Multiroom sync', 'Between Squeezelite players', 'Designed for it, across web, ESPHome and Pi players'],
+  ['Extras', 'Audio only', 'Also meant to carry track info, artwork and visualizations to screens'],
+  ['On the Pi', 'One apt package and a config file', 'A Docker container from the Local Audio app repo'],
+]
+
+// Which Spotify Connect engine plays on the Pi, for a Spotify account in Ukraine. As of Dec 2026.
+const Ext = ({ href, children }: { href: string; children: ReactNode }) => (
+  <a href={href} target="_blank" rel="noopener noreferrer" className="underline decoration-axis underline-offset-2 hover:text-ink">{children}</a>
+)
+
+const ENGINES: [string, ReactNode, ReactNode, ReactNode][] = [
+  ['Quality in Ukraine', 'Vorbis 320 kbps', 'Vorbis 320 kbps', '320 kbps, the same'],
+  ['Lossless', 'Never', 'Never', 'Where Spotify offers it, which isn’t Ukraine yet'],
+  ['Who makes it', 'Community, reverse-engineered', 'Community, reverse-engineered; bundled with Music Assistant', 'Spotify’s own official engine'],
+  ['Open source', <>Yes: <Ext href="https://github.com/librespot-org/librespot">librespot</Ext> and <Ext href="https://github.com/dtcooper/raspotify">raspotify</Ext> are MIT-licensed</>, <>Yes: <Ext href="https://github.com/devgianlu/go-librespot">go-librespot</Ext> is GPL-3.0</>, <>No: a closed binary that Music Assistant downloads from Spotify, which doesn’t let it be bundled (<Ext href="https://developer.spotify.com/documentation/soloist">Soloist docs</Ext>)</>],
+  ['Setup', 'Already running, plays straight to the DAC', 'Needs Music Assistant and a player like Sendspin; no key, no download', 'Needs Music Assistant, a player like Sendspin, and a personal Spotify API key'],
+  ['Track skip, measured', 'New track plays in about 0.3 s, as Spotify reports it; nothing sits between it and the speaker', <>About 7.7 s; 5.5 s with my <Ext href="https://github.com/music-assistant/server/pull/8537">pending fix</Ext></>, <>New track sounds in 3 to 8 s; 1.4 to 3.6 s with my <Ext href="https://github.com/music-assistant/server/pull/8549">pending fix</Ext>. Soloist itself switches in about 0.45 s; the rest is Music Assistant’s audio path</>],
+  ['Terms', 'Unofficial, but widely used for years', 'Unofficial, like raspotify', 'Music Assistant’s docs say Spotify’s terms don’t clearly allow it'],
+  ['Breakage risk', 'Spotify protocol changes sometimes break it until it’s patched', 'The same as raspotify', <>Lower for Spotify changes, but on my Pi it froze silently after any interruption until the plugin was reloaded; my <Ext href="https://github.com/music-assistant/server/pull/8549">pending fix</Ext> stops that</>],
+  ['Account', 'Meant for Premium accounts made before Dec 2024; mine works', 'Meant for accounts made before Dec 2024', 'Any Premium account'],
+  ['Plays more than Spotify', 'No', 'Yes, through Music Assistant: Jellyfin, radio, AirPlay groups', 'Yes, the same'],
+]
+
 const KIND: Record<Kind, { label: string; dot: string; text: string }> = {
   lossy: { label: 'Lossy', dot: 'bg-manual', text: 'text-manual' },
   lossless: { label: 'Lossless: an exact copy of what it got', dot: 'bg-own', text: 'text-own' },
@@ -103,12 +133,42 @@ const KIND: Record<Kind, { label: string; dot: string; text: string }> = {
   either: { label: 'Depends on the source', dot: 'bg-muted', text: 'text-ink-2' },
 }
 
-const Yes = ({ on }: { on: boolean }) => <span className={on ? 'text-own' : 'text-muted'}>{on ? 'Yes' : 'No'}</span>
+const Yes = ({ on }: { on: boolean | 'flac' }) =>
+  on === 'flac' ? <span className="text-ink-2">With FLAC files</span> : <span className={on ? 'text-own' : 'text-muted'}>{on ? 'Yes' : 'No'}</span>
+
+// Comparison table, one column per option; `pick` marks my choice.
+const Compare = ({ cols, pick, rows }: { cols: string[]; pick: number; rows: [string, ...ReactNode[]][] }) => (
+  <div className="overflow-x-auto">
+    <table className="w-full min-w-[640px] border-separate border-spacing-y-[2px] text-sm">
+      <thead>
+        <tr className="text-left text-xs font-medium text-muted">
+          <th className="w-40 pb-2 font-medium" />
+          {cols.map((c, i) => (
+            <th key={c} className="pb-2 font-medium">
+              {c}
+              {i === pick && <span className="ml-1 rounded bg-raised px-1.5 py-0.5 font-normal text-own">my pick</span>}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(([k, ...cells]) => (
+          <tr key={k} className="bg-surface">
+            <th scope="row" className="rounded-l-md p-2.5 text-left font-normal text-muted">{k}</th>
+            {cells.map((c, i) => (
+              <td key={i} className={`p-2.5 text-ink-2 ${i === cells.length - 1 ? 'rounded-r-md' : ''}`}>{c}</td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+)
 
 export function MusicPage() {
   return (
     <>
-      <Section n="01" title="Signal paths" lead="Every hop from the service to the speaker. Once a step is lossy, nothing later brings the detail back: a lossless hop after it, like FLAC to Squeezelite, only copies the already-lossy audio exactly.">
+      <Section n="01" title="Signal paths" lead="Every hop from the service to the speaker. Once a step is lossy, nothing later brings the detail back: a lossless hop after it, like FLAC to Sendspin, only copies the already-lossy audio exactly.">
         <div className="mb-6 flex flex-wrap gap-4 text-xs text-ink-2">
           {Object.values(KIND).map((k) => (
             <span key={k.label} className="flex items-center gap-2"><span className={`size-2.5 rounded-full ${k.dot}`} />{k.label}</span>
@@ -166,11 +226,22 @@ export function MusicPage() {
         </div>
       </Section>
 
-      <Section n="03" title="How lossy codecs throw sound away" lead="MP3, AAC and Vorbis all shrink music the same way: drop what your ears probably won’t notice. Pick a codec to see what goes from one moment of a song.">
+      <Section n="03" title="Squeezelite or Sendspin" lead="The Music Assistant setups need a player on the Pi to drive the DAC. Both are lossless, so they sound the same; Squeezelite is the safe legacy option; Sendspin is the protocol Music Assistant is building on, with track info and artwork on top. Set it to a lossless format, since it also offers compressed ones.">
+        <Compare cols={['Squeezelite', 'Sendspin']} pick={1} rows={PLAYERS} />
+        <p className="mt-4 max-w-3xl text-sm text-ink-2">If the Local Audio app proves flaky on the Pi, Squeezelite is a drop-in fallback: both only feed the same DAC, so nothing else in the chain changes.</p>
+      </Section>
+
+      <Section n="04" title="raspotify, go-librespot or Soloist" lead="Three ways to play Spotify on the Pi: raspotify on its own, or Music Assistant’s Spotify Connect plugin with the community go-librespot engine or Spotify’s official Soloist. With a Spotify account in Ukraine all three get the same 320 kbps stream, so Soloist’s main advantage, Lossless, doesn’t apply yet.">
+        <Compare cols={['raspotify (librespot)', 'Music Assistant + go-librespot', 'Music Assistant + Soloist']} pick={0} rows={ENGINES} />
+        <p className="mt-4 max-w-3xl text-sm text-ink-2">Soloist becomes worth it if Spotify launches Lossless in Ukraine, if librespot stops working with my account, or if I want the Pi speaker in Music Assistant anyway, for Jellyfin or grouping with Bedroom. go-librespot needs no API key, but its skips are the slowest of the three.</p>
+        <p className="mt-3 max-w-3xl text-sm text-ink-2"><b className="text-ink">Why not librespot in Music Assistant?</b> It was, until June 2026 (<Ext href="https://github.com/music-assistant/server/pull/4384">PR #4384</Ext>). librespot has no control API: Music Assistant read its state from environment variables and log lines, and could only send play, pause or volume through Spotify’s Web API, which led to playback not starting and volume drifting. go-librespot’s local REST and WebSocket API lets Music Assistant drive it directly. Its slower skips above come from how Music Assistant paces the audio, not from go-librespot itself. librespot is still bundled for playing Spotify tracks from inside Music Assistant, one track at a time, where no remote control is needed. raspotify never hits the problem, since the Spotify app controls it and Music Assistant isn’t involved.</p>
+      </Section>
+
+      <Section n="05" title="How lossy codecs throw sound away" lead="MP3, AAC and Vorbis all shrink music the same way: drop what your ears probably won’t notice. Pick a codec to see what goes from one moment of a song.">
         <Codecs />
       </Section>
 
-      <Section n="04" title="What you can actually hear" lead="The format is rarely the weak link. Roughly in order of how much each one changes the sound:">
+      <Section n="06" title="What you can actually hear" lead="The format is rarely the weak link. Roughly in order of how much each one changes the sound:">
         <ol className="max-w-3xl list-decimal space-y-3 pl-5 text-ink-2">
           <li><b className="text-ink">Speakers and the room.</b> They change the sound far more than any step above.</li>
           <li><b className="text-ink">Loudness normalization.</b> On in both raspotify and the Spotify Connect plugin. It turns loud masters down; switch it off for untouched levels.</li>
