@@ -60,9 +60,11 @@ A tab (`#terminals`) under Dev, built from every `type: terminal-emulator` note:
 
 Three pages under Dev → Languages → Python, built from the vault's `type: py-tool` notes, the Python package-manager notes, and any note tagged `py_tool` (uv, mise, asdf), all marked `compass: true`:
 
-1. **Packaging.** Package managers and Python version managers, a which-one guide, and how many tools the same job takes (classic stack, Poetry + pyenv, uv, pixi).
+1. **Packaging.** Package managers and Python version managers, a which-one guide, how many tools the same job takes (classic stack, Poetry + pyenv, uv, pixi), and a side-by-side table of the package managers: fit, language, lockfile, installing Python, building and publishing, task scripts, stars and age (from each note's `lockfile`, `python_install`, `publishing` and `task_runner`, written as "+ how" or "- instead").
 2. **Lint & format.** Linters and formatters, a which-one guide, and what Ruff replaced.
 3. **Type checkers.** mypy, Pyright, basedpyright, Pyre, Pyrefly, ty and Zuban, a which-one guide, and the four generations by implementation language.
+
+Logos: Simple Icons where one exists, otherwise each project's own logo from its repo or site in `public/logos/py/` (basedpyright shares Pyright's). pyenv, asdf, pip-tools, mypy (only a wide wordmark), Flake8, YAPF and autopep8 have no usable logo and show a letter.
 
 ### JavaScript tooling tabs
 

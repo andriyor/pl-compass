@@ -1,7 +1,7 @@
 import {
   siApple, siAlacritty, siDeepin, siGhostty, siGnometerminal, siHyper, siIterm2, siKitty, siWarp, siWezterm, siXfce,
   siApachenetbeanside, siCursor, siEclipseide, siGnome, siJetbrains, siKde, siLapce, siNotepadplusplus, siSublimetext, siWebstorm, siWindsurf,
-  siAstral, siBlack, siMeta, siPdm, siPoetry, siPypi, siRuff, siUv,
+  siAstral, siBlack, siMeta, siPdm, siPoetry, siPypi, siRuff, siRye, siUv,
   siAvaloniaui, siElectron, siFlutter, siGtk, siIced, siJetpackcompose, siJuce, siLvgl, siNeutralinojs, siPython, siQt, siRatatui, siRaylib, siSlint, siTauri, siTextual, siWails, siZedindustries,
   siDrizzle, siHibernate, siKnexdotjs, siMongoose, siPrisma, siSequelize, siSqlalchemy, siTypeorm,
   siActix, siAdonisjs, siAiohttp, siDjango, siDotnet, siExpress, siFalcon, siFastapi, siFastify, siFlask, siFresh, siGin, siHono, siKoa, siKtor, siLaravel, siNestjs, siPhoenixframework, siQuarkus, siRocket, siRubyonrails, siSanic, siSpringboot, siSymfony, siTrpc,
@@ -52,7 +52,11 @@ export const LOGOS: Record<string, { path: string; color: string } | { img: stri
     .map((id) => [id, { img: `logos/gui-${id}.png` }])),
   druid: { img: 'logos/gui-linebender.png' }, xilem: { img: 'logos/gui-linebender.png' }, egui: { img: 'logos/gui-egui.svg' }, azul: { img: 'logos/gui-azul.svg' },
   // Python: pip uses the PyPI logo, ty its maker Astral's, Pyrefly and Pyre Meta's
-  ruff: of(siRuff), uv: of(siUv), poetry: of(siPoetry), pdm: of(siPdm), pip: of(siPypi, '#73a6d9'), black: of(siBlack, '#f0efec'),
+  ruff: of(siRuff), uv: of(siUv), poetry: of(siPoetry), pdm: of(siPdm), pip: of(siPypi, '#73a6d9'), black: of(siBlack, '#f0efec'), rye: of(siRye, '#f0efec'),
+  // Python tools Simple Icons lacks: each project's own logo from its repo (basedpyright, a Pyright fork, shares Pyright's)
+  ...Object.fromEntries(['pixi', 'hatch', 'mise', 'pylint', 'zuban'].map((id) => [id, { img: `logos/py/${id}.svg` }])),
+  ...Object.fromEntries(['pipenv', 'pyright', 'isort'].map((id) => [id, { img: `logos/py/${id}.png` }])),
+  basedpyright: { img: 'logos/py/pyright.png' },
   ty: of(siAstral, '#d7ff64'), pyrefly: of(siMeta, '#3b8ef0'), 'pyre-check': of(siMeta, '#3b8ef0'),
   // editors, keyed `ed-<id>`; Kate uses KDE's, GNOME Builder GNOME's, Fleet JetBrains'
   'ed-zed': of(siZedindustries, '#4a85f0'), 'ed-jetbrains-webstorm': of(siWebstorm, '#21d789'), 'ed-eclipse': of(siEclipseide, '#a68cf0'), 'ed-netbeans': of(siApachenetbeanside),

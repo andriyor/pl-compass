@@ -1,7 +1,8 @@
+import type { ReactNode } from 'react'
 import { BrandIcon } from './BrandIcon.tsx'
 import { Chips, Chooser, type Choice } from './ToolConcepts.tsx'
 import type { Pick } from './Picker.tsx'
-import { ToolsPage } from './ToolsPage.tsx'
+import { ToolChip, ToolsPage } from './ToolsPage.tsx'
 import { TOOL, inCat } from './tools.ts'
 
 
@@ -41,6 +42,76 @@ function Stacks(p: Pick) {
   )
 }
 
+// Each package-manager note's "+ how" / "- instead" properties, side by side.
+const FEATURES = [
+  { key: 'lockfile', title: 'Lockfile' },
+  { key: 'pythonInstall', title: 'Installs Python' },
+  { key: 'publishing', title: 'Builds and publishes' },
+  { key: 'taskRunner', title: 'Task scripts' },
+] as const
+// Tools and issues the notes mention as the way around a missing feature.
+const LINKS: Record<string, string> = {
+  poethepoet: 'https://github.com/nat-n/poethepoet',
+  just: 'https://github.com/casey/just',
+  'hatch-pip-compile': 'https://github.com/juftin/hatch-pip-compile',
+  twine: 'https://github.com/pypa/twine',
+}
+const LINKABLE = new RegExp(`([\\w.-]+/[\\w.-]+#\\d+)|\\b(${Object.keys(LINKS).join('|')})\\b`, 'g')
+function Linked({ text }: { text: string }) {
+  const parts: ReactNode[] = []
+  let last = 0
+  for (const m of text.matchAll(LINKABLE)) {
+    const [repo, n] = m[1]?.split('#') ?? []
+    const href = m[1] ? `https://github.com/${repo}/issues/${n}` : LINKS[m[2]]
+    parts.push(text.slice(last, m.index), <a key={m.index} href={href} target="_blank" rel="noreferrer" className="underline decoration-white/30 underline-offset-2 hover:text-ink">{m[0]}</a>)
+    last = m.index + m[0].length
+  }
+  return <>{[...parts, text.slice(last)]}</>
+}
+function Feature({ value }: { value?: string }) {
+  if (!value) return <span className="text-muted">?</span>
+  const yes = value.startsWith('+')
+  const detail = value.replace(/^[+-]\s*/, '').replace(/\s*https?:\/\/\S+/g, '')
+  return (
+    <>
+      <span className={`font-medium ${yes ? 'text-gc' : 'text-muted'}`}>{yes ? 'Yes' : 'No'}</span>
+      {detail && <span className="mt-0.5 block text-xs text-ink-2"><Linked text={detail} /></span>}
+    </>
+  )
+}
+function Compare(p: Pick) {
+  const rows = inCat('py-package-manager').sort((a, b) => (b.rankFit ?? 0) - (a.rankFit ?? 0) || b.stars - a.stars)
+  const th = 'px-3 py-2.5 font-medium whitespace-nowrap'
+  return (
+    <div className="overflow-x-auto rounded-xl bg-surface ring-1 ring-white/10">
+      <table className="w-full min-w-[60rem] text-left text-sm">
+        <thead className="text-xs text-muted">
+          <tr className="border-b border-grid">
+            <th className={th}>Tool</th>
+            <th className={th}>Fit</th>
+            <th className={th}>Written in</th>
+            {FEATURES.map((f) => <th key={f.key} className={th}>{f.title}</th>)}
+            <th className={th}>Stars</th>
+            <th className={th}>Since</th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-grid align-top">
+          {rows.map((t) => (
+            <tr key={t.id}>
+              <td className="px-3 py-2.5"><ToolChip id={t.id} {...p} /></td>
+              <td className="px-3 py-2.5 text-ink tabular-nums">{t.rankFit ?? '–'}<span className="text-muted">/10</span></td>
+              <td className="px-3 py-2.5 text-ink-2">{t.lang}</td>
+              {FEATURES.map((f) => <td key={f.key} className="px-3 py-2.5"><Feature value={t[f.key]} /></td>)}
+              <td className="px-3 py-2.5 text-ink-2 tabular-nums">{(t.stars / 1000).toFixed(1)}k</td>
+              <td className="px-3 py-2.5 text-ink-2 tabular-nums">{t.year}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
 export function PyPackagingPage() {
   return (
     <ToolsPage
@@ -49,6 +120,7 @@ export function PyPackagingPage() {
       concepts={[
         { title: 'Which one should I use?', lead: 'Short answer: uv for anything new, pixi when you need conda packages, and keep a Poetry setup that works. Find your situation below.', node: (s, p) => <Chooser items={PKG_CHOICES} note={<>Python packaging spent a decade split across pip, virtualenv, pip-tools, pyenv and Poetry. uv folded most of them into one tool in 2024; the older tools still work and still have reasons to exist.</>} selected={s} onPick={p} /> },
         { title: 'One tool or five', lead: 'The same job, installing Python, isolating a project, pinning and publishing its dependencies, done by different numbers of tools.', node: (s, p) => <Stacks selected={s} onPick={p} /> },
+        { title: 'Side by side', lead: 'Every package manager on what it covers: a lockfile, installing Python itself, building and publishing, and named task scripts like npm scripts. Sorted by fit.', node: (s, p) => <Compare selected={s} onPick={p} /> },
       ]}
       timelineNote="mise and asdf are general version managers, also listed on the JavaScript Runtimes page."
     />

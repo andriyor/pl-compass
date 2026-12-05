@@ -118,6 +118,11 @@ for (const file of walk(root)) {
       repoNote: fm.repo_note ?? '',
       rankFit: fm.rank_fit ?? null,
       archived: fm.archived === true,
+      // "+ how" or "- why not" comparison properties of the package-manager notes
+      taskRunner: fm.task_runner ?? '',
+      lockfile: fm.lockfile ?? '',
+      pythonInstall: fm.python_install ?? '',
+      publishing: fm.publishing ?? '',
     })
   }
   if (fm?.type === 'api-client') {

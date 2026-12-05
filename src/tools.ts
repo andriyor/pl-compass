@@ -19,6 +19,12 @@ export type Tool = {
   site: string
   repoNote: string
   archived?: boolean
+  rankFit?: number | null // Python notes: rank_fit, 1-10
+  // Python package managers: "+ how" when the tool does it, "- what to use instead" when not
+  taskRunner?: string
+  lockfile?: string
+  pythonInstall?: string
+  publishing?: string
 }
 
 // Python tools use the same shape; their categories get a `py-` prefix so they never mix into the JS tabs.

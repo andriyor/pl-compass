@@ -19,7 +19,11 @@
     "site": "",
     "repoNote": "",
     "rankFit": 9,
-    "archived": false
+    "archived": false,
+    "taskRunner": "- not built in (astral-sh/uv#5903, open since 2024, ~720 👍); use poethepoet, just or make",
+    "lockfile": "+ uv.lock, one file for all platforms",
+    "pythonInstall": "+ uv python install (prebuilt python-build-standalone)",
+    "publishing": "+ uv build, uv publish (token or trusted publishing) https://docs.astral.sh/uv/guides/package/"
   },
   {
     "id": "ruff",
@@ -41,7 +45,11 @@
     "site": "https://docs.astral.sh/ruff/",
     "repoNote": "",
     "rankFit": null,
-    "archived": false
+    "archived": false,
+    "taskRunner": "",
+    "lockfile": "",
+    "pythonInstall": "",
+    "publishing": ""
   },
   {
     "id": "pyenv",
@@ -62,7 +70,11 @@
     "site": "",
     "repoNote": "",
     "rankFit": null,
-    "archived": false
+    "archived": false,
+    "taskRunner": "",
+    "lockfile": "",
+    "pythonInstall": "",
+    "publishing": ""
   },
   {
     "id": "black",
@@ -83,7 +95,11 @@
     "site": "https://black.readthedocs.io",
     "repoNote": "",
     "rankFit": null,
-    "archived": false
+    "archived": false,
+    "taskRunner": "",
+    "lockfile": "",
+    "pythonInstall": "",
+    "publishing": ""
   },
   {
     "id": "mise",
@@ -104,7 +120,11 @@
     "site": "https://mise.jdx.dev",
     "repoNote": "",
     "rankFit": null,
-    "archived": false
+    "archived": false,
+    "taskRunner": "",
+    "lockfile": "",
+    "pythonInstall": "",
+    "publishing": ""
   },
   {
     "id": "poetry",
@@ -125,7 +145,11 @@
     "site": "",
     "repoNote": "",
     "rankFit": 7,
-    "archived": false
+    "archived": false,
+    "taskRunner": "- not built in (python-poetry/poetry#2496, open); poethepoet as a Poetry plugin",
+    "lockfile": "+ poetry.lock",
+    "pythonInstall": "+ poetry python install since 2.1 (experimental)",
+    "publishing": "+ poetry build, poetry publish https://python-poetry.org/docs/repositories/#configuring-credentials"
   },
   {
     "id": "asdf",
@@ -146,7 +170,11 @@
     "site": "",
     "repoNote": "",
     "rankFit": null,
-    "archived": false
+    "archived": false,
+    "taskRunner": "",
+    "lockfile": "",
+    "pythonInstall": "",
+    "publishing": ""
   },
   {
     "id": "pipenv",
@@ -167,7 +195,11 @@
     "site": "",
     "repoNote": "",
     "rankFit": 3,
-    "archived": false
+    "archived": false,
+    "taskRunner": "+ [scripts] in Pipfile, string or {call = ...}; pipenv run <name>, pipenv scripts lists them",
+    "lockfile": "+ Pipfile.lock",
+    "pythonInstall": "- uses pyenv or asdf when installed",
+    "publishing": "- none (applications only)"
   },
   {
     "id": "mypy",
@@ -188,7 +220,11 @@
     "site": "",
     "repoNote": "",
     "rankFit": null,
-    "archived": false
+    "archived": false,
+    "taskRunner": "",
+    "lockfile": "",
+    "pythonInstall": "",
+    "publishing": ""
   },
   {
     "id": "ty",
@@ -209,7 +245,11 @@
     "site": "https://docs.astral.sh/ty/",
     "repoNote": "code lives in the Ruff repo; this repo tracks issues",
     "rankFit": null,
-    "archived": false
+    "archived": false,
+    "taskRunner": "",
+    "lockfile": "",
+    "pythonInstall": "",
+    "publishing": ""
   },
   {
     "id": "pyright",
@@ -230,7 +270,11 @@
     "site": "",
     "repoNote": "",
     "rankFit": null,
-    "archived": false
+    "archived": false,
+    "taskRunner": "",
+    "lockfile": "",
+    "pythonInstall": "",
+    "publishing": ""
   },
   {
     "id": "rye",
@@ -251,7 +295,11 @@
     "site": "",
     "repoNote": "",
     "rankFit": 2,
-    "archived": true
+    "archived": true,
+    "taskRunner": "+ [tool.rye.scripts]: cmd, chain, call, env-file; rye run <name>",
+    "lockfile": "+ requirements.lock and requirements-dev.lock",
+    "pythonInstall": "+ rye fetch, toolchains",
+    "publishing": "+ rye build, rye publish"
   },
   {
     "id": "yapf",
@@ -272,7 +320,11 @@
     "site": "",
     "repoNote": "",
     "rankFit": null,
-    "archived": false
+    "archived": false,
+    "taskRunner": "",
+    "lockfile": "",
+    "pythonInstall": "",
+    "publishing": ""
   },
   {
     "id": "pip",
@@ -293,7 +345,11 @@
     "site": "",
     "repoNote": "",
     "rankFit": 5,
-    "archived": false
+    "archived": false,
+    "taskRunner": "- none",
+    "lockfile": "- pip lock writes pylock.toml, experimental since 25.1",
+    "pythonInstall": "- none",
+    "publishing": "- none (twine uploads)"
   },
   {
     "id": "pdm",
@@ -314,7 +370,11 @@
     "site": "",
     "repoNote": "",
     "rankFit": 6,
-    "archived": false
+    "archived": false,
+    "taskRunner": "+ [tool.pdm.scripts]: cmd, shell, call, composite, pre/post hooks, env and dotenv; pdm run <name>",
+    "lockfile": "+ pdm.lock, cross-platform by default",
+    "pythonInstall": "+ pdm python install",
+    "publishing": "+ pdm build, pdm publish"
   },
   {
     "id": "pixi",
@@ -335,7 +395,11 @@
     "site": "",
     "repoNote": "",
     "rankFit": 7,
-    "archived": false
+    "archived": false,
+    "taskRunner": "+ [tasks] with depends-on and inputs/outputs caching, cross-platform shell; pixi run <task>",
+    "lockfile": "+ pixi.lock, conda and PyPI together",
+    "pythonInstall": "+ Python is a conda package in the env",
+    "publishing": "- not to PyPI (pixi build and upload target conda channels)"
   },
   {
     "id": "pip-tools",
@@ -356,7 +420,11 @@
     "site": "",
     "repoNote": "",
     "rankFit": 5,
-    "archived": false
+    "archived": false,
+    "taskRunner": "- none",
+    "lockfile": "+ pinned requirements.txt from pip-compile",
+    "pythonInstall": "- none",
+    "publishing": "- none"
   },
   {
     "id": "hatch",
@@ -377,7 +445,11 @@
     "site": "",
     "repoNote": "",
     "rankFit": 5,
-    "archived": false
+    "archived": false,
+    "taskRunner": "+ per-environment scripts in [tool.hatch.envs.<env>.scripts], can reference each other; hatch run env:script",
+    "lockfile": "- none built in (hatch-pip-compile plugin)",
+    "pythonInstall": "+ hatch python install",
+    "publishing": "+ hatch build, hatch publish"
   },
   {
     "id": "pyrefly",
@@ -398,7 +470,11 @@
     "site": "https://pyrefly.org",
     "repoNote": "",
     "rankFit": null,
-    "archived": false
+    "archived": false,
+    "taskRunner": "",
+    "lockfile": "",
+    "pythonInstall": "",
+    "publishing": ""
   },
   {
     "id": "pyre-check",
@@ -419,7 +495,11 @@
     "site": "",
     "repoNote": "",
     "rankFit": null,
-    "archived": true
+    "archived": true,
+    "taskRunner": "",
+    "lockfile": "",
+    "pythonInstall": "",
+    "publishing": ""
   },
   {
     "id": "isort",
@@ -440,7 +520,11 @@
     "site": "",
     "repoNote": "",
     "rankFit": null,
-    "archived": false
+    "archived": false,
+    "taskRunner": "",
+    "lockfile": "",
+    "pythonInstall": "",
+    "publishing": ""
   },
   {
     "id": "pylint",
@@ -461,7 +545,11 @@
     "site": "",
     "repoNote": "",
     "rankFit": null,
-    "archived": false
+    "archived": false,
+    "taskRunner": "",
+    "lockfile": "",
+    "pythonInstall": "",
+    "publishing": ""
   },
   {
     "id": "autopep8",
@@ -482,7 +570,11 @@
     "site": "",
     "repoNote": "",
     "rankFit": null,
-    "archived": false
+    "archived": false,
+    "taskRunner": "",
+    "lockfile": "",
+    "pythonInstall": "",
+    "publishing": ""
   },
   {
     "id": "flake8",
@@ -503,7 +595,11 @@
     "site": "",
     "repoNote": "",
     "rankFit": null,
-    "archived": false
+    "archived": false,
+    "taskRunner": "",
+    "lockfile": "",
+    "pythonInstall": "",
+    "publishing": ""
   },
   {
     "id": "basedpyright",
@@ -524,7 +620,11 @@
     "site": "",
     "repoNote": "",
     "rankFit": null,
-    "archived": false
+    "archived": false,
+    "taskRunner": "",
+    "lockfile": "",
+    "pythonInstall": "",
+    "publishing": ""
   },
   {
     "id": "zuban",
@@ -545,6 +645,10 @@
     "site": "https://docs.zubanls.com",
     "repoNote": "",
     "rankFit": null,
-    "archived": false
+    "archived": false,
+    "taskRunner": "",
+    "lockfile": "",
+    "pythonInstall": "",
+    "publishing": ""
   }
 ]
