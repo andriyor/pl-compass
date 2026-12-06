@@ -18,3 +18,13 @@ export function Section({ n, title, lead, children }: { n: string; title: string
     </section>
   )
 }
+
+// The headline and lead at the top of a tab.
+export function Hero({ title, lead }: { title: ReactNode; lead: ReactNode }) {
+  return (
+    <>
+      <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">{title}</h1>
+      <p className="mt-5 max-w-2xl text-lg text-ink-2">{lead}</p>
+    </>
+  )
+}

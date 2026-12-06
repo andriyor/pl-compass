@@ -201,6 +201,9 @@ React, Vite, Tailwind CSS v4 and hand-written SVG, with no chart library, and a 
 
 | File | What |
 |---|---|
+| `src/App.tsx` | The page shell: URL hash routing, the nav, and a lazy-loaded page per tab |
+| `src/heroes.tsx` | The headline and lead above each tab; its keys are the tab ids |
+| `src/languages/LanguagesPage.tsx` | The Languages tab |
 | `src/languages/languages.ts` | Each language's data: year, repo, stars, traits, map position, domain fit and verdict |
 | `src/languages/recommend.ts` | The chooser's scoring heuristics and the "you" ring position |
 | `src/languages/sections/` | One component per section of the page |
