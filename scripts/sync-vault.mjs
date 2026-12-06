@@ -81,6 +81,10 @@ const FM_NAMES = { cocoatech: 'Path Finder', 'nimble-commander': 'Nimble Command
 // Finance apps: every `type: finance-app` note. Enum fields only: the notes' text fields (verdict, price, sync) are in Ukrainian and stay in the vault.
 const financeApps = []
 const FIN_NAMES = { actual: 'Actual', bluecoins: 'Bluecoins', 'budget-board': 'Budget Board', budgetbakers: 'Wallet by BudgetBakers', 'cash book': 'Cash Book', coinkeeper: 'CoinKeeper', dimeApp: 'Dime', ezbookkeeping: 'ezBookkeeping', ghostfolio: 'Ghostfolio', keepard: 'Keepard', lunchmoney: 'Lunch Money', monefy: 'Monefy', 'money flow': 'Money Flow', 'money lover': 'Money Lover', 'money manager - orange dog': 'Money Manager (Orange Dog)', 'money manager - realbyyte': 'Money Manager (Realbyte)', paisa: 'Paisa', securo: 'Securo', skarbo: 'Skarbo', spendee: 'Spendee', 'zen money': 'ZenMoney', 'приват бюджет': 'Privat Budget', 'BILL Spend & Expense (Divvy)': 'BILL Spend & Expense' }
+// Agent CLIs: every `type: agent-cli` note. Front matter only, without the subscription fields; feature values keep their "+ (detail)" form.
+const agentClis = []
+const AGENT_NAMES = { claude: 'Claude Code', codex: 'Codex CLI', 'gemini-cli': 'Gemini CLI', opencode: 'OpenCode', 'pi-mono': 'Pi', qwen: 'Qwen Code', goose: 'Goose', aider: 'Aider', 'hermes-agent': 'Hermes Agent', antigravity: 'Antigravity CLI', fx: 'fx' }
+const AGENT_FEATURES = ['subscription_login', 'local_models', 'mcp', 'skills', 'hooks', 'plugins', 'sandbox', 'subagents', 'headless', 'statusline', 'notifications', 'prompt_suggestions', 'browser_extension', 'agents_md']
 const str = (v) => (v == null ? '' : Array.isArray(v) ? v.join(' · ') : String(v))
 
 for (const file of walk(root)) {
@@ -148,6 +152,32 @@ for (const file of walk(root)) {
       store: API_STORE[str(fm.request_store)] ?? str(fm.request_store),
       ai: str(fm.ai_agent),
       features: Object.fromEntries(API_FEATURES.map((k) => [k, str(fm[k])])),
+    })
+    continue
+  }
+  if (fm?.type === 'agent-cli') {
+    const stem = basename(file, '.md')
+    if (typeof fm.rank !== 'number' || !fm.verdict || !['vendor', 'agnostic'].includes(fm.kind)) throw new Error(`${file}: needs rank, verdict and kind (vendor or agnostic)`)
+    const id = stem.replace(/-mono$/, '')
+    agentClis.push({
+      id,
+      name: AGENT_NAMES[stem] ?? stem,
+      rank: fm.rank,
+      // vendor: the model maker's own CLI; agnostic: a harness for any provider's models
+      kind: fm.kind,
+      verdict: fm.verdict,
+      models: str(fm.models),
+      openSource: str(fm.open_source),
+      ide: str(fm.ide_integration),
+      animation: str(fm.animation),
+      ade: Array.isArray(fm.ade_support) ? fm.ade_support : [],
+      stars: typeof fm.stars === 'number' ? fm.stars : null,
+      starsAsOf: str(fm.stars_as_of),
+      lang: str(fm.language),
+      repo: str(fm.repo),
+      features: Object.fromEntries(AGENT_FEATURES.map((k) => [k, str(fm[k])])),
+      // Org avatars fetched into public/logos/agent-cli/<id>.png where Simple Icons has no logo.
+      icon: existsSync(new URL(`../public/logos/agent-cli/${id}.png`, import.meta.url)) ? `logos/agent-cli/${id}.png` : '',
     })
     continue
   }
@@ -295,6 +325,9 @@ console.log(`wrote ${apiClients.length} API client notes to src/api-clients/apic
 fileManagers.sort((a, b) => a.rank - b.rank)
 writeFileSync(new URL('../src/file-managers/filemanagers.json', import.meta.url), JSON.stringify(fileManagers, null, 2) + '\n')
 console.log(`wrote ${fileManagers.length} file manager notes to src/file-managers/filemanagers.json`)
+agentClis.sort((a, b) => a.rank - b.rank || (b.stars ?? 0) - (a.stars ?? 0))
+writeFileSync(new URL('../src/agent-clis/agentclis.json', import.meta.url), JSON.stringify(agentClis, null, 2) + '\n')
+console.log(`wrote ${agentClis.length} agent CLI notes to src/agent-clis/agentclis.json`)
 financeApps.sort((a, b) => b.rank - a.rank || (b.stars ?? 0) - (a.stars ?? 0) || a.name.localeCompare(b.name))
 writeFileSync(new URL('../src/setup/financeapps.json', import.meta.url), JSON.stringify(financeApps, null, 2) + '\n')
 console.log(`wrote ${financeApps.length} finance app notes to src/setup/financeapps.json`)

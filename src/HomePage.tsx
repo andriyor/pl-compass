@@ -1,5 +1,5 @@
 import { Wrench } from 'lucide-react'
-import { siActualbudget, siFireflyiii, siBruno, siClickhouse, siHoppscotch, siObsidian, siPostgresql, siPostman, siRedis, siSqlite, siThings, siTodoist, siYaak } from 'simple-icons'
+import { siActualbudget, siClaudecode, siFireflyiii, siGooglegemini, siOpencode, siBruno, siClickhouse, siHoppscotch, siObsidian, siPostgresql, siPostman, siRedis, siSqlite, siThings, siTodoist, siYaak } from 'simple-icons'
 import { BrandIcon } from './components/BrandIcon.tsx'
 import { LangIcon } from './components/LangIcon.tsx'
 import type { LangId } from './languages/languages.ts'
@@ -26,6 +26,7 @@ const ICONS: Record<string, Logo[]> = {
   gui: ['flutter', 'electron', 'tauri', 'qt'],
   editors: ['ed-zed', 'ed-vscode', 'ed-jetbrains-webstorm', 'ed-sublime'],
   terminals: ['tm-rex', 'tm-ghostty', 'tm-iterm2', 'tm-kitty'],
+  'agent-clis': [si(siClaudecode), { img: 'logos/agent-cli/codex.png' }, { path: siOpencode.path, color: '#f0efec' }, si(siGooglegemini)],
   'api-clients': [si(siBruno), si(siYaak), si(siPostman), { path: siHoppscotch.path, color: '#f0efec' }],
   'file-managers': ['fm-commander-one', 'fm-forklift', 'fm-octal', 'fm-finder'],
   productivity: [si(siObsidian), si(siTodoist), si(siThings)],
@@ -61,6 +62,7 @@ const BLURB: Record<string, string> = {
   gui: 'Desktop, mobile and terminal UI libraries: how they draw and where they run.',
   editors: 'Code editors ranked for TypeScript and Markdown, and which one fits you.',
   terminals: 'Terminal emulators ranked for macOS, and the engines under them.',
+  'agent-clis': 'Claude Code, Codex, OpenCode and the rest: models, subscriptions, hooks, MCP and sandboxing.',
   'api-clients': 'Bruno, Yaak, Postman and the rest: features, plain-file storage and AI agents.',
   'file-managers': 'Dual-pane file managers for the Mac: SFTP, archives and folder sizes.',
   productivity: 'Tools for notes, tasks and habits, with time tracking only when there’s a reason.',

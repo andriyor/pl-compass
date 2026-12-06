@@ -19,6 +19,7 @@ const FileManagersPage = lazy(() => import('./file-managers/FileManagersPage.tsx
 const ApiClientsPage = lazy(() => import('./api-clients/ApiClientsPage.tsx').then((m) => ({ default: m.ApiClientsPage })))
 const HomePage = lazy(() => import('./HomePage.tsx').then((m) => ({ default: m.HomePage })))
 const IosSetupPage = lazy(() => import('./setup/SetupPage.tsx').then((m) => ({ default: m.IosSetupPage })))
+const AgentClisPage = lazy(() => import('./agent-clis/AgentClisPage.tsx').then((m) => ({ default: m.AgentClisPage })))
 const FinancePage = lazy(() => import('./setup/FinancePage.tsx').then((m) => ({ default: m.FinancePage })))
 const MusicPage = lazy(() => import('./setup/MusicPage.tsx').then((m) => ({ default: m.MusicPage })))
 const HomelabPage = lazy(() => import('./setup/SetupPage.tsx').then((m) => ({ default: m.HomelabPage })))
@@ -80,6 +81,7 @@ export default function App() {
     'py-types': <PyTypesPage />,
     editors: <EditorsPage />,
     terminals: <TerminalsPage />,
+    'agent-clis': <AgentClisPage />,
     'file-managers': <FileManagersPage />,
     'api-clients': <ApiClientsPage />,
     productivity: <ProductivityPage />,

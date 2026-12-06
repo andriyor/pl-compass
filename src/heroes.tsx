@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import AGENTS from './agent-clis/agentclis.json' with { type: 'json' }
 import { API_CLIENTS } from './api-clients/apiclients.ts'
 import FILE_MANAGERS from './file-managers/filemanagers.json' with { type: 'json' }
 import { FRAMEWORKS } from './frameworks/frameworks.ts'
@@ -71,6 +72,10 @@ export const HEROES = {
   terminals: {
     title: <>Same shell, a different <span className="text-gc">window</span>.</>,
     lead: <>Terminal emulators ranked for macOS, which to pick on each OS, and the handful of engines nearly all of them are built on.</>,
+  },
+  'agent-clis': {
+    title: <>An <span className="text-gc">agent</span> in the terminal.</>,
+    lead: <>{AGENTS.length} coding agents that run in the terminal, ranked for my everyday use: which models and subscriptions they take, how far they extend, and the features I compare them on.</>,
   },
   'file-managers': {
     title: <>Two panes, one <span className="text-gc">keyboard</span>.</>,
