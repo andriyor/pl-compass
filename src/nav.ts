@@ -1,16 +1,20 @@
 import { AppWindow, Braces, CodeXml, Command, Database, FileCode2, FolderOpen, HouseWifi, Laptop, ListChecks, Music, Send, Server, Smartphone, SquareTerminal } from 'lucide-react'
+import { Cpu, FlaskConical, Hammer, Languages, Layers, Package, PanelsTopLeft, ShieldCheck, TableProperties, WandSparkles } from 'lucide-react'
 import { createElement, type ComponentType } from 'react'
 import { siObsidian } from 'simple-icons'
+import { LangIcon } from './LangIcon.tsx'
 
 // Lucide has no Obsidian, so its own logo, filled in the text colour like the outline icons around it.
 const ObsidianIcon = ({ size, className }: { size?: number; className?: string }) =>
   createElement('svg', { width: size, height: size, viewBox: '0 0 24 24', fill: 'currentColor', className, 'aria-hidden': true }, createElement('path', { d: siObsidian.path }))
+// Languages keep their coloured logos, as on the home page.
+const JsIcon = (p: { size?: number; className?: string }) => createElement(LangIcon, { id: 'js', ...p })
+const PythonIcon = (p: { size?: number; className?: string }) => createElement(LangIcon, { id: 'python', ...p })
 
 // The site is a tree: purpose (Dev, Productivity, My setup), then area, then language, then pages.
 // Every level is a row of tabs, no menus: the rows below appear for the branch you're in.
 // To add a language (Python), add a node next to JavaScript under Languages.
 // `level` names what the row of children chooses (Area, Language, Topic, Page).
-// `icon` on the purpose and area rows and My setup's pages; deeper Dev tabs are too specific for a generic icon.
 export type Node = { label: string; tab?: string; level?: string; icon?: ComponentType<{ size?: number; className?: string }>; children?: Node[] }
 
 export const TREE: Node[] = [
@@ -22,26 +26,26 @@ export const TREE: Node[] = [
         label: 'Languages', icon: Braces,
         level: 'Language',
         children: [
-          { label: 'All languages', tab: 'languages' },
+          { label: 'All languages', tab: 'languages', icon: Languages },
           {
-            label: 'JavaScript',
+            label: 'JavaScript', icon: JsIcon,
             level: 'Topic',
             children: [
-              { label: 'Front-end', tab: 'frontend' },
-              { label: 'Runtimes', tab: 'runtimes' },
-              { label: 'Package managers', tab: 'packages' },
-              { label: 'Build', tab: 'build' },
-              { label: 'Lint & format', tab: 'quality' },
-              { label: 'Testing', tab: 'testing' },
+              { label: 'Front-end', tab: 'frontend', icon: PanelsTopLeft },
+              { label: 'Runtimes', tab: 'runtimes', icon: Cpu },
+              { label: 'Package managers', tab: 'packages', icon: Package },
+              { label: 'Build', tab: 'build', icon: Hammer },
+              { label: 'Lint & format', tab: 'quality', icon: WandSparkles },
+              { label: 'Testing', tab: 'testing', icon: FlaskConical },
             ],
           },
           {
-            label: 'Python',
+            label: 'Python', icon: PythonIcon,
             level: 'Topic',
             children: [
-              { label: 'Packaging', tab: 'py-packaging' },
-              { label: 'Lint & format', tab: 'py-quality' },
-              { label: 'Type checkers', tab: 'py-types' },
+              { label: 'Packaging', tab: 'py-packaging', icon: Package },
+              { label: 'Lint & format', tab: 'py-quality', icon: WandSparkles },
+              { label: 'Type checkers', tab: 'py-types', icon: ShieldCheck },
             ],
           },
         ],
@@ -50,8 +54,8 @@ export const TREE: Node[] = [
         label: 'Back end', icon: Server,
         level: 'Page',
         children: [
-          { label: 'Frameworks', tab: 'frameworks' },
-          { label: 'ORMs', tab: 'orms' },
+          { label: 'Frameworks', tab: 'frameworks', icon: Layers },
+          { label: 'ORMs', tab: 'orms', icon: TableProperties },
         ],
       },
       { label: 'Databases', tab: 'databases', icon: Database },
