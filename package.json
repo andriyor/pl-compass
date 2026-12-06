@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test": "node --test src/*.test.ts src/db/*.test.ts src/productivity/*.test.ts",
+    "test": "node --test 'src/**/*.test.ts'",
     "sync": "node scripts/sync-vault.mjs && node scripts/sync-brewfile.mjs && node scripts/sync-obsidian.mjs && node scripts/sync-homelab.mjs"
   },
   "dependencies": {

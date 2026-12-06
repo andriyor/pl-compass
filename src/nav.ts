@@ -2,7 +2,7 @@ import { AppWindow, Braces, CodeXml, Command, Database, FileCode2, FolderOpen, H
 import { Cpu, FlaskConical, Hammer, Languages, Layers, Package, PanelsTopLeft, ShieldCheck, TableProperties, WandSparkles } from 'lucide-react'
 import { createElement, type ComponentType } from 'react'
 import { siObsidian } from 'simple-icons'
-import { LangIcon } from './LangIcon.tsx'
+import { LangIcon } from './components/LangIcon.tsx'
 
 // Lucide has no Obsidian, so its own logo, filled in the text colour like the outline icons around it.
 const ObsidianIcon = ({ size, className }: { size?: number; className?: string }) =>

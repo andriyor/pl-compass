@@ -149,7 +149,7 @@ A fourth tab (`#gui`) covers 46 desktop, mobile, embedded and terminal UI librar
 
 ### API clients tab
 
-A tab (`#api-clients`) under Dev from every `type: api-client` note in the vault's `programs_tools/API` folder (the same notes as the `api-clients.base` view). `pnpm sync` reads only their front matter into `src/apiclients.json`, so the notes' prose and subscription fields stay private.
+A tab (`#api-clients`) under Dev from every `type: api-client` note in the vault's `programs_tools/API` folder (the same notes as the `api-clients.base` view). `pnpm sync` reads only their front matter into `src/api-clients/apiclients.json`, so the notes' prose and subscription fields stay private.
 
 1. **Ranked.** Our features ranking, with a detail panel: language, platforms, how requests are stored on disk, how AI agents can drive it, and the features recorded.
 2. **Features.** Scripting, files in scripts, request chaining, saved responses, mock server, JSONPath search, clickable links and CLI test runs for the clients that have them recorded.
@@ -159,9 +159,9 @@ Logos: Simple Icons where one exists, otherwise each client's own app icon or fa
 
 ### File managers tab
 
-A tab (`#file-managers`) under Dev from every `type: file-manager` note in the vault's `programs_tools/file-manager` folder (the same notes as the `file-managers.base` view). `pnpm sync` reads only their front matter into `src/filemanagers.json`.
+A tab (`#file-managers`) under Dev from every `type: file-manager` note in the vault's `programs_tools/file-manager` folder (the same notes as the `file-managers.base` view). `pnpm sync` reads only their front matter into `src/file-managers/filemanagers.json`.
 
-1. **Which one for me?** OS, what you do most (SFTP, disk cleanup, archives, two panes), price and licence; the list re-ranks as you answer. Logic in `src/filemanagers.ts`.
+1. **Which one for me?** OS, what you do most (SFTP, disk cleanup, archives, two panes), price and licence; the list re-ranks as you answer. Logic in `src/file-managers/filemanagers.ts`.
 2. **Ranked.** The vault's `rank`, with the same score as the base: native macOS app 2, cross-platform 1, plus a point each for dual pane, SFTP, archives and folder size.
 3. **Requirements.** The four requirements for the apps that run on macOS.
 
@@ -175,9 +175,9 @@ A second page, My setup → Obsidian (`#setup-obsidian`), comes from the environ
 
 A third page, My setup → Home lab (`#setup-homelab`), comes from the environment repo's Raspberry Pi compose project (`raspbery/`): `scripts/sync-homelab.mjs` follows the `include:` list in `docker-compose.yml` (so `stacks/unused/` never shows) and makes a card per stack file. It reads only service names: never ports, env, volumes or comments. `SERVICES` holds each service's name, GitHub repo and one-line description, and the sync fails on a service missing from it; `HIDE` leaves out adult services and helper containers. Private repos are shown unlinked, services built from a patched fork carry a `fork` badge, and `node scripts/sync-homelab.mjs --stars` refreshes star counts into `scripts/homelab-stars.json`. Icons live in `public/logos/homelab/`.
 
-My setup → Music (`#setup-music`) compares ways to get music to the Pi's speaker (raspotify, Music Assistant with go-librespot or Soloist, AirPlay, local FLAC): each setup's signal path hop by hop, colored lossy, lossless or decoded PCM, a side-by-side table, an interactive spectrum showing what MP3, AAC, Vorbis and FLAC throw away (hearing threshold, masking, high-frequency cutoff; `src/Codecs.tsx`, illustrative numbers), and what actually changes the sound. It's hand-kept in `src/MusicPage.tsx`.
+My setup → Music (`#setup-music`) compares ways to get music to the Pi's speaker (raspotify, Music Assistant with go-librespot or Soloist, AirPlay, local FLAC): each setup's signal path hop by hop, colored lossy, lossless or decoded PCM, a side-by-side table, an interactive spectrum showing what MP3, AAC, Vorbis and FLAC throw away (hearing threshold, masking, high-frequency cutoff; `src/setup/Codecs.tsx`, illustrative numbers), and what actually changes the sound. It's hand-kept in `src/setup/MusicPage.tsx`.
 
-My setup → iOS (`#setup-ios`) is a short hand-kept list in `src/SetupPage.tsx` (the phone has no config file to read): KlipschControl, my own speaker remote, and Tailscale. Its stars are typed in, so refresh them by hand.
+My setup → iOS (`#setup-ios`) is a short hand-kept list in `src/setup/SetupPage.tsx` (the phone has no config file to read): KlipschControl, my own speaker remote, and Tailscale. Its stars are typed in, so refresh them by hand.
 
 The Frameworks and ORMs tabs share one ecosystem filter and link to each other: a framework's panel links to the ORMs for its language, and an ORM's panel lists the frameworks that name it.
 
@@ -190,7 +190,7 @@ pnpm install
 pnpm dev       # http://localhost:5173
 pnpm test      # scoring heuristics (node:test, needs Node ≥ 22.18)
 pnpm build
-pnpm sync      # re-read the vault notes and the Brewfile into src/*.json
+pnpm sync      # re-read the vault notes and the Brewfile into the JSON files under src/
 ```
 
 ## Built with
@@ -201,31 +201,31 @@ React, Vite, Tailwind CSS v4 and hand-written SVG, with no chart library, and a 
 
 | File | What |
 |---|---|
-| `src/languages.ts` | Each language's data: year, repo, stars, traits, map position, domain fit and verdict |
-| `src/recommend.ts` | The chooser's scoring heuristics and the "you" ring position |
-| `src/sections/` | One component per section of the page |
-| `src/LangIcon.tsx` | Logos and colours |
-| `src/frameworks.json` | Framework data, generated by `pnpm sync` from the vault's `type: web-framework` notes |
-| `src/frameworks.ts` | Framework types and the hand-made "built on" family tree |
-| `src/FrameworksPage.tsx` | The Frameworks tab |
-| `scripts/sync-vault.mjs` | Reads the vault notes into `src/frameworks.json`, `src/frontends.json`, `src/orms.json`, `src/guis.json`, `src/packages.json`, `src/tools.json`, `src/pytools.json` and `src/databases.json` (only database notes marked `compass: true`) |
-| `scripts/sync-brewfile.mjs`, `scripts/brewfile.mjs` | Read the Brewfile into `src/setup.json` for the My setup tab |
+| `src/languages/languages.ts` | Each language's data: year, repo, stars, traits, map position, domain fit and verdict |
+| `src/languages/recommend.ts` | The chooser's scoring heuristics and the "you" ring position |
+| `src/languages/sections/` | One component per section of the page |
+| `src/components/LangIcon.tsx` | Logos and colours |
+| `src/frameworks/frameworks.json` | Framework data, generated by `pnpm sync` from the vault's `type: web-framework` notes |
+| `src/frameworks/frameworks.ts` | Framework types and the hand-made "built on" family tree |
+| `src/frameworks/FrameworksPage.tsx` | The Frameworks tab |
+| `scripts/sync-vault.mjs` | Reads the vault notes into `src/frameworks/frameworks.json`, `src/frontend/frontends.json`, `src/orms/orms.json`, `src/gui/guis.json`, `src/packages/packages.json`, `src/tools/tools.json`, `src/tools/pytools.json` and `src/db/databases.json` (only database notes marked `compass: true`) |
+| `scripts/sync-brewfile.mjs`, `scripts/brewfile.mjs` | Read the Brewfile into `src/setup/setup.json` for the My setup tab |
 | `scripts/brew-links.mjs`, `scripts/setup-links.json` | GitHub-or-site link per Brewfile entry, from Homebrew plus hand-set fixes |
-| `src/apiclients.json`, `src/apiclients.ts`, `src/ApiClientsPage.tsx` | API client data from the vault and the API clients tab |
-| `src/filemanagers.json`, `src/filemanagers.ts`, `src/FileManagersPage.tsx` | File manager data from the vault and the File managers tab |
-| `scripts/sync-homelab.mjs`, `scripts/homelab-stars.json` | Reads the Pi's compose stacks into `src/homelab.json` for My setup → Home lab |
-| `scripts/sync-obsidian.mjs` | Reads the Obsidian backup and plugin manifests into `src/obsidian-setup.json` |
-| `src/orms.json`, `src/orms.ts`, `src/OrmsPage.tsx` | ORM data, its derived spectrum, type-safety and database views, and the ORMs tab |
-| `src/guis.json`, `src/guis.ts`, `src/GuiPage.tsx` | GUI library data, its drawing groups and platform parsing, and the GUI tab |
-| `src/frontends.json`, `src/frontends.ts`, `src/FrontendPage.tsx` | Front-end data, its nesting, rendering groups and the Front-end tab |
-| `src/packages.json`, `src/packages.ts`, `src/PackagesPage.tsx` | Package-manager data and the Package managers tab |
-| `src/tools.json`, `src/tools.ts`, `src/ToolsPage.tsx`, `src/ToolConcepts.tsx`, `src/JsToolPages.tsx` | JS tooling data, the shared tab frame, the concept sections and the four tabs |
-| `src/pytools.json`, `src/PyToolPages.tsx` | Python tooling data (merged into `tools.ts` with `py-` categories) and the three Python pages |
-| `src/editors.json`, `src/editors.ts`, `src/EditorsPage.tsx` | Editor data and the Editors tab |
-| `src/terminals.json`, `src/terminals.ts`, `src/TerminalsPage.tsx` | Terminal data and the Terminals tab |
+| `src/api-clients/apiclients.json`, `src/api-clients/apiclients.ts`, `src/api-clients/ApiClientsPage.tsx` | API client data from the vault and the API clients tab |
+| `src/file-managers/filemanagers.json`, `src/file-managers/filemanagers.ts`, `src/file-managers/FileManagersPage.tsx` | File manager data from the vault and the File managers tab |
+| `scripts/sync-homelab.mjs`, `scripts/homelab-stars.json` | Reads the Pi's compose stacks into `src/setup/homelab.json` for My setup → Home lab |
+| `scripts/sync-obsidian.mjs` | Reads the Obsidian backup and plugin manifests into `src/setup/obsidian-setup.json` |
+| `src/orms/orms.json`, `src/orms/orms.ts`, `src/orms/OrmsPage.tsx` | ORM data, its derived spectrum, type-safety and database views, and the ORMs tab |
+| `src/gui/guis.json`, `src/gui/guis.ts`, `src/gui/GuiPage.tsx` | GUI library data, its drawing groups and platform parsing, and the GUI tab |
+| `src/frontend/frontends.json`, `src/frontend/frontends.ts`, `src/frontend/FrontendPage.tsx` | Front-end data, its nesting, rendering groups and the Front-end tab |
+| `src/packages/packages.json`, `src/packages/packages.ts`, `src/packages/PackagesPage.tsx` | Package-manager data and the Package managers tab |
+| `src/tools/tools.json`, `src/tools/tools.ts`, `src/tools/ToolsPage.tsx`, `src/components/ToolConcepts.tsx`, `src/tools/JsToolPages.tsx` | JS tooling data, the shared tab frame, the concept sections and the four tabs |
+| `src/tools/pytools.json`, `src/tools/PyToolPages.tsx` | Python tooling data (merged into `tools.ts` with `py-` categories) and the three Python pages |
+| `src/editors/editors.json`, `src/editors/editors.ts`, `src/editors/EditorsPage.tsx` | Editor data and the Editors tab |
+| `src/terminals/terminals.json`, `src/terminals/terminals.ts`, `src/terminals/TerminalsPage.tsx` | Terminal data and the Terminals tab |
 | `src/nav.ts`, `src/SiteNav.tsx` | The navigation tree (add a language or page in `nav.ts`) and the nav rows drawn from it |
 | `src/HomePage.tsx` | The landing page at `/`: a card per page, following the nav tree, with a one-line blurb each |
-| `src/brands.ts`, `src/BrandIcon.tsx` | Tool and package-manager logos, with a letter badge when Simple Icons has none |
+| `src/components/brands.ts`, `src/components/BrandIcon.tsx` | Tool and package-manager logos, with a letter badge when Simple Icons has none |
 | `src/productivity/` | The Productivity tab: `tools.ts`, `recommend.ts` (chooser scoring), `sections/`, `ToolIcon.tsx` (incl. hand-drawn logos), `ProductivityPage.tsx` |
-| `src/db/` | The Databases tab: `tools.ts` (tool data), `recommend.ts` (chooser), `databases.ts` (types for `src/databases.json`), `sections/`, `DatabasesPage.tsx` |
-| `src/StarsTimeline.tsx` | The release-year vs stars chart used by both tabs |
+| `src/db/` | The Databases tab: `tools.ts` (tool data), `recommend.ts` (chooser), `databases.ts` (types for `src/db/databases.json`), `sections/`, `DatabasesPage.tsx` |
+| `src/components/StarsTimeline.tsx` | The release-year vs stars chart used by both tabs |

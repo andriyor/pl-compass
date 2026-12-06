@@ -1,9 +1,9 @@
-// Reads the Obsidian config backup (environment repo) and the vault's plugin manifests into src/obsidian-setup.json.
+// Reads the Obsidian config backup (environment repo) and the vault's plugin manifests into src/setup/obsidian-setup.json.
 // Usage: pnpm sync — the paths below assume pl-compass, environment and md sit side by side.
 import { readFileSync, writeFileSync } from 'node:fs'
 
-const env = new URL('../../environment/obsidian/', import.meta.url)
-const plugins = new URL('../../md/.obsidian/plugins/', import.meta.url)
+const env = new URL('../../environment/obsidian', import.meta.url)
+const plugins = new URL('../../md/.obsidian/plugins', import.meta.url)
 const json = (url) => JSON.parse(readFileSync(url, 'utf8'))
 
 // Only plugins in daily use, grouped by job; enabled but unused ones are left off.
@@ -49,5 +49,5 @@ const out = {
   core,
   hotkeys,
 }
-writeFileSync(new URL('../src/obsidian-setup.json', import.meta.url), JSON.stringify(out, null, 2) + '\n')
-console.log(`wrote ${groups.flatMap((g) => g.plugins).length} plugins, ${core.length} core plugins and ${hotkeys.length} hotkeys to src/obsidian-setup.json`)
+writeFileSync(new URL('../src/setup/obsidian-setup.json', import.meta.url), JSON.stringify(out, null, 2) + '\n')
+console.log(`wrote ${groups.flatMap((g) => g.plugins).length} plugins, ${core.length} core plugins and ${hotkeys.length} hotkeys to src/setup/obsidian-setup.json`)

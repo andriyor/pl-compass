@@ -1,4 +1,4 @@
-// Reads the Brewfile from the environment repo into src/setup.json for the Setup tab.
+// Reads the Brewfile from the environment repo into src/setup/setup.json for the Setup tab.
 // Usage: pnpm sync [path-to-vault] [path-to-Brewfile]
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import * as si from 'simple-icons'
@@ -88,7 +88,7 @@ const sections = parsed.map((s) => ({
     }))
     .filter((g) => g.items.length),
 })).filter((s) => s.groups.length)
-writeFileSync(new URL('../src/setup.json', import.meta.url), JSON.stringify(sections, null, 2) + '\n')
+writeFileSync(new URL('../src/setup/setup.json', import.meta.url), JSON.stringify(sections, null, 2) + '\n')
 const missing = sections.flatMap((s) => s.groups.flatMap((g) => g.items)).filter((i) => !i.url).map((i) => i.id)
 if (missing.length) console.warn(`no link for ${missing.join(', ')}: run node scripts/brew-links.mjs`)
-console.log(`wrote ${sections.flatMap((s) => s.groups.flatMap((g) => g.items)).length} Brewfile entries to src/setup.json`)
+console.log(`wrote ${sections.flatMap((s) => s.groups.flatMap((g) => g.items)).length} Brewfile entries to src/setup/setup.json`)

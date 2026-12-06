@@ -1,58 +1,58 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { siGithub } from 'simple-icons'
-import { FRAMEWORKS, TREE } from './frameworks.ts'
-import { FRONTS } from './frontends.ts'
-import { API_CLIENTS } from './apiclients.ts'
-import FILE_MANAGERS from './filemanagers.json' with { type: 'json' }
-import { GUIS } from './guis.ts'
-import { ORMS } from './orms.ts'
-import { PMS } from './packages.ts'
-import { LangIcon } from './LangIcon.tsx'
-import { Group, Section } from './Section.tsx'
+import { FRAMEWORKS, TREE } from './frameworks/frameworks.ts'
+import { FRONTS } from './frontend/frontends.ts'
+import { API_CLIENTS } from './api-clients/apiclients.ts'
+import FILE_MANAGERS from './file-managers/filemanagers.json' with { type: 'json' }
+import { GUIS } from './gui/guis.ts'
+import { ORMS } from './orms/orms.ts'
+import { PMS } from './packages/packages.ts'
+import { LangIcon } from './components/LangIcon.tsx'
+import { Group, Section } from './components/Section.tsx'
 import { SiteNav, SubNav } from './SiteNav.tsx'
-import { LANG_IDS, LANGS, type LangId } from './languages.ts'
-import { markerFor, recommend, type Answers } from './recommend.ts'
-import { Chooser } from './sections/Chooser.tsx'
-import { Concurrency } from './sections/Concurrency.tsx'
-import { ErrorHandling } from './sections/ErrorHandling.tsx'
-import { Execution } from './sections/Execution.tsx'
-import { FitMatrix } from './sections/FitMatrix.tsx'
-import { LangMap } from './sections/LangMap.tsx'
-import { MemoryChart } from './sections/MemoryChart.tsx'
-import { MemoryModels } from './sections/MemoryModels.tsx'
-import { Paradigms } from './sections/Paradigms.tsx'
-import { Timeline } from './sections/Timeline.tsx'
-import { Traits } from './sections/Traits.tsx'
-import { TypeInference } from './sections/TypeInference.tsx'
-import { TypeSafety } from './sections/TypeSafety.tsx'
+import { LANG_IDS, LANGS, type LangId } from './languages/languages.ts'
+import { markerFor, recommend, type Answers } from './languages/recommend.ts'
+import { Chooser } from './languages/sections/Chooser.tsx'
+import { Concurrency } from './languages/sections/Concurrency.tsx'
+import { ErrorHandling } from './languages/sections/ErrorHandling.tsx'
+import { Execution } from './languages/sections/Execution.tsx'
+import { FitMatrix } from './languages/sections/FitMatrix.tsx'
+import { LangMap } from './languages/sections/LangMap.tsx'
+import { MemoryChart } from './languages/sections/MemoryChart.tsx'
+import { MemoryModels } from './languages/sections/MemoryModels.tsx'
+import { Paradigms } from './languages/sections/Paradigms.tsx'
+import { Timeline } from './languages/sections/Timeline.tsx'
+import { Traits } from './languages/sections/Traits.tsx'
+import { TypeInference } from './languages/sections/TypeInference.tsx'
+import { TypeSafety } from './languages/sections/TypeSafety.tsx'
 
 // The extra tabs load on demand, so the Languages tab doesn't download their code.
-const py = (name: 'PyPackagingPage' | 'PyQualityPage' | 'PyTypesPage') => lazy(() => import('./PyToolPages.tsx').then((m) => ({ default: m[name] })))
+const py = (name: 'PyPackagingPage' | 'PyQualityPage' | 'PyTypesPage') => lazy(() => import('./tools/PyToolPages.tsx').then((m) => ({ default: m[name] })))
 const PyPackagingPage = py('PyPackagingPage')
 const PyQualityPage = py('PyQualityPage')
 const PyTypesPage = py('PyTypesPage')
-const TerminalsPage = lazy(() => import('./TerminalsPage.tsx').then((m) => ({ default: m.TerminalsPage })))
-const EditorsPage = lazy(() => import('./EditorsPage.tsx').then((m) => ({ default: m.EditorsPage })))
-const SetupPage = lazy(() => import('./SetupPage.tsx').then((m) => ({ default: m.SetupPage })))
-const ObsidianSetupPage = lazy(() => import('./SetupPage.tsx').then((m) => ({ default: m.ObsidianSetupPage })))
-const FileManagersPage = lazy(() => import('./FileManagersPage.tsx').then((m) => ({ default: m.FileManagersPage })))
-const ApiClientsPage = lazy(() => import('./ApiClientsPage.tsx').then((m) => ({ default: m.ApiClientsPage })))
+const TerminalsPage = lazy(() => import('./terminals/TerminalsPage.tsx').then((m) => ({ default: m.TerminalsPage })))
+const EditorsPage = lazy(() => import('./editors/EditorsPage.tsx').then((m) => ({ default: m.EditorsPage })))
+const SetupPage = lazy(() => import('./setup/SetupPage.tsx').then((m) => ({ default: m.SetupPage })))
+const ObsidianSetupPage = lazy(() => import('./setup/SetupPage.tsx').then((m) => ({ default: m.ObsidianSetupPage })))
+const FileManagersPage = lazy(() => import('./file-managers/FileManagersPage.tsx').then((m) => ({ default: m.FileManagersPage })))
+const ApiClientsPage = lazy(() => import('./api-clients/ApiClientsPage.tsx').then((m) => ({ default: m.ApiClientsPage })))
 const HomePage = lazy(() => import('./HomePage.tsx').then((m) => ({ default: m.HomePage })))
-const IosSetupPage = lazy(() => import('./SetupPage.tsx').then((m) => ({ default: m.IosSetupPage })))
-const MusicPage = lazy(() => import('./MusicPage.tsx').then((m) => ({ default: m.MusicPage })))
-const HomelabPage = lazy(() => import('./SetupPage.tsx').then((m) => ({ default: m.HomelabPage })))
+const IosSetupPage = lazy(() => import('./setup/SetupPage.tsx').then((m) => ({ default: m.IosSetupPage })))
+const MusicPage = lazy(() => import('./setup/MusicPage.tsx').then((m) => ({ default: m.MusicPage })))
+const HomelabPage = lazy(() => import('./setup/SetupPage.tsx').then((m) => ({ default: m.HomelabPage })))
 const ProductivityPage = lazy(() => import('./productivity/ProductivityPage.tsx').then((m) => ({ default: m.ProductivityPage })))
 const DatabasesPage = lazy(() => import('./db/DatabasesPage.tsx').then((m) => ({ default: m.DatabasesPage })))
-const FrameworksPage = lazy(() => import('./FrameworksPage.tsx').then((m) => ({ default: m.FrameworksPage })))
-const FrontendPage = lazy(() => import('./FrontendPage.tsx').then((m) => ({ default: m.FrontendPage })))
-const GuiPage = lazy(() => import('./GuiPage.tsx').then((m) => ({ default: m.GuiPage })))
-const tool = (name: 'RuntimesPage' | 'BuildPage' | 'QualityPage' | 'TestingPage') => lazy(() => import('./JsToolPages.tsx').then((m) => ({ default: m[name] })))
+const FrameworksPage = lazy(() => import('./frameworks/FrameworksPage.tsx').then((m) => ({ default: m.FrameworksPage })))
+const FrontendPage = lazy(() => import('./frontend/FrontendPage.tsx').then((m) => ({ default: m.FrontendPage })))
+const GuiPage = lazy(() => import('./gui/GuiPage.tsx').then((m) => ({ default: m.GuiPage })))
+const tool = (name: 'RuntimesPage' | 'BuildPage' | 'QualityPage' | 'TestingPage') => lazy(() => import('./tools/JsToolPages.tsx').then((m) => ({ default: m[name] })))
 const RuntimesPage = tool('RuntimesPage')
 const BuildPage = tool('BuildPage')
 const QualityPage = tool('QualityPage')
 const TestingPage = tool('TestingPage')
-const PackagesPage = lazy(() => import('./PackagesPage.tsx').then((m) => ({ default: m.PackagesPage })))
-const OrmsPage = lazy(() => import('./OrmsPage.tsx').then((m) => ({ default: m.OrmsPage })))
+const PackagesPage = lazy(() => import('./packages/PackagesPage.tsx').then((m) => ({ default: m.PackagesPage })))
+const OrmsPage = lazy(() => import('./orms/OrmsPage.tsx').then((m) => ({ default: m.OrmsPage })))
 
 const TABS = ['home', 'languages', 'frontend', 'runtimes', 'packages', 'build', 'quality', 'testing', 'py-packaging', 'py-quality', 'py-types', 'frameworks', 'orms', 'databases', 'gui', 'editors', 'terminals', 'api-clients', 'file-managers', 'productivity', 'setup', 'setup-obsidian', 'setup-homelab', 'setup-music', 'setup-ios'] as const
 type Tab = (typeof TABS)[number]

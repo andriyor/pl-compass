@@ -1,5 +1,5 @@
-import data from '../databases.json' with { type: 'json' }
-import type { LangId } from '../languages.ts'
+import data from './databases.json' with { type: 'json' }
+import type { LangId } from '../languages/languages.ts'
 
 // Generated from the Obsidian vault by `pnpm sync` (notes with `type: database` and `compass: true`); edit the notes, not the JSON.
 export type ScaleFeature = 'replication' | 'partitioning' | 'sharding'

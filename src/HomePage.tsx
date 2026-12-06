@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
 import { siBruno, siClickhouse, siHoppscotch, siObsidian, siPostgresql, siPostman, siRedis, siSqlite, siTailscale, siThings, siTodoist, siYaak } from 'simple-icons'
-import { BrandIcon } from './BrandIcon.tsx'
-import { LangIcon } from './LangIcon.tsx'
-import type { LangId } from './languages.ts'
-import { Section } from './Section.tsx'
+import { BrandIcon } from './components/BrandIcon.tsx'
+import { LangIcon } from './components/LangIcon.tsx'
+import type { LangId } from './languages/languages.ts'
+import { Section } from './components/Section.tsx'
 import { TREE, type Node } from './nav.ts'
 
 // A few logos per card (symbols, not wordmarks, which shrink to nothing at this size): a LOGOS key, a language, or a logo given directly (Simple Icons or an image in public/).

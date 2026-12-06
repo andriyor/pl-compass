@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Section } from '../Section.tsx'
-import { StarsTimeline } from '../StarsTimeline.tsx'
+import { Section } from '../components/Section.tsx'
+import { StarsTimeline } from '../components/StarsTimeline.tsx'
 import { markerFor, type Answers } from './recommend.ts'
 import { DBS } from './databases.ts'
 import { ToolIcon, type IconId } from './ToolIcon.tsx'

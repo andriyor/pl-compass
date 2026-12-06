@@ -1,11 +1,11 @@
-// Reads the Raspberry Pi compose project (environment repo, raspbery/) into src/homelab.json for My setup → Home lab.
+// Reads the Raspberry Pi compose project (environment repo, raspbery/) into src/setup/homelab.json for My setup → Home lab.
 // Usage: pnpm sync. `node scripts/sync-homelab.mjs --stars` also refreshes GitHub stars into scripts/homelab-stars.json (needs gh).
 // Only service names and images are read: never ports, env, volumes or comments, so nothing about how the network is reached reaches the site.
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { parse } from 'yaml'
 
-const dir = new URL('../../environment/raspbery/', import.meta.url)
+const dir = new URL('../../environment/raspbery', import.meta.url)
 const starsFile = new URL('./homelab-stars.json', import.meta.url)
 const yml = (path) => parse(readFileSync(new URL(path, dir), 'utf8'))
 
@@ -71,5 +71,5 @@ const groups = Object.keys(TITLES)
       return { id, kind: 'service', name, icon: icon(id), url: repo ? `https://github.com/${repo}` : undefined, desc, stars: repo?.startsWith('andriyor/') ? undefined : STARS[repo], note }
     }),
   }))
-writeFileSync(new URL('../src/homelab.json', import.meta.url), JSON.stringify(groups, null, 2) + '\n')
-console.log(`wrote ${groups.flatMap((g) => g.items).length} services in ${groups.length} stacks to src/homelab.json`)
+writeFileSync(new URL('../src/setup/homelab.json', import.meta.url), JSON.stringify(groups, null, 2) + '\n')
+console.log(`wrote ${groups.flatMap((g) => g.items).length} services in ${groups.length} stacks to src/setup/homelab.json`)

@@ -1,4 +1,4 @@
-// Reads the framework, front-end, ORM, GUI and database notes from the Obsidian vault into src/*.json.
+// Reads the framework, front-end, ORM, GUI and database notes from the Obsidian vault into the page folders under src/ (src/frameworks/frameworks.json and so on).
 // Usage: pnpm sync [path-to-vault-PL-folder]
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
@@ -18,20 +18,20 @@ const NAMES = {
   sqlalchemy: 'SQLAlchemy', 'tortoise-orm': 'Tortoise ORM', piccolo: 'Piccolo', sqlmodel: 'SQLModel', peewee: 'Peewee', prisma: 'Prisma', typeorm: 'TypeORM', drizzle: 'Drizzle', sequelize: 'Sequelize', 'mikro-orm': 'MikroORM', objection: 'Objection.js', lucid: 'Lucid', kysely: 'Kysely', knex: 'Knex', mongoose: 'Mongoose', 'Bun (Go ORM)': 'Bun',
 }
 const KINDS = {
-  'web-framework': { out: 'frameworks.json', fields: ['async', 'typings', 'validation', 'openapi', 'websocket', 'graphql', 'orm', 'templates', 'auth', 'cli'], extra: (fm, file) => {
+  'web-framework': { out: 'frameworks/frameworks.json', fields: ['async', 'typings', 'validation', 'openapi', 'websocket', 'graphql', 'orm', 'templates', 'auth', 'cli'], extra: (fm, file) => {
     for (const k of ['speed', 'ease']) if (![1, 2, 3, 4, 5].includes(fm[k])) throw new Error(`${file}: ${k} must be 1-5`)
     return { size: fm.size ?? '', speed: fm.speed, ease: fm.ease, builtOn: fm.built_on ?? '' }
   } },
-  gui: { out: 'guis.json', fields: ['mobile', 'web'], optionalStars: true, extra: (fm, file) => {
+  gui: { out: 'gui/guis.json', fields: ['mobile', 'web'], optionalStars: true, extra: (fm, file) => {
     for (const k of ['ui', 'renderer', 'style', 'platforms']) if (!fm[k]) throw new Error(`${file}: needs ${k}`)
     return { ui: fm.ui, renderer: fm.renderer, style: fm.style, platforms: fm.platforms, writtenIn: fm.written_in ?? '' }
   } },
-  frontend: { out: 'frontends.json', fields: ['ssr', 'routing', 'state', 'typescript', 'web_components'], extra: (fm, file) => {
+  frontend: { out: 'frontend/frontends.json', fields: ['ssr', 'routing', 'state', 'typescript', 'web_components'], extra: (fm, file) => {
     for (const k of ['category', 'rendering', 'templating', 'reactivity']) if (!fm[k]) throw new Error(`${file}: needs ${k}`)
     return { category: fm.category, builtOn: fm.built_on ?? '', backedBy: fm.backed_by ?? '', rendering: fm.rendering, templating: fm.templating, reactivity: fm.reactivity }
   } },
   // Package-manager notes predate the shared property names, so `map` renames theirs before the checks.
-  'package-manager': { out: 'packages.json', map: (fm) => ({ ...fm, language: { ts: 'TypeScript', js: 'JavaScript', rust: 'Rust', zig: 'Zig' }[fm.written_in], repo: fm.github, first_release: fm.first_commit }),
+  'package-manager': { out: 'packages/packages.json', map: (fm) => ({ ...fm, language: { ts: 'TypeScript', js: 'JavaScript', rust: 'Rust', zig: 'Zig' }[fm.written_in], repo: fm.github, first_release: fm.first_commit }),
     fields: ['hoisted_mode', 'symlink_store_mode', 'pnp_mode', 'isolated_mode', 'parallel', 'catalogs', 'interactive_update', 'disable_scripts', 'patch', 'dedupe', 'disk_space', 'version_constraints', 'npx'],
     extra: (fm, file) => {
       if (typeof fm.rank_fit !== 'number' || !fm.first_release) throw new Error(`${file}: needs rank_fit and first_commit`)
@@ -39,16 +39,16 @@ const KINDS = {
     } },
   // One note per JS tool; `js_tool` lists its categories. Only `compass: true` notes go on the site.
   // `language` is kept as written (Shell, Go, Zig…): these tabs show brand logos, not language icons.
-  'js-tool': { out: 'tools.json', only: (fm) => fm.compass === true, rawLanguage: true, fields: [], extra: (fm, file) => {
+  'js-tool': { out: 'tools/tools.json', only: (fm) => fm.compass === true, rawLanguage: true, fields: [], extra: (fm, file) => {
     if (!Array.isArray(fm.js_tool) || !fm.js_tool.length || !fm.first_release) throw new Error(`${file}: needs js_tool and first_release`)
     return { categories: fm.js_tool, builtOn: fm.built_on ?? '', engine: fm.engine ?? '', role: fm.role ?? '', site: fm.site ?? '', repoNote: fm.repo_note ?? '' }
   } },
   // The vault holds every database; only the ones marked `compass: true` go on the site.
-  database: { out: 'databases.json', only: (fm) => fm.compass === true, fields: ['replication', 'partitioning', 'sharding'], extra: (fm, file) => {
+  database: { out: 'db/databases.json', only: (fm) => fm.compass === true, fields: ['replication', 'partitioning', 'sharding'], extra: (fm, file) => {
     for (const k of ['model', 'deployment', 'first_release']) if (!fm[k]) throw new Error(`${file}: needs ${k}`)
     return { model: fm.model, deployment: fm.deployment }
   } },
-  orm: { out: 'orms.json', fields: ['async', 'typings', 'migrations', 'postgis'], extra: (fm, file) => {
+  orm: { out: 'orms/orms.json', fields: ['async', 'typings', 'migrations', 'postgis'], extra: (fm, file) => {
     for (const k of ['kind', 'pattern', 'databases']) if (!fm[k]) throw new Error(`${file}: needs ${k}`)
     return { kind: fm.kind, pattern: fm.pattern, databases: fm.databases }
   } },
@@ -257,20 +257,20 @@ for (const file of walk(root)) {
   })
 }
 apiClients.sort((a, b) => a.rankFeatures - b.rankFeatures)
-writeFileSync(new URL('../src/apiclients.json', import.meta.url), JSON.stringify(apiClients, null, 2) + '\n')
-console.log(`wrote ${apiClients.length} API client notes to src/apiclients.json`)
+writeFileSync(new URL('../src/api-clients/apiclients.json', import.meta.url), JSON.stringify(apiClients, null, 2) + '\n')
+console.log(`wrote ${apiClients.length} API client notes to src/api-clients/apiclients.json`)
 fileManagers.sort((a, b) => a.rank - b.rank)
-writeFileSync(new URL('../src/filemanagers.json', import.meta.url), JSON.stringify(fileManagers, null, 2) + '\n')
-console.log(`wrote ${fileManagers.length} file manager notes to src/filemanagers.json`)
+writeFileSync(new URL('../src/file-managers/filemanagers.json', import.meta.url), JSON.stringify(fileManagers, null, 2) + '\n')
+console.log(`wrote ${fileManagers.length} file manager notes to src/file-managers/filemanagers.json`)
 terminals.sort((a, b) => (a.rankMac ?? 99) - (b.rankMac ?? 99) || (b.stars ?? 0) - (a.stars ?? 0))
-writeFileSync(new URL('../src/terminals.json', import.meta.url), JSON.stringify(terminals, null, 2) + '\n')
-console.log(`wrote ${terminals.length} terminal notes to src/terminals.json`)
+writeFileSync(new URL('../src/terminals/terminals.json', import.meta.url), JSON.stringify(terminals, null, 2) + '\n')
+console.log(`wrote ${terminals.length} terminal notes to src/terminals/terminals.json`)
 editors.sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99) || (b.stars ?? 0) - (a.stars ?? 0))
-writeFileSync(new URL('../src/editors.json', import.meta.url), JSON.stringify(editors, null, 2) + '\n')
-console.log(`wrote ${editors.length} editor notes to src/editors.json`)
+writeFileSync(new URL('../src/editors/editors.json', import.meta.url), JSON.stringify(editors, null, 2) + '\n')
+console.log(`wrote ${editors.length} editor notes to src/editors/editors.json`)
 py.sort((a, b) => b.stars - a.stars)
-writeFileSync(new URL('../src/pytools.json', import.meta.url), JSON.stringify(py, null, 2) + '\n')
-console.log(`wrote ${py.length} Python tool notes to src/pytools.json`)
+writeFileSync(new URL('../src/tools/pytools.json', import.meta.url), JSON.stringify(py, null, 2) + '\n')
+console.log(`wrote ${py.length} Python tool notes to src/tools/pytools.json`)
 for (const [type, items] of Object.entries(out)) {
   items.sort((a, b) => (b.stars ?? 0) - (a.stars ?? 0))
   const ids = items.map((f) => f.id)

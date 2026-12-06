@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Section } from '../Section.tsx'
+import { Section } from '../components/Section.tsx'
 import { hasGoalNeed, markerFor, recommend, type Answers } from './recommend.ts'
 import { ToolIcon } from './ToolIcon.tsx'
 import { GOALS, TOOLS, type Goal } from './tools.ts'
