@@ -1,11 +1,17 @@
-import { AppWindow, Braces, CodeXml, Database, FileCode2, FolderOpen, Laptop, ListChecks, Send, Server, SquareTerminal, type LucideIcon } from 'lucide-react'
+import { AppWindow, Braces, CodeXml, Command, Database, FileCode2, FolderOpen, HouseWifi, Laptop, ListChecks, Music, Send, Server, Smartphone, SquareTerminal } from 'lucide-react'
+import { createElement, type ComponentType } from 'react'
+import { siObsidian } from 'simple-icons'
+
+// Lucide has no Obsidian, so its own logo, filled in the text colour like the outline icons around it.
+const ObsidianIcon = ({ size, className }: { size?: number; className?: string }) =>
+  createElement('svg', { width: size, height: size, viewBox: '0 0 24 24', fill: 'currentColor', className, 'aria-hidden': true }, createElement('path', { d: siObsidian.path }))
 
 // The site is a tree: purpose (Dev, Productivity, My setup), then area, then language, then pages.
 // Every level is a row of tabs, no menus: the rows below appear for the branch you're in.
 // To add a language (Python), add a node next to JavaScript under Languages.
 // `level` names what the row of children chooses (Area, Language, Topic, Page).
-// `icon` only on the top two rows (purpose, area): deeper tabs are too specific for a generic icon.
-export type Node = { label: string; tab?: string; level?: string; icon?: LucideIcon; children?: Node[] }
+// `icon` on the purpose and area rows and My setup's pages; deeper Dev tabs are too specific for a generic icon.
+export type Node = { label: string; tab?: string; level?: string; icon?: ComponentType<{ size?: number; className?: string }>; children?: Node[] }
 
 export const TREE: Node[] = [
   {
@@ -61,11 +67,11 @@ export const TREE: Node[] = [
     label: 'My setup', icon: Laptop,
     level: 'Page',
     children: [
-      { label: 'Mac', tab: 'setup' },
-      { label: 'Obsidian', tab: 'setup-obsidian' },
-      { label: 'Home lab', tab: 'setup-homelab' },
-      { label: 'Music', tab: 'setup-music' },
-      { label: 'iOS', tab: 'setup-ios' },
+      { label: 'Mac', tab: 'setup', icon: Command },
+      { label: 'Obsidian', tab: 'setup-obsidian', icon: ObsidianIcon },
+      { label: 'Home lab', tab: 'setup-homelab', icon: HouseWifi },
+      { label: 'Music', tab: 'setup-music', icon: Music },
+      { label: 'iOS', tab: 'setup-ios', icon: Smartphone },
     ],
   },
 ]
