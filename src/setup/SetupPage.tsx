@@ -3,7 +3,7 @@ import {
   FileCode2, FileText, FlaskConical, FolderOpen, GitBranch, Hash, History, House, Inbox, LayoutDashboard, LayoutPanelTop, ListTree, Lock, Paintbrush, Palette, PanelTop, PenLine, PenTool,
   Presentation, RefreshCw, Search, Shapes, Slash, Smile, Square, SquareTerminal, Table2, Tags, Terminal, Waypoints, Wrench, Zap, type LucideIcon,
 } from 'lucide-react'
-import { siObsidian, siTailscale } from 'simple-icons'
+import { siObsidian } from 'simple-icons'
 import { BrandIcon } from '../components/BrandIcon.tsx'
 import { Section } from '../components/Section.tsx'
 import data from './setup.json' with { type: 'json' }
@@ -86,7 +86,7 @@ export function SetupPage() {
 
 const IOS: { title: string; items: Item[] }[] = [
   { title: 'Built by me', items: [{ id: 'klipschcontrol', kind: 'app', name: 'KlipschControl', icon: { img: 'logos/ios/klipschcontrol.png' }, url: 'https://github.com/andriyor/KlipschControl', desc: 'Fast remote for Klipsch The Fives, Sevens and Nines over Bluetooth LE' }] },
-  { title: 'Network', items: [{ id: 'tailscale', kind: 'app', name: 'Tailscale', icon: { path: siTailscale.path, color: '#f0efec' }, url: 'https://github.com/tailscale/tailscale', desc: 'WireGuard mesh VPN: reaches the home lab from anywhere', stars: 40098 }] },
+  { title: 'Network', items: [{ id: 'tailscale', kind: 'app', name: 'Tailscale', icon: { img: 'logos/ios/tailscale.svg' }, url: 'https://github.com/tailscale/tailscale', desc: 'WireGuard mesh VPN: reaches the home lab from anywhere', stars: 40098 }] },
 ]
 
 export function IosSetupPage() {

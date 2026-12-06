@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { siBruno, siClickhouse, siHoppscotch, siObsidian, siPostgresql, siPostman, siRedis, siSqlite, siTailscale, siThings, siTodoist, siYaak } from 'simple-icons'
+import { siBruno, siClickhouse, siHoppscotch, siObsidian, siPostgresql, siPostman, siRedis, siSqlite, siThings, siTodoist, siYaak } from 'simple-icons'
 import { BrandIcon } from './components/BrandIcon.tsx'
 import { LangIcon } from './components/LangIcon.tsx'
 import type { LangId } from './languages/languages.ts'
@@ -33,7 +33,7 @@ const ICONS: Record<string, Logo[]> = {
   'setup-obsidian': [{ img: 'logos/setup/obsidian.png' }],
   'setup-homelab': [{ img: 'logos/homelab/homeassistant.png' }, { img: 'logos/homelab/jellyfin.png' }, { img: 'logos/homelab/adguardhome.png' }],
   'setup-music': [{ img: 'logos/homelab/jellyfin.png' }],
-  'setup-ios': [{ img: 'logos/ios/klipschcontrol.png' }, { path: siTailscale.path, color: '#f0efec' }],
+  'setup-ios': [{ img: 'logos/ios/klipschcontrol.png' }, { img: 'logos/ios/tailscale.svg' }],
 }
 // Each logo sits on the same tile, so glyphs and app icons (which carry their own padding) read as one size.
 const Icon = ({ l }: { l: Logo }) => (
