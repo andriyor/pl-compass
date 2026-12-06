@@ -168,6 +168,8 @@ for (const file of walk(root)) {
       ios: str(fm.ios_app_type) || 'unknown',
       platforms: Array.isArray(fm.platform) ? fm.platform : [],
       selfHost: fm.self_host === true,
+      // true, false, or null when not checked
+      russian: typeof fm.russian === 'boolean' ? fm.russian : null,
       openSource: fm.opensource === true,
       customCategories: fm.custom_categories === true,
       mcp: Boolean(fm.mcp),

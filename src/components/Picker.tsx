@@ -38,22 +38,25 @@ const pill = (on: boolean) => `rounded-full border px-3 py-1 text-sm transition 
 export type Question<A> = { [K in Exclude<keyof A, 'os'>]: { key: K; label: string; options: [A[K], string][]; wide?: boolean } }[Exclude<keyof A, 'os'>]
 
 // The OS row is multi-select: picking several keeps only apps that run on all of them. At least one stays selected.
-export function Questions<A extends { os: Os[] }>({ answers, onChange, questions, osHint }: { answers: A; onChange: (a: A) => void; questions: Question<A>[]; osHint: string }) {
+// Pickers whose answers carry no `os` (phone apps) get no OS row.
+export function Questions<A extends object>({ answers, onChange, questions, osHint }: { answers: A; onChange: (a: A) => void; questions: Question<A>[]; osHint?: string }) {
+  const os = (answers as { os?: Os[] }).os
+  const picked = os ?? []
   const toggleOs = (o: Os) => {
-    const next = answers.os.includes(o) ? answers.os.filter((x) => x !== o) : [...answers.os, o]
+    const next = picked.includes(o) ? picked.filter((x) => x !== o) : [...picked, o]
     if (next.length) onChange({ ...answers, os: OSES.map(([k]) => k).filter((k) => next.includes(k)) })
   }
   return (
     <div className="mb-5 grid gap-x-8 gap-y-3 rounded-xl bg-surface p-4 ring-1 ring-white/10 md:grid-cols-2">
-      <div className="md:col-span-2">
+      {os && <div className="md:col-span-2">
         <p className="mb-1.5 text-xs tracking-wide text-muted uppercase">Which OS? <span className="normal-case tracking-normal">{osHint}</span></p>
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="Operating systems">
           {OSES.map(([o, label]) => {
-            const on = answers.os.includes(o)
+            const on = picked.includes(o)
             return <button key={o} role="checkbox" aria-checked={on} onClick={() => toggleOs(o)} className={pill(on)}>{on ? '✓ ' : ''}{label}</button>
           })}
         </div>
-      </div>
+      </div>}
       {questions.map((q) => (
         <div key={String(q.key)} className={q.wide ? 'md:col-span-2' : ''}>
           <p className="mb-1.5 text-xs tracking-wide text-muted uppercase">{q.label}</p>
@@ -69,7 +72,7 @@ export function Questions<A extends { os: Os[] }>({ answers, onChange, questions
   )
 }
 
-export type Fit = { id: string; name: string; icon: string; score: number; why: string[] }
+export type Fit = { id: string; name: string; icon: string; logo?: Parameters<typeof BrandIcon>[0]['logo']; score: number; why: string[] }
 // The top matches with their best reasons and a bar relative to the leader.
 export function FitList({ fits, top = 12, empty, ...p }: Pick & { fits: Fit[]; top?: number; empty: ReactNode }) {
   const best = fits[0]?.score ?? 1
@@ -83,7 +86,7 @@ export function FitList({ fits, top = 12, empty, ...p }: Pick & { fits: Fit[]; t
               <span className="font-mono text-xs text-muted tabular-nums">{i + 1}</span>
               <span className="min-w-0">
                 <span className="flex items-center gap-2.5 text-ink">
-                  <BrandIcon id={f.icon} name={f.name} size={20} />
+                  <BrandIcon id={f.icon} name={f.name} size={20} logo={f.logo} />
                   <span className="truncate">{f.name}</span>
                   {i === 0 && <span className="rounded-full bg-[#3987e5] px-2 py-0.5 text-[10px] font-semibold tracking-wide text-[#0b0b0b] uppercase">best fit</span>}
                 </span>
