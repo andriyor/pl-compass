@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { siClaudecode, siGooglegemini, siOpencode, siQwen, siVercel } from 'simple-icons'
+import { siClaudecode, siGooglegemini, siKimi, siOpencode, siQwen, siVercel } from 'simple-icons'
 import { BrandIcon } from '../components/BrandIcon.tsx'
 import { DetailStack } from '../components/Picker.tsx'
 import { Section } from '../components/Section.tsx'
@@ -17,7 +17,7 @@ const KINDS = [
 const GROUPS = KINDS.map(([kind, title, lead]) => ({ kind, title, lead, agents: AGENTS.filter((a) => a.kind === kind) }))
 
 const LOGO: Record<string, { path: string; color: string }> = Object.fromEntries(
-  ([['claude', siClaudecode], ['gemini-cli', siGooglegemini], ['opencode', siOpencode], ['qwen', siQwen], ['fx', siVercel]] as const).map(([id, i]) => [id, { path: i.path, color: i.hex === '000000' ? '#f0efec' : `#${i.hex}` }]),
+  ([['claude', siClaudecode], ['gemini-cli', siGooglegemini], ['opencode', siOpencode], ['qwen', siQwen], ['fx', siVercel], ['kimi-code', siKimi]] as const).map(([id, i]) => [id, { path: i.path, color: i.hex === '000000' ? '#f0efec' : `#${i.hex}` }]),
 )
 const Logo = ({ a, size = 20 }: { a: Agent; size?: number }) => <BrandIcon id="" name={a.name} size={size} logo={LOGO[a.id] ?? (a.icon ? { img: a.icon } : undefined)} />
 

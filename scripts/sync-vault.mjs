@@ -83,7 +83,7 @@ const financeApps = []
 const FIN_NAMES = { actual: 'Actual', bluecoins: 'Bluecoins', 'budget-board': 'Budget Board', budgetbakers: 'Wallet by BudgetBakers', 'cash book': 'Cash Book', coinkeeper: 'CoinKeeper', dimeApp: 'Dime', ezbookkeeping: 'ezBookkeeping', ghostfolio: 'Ghostfolio', keepard: 'Keepard', lunchmoney: 'Lunch Money', monefy: 'Monefy', 'money flow': 'Money Flow', 'money lover': 'Money Lover', 'money manager - orange dog': 'Money Manager (Orange Dog)', 'money manager - realbyyte': 'Money Manager (Realbyte)', paisa: 'Paisa', securo: 'Securo', skarbo: 'Skarbo', spendee: 'Spendee', 'zen money': 'ZenMoney', 'приват бюджет': 'Privat Budget', 'BILL Spend & Expense (Divvy)': 'BILL Spend & Expense' }
 // Agent CLIs: every `type: agent-cli` note. Front matter only, without the subscription fields; feature values keep their "+ (detail)" form.
 const agentClis = []
-const AGENT_NAMES = { claude: 'Claude Code', codex: 'Codex CLI', 'gemini-cli': 'Gemini CLI', opencode: 'OpenCode', 'pi-mono': 'Pi', qwen: 'Qwen Code', goose: 'Goose', aider: 'Aider', 'hermes-agent': 'Hermes Agent', antigravity: 'Antigravity CLI', fx: 'fx' }
+const AGENT_NAMES = { claude: 'Claude Code', codex: 'Codex CLI', 'gemini-cli': 'Gemini CLI', opencode: 'OpenCode', 'pi-mono': 'Pi', qwen: 'Qwen Code', goose: 'Goose', aider: 'Aider', 'hermes-agent': 'Hermes Agent', antigravity: 'Antigravity CLI', fx: 'fx', 'kimi-code': 'Kimi Code CLI' }
 const AGENT_FEATURES = ['subscription_login', 'local_models', 'mcp', 'skills', 'hooks', 'plugins', 'sandbox', 'subagents', 'headless', 'statusline', 'notifications', 'prompt_suggestions', 'browser_extension', 'agents_md']
 const str = (v) => (v == null ? '' : Array.isArray(v) ? v.join(' · ') : String(v))
 
