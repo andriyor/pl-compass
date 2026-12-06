@@ -6,6 +6,7 @@ import { FRONTS } from './frontend/frontends.ts'
 import { GUIS } from './gui/guis.ts'
 import { ORMS } from './orms/orms.ts'
 import { PMS } from './packages/packages.ts'
+import FINANCE_APPS from './setup/financeapps.json' with { type: 'json' }
 
 // The headline and lead above each tab. Its keys are the tab ids, which also live in the URL hash.
 export const HEROES = {
@@ -113,6 +114,10 @@ export const HEROES = {
   'setup-ios': {
     title: <>On my <span className="text-gc">iPhone</span>.</>,
     lead: <>A short list on purpose: the app I wrote for my speakers, and Tailscale for reaching the Pi from outside.</>,
+  },
+  'setup-finance': {
+    title: <>Where the <span className="text-gc">money</span> goes.</>,
+    lead: <>{FINANCE_APPS.length} budgeting apps I tried or looked at, ranked for one job: pulling my monobank transactions in automatically, on the iPhone and the web.</>,
   },
   productivity: {
     title: <>The best tool is the one <span className="text-notes">you’ll still use</span> next month.</>,

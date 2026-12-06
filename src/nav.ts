@@ -1,4 +1,4 @@
-import { AppWindow, Braces, CodeXml, Command, Database, FileCode2, FolderOpen, HouseWifi, Laptop, ListChecks, Music, Send, Server, Smartphone, SquareTerminal } from 'lucide-react'
+import { AppWindow, Braces, CodeXml, Command, Database, FileCode2, FolderOpen, HouseWifi, Laptop, Wallet, ListChecks, Music, Send, Server, Smartphone, SquareTerminal } from 'lucide-react'
 import { Cpu, FlaskConical, Hammer, Languages, Layers, Package, PanelsTopLeft, ShieldCheck, TableProperties, WandSparkles } from 'lucide-react'
 import { createElement, type ComponentType } from 'react'
 import { siObsidian } from 'simple-icons'
@@ -76,6 +76,7 @@ export const TREE: Node[] = [
       { label: 'Home lab', tab: 'setup-homelab', icon: HouseWifi },
       { label: 'Music', tab: 'setup-music', icon: Music },
       { label: 'iOS', tab: 'setup-ios', icon: Smartphone },
+      { label: 'Finance', tab: 'setup-finance', icon: Wallet },
     ],
   },
 ]

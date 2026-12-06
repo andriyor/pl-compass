@@ -1,6 +1,6 @@
 // Reads the framework, front-end, ORM, GUI and database notes from the Obsidian vault into the page folders under src/ (src/frameworks/frameworks.json and so on).
 // Usage: pnpm sync [path-to-vault-PL-folder]
-import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
 import { parse } from 'yaml'
 
@@ -78,6 +78,9 @@ const API_STORE = { 'the same structure': 'plain-text files, one per request, in
 // File managers: every `type: file-manager` note. Front matter only; `rank` and the requirement fields are the note author's own.
 const fileManagers = []
 const FM_NAMES = { cocoatech: 'Path Finder', 'nimble-commander': 'Nimble Commander', doublecmd: 'Double Commander', mucommander: 'muCommander', marta: 'Marta', finder: 'Finder', fman: 'fman', fileside: 'Fileside', 'file-commander': 'File Commander', freeman: 'Freeman', dolphin: 'Dolphin', nautilus: 'Nautilus', krusader: 'Krusader', polo: 'Polo', 'sigma-file-manager': 'Sigma File Manager', 'pcmanfm-qt': 'PCManFM-Qt', filegator: 'FileGator', '4pane': '4Pane', FarManager: 'Far Manager' }
+// Finance apps: every `type: finance-app` note. Enum fields only: the notes' text fields (verdict, price, sync) are in Ukrainian and stay in the vault.
+const financeApps = []
+const FIN_NAMES = { actual: 'Actual', bluecoins: 'Bluecoins', 'budget-board': 'Budget Board', budgetbakers: 'Wallet by BudgetBakers', 'cash book': 'Cash Book', coinkeeper: 'CoinKeeper', dimeApp: 'Dime', ezbookkeeping: 'ezBookkeeping', ghostfolio: 'Ghostfolio', keepard: 'Keepard', lunchmoney: 'Lunch Money', monefy: 'Monefy', 'money flow': 'Money Flow', 'money lover': 'Money Lover', 'money manager - orange dog': 'Money Manager (Orange Dog)', 'money manager - realbyyte': 'Money Manager (Realbyte)', paisa: 'Paisa', securo: 'Securo', skarbo: 'Skarbo', spendee: 'Spendee', 'zen money': 'ZenMoney', 'приват бюджет': 'Privat Budget', 'BILL Spend & Expense (Divvy)': 'BILL Spend & Expense' }
 const str = (v) => (v == null ? '' : Array.isArray(v) ? v.join(' · ') : String(v))
 
 for (const file of walk(root)) {
@@ -145,6 +148,34 @@ for (const file of walk(root)) {
       store: API_STORE[str(fm.request_store)] ?? str(fm.request_store),
       ai: str(fm.ai_agent),
       features: Object.fromEntries(API_FEATURES.map((k) => [k, str(fm[k])])),
+    })
+    continue
+  }
+  if (fm?.type === 'finance-app') {
+    const stem = basename(file, '.md')
+    if (typeof fm.rank !== 'number') throw new Error(`${file}: needs rank`)
+    const name = FIN_NAMES[stem] ?? stem
+    const id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+    financeApps.push({
+      id,
+      name,
+      rank: fm.rank,
+      monobank: str(fm.monobank) || 'unknown',
+      monthlyBudget: str(fm.monthly_budget) || 'unknown',
+      goals: str(fm.goals) || 'unknown',
+      goalEta: str(fm.goal_eta) || 'unknown',
+      currency: str(fm.display_currency) || 'unknown',
+      ios: str(fm.ios_app_type) || 'unknown',
+      platforms: Array.isArray(fm.platform) ? fm.platform : [],
+      selfHost: fm.self_host === true,
+      openSource: fm.opensource === true,
+      customCategories: fm.custom_categories === true,
+      mcp: Boolean(fm.mcp),
+      stars: fm.github && typeof fm.stars === 'number' ? fm.stars : null,
+      repo: str(fm.github),
+      site: str(fm.url ?? fm.website),
+      // App icons fetched into public/logos/finance/<id>.png or .svg (App Store artwork, else the site's or repo's icon).
+      icon: ['png', 'svg'].map((ext) => `logos/finance/${id}.${ext}`).find((f) => existsSync(new URL(`../public/${f}`, import.meta.url))) ?? '',
     })
     continue
   }
@@ -262,6 +293,9 @@ console.log(`wrote ${apiClients.length} API client notes to src/api-clients/apic
 fileManagers.sort((a, b) => a.rank - b.rank)
 writeFileSync(new URL('../src/file-managers/filemanagers.json', import.meta.url), JSON.stringify(fileManagers, null, 2) + '\n')
 console.log(`wrote ${fileManagers.length} file manager notes to src/file-managers/filemanagers.json`)
+financeApps.sort((a, b) => b.rank - a.rank || (b.stars ?? 0) - (a.stars ?? 0) || a.name.localeCompare(b.name))
+writeFileSync(new URL('../src/setup/financeapps.json', import.meta.url), JSON.stringify(financeApps, null, 2) + '\n')
+console.log(`wrote ${financeApps.length} finance app notes to src/setup/financeapps.json`)
 terminals.sort((a, b) => (a.rankMac ?? 99) - (b.rankMac ?? 99) || (b.stars ?? 0) - (a.stars ?? 0))
 writeFileSync(new URL('../src/terminals/terminals.json', import.meta.url), JSON.stringify(terminals, null, 2) + '\n')
 console.log(`wrote ${terminals.length} terminal notes to src/terminals/terminals.json`)

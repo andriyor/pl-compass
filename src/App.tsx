@@ -19,6 +19,7 @@ const FileManagersPage = lazy(() => import('./file-managers/FileManagersPage.tsx
 const ApiClientsPage = lazy(() => import('./api-clients/ApiClientsPage.tsx').then((m) => ({ default: m.ApiClientsPage })))
 const HomePage = lazy(() => import('./HomePage.tsx').then((m) => ({ default: m.HomePage })))
 const IosSetupPage = lazy(() => import('./setup/SetupPage.tsx').then((m) => ({ default: m.IosSetupPage })))
+const FinancePage = lazy(() => import('./setup/FinancePage.tsx').then((m) => ({ default: m.FinancePage })))
 const MusicPage = lazy(() => import('./setup/MusicPage.tsx').then((m) => ({ default: m.MusicPage })))
 const HomelabPage = lazy(() => import('./setup/SetupPage.tsx').then((m) => ({ default: m.HomelabPage })))
 const ProductivityPage = lazy(() => import('./productivity/ProductivityPage.tsx').then((m) => ({ default: m.ProductivityPage })))
@@ -87,6 +88,7 @@ export default function App() {
     'setup-homelab': <HomelabPage />,
     'setup-music': <MusicPage />,
     'setup-ios': <IosSetupPage />,
+    'setup-finance': <FinancePage />,
     databases: <DatabasesPage />,
     orms: <OrmsPage group={group} onGroup={setGroup} onFrameworks={frameworksFor} />,
     languages: <LanguagesPage onFrameworks={frameworksFor} />,

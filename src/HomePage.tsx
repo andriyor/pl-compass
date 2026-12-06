@@ -1,5 +1,5 @@
 import { Wrench } from 'lucide-react'
-import { siBruno, siClickhouse, siHoppscotch, siObsidian, siPostgresql, siPostman, siRedis, siSqlite, siThings, siTodoist, siYaak } from 'simple-icons'
+import { siActualbudget, siFireflyiii, siBruno, siClickhouse, siHoppscotch, siObsidian, siPostgresql, siPostman, siRedis, siSqlite, siThings, siTodoist, siYaak } from 'simple-icons'
 import { BrandIcon } from './components/BrandIcon.tsx'
 import { LangIcon } from './components/LangIcon.tsx'
 import type { LangId } from './languages/languages.ts'
@@ -33,6 +33,7 @@ const ICONS: Record<string, Logo[]> = {
   'setup-obsidian': [{ img: 'logos/setup/obsidian.png' }],
   'setup-homelab': [{ img: 'logos/homelab/homeassistant.png' }, { img: 'logos/homelab/jellyfin.png' }, { img: 'logos/homelab/adguardhome.png' }],
   'setup-music': [{ img: 'logos/homelab/jellyfin.png' }],
+  'setup-finance': [si(siActualbudget), si(siFireflyiii)],
   'setup-ios': [{ img: 'logos/ios/klipschcontrol.png' }, { img: 'logos/ios/tailscale.svg' }],
 }
 // Each logo sits on the same tile, so glyphs and app icons (which carry their own padding) read as one size.
@@ -67,6 +68,7 @@ const BLURB: Record<string, string> = {
   'setup-obsidian': 'The theme, plugins and hotkeys behind my notes and journal.',
   'setup-homelab': 'The services a Raspberry Pi runs at home, in Docker.',
   'setup-music': 'raspotify, Music Assistant and AirPlay: what each hop does to the sound.',
+  'setup-finance': 'Budgeting apps ranked for automatic monobank import on iPhone and web.',
   'setup-ios': 'The iPhone apps I rely on: one I built, and Tailscale.',
 }
 
