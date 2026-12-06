@@ -23,7 +23,8 @@ export function SiteNav({ tab, go }: Props) {
       {TREE.map((n) => {
         const on = path[0] === n
         return (
-          <button key={n.label} aria-current={on ? 'page' : undefined} onClick={() => go(firstTab(n))} className={`rounded-md px-3 py-1 text-sm transition ${on ? 'bg-ink text-page' : 'text-ink-2 hover:bg-raised'}`}>
+          <button key={n.label} aria-current={on ? 'page' : undefined} onClick={() => go(firstTab(n))} className={`flex items-center gap-1.5 rounded-md px-3 py-1 text-sm transition ${on ? 'bg-ink text-page' : 'text-ink-2 hover:bg-raised'}`}>
+            {n.icon && <n.icon size={14} aria-hidden />}
             {n.label}
           </button>
         )
@@ -53,6 +54,7 @@ export function SubNav({ tab, go }: Props) {
                   onClick={() => go(firstTab(n))}
                   className={`relative px-2.5 py-1.5 text-sm font-normal normal-case tracking-normal transition ${active ? 'text-ink' : 'text-ink-2 hover:text-ink'}`}
                 >
+                  {n.icon && <n.icon size={14} className="mr-1.5 inline -translate-y-px" aria-hidden />}
                   <span className={active ? 'font-semibold' : ''}>{n.label}</span>
                   {n.children && <span className="ml-1 text-[11px] text-muted tabular-nums">{n.children.length}</span>}
                   <span className={`absolute inset-x-2.5 bottom-0 h-0.5 rounded-full transition ${active ? 'bg-ink' : 'bg-transparent'}`} aria-hidden />
