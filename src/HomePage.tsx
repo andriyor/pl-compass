@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { Wrench } from 'lucide-react'
 import { siBruno, siClickhouse, siHoppscotch, siObsidian, siPostgresql, siPostman, siRedis, siSqlite, siThings, siTodoist, siYaak } from 'simple-icons'
 import { BrandIcon } from './components/BrandIcon.tsx'
 import { LangIcon } from './components/LangIcon.tsx'
@@ -91,18 +91,14 @@ const LEADS: Record<string, string> = {
 }
 // Heading for the pages that sit directly under a section, when it has groups too.
 const REST: Record<string, string> = { Dev: 'Data, UI and tools' }
-// Group heading icons: the language's logo, or a plain line icon (code brackets, a server, a wrench) for the others.
-const line = (d: string) => (
-  <svg viewBox="0 0 24 24" width={14} height={14} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d={d} />
-  </svg>
-)
-const GROUP_ICONS: Record<string, ReactNode> = {
-  Languages: line('m16 18 6-6-6-6M8 6l-6 6 6 6'),
-  JavaScript: <LangIcon id="js" size={14} />,
-  Python: <LangIcon id="python" size={14} />,
-  'Back end': line('M3 5h18v6H3zM3 13h18v6H3zM7 8h.01M7 16h.01'),
-  'Data, UI and tools': line('M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z'),
+// Headings reuse the tab icons; the leftover group has no tab, so it gets a wrench.
+const ICON_OF = new Map<string, Node['icon']>()
+const walk = (n: Node) => { ICON_OF.set(n.label, n.icon); n.children?.forEach(walk) }
+TREE.forEach(walk)
+ICON_OF.set('Data, UI and tools', Wrench)
+const headIcon = (label: string, size: number) => {
+  const I = ICON_OF.get(label)
+  return I && <I size={size} />
 }
 
 export function HomePage({ go }: { go: (tab: string) => void }) {
@@ -111,11 +107,11 @@ export function HomePage({ go }: { go: (tab: string) => void }) {
       {TREE.map((top, n) => {
         const gs = groups(top, REST[top.label] ?? '')
         return (
-          <Section key={top.label} n={String(n + 1).padStart(2, '0')} title={top.label} lead={LEADS[top.label]}>
+          <Section key={top.label} n={String(n + 1).padStart(2, '0')} title={top.label} lead={LEADS[top.label]} icon={headIcon(top.label, 22)}>
             <div className="space-y-6">
               {gs.map(([title, ls]) => (
                 <div key={title}>
-                  {gs.length > 1 && <h3 className="mb-2 flex items-center gap-2 text-[11px] font-medium tracking-[0.14em] text-muted uppercase">{GROUP_ICONS[title]}{title}</h3>}
+                  {gs.length > 1 && <h3 className="mb-2 flex items-center gap-2 text-[11px] font-medium tracking-[0.14em] text-muted uppercase">{headIcon(title, 14)}{title}</h3>}
                   <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                     {ls.map((l) => (
                       <li key={l.tab}>
