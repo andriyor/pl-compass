@@ -3,6 +3,7 @@ import { GuiFootprint } from './GuiFootprint.tsx'
 import { GuiModes } from './GuiModes.tsx'
 import { DRAWS, GUI, GUI_GROUPS, TARGETS, draws, groupIds, targets } from './guis.ts'
 import { BrandIcon } from './BrandIcon.tsx'
+import { LangIcon } from './LangIcon.tsx'
 import { LANGS } from './languages.ts'
 import { Section } from './Section.tsx'
 import { StarsTimeline, type TimelineItem } from './StarsTimeline.tsx'
@@ -98,8 +99,9 @@ export function GuiPage({ group, onGroup }: { group: string; onGroup: (g: string
     <>
       <div className="flex flex-wrap gap-1 rounded-lg bg-surface p-1 ring-1 ring-white/10">
         {[ALL, ...GUI_GROUPS.filter((g) => groupIds(g.title).length).map((g) => g.title)].map((t) => (
-          <button key={t} aria-pressed={t === group} onClick={() => onGroup(t)} className={`rounded-md px-3 py-1.5 text-sm whitespace-nowrap transition ${t === group ? 'bg-ink text-page shadow' : 'text-ink-2 hover:bg-raised'}`}>
-            {t}
+          <button key={t} aria-pressed={t === group} onClick={() => onGroup(t)} className={`inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-sm whitespace-nowrap transition ${t === group ? 'bg-ink text-page shadow' : 'text-ink-2 hover:bg-raised'}`}>
+            {GUI_GROUPS.find((g) => g.title === t)?.langs.map((l) => <LangIcon key={l} id={l} size={14} />)}
+            <span className="ml-0.5">{t}</span>
             {t !== ALL && <span className="ml-1.5 text-xs opacity-60">{groupIds(t).length}</span>}
           </button>
         ))}

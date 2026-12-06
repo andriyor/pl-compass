@@ -150,8 +150,9 @@ export function FrameworksPage({ group, onGroup, onOrms }: { group: string; onGr
     <>
       <div className="flex flex-wrap gap-1 rounded-lg bg-surface p-1 ring-1 ring-white/10">
         {[ALL, ...TREE.map((g) => g.title)].map((t) => (
-          <button key={t} aria-pressed={t === group} onClick={() => onGroup(t)} className={`rounded-md px-3 py-1.5 text-sm whitespace-nowrap transition ${t === group ? 'bg-ink text-page shadow' : 'text-ink-2 hover:bg-raised'}`}>
-            {t}
+          <button key={t} aria-pressed={t === group} onClick={() => onGroup(t)} className={`inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-sm whitespace-nowrap transition ${t === group ? 'bg-ink text-page shadow' : 'text-ink-2 hover:bg-raised'}`}>
+            {TREE.find((g) => g.title === t)?.langs.map((l) => <LangIcon key={l} id={l} size={14} />)}
+            <span className="ml-0.5">{t}</span>
             {t !== ALL && <span className="ml-1.5 text-xs opacity-60">{treeIds(TREE.find((g) => g.title === t)!.roots).length}</span>}
           </button>
         ))}
