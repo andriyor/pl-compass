@@ -133,6 +133,7 @@ const SERVICES: Service[] = [
 
 const PLAYERS: [string, ReactNode, ReactNode][] = [
   ['What it is', <><Ext href="https://github.com/ralph-irving/squeezelite">Squeezelite</Ext>: a player for Logitech’s Squeezebox (slimproto) protocol</>, <><Ext href="https://www.sendspin-audio.com">Sendspin</Ext>: Music Assistant’s own open protocol, from 2025</>],
+  ['Released', '2013, by Adrian Smith; maintained by Ralph Irving since 2015', <>2025 (<Ext href="https://github.com/Sendspin/spec">spec</Ext> from June); the Pi player, sendspin-cpp-cli, from August 2026</>],
   ['Open source', <>Yes, <Ext href="https://github.com/ralph-irving/squeezelite/blob/master/LICENSE.txt">GPL-3.0</Ext></>, <>Yes: an <Ext href="https://github.com/Sendspin/spec">open spec</Ext>, and Apache-2.0 code on both ends. Music Assistant speaks it through <Ext href="https://github.com/Sendspin/aiosendspin">aiosendspin</Ext>; the Pi player is <Ext href="https://github.com/Sendspin/sendspin-cpp-cli">sendspin-cpp-cli</Ext>, which the Local Audio app builds</>],
   ['Maturity', 'Over 10 years old, on countless Pis; in Debian (apt install squeezelite)', 'New; the Pi client (Music Assistant’s Local Audio app) is marked experimental'],
   ['In Music Assistant', 'Built-in provider, switched on by hand; the docs call it legacy support', 'Built in, nothing to set up; the browser players already use it'],
