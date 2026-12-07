@@ -160,6 +160,16 @@ const ENGINES: [string, ReactNode, ReactNode, ReactNode][] = [
   ['Plays more than Spotify', 'No', 'Yes, through Music Assistant: Jellyfin, radio, AirPlay groups', 'Yes, the same'],
 ]
 
+const IPHONE: [string, ...ReactNode[]][] = [
+  ['Install', 'App Store, updates itself', 'Sideloaded, patched IPA; no jailbreak'],
+  ['Keeps working', 'Always', 'Re-sign every 7 days with a free Apple ID (Sideloadly can do it over Wi‑Fi), or a paid certificate for a year'],
+  ['Version', 'Latest', 'Pinned to the version Chroma targets (9.2.4)'],
+  ['Player design', 'Spotify’s', 'Redesigned for iOS 26, close to Apple Music’s player'],  ['Lyrics', 'Synced', 'More sources (Musixmatch, KuGou, QQ Music), translations, kept offline'],
+  ['Genius meanings', 'No', 'Hold a line → Meaning'],
+  ['Premium, ads, downloads', 'Your plan', 'Same: nothing unlocked'],
+  ['Risk', 'None', 'Unofficial client, against Spotify’s terms'],
+]
+
 const KIND: Record<Kind, { label: string; dot: string; text: string }> = {
   lossy: { label: 'Lossy', dot: 'bg-manual', text: 'text-manual' },
   lossless: { label: 'Lossless: an exact copy of what it got', dot: 'bg-own', text: 'text-own' },
@@ -360,7 +370,21 @@ export function MusicPage() {
         <p className="max-w-3xl text-sm text-ink-2"><Ext href="https://liner-lyrics.pages.dev/">Liner</Ext> is a free browser extension for <Ext href="https://chromewebstore.google.com/detail/liner/fdohongbfbkokpbhilhommlimlilnnan">Chrome</Ext> and <Ext href="https://addons.mozilla.org/firefox/addon/liner/">Firefox</Ext>. It docks a panel next to the Spotify web player (also YouTube Music, Apple Music, Tidal and SoundCloud) with lyrics that follow the song line by line. Lines with a Genius annotation are highlighted, and tapping one shows its meaning under it, translated if you like. It only works with players in the browser, not the Spotify desktop app, so play Spotify at open.spotify.com and pop the panel out into its own window if needed. Spotify’s own lyrics are synced but have no meanings.</p>
       </Section>
 
-      <Section n="09" title="Terms" lead="The words used on this page, in plain terms.">
+      <Section n="09" title="Spotify on iPhone: Chroma" lead="Chroma is an unofficial patch for the Spotify iOS app: a redesigned player, more lyrics sources and Genius line meanings. It unlocks no Premium features, blocks no ads and downloads no music. No jailbreak needed, but the app has to be sideloaded and re-signed.">
+        <p className="mb-4 max-w-3xl text-sm text-ink-2">Why I use it: I prefer Apple Music’s player design, but I want Spotify’s playlists and catalog, and Spotify Connect to play on the Pi and other speakers. Chroma gives the Apple-style player on top of Spotify.</p>
+        <Compare cols={['Spotify from the App Store', 'Chroma']} pick={1} rows={IPHONE} />
+        <ol className="mt-4 max-w-3xl list-decimal space-y-2 pl-5 text-sm text-ink-2">
+          <li>Get a decrypted Spotify IPA of the version Chroma targets (9.2.4 for Chroma 1.2.0). The App Store copy, even downloaded with <Ext href="https://github.com/majd/ipatool">ipatool</Ext>, is FairPlay-encrypted and won’t run once patched; decrypting needs TrollDecrypt on a TrollStore or jailbroken iPhone, which an iPhone 17 on iOS 26 can’t be. I took a decrypted copy from <Ext href="https://armconverter.com/store/us/app/spotify-music-and-podcasts/id324684580?bundleId=com.spotify.client">ARM Converter’s store</Ext>, a third-party site, so it’s someone else’s build.</li>
+          <li>Patch it at <Ext href="https://chroma.pw/patch">chroma.pw/patch</Ext>: the page patches the IPA in the browser and saves the result.</li>
+          <li>Sign and install it with <Ext href="https://sideloadly.io/">Sideloadly</Ext> on a Mac, iPhone connected by cable, with my own Apple ID.</li>
+          <li>Apple first refused with error 403 <code>PLA_NOT_ACCEPTED</code>: accept the latest Program License Agreement at <Ext href="https://developer.apple.com/account">developer.apple.com/account</Ext>, even on a free account.</li>
+          <li>Then the official Spotify already on the phone blocked the install (<code>MismatchedApplicationIdentifierEntitlement</code>). Either delete it, or change the bundle ID in Sideloadly’s advanced options to one outside <code>com.spotify.*</code>, which Apple keeps for Spotify.</li>
+          <li>On the iPhone, turn on Developer Mode (Settings → Privacy &amp; Security) and trust the Apple ID under Settings → General → VPN &amp; Device Management.</li>
+          <li>For Genius meanings: switch Chroma to the Redesigned look, turn on Chroma Settings → Lyrics → Line meanings, then hold a lyric line and pick Meaning.</li>
+        </ol>
+      </Section>
+
+      <Section n="10" title="Terms" lead="The words used on this page, in plain terms.">
         <dl className="grid max-w-3xl gap-x-6 gap-y-3 rounded-lg bg-surface p-4 text-sm ring-1 ring-white/10 sm:grid-cols-[max-content_1fr]">
           {TERMS.map(([t, d]) => (
             <Fragment key={t}>
