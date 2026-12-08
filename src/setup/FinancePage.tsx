@@ -18,6 +18,7 @@ const MONOBANK: Record<string, string> = { direct: 'automatic, built in', bridge
 const IOS: Record<string, string> = { official: 'native app', 'third-party': 'third-party client', testflight: 'TestFlight beta', 'web only': 'web only', none: 'none', unknown: 'not checked' }
 const BUDGET: Record<string, string> = { category: 'per category', total: 'one total', yes: 'yes, type not checked', none: 'none', unknown: 'not checked' }
 const CURRENCY: Record<string, string> = { quick: 'one click on the dashboard', settings: 'in settings, totals converted', fixed: 'fixed at setup', 'per budget': 'one per budget', none: 'single currency', multi: 'multi-currency, switching not checked', unknown: 'not checked' }
+const REFUNDS: Record<string, string> = { auto: 'paired with the purchase automatically', link: 'you link it to the purchase', category: 'lowers the category you put it in', income: 'counted as income', unknown: 'not checked' }
 const ETA: Record<string, string> = { deadline: 'from a deadline', pace: 'from your saving pace', both: 'deadline or pace', none: 'no', unknown: 'not checked' }
 
 // Each requirement column: 2 = met, 1 = partly, 0 = no or not checked.
@@ -27,6 +28,7 @@ const REQS: [string, string, (a: App) => 0 | 1 | 2][] = [
   ['budget', 'Category budget', (a) => (a.monthlyBudget === 'category' ? 2 : a.monthlyBudget === 'total' || a.monthlyBudget === 'yes' ? 1 : 0)],
   ['goals', 'Goals', (a) => (a.goals === 'yes' ? 2 : 0)],
   ['currency', 'Switch currency', (a) => (a.currency === 'quick' ? 2 : a.currency === 'settings' ? 1 : 0)],
+  ['refunds', 'Refunds', (a) => (a.refunds === 'auto' ? 2 : a.refunds === 'link' || a.refunds === 'category' ? 1 : 0)],
   ['mcp', 'MCP or API', (a) => (a.mcp ? 2 : 0)],
 ]
 const CELL = [
@@ -53,6 +55,7 @@ function Detail({ id }: { id: string }) {
     ['Monthly budget', BUDGET[a.monthlyBudget]],
     ['Savings goals', a.goals === 'yes' ? `yes, ETA ${ETA[a.goalEta]}` : a.goals === 'none' ? 'no' : 'not checked'],
     ['Display currency', CURRENCY[a.currency]],
+    ['Refunds', REFUNDS[a.refunds]],
     ['Stars', a.stars === null ? '' : fmt(a.stars)],
   ]
   return (
@@ -111,7 +114,7 @@ export function FinancePage() {
         </div>
       </Section>
 
-      <Section n="03" title="Requirements" lead="Each app against the features I check. ✓ is there, ~ is partly there (monobank through a bridge, a third-party iPhone client, a single monthly limit, currency switched in settings), and a dash is missing or not checked yet.">
+      <Section n="03" title="Requirements" lead="Each app against the features I check. ✓ is there, ~ is partly there (monobank through a bridge, a third-party iPhone client, a single monthly limit, currency switched in settings, a refund you link or categorize by hand), and a dash is missing or not checked yet.">
         <div className="overflow-x-auto rounded-xl bg-surface p-4 ring-1 ring-white/10">
           <table className="w-full min-w-[680px] border-separate border-spacing-[2px] text-sm">
             <thead>

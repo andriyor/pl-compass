@@ -7,6 +7,7 @@
     "monthlyBudget": "category",
     "goals": "yes",
     "goalEta": "unknown",
+    "refunds": "unknown",
     "currency": "settings",
     "ios": "official",
     "platforms": [
@@ -32,6 +33,7 @@
     "monthlyBudget": "category",
     "goals": "yes",
     "goalEta": "pace",
+    "refunds": "auto",
     "currency": "settings",
     "ios": "web only",
     "platforms": [
@@ -55,6 +57,7 @@
     "monthlyBudget": "category",
     "goals": "yes",
     "goalEta": "deadline",
+    "refunds": "category",
     "currency": "none",
     "ios": "third-party",
     "platforms": [
@@ -79,6 +82,7 @@
     "monthlyBudget": "category",
     "goals": "yes",
     "goalEta": "deadline",
+    "refunds": "income",
     "currency": "settings",
     "ios": "third-party",
     "platforms": [
@@ -104,6 +108,7 @@
     "monthlyBudget": "none",
     "goals": "none",
     "goalEta": "none",
+    "refunds": "auto",
     "currency": "quick",
     "ios": "web only",
     "platforms": [
@@ -127,6 +132,7 @@
     "monthlyBudget": "none",
     "goals": "none",
     "goalEta": "none",
+    "refunds": "income",
     "currency": "settings",
     "ios": "third-party",
     "platforms": [
@@ -151,6 +157,7 @@
     "monthlyBudget": "category",
     "goals": "unknown",
     "goalEta": "unknown",
+    "refunds": "unknown",
     "currency": "multi",
     "ios": "official",
     "platforms": [
@@ -175,6 +182,7 @@
     "monthlyBudget": "yes",
     "goals": "unknown",
     "goalEta": "unknown",
+    "refunds": "unknown",
     "currency": "unknown",
     "ios": "official",
     "platforms": [
@@ -199,6 +207,7 @@
     "monthlyBudget": "unknown",
     "goals": "none",
     "goalEta": "none",
+    "refunds": "unknown",
     "currency": "multi",
     "ios": "web only",
     "platforms": [
@@ -222,6 +231,7 @@
     "monthlyBudget": "category",
     "goals": "unknown",
     "goalEta": "unknown",
+    "refunds": "category",
     "currency": "settings",
     "ios": "official",
     "platforms": [
@@ -247,6 +257,7 @@
     "monthlyBudget": "category",
     "goals": "unknown",
     "goalEta": "unknown",
+    "refunds": "income",
     "currency": "settings",
     "ios": "official",
     "platforms": [
@@ -272,6 +283,7 @@
     "monthlyBudget": "category",
     "goals": "yes",
     "goalEta": "unknown",
+    "refunds": "income",
     "currency": "fixed",
     "ios": "official",
     "platforms": [
@@ -297,6 +309,7 @@
     "monthlyBudget": "category",
     "goals": "yes",
     "goalEta": "deadline",
+    "refunds": "category",
     "currency": "per budget",
     "ios": "official",
     "platforms": [
@@ -322,6 +335,7 @@
     "monthlyBudget": "category",
     "goals": "unknown",
     "goalEta": "unknown",
+    "refunds": "auto",
     "currency": "settings",
     "ios": "official",
     "platforms": [
@@ -347,6 +361,7 @@
     "monthlyBudget": "category",
     "goals": "yes",
     "goalEta": "unknown",
+    "refunds": "link",
     "currency": "settings",
     "ios": "web only",
     "platforms": [
@@ -370,6 +385,7 @@
     "monthlyBudget": "category",
     "goals": "yes",
     "goalEta": "unknown",
+    "refunds": "category",
     "currency": "none",
     "ios": "web only",
     "platforms": [
@@ -393,6 +409,7 @@
     "monthlyBudget": "category",
     "goals": "unknown",
     "goalEta": "unknown",
+    "refunds": "unknown",
     "currency": "unknown",
     "ios": "official",
     "platforms": [
@@ -416,6 +433,7 @@
     "monthlyBudget": "category",
     "goals": "yes",
     "goalEta": "unknown",
+    "refunds": "unknown",
     "currency": "multi",
     "ios": "official",
     "platforms": [
@@ -441,6 +459,7 @@
     "monthlyBudget": "category",
     "goals": "yes",
     "goalEta": "unknown",
+    "refunds": "unknown",
     "currency": "quick",
     "ios": "web only",
     "platforms": [
@@ -464,6 +483,7 @@
     "monthlyBudget": "category",
     "goals": "yes",
     "goalEta": "unknown",
+    "refunds": "unknown",
     "currency": "settings",
     "ios": "official",
     "platforms": [
@@ -488,6 +508,7 @@
     "monthlyBudget": "none",
     "goals": "none",
     "goalEta": "none",
+    "refunds": "unknown",
     "currency": "settings",
     "ios": "third-party",
     "platforms": [
@@ -512,6 +533,7 @@
     "monthlyBudget": "category",
     "goals": "yes",
     "goalEta": "unknown",
+    "refunds": "category",
     "currency": "settings",
     "ios": "web only",
     "platforms": [
@@ -535,6 +557,7 @@
     "monthlyBudget": "category",
     "goals": "none",
     "goalEta": "none",
+    "refunds": "unknown",
     "currency": "none",
     "ios": "official",
     "platforms": [
@@ -558,6 +581,7 @@
     "monthlyBudget": "category",
     "goals": "unknown",
     "goalEta": "unknown",
+    "refunds": "unknown",
     "currency": "settings",
     "ios": "official",
     "platforms": [
@@ -582,6 +606,7 @@
     "monthlyBudget": "category",
     "goals": "yes",
     "goalEta": "unknown",
+    "refunds": "unknown",
     "currency": "settings",
     "ios": "official",
     "platforms": [
@@ -606,6 +631,7 @@
     "monthlyBudget": "unknown",
     "goals": "unknown",
     "goalEta": "unknown",
+    "refunds": "unknown",
     "currency": "quick",
     "ios": "official",
     "platforms": [
@@ -629,6 +655,7 @@
     "monthlyBudget": "total",
     "goals": "unknown",
     "goalEta": "unknown",
+    "refunds": "unknown",
     "currency": "multi",
     "ios": "official",
     "platforms": [
@@ -653,6 +680,7 @@
     "monthlyBudget": "yes",
     "goals": "unknown",
     "goalEta": "unknown",
+    "refunds": "unknown",
     "currency": "multi",
     "ios": "official",
     "platforms": [
@@ -677,6 +705,7 @@
     "monthlyBudget": "unknown",
     "goals": "unknown",
     "goalEta": "unknown",
+    "refunds": "unknown",
     "currency": "multi",
     "ios": "official",
     "platforms": [
@@ -700,6 +729,7 @@
     "monthlyBudget": "category",
     "goals": "unknown",
     "goalEta": "unknown",
+    "refunds": "unknown",
     "currency": "fixed",
     "ios": "official",
     "platforms": [
@@ -724,6 +754,7 @@
     "monthlyBudget": "yes",
     "goals": "unknown",
     "goalEta": "unknown",
+    "refunds": "unknown",
     "currency": "multi",
     "ios": "official",
     "platforms": [
@@ -747,6 +778,7 @@
     "monthlyBudget": "yes",
     "goals": "none",
     "goalEta": "none",
+    "refunds": "unknown",
     "currency": "unknown",
     "ios": "official",
     "platforms": [
@@ -771,6 +803,7 @@
     "monthlyBudget": "unknown",
     "goals": "unknown",
     "goalEta": "unknown",
+    "refunds": "unknown",
     "currency": "unknown",
     "ios": "none",
     "platforms": [
@@ -794,6 +827,7 @@
     "monthlyBudget": "unknown",
     "goals": "unknown",
     "goalEta": "unknown",
+    "refunds": "unknown",
     "currency": "unknown",
     "ios": "none",
     "platforms": [],

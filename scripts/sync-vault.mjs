@@ -194,6 +194,7 @@ for (const file of walk(root)) {
       monthlyBudget: str(fm.monthly_budget) || 'unknown',
       goals: str(fm.goals) || 'unknown',
       goalEta: str(fm.goal_eta) || 'unknown',
+      refunds: str(fm.refunds) || 'unknown',
       currency: str(fm.display_currency) || 'unknown',
       ios: str(fm.ios_app_type) || 'unknown',
       platforms: Array.isArray(fm.platform) ? fm.platform : [],
