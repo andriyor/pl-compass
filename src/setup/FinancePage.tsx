@@ -26,6 +26,7 @@ const ETA: Record<string, string> = { deadline: 'from a deadline', pace: 'from y
 const REQS: [string, string, (a: App) => 0 | 1 | 2][] = [
   ['monobank', 'Monobank sync', (a) => (a.monobank === 'direct' ? 2 : a.monobank === 'bridge' ? 1 : 0)],
   ['ios', 'iPhone app', (a) => (a.ios === 'official' ? 2 : a.ios === 'third-party' || a.ios === 'testflight' ? 1 : 0)],
+  ['web', 'Web', (a) => (a.platforms.includes('web') ? 2 : a.platforms.includes('mac') ? 1 : 0)],
   ['budget', 'Category budget', (a) => (a.monthlyBudget === 'category' ? 2 : a.monthlyBudget === 'total' || a.monthlyBudget === 'yes' ? 1 : 0)],
   ['goals', 'Goals', (a) => (a.goals === 'yes' ? 2 : 0)],
   ['currency', 'Switch currency', (a) => (a.currency === 'quick' ? 2 : a.currency === 'settings' ? 1 : 0)],
@@ -116,9 +117,9 @@ export function FinancePage() {
         </div>
       </Section>
 
-      <Section n="03" title="Requirements" lead="Each app against the features I check. ✓ is there, ~ is partly there (monobank through a bridge, a third-party iPhone client, a single monthly limit, currency switched in settings, a refund you link or categorize by hand), and a dash is missing or not checked yet.">
+      <Section n="03" title="Requirements" lead="Each app against the features I check. ✓ is there, ~ is partly there (monobank through a bridge, a third-party iPhone client, a Mac app but no web version, a single monthly limit, currency switched in settings, a refund you link or categorize by hand), and a dash is missing or not checked yet.">
         <div className="overflow-x-auto rounded-xl bg-surface p-4 ring-1 ring-white/10">
-          <table className="w-full min-w-[680px] border-separate border-spacing-[2px] text-sm">
+          <table className="w-full min-w-[760px] border-separate border-spacing-[2px] text-sm">
             <thead>
               <tr>
                 <th className="text-left font-normal text-muted">App</th>
