@@ -19,6 +19,7 @@ const IOS: Record<string, string> = { official: 'native app', 'third-party': 'th
 const BUDGET: Record<string, string> = { category: 'per category', total: 'one total', yes: 'yes, type not checked', none: 'none', unknown: 'not checked' }
 const CURRENCY: Record<string, string> = { quick: 'one click on the dashboard', settings: 'in settings, totals converted', fixed: 'fixed at setup', 'per budget': 'one per budget', none: 'single currency', multi: 'multi-currency, switching not checked', unknown: 'not checked' }
 const REFUNDS: Record<string, string> = { auto: 'paired with the purchase automatically', link: 'you link it to the purchase', category: 'lowers the category you put it in', income: 'counted as income', unknown: 'not checked' }
+const SHARING: Record<string, string> = { yes: 'yes, each with their own login', beta: 'in beta', none: 'one user', unknown: 'not checked' }
 const ETA: Record<string, string> = { deadline: 'from a deadline', pace: 'from your saving pace', both: 'deadline or pace', none: 'no', unknown: 'not checked' }
 
 // Each requirement column: 2 = met, 1 = partly, 0 = no or not checked.
@@ -56,6 +57,7 @@ function Detail({ id }: { id: string }) {
     ['Savings goals', a.goals === 'yes' ? `yes, ETA ${ETA[a.goalEta]}` : a.goals === 'none' ? 'no' : 'not checked'],
     ['Display currency', CURRENCY[a.currency]],
     ['Refunds', REFUNDS[a.refunds]],
+    ['Shared budget', SHARING[a.sharing]],
     ['Stars', a.stars === null ? '' : fmt(a.stars)],
   ]
   return (
