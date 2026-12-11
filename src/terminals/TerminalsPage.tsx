@@ -78,6 +78,31 @@ const CHOICES: Choice[] = [
   { when: 'you mostly manage SSH and SFTP connections', pick: ['tm-tabby', 'tm-electerm'], label: 'Tabby or electerm', why: 'Saved hosts, SFTP and serial in a GUI; Electron-based, so heavier than native terminals.' },
 ]
 
+const IDE_OR_NOT = [
+  {
+    title: 'Why a separate terminal',
+    items: [
+      ['Survives the IDE', 'Restarting, reloading or crashing the IDE kills its terminals with your dev servers and agent sessions; a separate terminal, with tmux even more, keeps them and lets you reattach over SSH.'],
+      ['One setup everywhere', 'The same tabs, splits, keys and prompt whatever editor you open today; built-in terminals are each configured differently.'],
+      ['Features land first', 'Images, hyperlinks, triggers, shell integration and desktop notifications arrive in Ghostty, kitty and iTerm2 first: Zed only shows OSC 9 notifications since mid-2026, and JetBrains reads them but doesn’t show them yet.'],
+      ['Room and focus', 'Its own window or second screen instead of a panel taking space from the code, or a hotkey drop-down.'],
+      ['No key clashes', 'The IDE takes keys like Ctrl+R, Ctrl+W, Alt and arrow combinations, or Esc, before the shell and TUI apps see them.'],
+      ['AI agents', 'Claude Code and Codex are TUIs: they notify natively only in some terminals, and agent terminals like cmux or Rex show which session is waiting on you.'],
+      ['Performance', 'Heavy log output in an Electron IDE’s terminal can slow the editor; a native terminal keeps that load apart.'],
+    ],
+  },
+  {
+    title: 'Why the IDE’s terminal',
+    items: [
+      ['Project context', 'Opens in the project folder with its environment: venv, nvm, remote host or container.'],
+      ['Clickable output', 'file:line in errors and test output jumps straight to the code.'],
+      ['Runners and debugger', 'The IDE’s tasks, tests and debugger work best with its own terminal.'],
+      ['Remote development', 'VS Code Remote and Dev Containers or JetBrains Gateway give a terminal on the remote machine with no setup.'],
+      ['One window', 'Less switching, which suits a laptop with a single screen.'],
+    ],
+  },
+]
+
 const QUESTIONS: Question<Answers>[] = [
   { key: 'focus', wide: true, label: 'What matters most?', options: [['speed', 'Fast and minimal'], ['features', 'Tabs, splits, search'], ['agents', 'AI agents in many panes'], ['remote', 'Sessions that survive and follow me'], ['ssh', 'Saved SSH hosts'], ['dropdown', 'Drop-down on a hotkey']] },
   { key: 'open', label: 'Open source?', options: [['yes', 'Required'], ['any', 'Don’t care']] },
@@ -175,6 +200,25 @@ export function TerminalsPage() {
           </div>
           <p className="mt-3 text-xs text-muted">✓ yes · ◐ partly · – no · · not recorded</p>
         </div>
+      </Section>
+
+      <Section n="05" title="Separate terminal or the IDE’s?" lead="Many developers keep the IDE for editing and run everything else in a separate terminal app. Both have reasons.">
+        <div className="grid gap-4 md:grid-cols-2">
+          {IDE_OR_NOT.map((col) => (
+            <div key={col.title} className="rounded-xl bg-surface p-4 ring-1 ring-white/10">
+              <p className="mb-3 text-sm font-medium text-ink">{col.title}</p>
+              <dl className="space-y-2.5 text-sm">
+                {col.items.map(([k, v]) => (
+                  <div key={k}>
+                    <dt className="text-ink-2">{k}</dt>
+                    <dd className="text-muted">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))}
+        </div>
+        <p className="mt-4 text-sm text-ink-2">A common mix: quick commands (git, a single test) in the IDE’s terminal; long-running things (dev server, Docker, tmux, Claude Code) in a separate one.</p>
       </Section>
     </>
   )
