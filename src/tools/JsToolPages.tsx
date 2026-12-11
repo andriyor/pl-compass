@@ -1,4 +1,4 @@
-import { AstExplainer, BuildSteps, BuiltOn, BundlerChooser, RuntimeChooser, Engines, LintSetups, TestChooser, TestRoles, TsRunners, VersionSwitching } from '../components/ToolConcepts.tsx'
+import { AstExplainer, BuildSteps, BuiltOn, BundlerChooser, RuntimeChooser, Engines, LintMemory, LintSetups, TestChooser, TestRoles, TsRunners, VersionSwitching } from '../components/ToolConcepts.tsx'
 import { ToolsPage } from './ToolsPage.tsx'
 
 export function RuntimesPage() {
@@ -38,7 +38,10 @@ export function QualityPage() {
     <ToolsPage
       cats={['linter', 'formatter', 'type-checker']}
       first="eslint"
-      concepts={[{ title: 'Pick a setup', lead: 'Linting and formatting come as a pair of JS tools, a single Rust binary, or built into the runtime.', node: (s, p) => <LintSetups selected={s} onPick={p} /> }]}
+      concepts={[
+        { title: 'Pick a setup', lead: 'Linting and formatting come as a pair of JS tools, a single Rust binary, or built into the runtime.', node: (s, p) => <LintSetups selected={s} onPick={p} /> },
+        { title: 'Memory in the editor', lead: 'Typed linting in VS Code, same project: ESLint keeps a second TypeScript program in memory, Oxlint’s extension barely registers.', node: (s, p) => <LintMemory selected={s} onPick={p} /> },
+      ]}
       timelineNote="Oxlint and Oxfmt share the Oxc repo’s stars; tsc’s are the TypeScript repo’s."
     />
   )

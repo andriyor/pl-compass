@@ -362,6 +362,29 @@ export function LintSetups(p: Pick) {
   )
 }
 
+// My test, 2026-12-11: VS Code, one TypeScript project, only that extension on, footprint after 90 s.
+const LINT_MEMORY = [
+  { title: 'ESLint', ids: ['eslint'], ext: 'dbaeumer.vscode-eslint', mb: 290, note: 'typescript-eslint’s projectService builds a second TypeScript program next to the editor’s own, in a server that stays running (~355 MB).' },
+  { title: 'Oxlint', ids: ['oxlint'], ext: 'oxc.oxc-vscode', mb: 0, note: 'A 36 MB language server; the Go type checker (tsgolint) starts for each lint and exits. Command-line peak on one file: 190 MB vs ESLint’s 710 MB.' },
+]
+export function LintMemory(p: Pick) {
+  return (
+    <div className="space-y-3">
+      <div className="grid gap-2 sm:grid-cols-2">
+        {LINT_MEMORY.map((s) => (
+          <div key={s.title} className="rounded-lg bg-surface p-3 ring-1 ring-white/10">
+            <p className="text-sm font-medium text-ink">{s.title} <span className="font-mono text-muted tabular-nums">+{s.mb} MB</span></p>
+            <p className="mb-2.5 text-xs text-muted">{s.ext}</p>
+            <Chips ids={s.ids} {...p} />
+            <p className="mt-2.5 text-sm text-ink-2">{s.note}</p>
+          </div>
+        ))}
+      </div>
+      <p className="text-sm text-ink-2">Not the same rules: the Oxlint run had about 8 typed rules plus its defaults. tsgolint also rejects old tsconfig options (baseUrl, moduleResolution: node), so some projects need a tsconfig update first.</p>
+    </div>
+  )
+}
+
 // ---------- Choosers ----------
 const BUNDLE_CHOICES: Choice[] = [
   { when: 'you’re starting a front-end app or site', pick: ['vite'], label: 'Vite', why: 'The default dev server and bundler; since Vite 8 it runs on Rolldown for dev and production. React, Vue, Svelte and plain TS templates are one command away.', main: true },
