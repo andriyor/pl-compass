@@ -15,6 +15,17 @@ test('every terminal lands in an engine family', () => {
   assert.equal(verdictTone('fails splits'), 'fail')
 })
 
+test('only releases older than 6 months count as stale', async () => {
+  const { staleMonths } = await import('./terminals.ts')
+  const now = new Date('2026-12-11')
+  assert.equal(staleMonths('2026-11-21', now), null)
+  assert.equal(staleMonths('2026-06-12', now), null)
+  assert.equal(staleMonths('2026-05-10', now), 7)
+  assert.equal(staleMonths('2024-02-03', now), 34)
+  assert.equal(staleMonths('', now), null)
+  assert.ok(TERMINALS.filter((t) => t.lastRelease).length >= 25)
+})
+
 test('recommend filters by OS, licence and Electron, and ranks by focus', async () => {
   const { recommend } = await import('./terminals.ts')
   const base = { os: ['mac'], focus: 'features', open: 'any', electron: 'ok' } as const

@@ -19,6 +19,7 @@ export type Terminal = {
   repo: string
   site: string
   lastCommit: string
+  lastRelease: string // YYYY-MM-DD of the latest stable release; empty when not recorded
   company: string
   platformsNote: string
   availability: string // empty when anyone can download it
@@ -53,6 +54,14 @@ export const level = (v: string): -1 | 0 | 1 | 2 => {
   return 1
 }
 export const detail = (v: string) => v.replace(/^[+-]+\s*/, '')
+
+// Whole months since the last release when that's more than 6, else null: only stale releases are worth a warning.
+export const staleMonths = (lastRelease: string, now = new Date()): number | null => {
+  const d = new Date(lastRelease)
+  if (!lastRelease || Number.isNaN(d.getTime())) return null
+  const months = (now.getFullYear() - d.getFullYear()) * 12 + now.getMonth() - d.getMonth() - (now.getDate() < d.getDate() ? 1 : 0)
+  return months > 6 ? months : null
+}
 
 // ---------- "Which one for me?" ----------
 export type Os = 'mac' | 'linux' | 'windows'

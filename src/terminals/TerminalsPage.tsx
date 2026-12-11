@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { BrandIcon } from '../components/BrandIcon.tsx'
 import { Section } from '../components/Section.tsx'
-import { ENGINES, TERM, TERMINALS, detail, engineOf, level, recommend, verdictTone, type Answers } from './terminals.ts'
+import { ENGINES, TERM, TERMINALS, detail, engineOf, level, recommend, staleMonths, verdictTone, type Answers } from './terminals.ts'
 import { Chooser, type Choice } from '../components/ToolConcepts.tsx'
 import { Chip as BaseChip, DetailStack, FitList, Questions, type Pick, type Question } from '../components/Picker.tsx'
 
@@ -12,6 +12,7 @@ const Chip = ({ id, ...p }: Pick & { id: string }) => <BaseChip id={id} name={TE
 
 function Detail({ id }: { id: string }) {
   const t = TERM[id]
+  const stale = staleMonths(t.lastRelease)
   const facts = [
     ['Made by', t.company],
     ['Written in', t.lang],
@@ -23,6 +24,7 @@ function Detail({ id }: { id: string }) {
     ['Licence', t.license],
     ['Config', t.config],
     ['Claude Code', t.claudeCompat],
+    ['Last release', stale === null ? '' : `${t.lastRelease}, ${stale} months ago`],
   ].filter(([, v]) => v)
   return (
     <aside className="h-full rounded-xl bg-surface p-5 ring-1 ring-white/10">

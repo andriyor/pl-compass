@@ -260,6 +260,7 @@ for (const file of walk(root)) {
       repo: str(fm.repo),
       site: str(fm.site),
       lastCommit: str(fm.last_commit),
+      lastRelease: str(fm.last_release),
       company: str(fm.company),
       platformsNote: str(fm.platforms_note),
       availability: str(fm.availability),
