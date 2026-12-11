@@ -7,6 +7,7 @@ import {
   siActix, siAdonisjs, siAiohttp, siDjango, siDotnet, siExpress, siFalcon, siFastapi, siFastify, siFlask, siFresh, siGin, siHono, siKoa, siKtor, siLaravel, siNestjs, siPhoenixframework, siQuarkus, siRocket, siRubyonrails, siSanic, siSpringboot, siSymfony, siTrpc,
   siAlpinedotjs, siAngular, siAstro, siAurelia, siEmberdotjs, siHtmx, siLit, siMarko, siNextdotjs, siNuxt, siPreact, siQwik, siReact, siReactrouter, siSolid, siStencil, siSvelte, siVuedotjs,
   siBabel, siBiome, siBun, siChai, siCloudflareworkers, siDeno, siEsbuild, siEslint, siJasmine, siJest, siMocha, siNodedotjs, siNpm, siNvm, siOxc,
+  siArc, siBrave, siDuckduckgo, siEcosia, siGnuicecat, siMeizu, siFirefoxbrowser, siFloorp, siGooglechrome, siHelium, siLibrewolf, siMullvad, siOpera, siSafari, siSamsung, siTorbrowser, siVivaldi, siZenbrowser,
   siApplemusic, siDeezer, siSoundcloud, siSpotify, siTidal, siYoutubemusic,
   siPnpm, siPostcss, siPrettier, siRolldown, siRollupdotjs, siSwc, siTsnode, siTurbo, siTypescript, siUnjs, siVite, siVitest, siWebpack, siYarn,
 } from 'simple-icons'
@@ -78,6 +79,14 @@ export const LOGOS: Record<string, { path: string; color: string } | { img: stri
   'tm-foot': { img: 'logos/foot.svg' }, 'tm-kwi': { img: 'logos/kwi.svg' }, 'tm-terminal-app': of(siApple, '#f0efec'),
   'tm-cmux': { img: 'logos/cmux.png' }, 'tm-agterm': { img: 'logos/agterm.png' }, 'tm-muxy': { img: 'logos/muxy.png' }, 'tm-tabby': { img: 'logos/tabby.svg' }, 'tm-electerm': { img: 'logos/electerm.png' },
   'tm-xfce4-terminal': of(siXfce), 'tm-deepin-terminal': of(siDeepin), 'tm-gnome-console': of(siGnome),
+  // browsers, keyed `br-<id>`; Simple Icons has no Edge (Microsoft logos were removed), so Edge uses its macOS app icon. GNOME Web and Konqueror use their desktop's logo.
+  'br-edge': { img: 'logos/br/edge.png' },
+  'br-gnu-icecat': of(siGnuicecat, '#f0efec'), 'br-meizu': of(siMeizu, '#f0efec'),
+  // App icons from each browser's site or GitHub org (Wavebox from the installed app). Blitz shows Dioxus Labs', Midori Astian's, Fellou the logo of eazo.ai, where fellou.ai now redirects.
+  ...Object.fromEntries(['beaker', 'beam', 'blitz', 'bromite', 'dolphin', 'dooble', 'fellou', 'firefox-focus', 'horse-browser', 'kiwi-browser', 'kosmik', 'ladybird', 'lightning-web-browser', 'midori', 'min', 'mirror', 'netsurf', 'ora', 'orion', 'otter', 'pale-moon', 'qutebrowser', 'sigmaos', 'surf', 'uc-browser', 'ungoogled-chromium', 'verso', 'waterfox', 'wavebox', 'wexond', 'yandex', 'zeronet'].map((id) => [`br-${id}`, { img: `logos/br/${id}.png` }])),
+  'br-chrome': of(siGooglechrome), 'br-firefox': of(siFirefoxbrowser), 'br-safari': of(siSafari), 'br-brave-browser': of(siBrave), 'br-opera': of(siOpera), 'br-opera-mini': of(siOpera), 'br-opera-touch': of(siOpera),
+  'br-vivaldi': of(siVivaldi), 'br-arc': of(siArc), 'br-zen': of(siZenbrowser), 'br-tor': of(siTorbrowser), 'br-duckduckgo': of(siDuckduckgo), 'br-librewolf': of(siLibrewolf), 'br-floorp': of(siFloorp),
+  'br-mullvad': of(siMullvad, '#f0efec'), 'br-ecosia-browser': of(siEcosia), 'br-helium': of(siHelium), 'br-samsung-browser': of(siSamsung, '#f0efec'), 'br-epiphany': of(siGnome), 'br-konqueror': of(siKde),
   // File managers: app icons from the installed apps, their sites or repos.
   ...Object.fromEntries(['commander-one', 'forklift', 'octal', 'nimble-commander', 'cocoatech', 'marta', 'mucommander', 'doublecmd', 'tilde', 'finder', 'fileside', 'freeman', 'altap-salamander', 'quokka', 'files', 'spacefm', 'sigma-file-manager', 'kodexplorer', 'elfinder', 'krusader', 'onecommander', 'explorerpp', 'total-commander', 'directory-opus', 'xyplorer'].map((id) => [`fm-${id}`, { img: `logos/fm/${id}.png` }])),
   ...Object.fromEntries(['file-commander', 'sunflower', 'farmanager', 'polo', 'pcmanfm-qt', 'filegator', 'nautilus', 'dolphin'].map((id) => [`fm-${id}`, { img: `logos/fm/${id}.svg` }])),

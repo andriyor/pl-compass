@@ -13,6 +13,7 @@ const PyPackagingPage = py('PyPackagingPage')
 const PyQualityPage = py('PyQualityPage')
 const PyTypesPage = py('PyTypesPage')
 const TerminalsPage = lazy(() => import('./terminals/TerminalsPage.tsx').then((m) => ({ default: m.TerminalsPage })))
+const BrowsersPage = lazy(() => import('./browsers/BrowsersPage.tsx').then((m) => ({ default: m.BrowsersPage })))
 const EditorsPage = lazy(() => import('./editors/EditorsPage.tsx').then((m) => ({ default: m.EditorsPage })))
 const SetupPage = lazy(() => import('./setup/SetupPage.tsx').then((m) => ({ default: m.SetupPage })))
 const ObsidianSetupPage = lazy(() => import('./setup/SetupPage.tsx').then((m) => ({ default: m.ObsidianSetupPage })))
@@ -87,6 +88,7 @@ export default function App() {
     'py-types': <PyTypesPage />,
     editors: <EditorsPage />,
     terminals: <TerminalsPage />,
+    browsers: <BrowsersPage />,
     'agent-clis': <AgentClisPage />,
     'file-managers': <FileManagersPage />,
     'api-clients': <ApiClientsPage />,

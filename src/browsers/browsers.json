@@ -1,0 +1,1189 @@
+[
+  {
+    "id": "edge",
+    "name": "Edge",
+    "rank": 1,
+    "engine": "Blink",
+    "basedOn": "",
+    "openSource": "-",
+    "stars": null,
+    "lang": "",
+    "verdict": "good polished tiny interface",
+    "use": "personal",
+    "discontinued": "",
+    "platforms": [
+      "mac",
+      "windows",
+      "linux",
+      "android",
+      "ios"
+    ],
+    "repo": "",
+    "site": "",
+    "features": {
+      "vertical_tabs": "+",
+      "vertical_tabs_pinned": "+",
+      "memory_saver": "+ https://blogs.windows.com/msedgedev/2021/03/04/edge-89-performance/"
+    }
+  },
+  {
+    "id": "chrome",
+    "name": "Chrome",
+    "rank": 2,
+    "engine": "Blink",
+    "basedOn": "",
+    "openSource": "-+ Chromium",
+    "stars": null,
+    "lang": "",
+    "verdict": "",
+    "use": "work",
+    "discontinued": "",
+    "platforms": [
+      "mac",
+      "windows",
+      "linux",
+      "android",
+      "ios"
+    ],
+    "repo": "",
+    "site": "",
+    "features": {
+      "vertical_tabs": "+ since April 2026 (stable), right-click the tab strip → Show tabs vertically https://blog.google/products-and-platforms/products/chrome/new-chrome-productivity-features/",
+      "vertical_tabs_pinned": "+",
+      "nested_tabs": "-",
+      "pins_across_spaces": "-",
+      "profiles": "- https://chrome.google.com/webstore/detail/sessionbox-multi-login-to/megbklhjamjbcafknkgmokldgolkdfig",
+      "command_palette": "-",
+      "memory_saver": "+ https://support.google.com/chrome/answer/12929150?visit_id=638919103984470406-4287189406&p=chrome_memory_saver&rd=1#memory_saver"
+    }
+  },
+  {
+    "id": "vivaldi",
+    "name": "Vivaldi",
+    "rank": 3,
+    "engine": "Blink",
+    "basedOn": "",
+    "openSource": "+- https://vivaldi.com/source/",
+    "stars": null,
+    "lang": "",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "mac",
+      "windows",
+      "linux",
+      "android",
+      "ios"
+    ],
+    "repo": "",
+    "site": "https://vivaldi.com/",
+    "features": {
+      "vertical_tabs": "+",
+      "vertical_tabs_pinned": "+ since 8.3 (2026-11-05), compact grid at top https://vivaldi.com/blog/vivaldi-on-desktop-8-3/",
+      "nested_tabs": "- https://forum.vivaldi.net/topic/24608/implement-tree-style-tabs",
+      "pins_across_spaces": "- https://forum.vivaldi.net/topic/85026/pin-across-workspaces/62?page=4",
+      "command_palette": "+",
+      "memory_saver": "+ [Memory Saver | Vivaldi Browser Help](https://help.vivaldi.com/desktop/tabs/memory-saver/)"
+    }
+  },
+  {
+    "id": "arc",
+    "name": "Arc",
+    "rank": 4,
+    "engine": "Blink",
+    "basedOn": "",
+    "openSource": "-",
+    "stars": null,
+    "lang": "",
+    "verdict": "",
+    "use": "",
+    "discontinued": "2026-12-22: The Browser Company shuts Arc down for Dia; no new accounts since 2026-10-22, data requests until 2026-12-15 https://techcrunch.com/2026/10/22/arc-browser-sunsets-december-22-as-the-browser-company-doubles-down-on-dia/",
+    "platforms": [
+      "mac",
+      "windows",
+      "ios"
+    ],
+    "repo": "",
+    "site": "https://arc.net/",
+    "features": {
+      "vertical_tabs": "+",
+      "vertical_tabs_pinned": "+",
+      "pins_across_spaces": "+ essential",
+      "memory_saver": "+"
+    }
+  },
+  {
+    "id": "zen",
+    "name": "Zen",
+    "rank": 5,
+    "engine": "Gecko",
+    "basedOn": "firefox",
+    "openSource": "+",
+    "stars": 45878,
+    "lang": "C++",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "mac",
+      "windows",
+      "linux"
+    ],
+    "repo": "https://github.com/zen-browser/desktop",
+    "site": "https://www.zen-browser.app/",
+    "features": {
+      "vertical_tabs": "+",
+      "vertical_tabs_pinned": "+ essentials",
+      "nested_tabs": "- https://github.com/zen-browser/desktop/discussions/891 https://github.com/zen-browser/desktop/pull/9355",
+      "pins_across_spaces": "+ essential",
+      "command_palette": "+"
+    }
+  },
+  {
+    "id": "firefox",
+    "name": "Firefox",
+    "rank": 6,
+    "engine": "Gecko",
+    "basedOn": "",
+    "openSource": "+ Gecko",
+    "stars": 13874,
+    "lang": "",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "mac",
+      "windows",
+      "linux",
+      "android",
+      "ios"
+    ],
+    "repo": "https://github.com/mozilla-firefox/firefox",
+    "site": "",
+    "features": {
+      "vertical_tabs": "+",
+      "nested_tabs": "-+ extensions",
+      "pins_across_spaces": "-",
+      "workspaces": "+",
+      "profiles": "+",
+      "memory_saver": "+ https://support.mozilla.org/en-US/kb/unload-inactive-tabs-save-system-memory-firefox"
+    }
+  },
+  {
+    "id": "orion",
+    "name": "Orion",
+    "rank": 7,
+    "engine": "WebKit",
+    "basedOn": "",
+    "openSource": "-",
+    "stars": null,
+    "lang": "",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "mac",
+      "ios"
+    ],
+    "repo": "",
+    "site": "https://kagi.com/orion/",
+    "features": {
+      "vertical_tabs": "+",
+      "vertical_tabs_pinned": "+"
+    }
+  },
+  {
+    "id": "ora",
+    "name": "Ora",
+    "rank": 8,
+    "engine": "WebKit",
+    "basedOn": "",
+    "openSource": "",
+    "stars": 2247,
+    "lang": "swift",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "mac"
+    ],
+    "repo": "https://github.com/the-ora/browser",
+    "site": "",
+    "features": {}
+  },
+  {
+    "id": "sigmaos",
+    "name": "SigmaOS",
+    "rank": 9,
+    "engine": "WebKit",
+    "basedOn": "",
+    "openSource": "",
+    "stars": null,
+    "lang": "",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "mac"
+    ],
+    "repo": "",
+    "site": "https://sigmaos.com/",
+    "features": {}
+  },
+  {
+    "id": "safari",
+    "name": "Safari",
+    "rank": 10,
+    "engine": "WebKit",
+    "basedOn": "",
+    "openSource": "",
+    "stars": null,
+    "lang": "",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "mac",
+      "ios"
+    ],
+    "repo": "",
+    "site": "",
+    "features": {
+      "vertical_tabs": "+",
+      "vertical_tabs_pinned": "-"
+    }
+  },
+  {
+    "id": "beam",
+    "name": "Beam",
+    "rank": 11,
+    "engine": "WebKit",
+    "basedOn": "",
+    "openSource": "",
+    "stars": 76,
+    "lang": "",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "mac"
+    ],
+    "repo": "https://github.com/beamlegacy/beam",
+    "site": "",
+    "features": {}
+  },
+  {
+    "id": "horse-browser",
+    "name": "Horse",
+    "rank": 12,
+    "engine": "Electron",
+    "basedOn": "",
+    "openSource": "",
+    "stars": null,
+    "lang": "",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "mac"
+    ],
+    "repo": "",
+    "site": "https://browser.horse/",
+    "features": {}
+  },
+  {
+    "id": "opera",
+    "name": "Opera",
+    "rank": 13,
+    "engine": "Blink",
+    "basedOn": "",
+    "openSource": "",
+    "stars": null,
+    "lang": "",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "mac",
+      "windows",
+      "linux",
+      "android",
+      "ios"
+    ],
+    "repo": "",
+    "site": "",
+    "features": {
+      "vertical_tabs": "- https://forums.opera.com/topic/83970/vertical-tabs?lang=en-US"
+    }
+  },
+  {
+    "id": "kosmik",
+    "name": "Kosmik",
+    "rank": 14,
+    "engine": "Blink",
+    "basedOn": "",
+    "openSource": "",
+    "stars": null,
+    "lang": "",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "mac",
+      "windows"
+    ],
+    "repo": "",
+    "site": "https://www.kosmik.app/",
+    "features": {}
+  },
+  {
+    "id": "duckduckgo",
+    "name": "DuckDuckGo",
+    "rank": 15,
+    "engine": "Blink",
+    "basedOn": "",
+    "openSource": "",
+    "stars": null,
+    "lang": "",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "mac",
+      "windows",
+      "android",
+      "ios"
+    ],
+    "repo": "",
+    "site": "https://duckduckgo.com/",
+    "features": {
+      "tabs_grouping": "-"
+    }
+  },
+  {
+    "id": "wavebox",
+    "name": "Wavebox",
+    "rank": 16,
+    "engine": "Blink",
+    "basedOn": "",
+    "openSource": "",
+    "stars": 1377,
+    "lang": "",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "mac",
+      "windows",
+      "linux"
+    ],
+    "repo": "https://github.com/wavebox/waveboxapp",
+    "site": "https://wavebox.io/",
+    "features": {
+      "vertical_tabs": "- шось не понятно"
+    }
+  },
+  {
+    "id": "mirror",
+    "name": "Mirror",
+    "rank": 17,
+    "engine": "WebKit",
+    "basedOn": "",
+    "openSource": "",
+    "stars": null,
+    "lang": "",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "mac"
+    ],
+    "repo": "",
+    "site": "https://www.mirror.work/en/",
+    "features": {}
+  },
+  {
+    "id": "surf",
+    "name": "Surf",
+    "rank": 18,
+    "engine": "",
+    "basedOn": "",
+    "openSource": "",
+    "stars": null,
+    "lang": "",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "mac",
+      "windows",
+      "linux"
+    ],
+    "repo": "",
+    "site": "https://deta.surf/",
+    "features": {}
+  },
+  {
+    "id": "helium",
+    "name": "Helium",
+    "rank": 19,
+    "engine": "",
+    "basedOn": "",
+    "openSource": "",
+    "stars": 22809,
+    "lang": "",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "mac",
+      "windows",
+      "linux"
+    ],
+    "repo": "https://github.com/imputnet/helium",
+    "site": "",
+    "features": {
+      "vertical_tabs": "- https://github.com/imputnet/helium/issues/91"
+    }
+  },
+  {
+    "id": "fellou",
+    "name": "Fellou",
+    "rank": 20,
+    "engine": "",
+    "basedOn": "",
+    "openSource": "",
+    "stars": null,
+    "lang": "",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "mac",
+      "windows"
+    ],
+    "repo": "",
+    "site": "https://fellou.ai/",
+    "features": {}
+  },
+  {
+    "id": "mullvad",
+    "name": "Mullvad Browser",
+    "rank": 21,
+    "engine": "Gecko",
+    "basedOn": "",
+    "openSource": "",
+    "stars": null,
+    "lang": "",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "mac",
+      "windows",
+      "linux"
+    ],
+    "repo": "",
+    "site": "https://mullvad.net/en/browser",
+    "features": {}
+  },
+  {
+    "id": "floorp",
+    "name": "Floorp",
+    "rank": 22,
+    "engine": "Gecko",
+    "basedOn": "firefox",
+    "openSource": "",
+    "stars": 8499,
+    "lang": "C++",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "mac",
+      "windows",
+      "linux"
+    ],
+    "repo": "https://github.com/floorp-Projects/floorp/",
+    "site": "",
+    "features": {}
+  },
+  {
+    "id": "brave-browser",
+    "name": "Brave",
+    "rank": 23,
+    "engine": "Blink",
+    "basedOn": "",
+    "openSource": "+",
+    "stars": 24255,
+    "lang": "js",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "mac",
+      "windows",
+      "linux",
+      "android",
+      "ios"
+    ],
+    "repo": "https://github.com/brave/brave-browser",
+    "site": "https://brave.com/",
+    "features": {
+      "vertical_tabs": "+"
+    }
+  },
+  {
+    "id": "midori",
+    "name": "Midori",
+    "rank": 24,
+    "engine": "Gecko",
+    "basedOn": "",
+    "openSource": "",
+    "stars": 423,
+    "lang": "",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "mac",
+      "windows",
+      "linux",
+      "android"
+    ],
+    "repo": "https://github.com/goastian/midori-desktop",
+    "site": "",
+    "features": {}
+  },
+  {
+    "id": "ladybird",
+    "name": "Ladybird",
+    "rank": 25,
+    "engine": "",
+    "basedOn": "",
+    "openSource": "",
+    "stars": 67198,
+    "lang": "C++",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "mac",
+      "linux"
+    ],
+    "repo": "https://github.com/LadybirdBrowser/ladybird",
+    "site": "https://ladybird.org/",
+    "features": {}
+  },
+  {
+    "id": "gnu-icecat",
+    "name": "GNU IceCat",
+    "rank": 26,
+    "engine": "Gecko",
+    "basedOn": "",
+    "openSource": "",
+    "stars": null,
+    "lang": "",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "linux"
+    ],
+    "repo": "",
+    "site": "https://www.gnu.org/software/gnuzilla/",
+    "features": {}
+  },
+  {
+    "id": "tor",
+    "name": "Tor Browser",
+    "rank": 27,
+    "engine": "Gecko",
+    "basedOn": "",
+    "openSource": "",
+    "stars": null,
+    "lang": "",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "mac",
+      "windows",
+      "linux",
+      "android"
+    ],
+    "repo": "",
+    "site": "https://www.torproject.org/",
+    "features": {}
+  },
+  {
+    "id": "konqueror",
+    "name": "Konqueror",
+    "rank": 28,
+    "engine": "WebKit",
+    "basedOn": "",
+    "openSource": "",
+    "stars": null,
+    "lang": "",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "linux"
+    ],
+    "repo": "",
+    "site": "",
+    "features": {}
+  },
+  {
+    "id": "librewolf",
+    "name": "LibreWolf",
+    "rank": 29,
+    "engine": "Gecko",
+    "basedOn": "firefox",
+    "openSource": "",
+    "stars": null,
+    "lang": "",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "mac",
+      "windows",
+      "linux"
+    ],
+    "repo": "",
+    "site": "https://librewolf.net/",
+    "features": {}
+  },
+  {
+    "id": "qutebrowser",
+    "name": "qutebrowser",
+    "rank": 30,
+    "engine": "WebKit",
+    "basedOn": "",
+    "openSource": "+",
+    "stars": 11773,
+    "lang": "python",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "mac",
+      "windows",
+      "linux"
+    ],
+    "repo": "https://github.com/qutebrowser/qutebrowser",
+    "site": "https://www.qutebrowser.org/",
+    "features": {}
+  },
+  {
+    "id": "otter",
+    "name": "Otter",
+    "rank": 31,
+    "engine": "WebKit",
+    "basedOn": "",
+    "openSource": "+",
+    "stars": 1992,
+    "lang": "C++",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "mac",
+      "windows",
+      "linux"
+    ],
+    "repo": "https://github.com/OtterBrowser/otter-browser",
+    "site": "https://otter-browser.org/",
+    "features": {}
+  },
+  {
+    "id": "dooble",
+    "name": "Dooble",
+    "rank": 32,
+    "engine": "Blink",
+    "basedOn": "",
+    "openSource": "+",
+    "stars": 530,
+    "lang": "C++",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "mac",
+      "windows",
+      "linux"
+    ],
+    "repo": "https://github.com/textbrowser/dooble",
+    "site": "",
+    "features": {}
+  },
+  {
+    "id": "pale-moon",
+    "name": "Pale Moon",
+    "rank": 33,
+    "engine": "",
+    "basedOn": "",
+    "openSource": "",
+    "stars": null,
+    "lang": "",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "windows",
+      "linux"
+    ],
+    "repo": "",
+    "site": "",
+    "features": {}
+  },
+  {
+    "id": "waterfox",
+    "name": "Waterfox",
+    "rank": 34,
+    "engine": "",
+    "basedOn": "",
+    "openSource": "+",
+    "stars": 6393,
+    "lang": "",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "mac",
+      "windows",
+      "linux"
+    ],
+    "repo": "https://github.com/BrowserWorks/waterfox",
+    "site": "",
+    "features": {}
+  },
+  {
+    "id": "firefox-focus",
+    "name": "Firefox Focus",
+    "rank": 35,
+    "engine": "",
+    "basedOn": "",
+    "openSource": "+",
+    "stars": 2081,
+    "lang": "",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "repo": "https://github.com/mozilla-mobile/focus-android",
+    "site": "",
+    "features": {}
+  },
+  {
+    "id": "opera-touch",
+    "name": "Opera Touch",
+    "rank": 36,
+    "engine": "",
+    "basedOn": "",
+    "openSource": "-",
+    "stars": null,
+    "lang": "",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "repo": "",
+    "site": "",
+    "features": {}
+  },
+  {
+    "id": "opera-mini",
+    "name": "Opera Mini",
+    "rank": 37,
+    "engine": "",
+    "basedOn": "",
+    "openSource": "",
+    "stars": null,
+    "lang": "",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "repo": "",
+    "site": "",
+    "features": {}
+  },
+  {
+    "id": "uc-browser",
+    "name": "UC Browser",
+    "rank": 38,
+    "engine": "",
+    "basedOn": "",
+    "openSource": "-",
+    "stars": null,
+    "lang": "",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "repo": "",
+    "site": "",
+    "features": {}
+  },
+  {
+    "id": "meizu",
+    "name": "Meizu",
+    "rank": 39,
+    "engine": "",
+    "basedOn": "",
+    "openSource": "-",
+    "stars": null,
+    "lang": "",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "android"
+    ],
+    "repo": "",
+    "site": "",
+    "features": {}
+  },
+  {
+    "id": "dolphin",
+    "name": "Dolphin",
+    "rank": 40,
+    "engine": "",
+    "basedOn": "",
+    "openSource": "-",
+    "stars": null,
+    "lang": "",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "repo": "",
+    "site": "",
+    "features": {}
+  },
+  {
+    "id": "ecosia-browser",
+    "name": "Ecosia",
+    "rank": 41,
+    "engine": "",
+    "basedOn": "",
+    "openSource": "-",
+    "stars": null,
+    "lang": "",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "mac",
+      "windows",
+      "android",
+      "ios"
+    ],
+    "repo": "",
+    "site": "",
+    "features": {}
+  },
+  {
+    "id": "kiwi-browser",
+    "name": "Kiwi",
+    "rank": 42,
+    "engine": "",
+    "basedOn": "",
+    "openSource": "-",
+    "stars": null,
+    "lang": "",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "android"
+    ],
+    "repo": "",
+    "site": "",
+    "features": {}
+  },
+  {
+    "id": "lightning-web-browser",
+    "name": "Lightning Web Browser",
+    "rank": 43,
+    "engine": "",
+    "basedOn": "",
+    "openSource": "+",
+    "stars": 2458,
+    "lang": "kotlin",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "android"
+    ],
+    "repo": "https://github.com/anthonycr/Lightning-Browser",
+    "site": "",
+    "features": {}
+  },
+  {
+    "id": "samsung-browser",
+    "name": "Samsung Internet",
+    "rank": 44,
+    "engine": "",
+    "basedOn": "",
+    "openSource": "",
+    "stars": null,
+    "lang": "",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "android"
+    ],
+    "repo": "",
+    "site": "",
+    "features": {}
+  },
+  {
+    "id": "bromite",
+    "name": "Bromite",
+    "rank": 45,
+    "engine": "",
+    "basedOn": "",
+    "openSource": "",
+    "stars": 6322,
+    "lang": "",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "android"
+    ],
+    "repo": "https://github.com/bromite/bromite",
+    "site": "",
+    "features": {}
+  },
+  {
+    "id": "epiphany",
+    "name": "GNOME Web",
+    "rank": 46,
+    "engine": "",
+    "basedOn": "",
+    "openSource": "",
+    "stars": 88,
+    "lang": "C",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "linux"
+    ],
+    "repo": "https://gitlab.gnome.org/GNOME/epiphany",
+    "site": "",
+    "features": {}
+  },
+  {
+    "id": "min",
+    "name": "Min",
+    "rank": 47,
+    "engine": "Electron",
+    "basedOn": "",
+    "openSource": "",
+    "stars": 9257,
+    "lang": "",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "mac",
+      "windows",
+      "linux"
+    ],
+    "repo": "https://github.com/minbrowser/min",
+    "site": "",
+    "features": {}
+  },
+  {
+    "id": "wexond",
+    "name": "Wexond",
+    "rank": 48,
+    "engine": "",
+    "basedOn": "",
+    "openSource": "",
+    "stars": 2714,
+    "lang": "",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "mac",
+      "windows",
+      "linux"
+    ],
+    "repo": "https://github.com/wexond/browser-base",
+    "site": "",
+    "features": {}
+  },
+  {
+    "id": "beaker",
+    "name": "Beaker",
+    "rank": 49,
+    "engine": "",
+    "basedOn": "",
+    "openSource": "",
+    "stars": 6732,
+    "lang": "",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "mac",
+      "windows",
+      "linux"
+    ],
+    "repo": "https://github.com/beakerbrowser/beaker",
+    "site": "",
+    "features": {}
+  },
+  {
+    "id": "zeronet",
+    "name": "ZeroNet",
+    "rank": 50,
+    "engine": "",
+    "basedOn": "",
+    "openSource": "",
+    "stars": 18774,
+    "lang": "",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "mac",
+      "windows",
+      "linux"
+    ],
+    "repo": "https://github.com/HelloZeroNet/ZeroNet",
+    "site": "",
+    "features": {}
+  },
+  {
+    "id": "ungoogled-chromium",
+    "name": "ungoogled-chromium",
+    "rank": 51,
+    "engine": "",
+    "basedOn": "",
+    "openSource": "",
+    "stars": 28292,
+    "lang": "",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "mac",
+      "windows",
+      "linux"
+    ],
+    "repo": "https://github.com/ungoogled-software/ungoogled-chromium",
+    "site": "",
+    "features": {}
+  },
+  {
+    "id": "yandex",
+    "name": "Yandex Browser",
+    "rank": 52,
+    "engine": "Blink",
+    "basedOn": "",
+    "openSource": "-+ Chromoum",
+    "stars": null,
+    "lang": "",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "mac",
+      "windows",
+      "linux",
+      "android",
+      "ios"
+    ],
+    "repo": "",
+    "site": "",
+    "features": {}
+  },
+  {
+    "id": "verso",
+    "name": "Verso",
+    "rank": 53,
+    "engine": "Servo",
+    "basedOn": "",
+    "openSource": "",
+    "stars": 5375,
+    "lang": "rust",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "mac",
+      "windows",
+      "linux"
+    ],
+    "repo": "https://github.com/versotile-org/verso",
+    "site": "",
+    "features": {}
+  },
+  {
+    "id": "blitz",
+    "name": "Blitz",
+    "rank": 54,
+    "engine": "",
+    "basedOn": "",
+    "openSource": "",
+    "stars": 4488,
+    "lang": "",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "mac",
+      "windows",
+      "linux"
+    ],
+    "repo": "https://github.com/DioxusLabs/blitz",
+    "site": "",
+    "features": {}
+  },
+  {
+    "id": "netsurf",
+    "name": "NetSurf",
+    "rank": 55,
+    "engine": "",
+    "basedOn": "",
+    "openSource": "",
+    "stars": null,
+    "lang": "",
+    "verdict": "",
+    "use": "",
+    "discontinued": "",
+    "platforms": [
+      "linux"
+    ],
+    "repo": "",
+    "site": "https://www.netsurf-browser.org/",
+    "features": {}
+  }
+]

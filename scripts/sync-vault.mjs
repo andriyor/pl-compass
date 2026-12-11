@@ -64,6 +64,12 @@ const PY_LANG = { python: 'Python', rust: 'Rust' }
 const editors = []
 const EDITOR_NAMES = { 'jetbrains-webstorm': 'WebStorm', vscode: 'VS Code', zed: 'Zed', kate: 'Kate', lapce: 'Lapce', eclipse: 'Eclipse', pulsar: 'Pulsar', 'lite-xl': 'Lite XL', geany: 'Geany', codelite: 'CodeLite', KomodoEdit: 'Komodo Edit', ninja: 'NINJA-IDE', cursor: 'Cursor', windsurf: 'Windsurf', kiro: 'Kiro', antigravity: 'Antigravity', sublime: 'Sublime Text', nova: 'Nova', notepadqq: 'Notepadqq', 'gnome-builder': 'GNOME Builder', pluma: 'Pluma', atom: 'Atom', brackets: 'Brackets', lite: 'lite', oni2: 'Onivim 2', LightTable: 'Light Table' }
 const EDITOR_META = new Set(['type', 'created', 'rank', 'stars', 'lang', 'native', 'terminal_engine', 'platforms', 'open_source', 'archived', 'paid', 'ai', 'require_login', 'kind', 'company', 'why_not', 'repo', 'site', 'last_update', 'supported_langs', 'sub_usd_month', 'sub_active', 'sub_reason', 'first_release', 'first_release_approx', 'ended'])
+// Browsers: every `type: browser` note; `rank` is the note author's own. Tab managers: every `type: tab-manager` note.
+const browsers = []
+const tabManagers = []
+const BROWSER_NAMES = { chrome: 'Chrome', firefox: 'Firefox', vivaldi: 'Vivaldi', zen: 'Zen', ora: 'Ora', sigmaos: 'SigmaOS', beam: 'Beam', 'horse browser': 'Horse', kosmik: 'Kosmik', wavebox: 'Wavebox', mirror: 'Mirror', surf: 'Surf', fellou: 'Fellou', helium: 'Helium', floorp: 'Floorp', ladybird: 'Ladybird', midori: 'Midori', mullvad: 'Mullvad Browser', dooble: 'Dooble', qutebrowser: 'qutebrowser', bromite: 'Bromite', epiphany: 'GNOME Web', min: 'Min', wexond: 'Wexond', beaker: 'Beaker', 'ungoogled-chromium': 'ungoogled-chromium', blitz: 'Blitz', verso: 'Verso', netsurf: 'NetSurf', 'samsung browser': 'Samsung Internet', 'UC browser': 'UC Browser', 'Brave Browser': 'Brave', 'Ecosia Browser': 'Ecosia', 'Kiwi Browser (Chrome)': 'Kiwi', Tor: 'Tor Browser', Yandex: 'Yandex Browser', Epiphany: 'GNOME Web' }
+const BROWSER_ENGINES = { blink: 'Blink', gecko: 'Gecko', webkit: 'WebKit', servo: 'Servo', electron: 'Electron' }
+const BROWSER_FEATURES = ['vertical_tabs', 'vertical_tabs_pinned', 'nested_tabs', 'pins_across_spaces', 'workspaces', 'tabs_grouping', 'profiles', 'command_palette', 'memory_saver']
 // Terminal emulators: every `type: terminal-emulator` note; `rank_mac` and `verdict` are the note author's own.
 const terminals = []
 const TERM_NAMES = { alacritty: 'Alacritty', ghostty: 'Ghostty', wezterm: 'WezTerm', hyper: 'Hyper', tabby: 'Tabby', guake: 'Guake', tilda: 'Tilda', tilix: 'Tilix', konsole: 'Konsole', yakuake: 'Yakuake', 'gnome-terminal': 'GNOME Terminal', lxterminal: 'LXTerminal', 'mate-terminal': 'MATE Terminal', 'xfce4-terminal': 'Xfce Terminal', ptyxis: 'Ptyxis', 'deepin-terminal': 'Deepin Terminal', rex: 'Rex' }
@@ -240,6 +246,48 @@ for (const file of walk(root)) {
     })
     continue
   }
+  if (fm?.type === 'browser') {
+    const stem = basename(file, '.md')
+    browsers.push({
+      id: stem.replace(/\s*\(.*\)/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-+$/, ''),
+      name: BROWSER_NAMES[stem] ?? stem,
+      rank: fm.rank,
+      engine: BROWSER_ENGINES[String(fm.engine ?? '').toLowerCase()] ?? '',
+      basedOn: str(fm.based_on),
+      openSource: str(fm.open_source),
+      stars: typeof fm.stars === 'number' ? fm.stars : null,
+      lang: str(fm.language),
+      verdict: str(fm.verdict),
+      use: str(fm.use),
+      discontinued: str(fm.discontinued), // "YYYY-MM-DD: why", the date it stops or stopped working
+      platforms: Array.isArray(fm.platform) ? fm.platform : [],
+      repo: str(fm.repo),
+      site: str(fm.site),
+      features: Object.fromEntries(BROWSER_FEATURES.filter((k) => fm[k] != null).map((k) => [k, str(fm[k])])),
+    })
+    continue
+  }
+  if (fm?.type === 'tab-manager') {
+    const stem = basename(file, '.md')
+    tabManagers.push({
+      id: stem.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+      name: stem,
+      users: typeof fm.users === 'number' ? fm.users : null,
+      stars: typeof fm.stars === 'number' ? fm.stars : null,
+      price: str(fm.price),
+      sync: fm.sync === true,
+      syncFree: fm.sync_free === true,
+      syncHow: str(fm.sync_how),
+      mv3: fm.mv3 == null ? null : fm.mv3 === true,
+      openSource: fm.open_source === true,
+      archived: fm.archived === true,
+      lastUpdate: str(fm.last_update),
+      browsers: Array.isArray(fm.browsers) ? fm.browsers : [],
+      problems: str(fm.problems),
+      site: str(fm.site || fm.store || fm.repo),
+    })
+    continue
+  }
   if (fm?.type === 'terminal-emulator') {
     const stem = basename(file, '.md')
     terminals.push({
@@ -334,6 +382,12 @@ console.log(`wrote ${agentClis.length} agent CLI notes to src/agent-clis/agentcl
 financeApps.sort((a, b) => b.rank - a.rank || (b.stars ?? 0) - (a.stars ?? 0) || a.name.localeCompare(b.name))
 writeFileSync(new URL('../src/setup/financeapps.json', import.meta.url), JSON.stringify(financeApps, null, 2) + '\n')
 console.log(`wrote ${financeApps.length} finance app notes to src/setup/financeapps.json`)
+browsers.sort((a, b) => a.rank - b.rank)
+writeFileSync(new URL('../src/browsers/browsers.json', import.meta.url), JSON.stringify(browsers, null, 2) + '\n')
+console.log(`wrote ${browsers.length} browser notes to src/browsers/browsers.json`)
+tabManagers.sort((a, b) => (b.users ?? 0) - (a.users ?? 0))
+writeFileSync(new URL('../src/browsers/tabmanagers.json', import.meta.url), JSON.stringify(tabManagers, null, 2) + '\n')
+console.log(`wrote ${tabManagers.length} tab manager notes to src/browsers/tabmanagers.json`)
 terminals.sort((a, b) => (a.rankMac ?? 99) - (b.rankMac ?? 99) || (b.stars ?? 0) - (a.stars ?? 0))
 writeFileSync(new URL('../src/terminals/terminals.json', import.meta.url), JSON.stringify(terminals, null, 2) + '\n')
 console.log(`wrote ${terminals.length} terminal notes to src/terminals/terminals.json`)

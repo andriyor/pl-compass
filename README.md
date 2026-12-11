@@ -56,6 +56,17 @@ A tab (`#terminals`) under Dev, built from every `type: terminal-emulator` note:
 3. **The engine underneath.** Terminals grouped by engine: libghostty, alacritty_terminal, xterm.js, VTE, Konsole/Qt, own.
 4. **The must-haves.** Your current top matches against native app, open source, tabs, splits, search and notifications.
 
+### Browsers tab
+
+A tab (`#browsers`) under Dev, built from every `type: browser` note and the `type: tab-manager` notes in the vault:
+
+1. **Which one for me?** Desktop OS and phone filter by each note's `platform`; three more questions (what matters most, engine, open source) re-rank the browsers live from their tab features, my memory test, the licence and my ranking.
+2. **Ranked.** The notes' own ranking, with a detail panel: engine, source, platforms and the tab features each note records.
+3. **The engine underneath.** Browsers grouped by engine: Blink, Gecko, WebKit, Servo, Electron.
+4. **Tab features.** Vertical tabs, pinned tabs in the sidebar, nested tabs, pins across spaces, workspaces, profiles, command palette and memory saver.
+5. **Hundreds of tabs after a restart.** My own test of Edge, Chrome, Firefox and Safari with 200 Wikipedia tabs: memory with one empty tab, with all 200 loaded, and after quitting and reopening. The numbers live in `src/browsers/browsers.ts`, not the vault.
+6. **Saving tabs out of the browser.** OneTab, Tabox, Toast, FreezeTab and Better OneTab: users, sync, price and status.
+
 ### Python tabs
 
 Three pages under Dev → Languages → Python, built from the vault's `type: py-tool` notes, the Python package-manager notes, and any note tagged `py_tool` (uv, mise, asdf), all marked `compass: true`:

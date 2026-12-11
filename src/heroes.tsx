@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import AGENTS from './agent-clis/agentclis.json' with { type: 'json' }
 import { API_CLIENTS } from './api-clients/apiclients.ts'
+import BROWSERS from './browsers/browsers.json' with { type: 'json' }
 import FILE_MANAGERS from './file-managers/filemanagers.json' with { type: 'json' }
 import { FRAMEWORKS } from './frameworks/frameworks.ts'
 import { FRONTS } from './frontend/frontends.ts'
@@ -72,6 +73,10 @@ export const HEROES = {
   terminals: {
     title: <>Same shell, a different <span className="text-gc">window</span>.</>,
     lead: <>Terminal emulators ranked for macOS, which to pick on each OS, and the handful of engines nearly all of them are built on.</>,
+  },
+  browsers: {
+    title: <>Keep the tabs, <span className="text-gc">not the memory</span>.</>,
+    lead: <>{BROWSERS.length} browsers ranked for my daily use, the engines under them, their tab features, and what hundreds of tabs really cost after a restart.</>,
   },
   'agent-clis': {
     title: <>An <span className="text-gc">agent</span> in the terminal.</>,

@@ -1,0 +1,108 @@
+[
+  {
+    "id": "onetab",
+    "name": "OneTab",
+    "users": 2000000,
+    "stars": null,
+    "price": "free; Backup & Sync $39.99/year per license (https://www.one-tab.com/sync)",
+    "sync": true,
+    "syncFree": false,
+    "syncHow": "paid Backup & Sync, end-to-end encrypted on OneTab server, up to 100 browsers/profiles per license; syncs saved tabs and settings only",
+    "mv3": true,
+    "openSource": false,
+    "archived": false,
+    "lastUpdate": "2026-10-11",
+    "browsers": [
+      "chrome",
+      "firefox",
+      "edge",
+      "safari"
+    ],
+    "problems": "uninstalling the extension deletes stored tabs; lost all tabs before (see browsers.md)",
+    "site": "https://www.one-tab.com/"
+  },
+  {
+    "id": "tabox",
+    "name": "Tabox",
+    "users": 30000,
+    "stars": 122,
+    "price": "free; Pro $5.99/month or $59.99/year for AI and shared folders (price from a third-party review)",
+    "sync": true,
+    "syncFree": true,
+    "syncHow": "your own Google Drive (app folder), free; collections sync between Chrome, Edge and Firefox",
+    "mv3": true,
+    "openSource": false,
+    "archived": false,
+    "lastUpdate": "2026-11-03",
+    "browsers": [
+      "chrome",
+      "edge",
+      "firefox"
+    ],
+    "problems": "source-available licence, not open source; Save & Close works one window at a time",
+    "site": "https://tabox.co"
+  },
+  {
+    "id": "toast",
+    "name": "Toast",
+    "users": 10000,
+    "stars": null,
+    "price": "free 5 folders per browser; Pro $5/month or $3/month billed yearly ($36/year), 14-day trial",
+    "sync": true,
+    "syncFree": false,
+    "syncHow": "own cloud; free syncs folders to the web app only, Pro syncs between extensions and live tabs",
+    "mv3": true,
+    "openSource": false,
+    "archived": false,
+    "lastUpdate": "2026-11-15",
+    "browsers": [
+      "chrome",
+      "firefox",
+      "edge",
+      "safari",
+      "opera",
+      "ios"
+    ],
+    "problems": "",
+    "site": "https://dotoast.com"
+  },
+  {
+    "id": "freezetab",
+    "name": "FreezeTab",
+    "users": 5000,
+    "stars": null,
+    "price": "free; Pro $2.99/month, 7-day trial",
+    "sync": true,
+    "syncFree": false,
+    "syncHow": "own cloud, Pro only",
+    "mv3": null,
+    "openSource": false,
+    "archived": false,
+    "lastUpdate": "2023-10-30",
+    "browsers": [
+      "chrome"
+    ],
+    "problems": "no update since 2023-10",
+    "site": "https://www.freezetab.com/"
+  },
+  {
+    "id": "better-onetab",
+    "name": "Better OneTab",
+    "users": null,
+    "stars": 1753,
+    "price": "free, MIT",
+    "sync": true,
+    "syncFree": true,
+    "syncHow": "author's sync server (https://github.com/cnwangjie/better-onetab-sync-server), self-hostable with docker-compose",
+    "mv3": false,
+    "openSource": true,
+    "archived": false,
+    "lastUpdate": "2025-03-31",
+    "browsers": [
+      "chrome",
+      "firefox"
+    ],
+    "problems": "repo archived 2025-03-31; Manifest V2, so it no longer runs in current Chrome; sync broke before (issue 128); slow with many lists (issue 55)",
+    "site": "https://chromewebstore.google.com/detail/better-onetab/eookhngofldnbnidjlbkeecljkfpmfpg"
+  }
+]
