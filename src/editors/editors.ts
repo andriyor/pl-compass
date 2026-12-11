@@ -43,6 +43,14 @@ export const level = (v: string): -1 | 0 | 1 | 2 | 3 => {
 export const detail = (v: string) => v.replace(/^[+-]+\s*/, '')
 
 // How it is built, from the `native` property.
+// My own test, 2026-12-11 on a 32 GB Mac: 1, 5 and 10 TypeScript projects, each in its own window with one .ts file open.
+// Memory is the macOS footprint (what Activity Monitor shows) of the editor and every process it starts. One run each.
+export const PROJECT_MEMORY = [
+  { id: 'zed', version: 'Preview 1.32', gb: [1.4, 6.1, 10.9] },
+  { id: 'jetbrains-webstorm', version: '2026.3', gb: [3.6, 7.0, 12.0] },
+] as const
+export const PROJECT_COUNTS = [1, 5, 10] as const
+
 export const BUILT = [
   { key: 'electron', title: 'Electron', sub: 'a bundled browser: huge plugin ecosystems, more memory' },
   { key: 'cross native', title: 'Cross-platform native', sub: 'one native codebase (Rust, Java, C++) on every OS' },

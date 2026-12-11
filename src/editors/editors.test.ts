@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { EDITORS, GROUPS, level, ranked } from './editors.ts'
+import { EDITOR, EDITORS, GROUPS, PROJECT_COUNTS, PROJECT_MEMORY, level, ranked } from './editors.ts'
 
 test('editors are synced, ranked ones in order', () => {
   assert.ok(EDITORS.length >= 20)
@@ -31,4 +31,12 @@ test('recommend filters by OS, licence, price and forced AI, and ranks by focus'
   assert.ok(recommend({ ...base, price: 'free' }).every((s) => isFree(s.e)) && !ids({ price: 'free' }).includes('sublime'))
   assert.ok(recommend({ ...base, open: 'yes' }).every((s) => s.e.openSource))
   assert.ok(!ids({}).some((id) => ['atom', 'textmate'].includes(id)), 'archived editors are never suggested')
+})
+
+test('project memory test: editors exist and memory grows with projects', () => {
+  for (const m of PROJECT_MEMORY) {
+    assert.ok(EDITOR[m.id], m.id)
+    assert.equal(m.gb.length, PROJECT_COUNTS.length)
+    assert.ok(m.gb.every((v, i) => i === 0 || v > m.gb[i - 1]), m.id)
+  }
 })

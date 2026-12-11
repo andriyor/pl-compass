@@ -44,8 +44,9 @@ A tab (`#editors`) under Dev, built from every `type: editor` note in the vault:
 2. **Which one should I use?** Zed, WebStorm, VS Code, the AI forks, light text editors, Java IDEs, Atom's successors.
 3. **How it's built.** Electron, cross-platform native and platform native.
 4. **Head to head.** VS Code, Zed and WebStorm on the Features, Git, JS/TS and Markdown fields of `editors.base`.
-5. **History.** Each editor's lifespan from first release to today or the year it stopped, coloured by how it's built.
-6. **Archived.** Editors that stopped, and what continues them.
+5. **Memory with many projects.** My test of Zed and WebStorm with 1, 5 and 10 TypeScript projects open.
+6. **History.** Each editor's lifespan from first release to today or the year it stopped, coloured by how it's built.
+7. **Archived.** Editors that stopped, and what continues them.
 
 ### Terminals tab
 

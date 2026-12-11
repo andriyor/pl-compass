@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { BrandIcon } from '../components/BrandIcon.tsx'
-import { BUILT, EDITOR, EDITORS, GROUPS, built, detail, label, level, ranked, recommend, type Answers } from './editors.ts'
+import { BUILT, EDITOR, EDITORS, GROUPS, PROJECT_COUNTS, PROJECT_MEMORY, built, detail, label, level, ranked, recommend, type Answers } from './editors.ts'
 import { Section } from '../components/Section.tsx'
 import { Chooser, type Choice } from '../components/ToolConcepts.tsx'
 import { Chip as BaseChip, DetailStack, FitList, Questions, type Pick, type Question } from '../components/Picker.tsx'
 
 const Logo = ({ id, size = 16 }: { id: string; size?: number }) => <BrandIcon id={`ed-${id}`} name={EDITOR[id].name} size={size} />
 const fmt = (n: number) => (n >= 1000 ? `${Math.round(n / 100) / 10}k` : String(n))
+const MAX_PROJECT_GB = Math.max(...PROJECT_MEMORY.flatMap((m) => m.gb))
 const yes = (v: string) => v.trim().startsWith('+')
 
 const Chip = ({ id, ...p }: Pick & { id: string }) => <BaseChip id={id} name={EDITOR[id].name} icon={`ed-${id}`} {...p} />
@@ -256,11 +257,40 @@ export function EditorsPage() {
         </div>
       </Section>
 
-      <Section n="06" title="History" lead="Thirty years of editors. Each era had its winner: NetBeans and Eclipse, then Notepad++ and Sublime Text, then Atom and VS Code on Electron, now native Rust editors and AI forks of VS Code.">
+      <Section n="06" title="Memory with many projects" lead="My own test: Zed and WebStorm with 1, 5 and 10 TypeScript projects open, each in its own window. Zed is far lighter on one project; with more projects the gap shrinks, because each Zed window starts its own language server while WebStorm shares one Java process.">
+        <div className="rounded-xl bg-surface p-5 ring-1 ring-white/10">
+          <div className="mb-4 flex flex-wrap gap-4 text-xs text-ink-2">
+            {PROJECT_MEMORY.map((m) => <span key={m.id} className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm" style={{ background: m.id === 'zed' ? '#86b6ef' : '#e3a857' }} />{EDITOR[m.id].name} {m.version}</span>)}
+          </div>
+          <div className="space-y-5">
+            {PROJECT_COUNTS.map((n, i) => (
+              <div key={n} className="grid gap-3 sm:grid-cols-[8rem_1fr]">
+                <div className="text-sm text-ink">{n} project{n > 1 ? 's' : ''}</div>
+                <div className="space-y-1">
+                  {PROJECT_MEMORY.map((m) => (
+                    <div key={m.id} className="flex items-center gap-2" title={`${EDITOR[m.id].name} ${m.version}: ${m.gb[i]} GB`}>
+                      <Logo id={m.id} />
+                      <div className="h-3 rounded-sm" style={{ width: `${(m.gb[i] / MAX_PROJECT_GB) * 85}%`, background: m.id === 'zed' ? '#86b6ef' : '#e3a857' }} />
+                      <span className="shrink-0 font-mono text-[11px] text-muted tabular-nums">{m.gb[i].toFixed(1)} GB</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <ul className="mt-4 max-w-3xl list-disc space-y-1.5 pl-5 text-sm text-ink-2">
+          <li>WebStorm’s shared Java process is 2.3 GB with one project and 5.9 GB with ten (capped by its 4 GB heap), plus a TypeScript server per project, about 0.4 GB each.</li>
+          <li>Zed adds about 1 GB per project: its own language server for each window plus a little in the main process. WebStorm adds about 0.9 GB, so the lines would only cross around 18 projects.</li>
+          <li>Memory is the macOS footprint, what Activity Monitor shows, for the editor and everything it starts. One run each, so differences under about 0.5 GB may be noise.</li>
+        </ul>
+      </Section>
+
+      <Section n="07" title="History" lead="Thirty years of editors. Each era had its winner: NetBeans and Eclipse, then Notepad++ and Sublime Text, then Atom and VS Code on Electron, now native Rust editors and AI forks of VS Code.">
         <History selected={picked} onPick={setPicked} />
       </Section>
 
-      <Section n="07" title="Archived" lead="Editors that stopped. Their ideas mostly live on somewhere else.">
+      <Section n="08" title="Archived" lead="Editors that stopped. Their ideas mostly live on somewhere else.">
         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
           {EDITORS.filter((e) => e.archived).map((e) => (
             <div key={e.id} className="rounded-lg bg-surface p-3 ring-1 ring-white/10">
