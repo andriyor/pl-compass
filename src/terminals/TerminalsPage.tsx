@@ -99,6 +99,7 @@ const IDE_OR_NOT = [
       ['Runners and debugger', 'The IDE’s tasks, tests and debugger work best with its own terminal.'],
       ['Remote development', 'VS Code Remote and Dev Containers or JetBrains Gateway give a terminal on the remote machine with no setup.'],
       ['One window', 'Less switching, which suits a laptop with a single screen.'],
+      ['Many projects', 'Each IDE window carries its own terminals, so switching project is one switch; with a separate terminal you switch the IDE window and then find the matching terminal tab.'],
       ['Full height on demand', 'Zoom the terminal panel to fill the window and back: Shift-Esc in Zed (workspace: toggle zoom); other IDEs have a maximize-panel command too.'],
     ],
   },
