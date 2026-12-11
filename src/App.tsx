@@ -3,6 +3,7 @@ import { siGithub } from 'simple-icons'
 import { TREE } from './frameworks/frameworks.ts'
 import type { LangId } from './languages/languages.ts'
 import { Hero } from './components/Section.tsx'
+import { parseHash } from './hash.ts'
 import { HEROES, isTab, type Tab } from './heroes.tsx'
 import { SiteNav, SubNav } from './SiteNav.tsx'
 
@@ -38,16 +39,21 @@ const LanguagesPage = lazy(() => import('./languages/LanguagesPage.tsx').then((m
 const OrmsPage = lazy(() => import('./orms/OrmsPage.tsx').then((m) => ({ default: m.OrmsPage })))
 
 export default function App() {
-  // The tab lives in the URL hash (#frameworks, #orms) so it can be linked to.
+  // The tab lives in the URL hash (#frameworks, #terminals/some-section) so it can be linked to.
   const fromHash = (): Tab => {
-    const h = location.hash.slice(1)
-    return isTab(h) ? h : 'home'
+    const { tab } = parseHash()
+    return isTab(tab) ? tab : 'home'
   }
   const [tab, setTab] = useState<Tab>(fromHash)
   // One ecosystem filter shared by the Frameworks and ORMs tabs, so links between them land filtered.
   const [group, setGroup] = useState('All')
   useEffect(() => {
-    const onHash = () => setTab(fromHash())
+    const onHash = () => {
+      setTab(fromHash())
+      // Same tab, other section: the page doesn't remount, so scroll here.
+      const { section } = parseHash()
+      if (section) document.getElementById(section)?.scrollIntoView()
+    }
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
