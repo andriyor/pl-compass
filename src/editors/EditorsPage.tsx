@@ -62,7 +62,7 @@ const CHOICES: Choice[] = [
 ]
 
 // Lifespans: a bar per editor from first release to now (or the year it stopped), coloured by how it's built.
-const BUILT_COLOR = ['#d95926', '#3987e5', '#199e70']
+const BUILT_COLOR = ['#d95926', '#c9a227', '#3987e5', '#199e70']
 const NOW = 2026
 function History({ selected, onPick }: { selected: string; onPick: (id: string) => void }) {
   const rows = EDITORS.filter((e) => e.year !== null).sort((a, b) => a.year! - b.year! || a.name.localeCompare(b.name))
@@ -188,8 +188,8 @@ export function EditorsPage() {
         <Chooser items={CHOICES} nameOf={(id) => EDITOR[id.replace(/^ed-/, '')]?.name} note={<>Most of the difference is in the details: how Git diffs look, whether usages and renames are safe, how Markdown previews. The head-to-head below compares exactly those for the top three.</>} selected={`ed-${picked}`} onPick={pick} />
       </Section>
 
-      <Section n="04" title="How it’s built" lead="Electron editors share a browser engine and a huge plugin world but use more memory; native editors start faster and feel lighter. The AI editors (Cursor, Windsurf, Kiro, Antigravity) are VS Code forks, so Electron too.">
-        <div className="grid gap-2 md:grid-cols-3">
+      <Section n="04" title="How it’s built" lead="Electron editors share a browser engine and a huge plugin world but use more memory; Tauri editors use the system’s own webview instead of bundling one; native editors start faster and feel lighter. The AI editors (Cursor, Windsurf, Kiro, Antigravity) are VS Code forks, so Electron too.">
+        <div className="grid gap-2 md:grid-cols-2 xl:grid-cols-4">
           {BUILT.map((b, i) => {
             const items = EDITORS.filter((e) => built(e) === i && !e.archived)
             return (
@@ -257,10 +257,10 @@ export function EditorsPage() {
         </div>
       </Section>
 
-      <Section n="06" title="Memory with many projects" lead="My own test: Zed and WebStorm with 1, 5 and 10 TypeScript projects open, each in its own window. Zed is far lighter on one project; with more projects the gap shrinks, because each Zed window starts its own language server while WebStorm shares one Java process.">
+      <Section n="06" title="Memory with many projects" lead="My own test: Zed, WebStorm and VS Code with 1, 5 and 10 TypeScript projects open, each in its own window. Zed is far lighter than WebStorm on one project, and the gap shrinks with more. VS Code with my extensions is the heaviest by far; almost bare, it is as light as Zed.">
         <div className="rounded-xl bg-surface p-5 ring-1 ring-white/10">
           <div className="mb-4 flex flex-wrap gap-4 text-xs text-ink-2">
-            {PROJECT_MEMORY.map((m) => <span key={m.id} className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm" style={{ background: m.id === 'zed' ? '#86b6ef' : '#e3a857' }} />{EDITOR[m.id].name} {m.version}</span>)}
+            {PROJECT_MEMORY.map((m) => <span key={m.version} className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm" style={{ background: m.color }} />{EDITOR[m.id].name} {m.version}</span>)}
           </div>
           <div className="space-y-5">
             {PROJECT_COUNTS.map((n, i) => (
@@ -268,9 +268,9 @@ export function EditorsPage() {
                 <div className="text-sm text-ink">{n} project{n > 1 ? 's' : ''}</div>
                 <div className="space-y-1">
                   {PROJECT_MEMORY.map((m) => (
-                    <div key={m.id} className="flex items-center gap-2" title={`${EDITOR[m.id].name} ${m.version}: ${m.gb[i]} GB`}>
+                    <div key={m.version} className="flex items-center gap-2" title={`${EDITOR[m.id].name} ${m.version}: ${m.gb[i]} GB`}>
                       <Logo id={m.id} />
-                      <div className="h-3 rounded-sm" style={{ width: `${(m.gb[i] / MAX_PROJECT_GB) * 85}%`, background: m.id === 'zed' ? '#86b6ef' : '#e3a857' }} />
+                      <div className="h-3 rounded-sm" style={{ width: `${(m.gb[i] / MAX_PROJECT_GB) * 85}%`, background: m.color }} />
                       <span className="shrink-0 font-mono text-[11px] text-muted tabular-nums">{m.gb[i].toFixed(1)} GB</span>
                     </div>
                   ))}
@@ -282,6 +282,10 @@ export function EditorsPage() {
         <ul className="mt-4 max-w-3xl list-disc space-y-1.5 pl-5 text-sm text-ink-2">
           <li>WebStorm’s shared Java process is 2.3 GB with one project and 5.9 GB with ten (capped by its 4 GB heap), plus a TypeScript server per project, about 0.4 GB each.</li>
           <li>Zed adds about 1 GB per project: its own language server for each window plus a little in the main process. WebStorm adds about 0.9 GB, so the lines would only cross around 18 projects.</li>
+          <li>VS Code with my 46 extensions adds about 1.9 GB per project and shares nothing: every window gets its own extension host (about 1 GB, with the TypeScript server), renderer (about 0.45 GB) and ESLint server.</li>
+          <li>VS Code Insiders with 3 extensions adds about 1 GB per project, a little under Zed: the extension host drops to about 0.4 GB a window. So it’s the extensions, not VS Code itself, that double the memory.</li>
+          <li>Measured one at a time, two extensions explain most of it. Runme adds about 600 MB: it starts in every window and loads 88 MB of cloud SDKs it rarely needs. Loading them only on use saves about 400 MB a window (<a href="https://github.com/runmedev/vscode-runme/pull/2388" target="_blank" rel="noopener noreferrer" className="underline decoration-axis underline-offset-2 hover:decoration-ink-2">PR #2388</a>). ESLint adds about 350 MB, because typed linting builds a second TypeScript program next to the TypeScript server.</li>
+          <li>With the same typed linting, the Oxc extension (oxlint) adds almost nothing: a 36 MB server, and its type checker starts for each lint and then exits.</li>
           <li>Memory is the macOS footprint, what Activity Monitor shows, for the editor and everything it starts. One run each, so differences under about 0.5 GB may be noise.</li>
         </ul>
       </Section>

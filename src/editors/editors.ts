@@ -46,13 +46,16 @@ export const detail = (v: string) => v.replace(/^[+-]+\s*/, '')
 // My own test, 2026-12-11 on a 32 GB Mac: 1, 5 and 10 TypeScript projects, each in its own window with one .ts file open.
 // Memory is the macOS footprint (what Activity Monitor shows) of the editor and every process it starts. One run each.
 export const PROJECT_MEMORY = [
-  { id: 'zed', version: 'Preview 1.32', gb: [1.4, 6.1, 10.9] },
-  { id: 'jetbrains-webstorm', version: '2026.3', gb: [3.6, 7.0, 12.0] },
+  { id: 'zed', version: 'Preview 1.32', color: '#86b6ef', gb: [1.4, 6.1, 10.9] },
+  { id: 'jetbrains-webstorm', version: '2026.3', color: '#e3a857', gb: [3.6, 7.0, 12.0] },
+  { id: 'vscode', version: '1.150, my 46 extensions', color: '#c98ad6', gb: [3.5, 11.4, 20.8] },
+  { id: 'vscode', version: 'Insiders 1.151, 3 extensions', color: '#8fc9a0', gb: [1.3, 5.0, 9.9] },
 ] as const
 export const PROJECT_COUNTS = [1, 5, 10] as const
 
 export const BUILT = [
   { key: 'electron', title: 'Electron', sub: 'a bundled browser: huge plugin ecosystems, more memory' },
+  { key: 'tauri webview', title: 'System webview', sub: 'Tauri: a native core with the OS’s own browser view for the UI, no bundled browser' },
   { key: 'cross native', title: 'Cross-platform native', sub: 'one native codebase (Rust, Java, C++) on every OS' },
   { key: 'platform native', title: 'Platform native', sub: 'built for one OS’s own toolkit: light and at home there' },
 ] as const

@@ -211,9 +211,47 @@
     }
   },
   {
+    "id": "openidea",
+    "name": "OpenIDEA",
+    "rank": 4,
+    "stars": 14146,
+    "lang": "rust",
+    "native": "tauri webview",
+    "terminalEngine": "xterm.js",
+    "platforms": [
+      "mac",
+      "windows",
+      "linux"
+    ],
+    "openSource": true,
+    "archived": false,
+    "paid": "",
+    "ai": "",
+    "requireLogin": "",
+    "kind": "ide",
+    "company": "",
+    "repo": "https://github.com/l0ng-ai/openidea",
+    "site": "https://openidea.sh",
+    "lastUpdate": "",
+    "year": 2026,
+    "yearApprox": false,
+    "ended": null,
+    "features": {
+      "typescript": "+ tsserver bridge",
+      "terminal": "+",
+      "debugging": "+ DAP",
+      "database": "+",
+      "http_client": "+",
+      "plugins": "+- WebAssembly, API in preview",
+      "merge_tool": "+",
+      "git_worktree": "+",
+      "ram": "169 MB vs IntelliJ IDEA 2011 MB on a Python project (own benchmark, Windows)"
+    }
+  },
+  {
     "id": "kate",
     "name": "Kate",
-    "rank": 4,
+    "rank": 5,
     "stars": 1148,
     "lang": "c++ qt",
     "native": "platform native",
@@ -244,7 +282,7 @@
   {
     "id": "lapce",
     "name": "Lapce",
-    "rank": 5,
+    "rank": 6,
     "stars": 38933,
     "lang": "rust",
     "native": "cross native",
@@ -274,7 +312,7 @@
   {
     "id": "codeedit",
     "name": "CodeEdit",
-    "rank": 6,
+    "rank": 7,
     "stars": 23079,
     "lang": "swift",
     "native": "platform native",
@@ -306,7 +344,7 @@
   {
     "id": "eclipse",
     "name": "Eclipse",
-    "rank": 7,
+    "rank": 8,
     "stars": null,
     "lang": "java",
     "native": "cross native",
@@ -334,7 +372,7 @@
   {
     "id": "pulsar",
     "name": "Pulsar",
-    "rank": 8,
+    "rank": 9,
     "stars": 4186,
     "lang": "js",
     "native": "electron",
@@ -362,7 +400,7 @@
   {
     "id": "netbeans",
     "name": "NetBeans",
-    "rank": 9,
+    "rank": 10,
     "stars": 3144,
     "lang": "java",
     "native": "cross native",
@@ -390,7 +428,7 @@
   {
     "id": "lite-xl",
     "name": "Lite XL",
-    "rank": 10,
+    "rank": 11,
     "stars": 6460,
     "lang": "lua",
     "native": "cross native",
@@ -418,7 +456,7 @@
   {
     "id": "cudatext",
     "name": "CudaText",
-    "rank": 11,
+    "rank": 12,
     "stars": 3226,
     "lang": "pascal python",
     "native": "cross native",
@@ -446,7 +484,7 @@
   {
     "id": "geany",
     "name": "Geany",
-    "rank": 12,
+    "rank": 13,
     "stars": 3737,
     "lang": "c",
     "native": "platform native",
@@ -474,7 +512,7 @@
   {
     "id": "codelite",
     "name": "CodeLite",
-    "rank": 13,
+    "rank": 14,
     "stars": 2421,
     "lang": "c++",
     "native": "cross native",
@@ -502,7 +540,7 @@
   {
     "id": "coteditor",
     "name": "CotEditor",
-    "rank": 14,
+    "rank": 15,
     "stars": 8612,
     "lang": "swift",
     "native": "platform native",
@@ -528,7 +566,7 @@
   {
     "id": "notepadnext",
     "name": "NotepadNext",
-    "rank": 15,
+    "rank": 16,
     "stars": 14705,
     "lang": "c++",
     "native": "cross native",
@@ -556,7 +594,7 @@
   {
     "id": "komodoedit",
     "name": "Komodo Edit",
-    "rank": 16,
+    "rank": 17,
     "stars": 2204,
     "lang": "python",
     "native": "cross native",
@@ -584,7 +622,7 @@
   {
     "id": "ninja",
     "name": "NINJA-IDE",
-    "rank": 17,
+    "rank": 18,
     "stars": 934,
     "lang": "python",
     "native": "cross native",
@@ -612,7 +650,7 @@
   {
     "id": "cursor",
     "name": "Cursor",
-    "rank": 18,
+    "rank": 19,
     "stars": null,
     "lang": "",
     "native": "electron",
@@ -640,7 +678,7 @@
   {
     "id": "windsurf",
     "name": "Windsurf",
-    "rank": 19,
+    "rank": 20,
     "stars": null,
     "lang": "",
     "native": "electron",
@@ -668,7 +706,7 @@
   {
     "id": "kiro",
     "name": "Kiro",
-    "rank": 20,
+    "rank": 21,
     "stars": null,
     "lang": "",
     "native": "electron",
@@ -696,7 +734,7 @@
   {
     "id": "antigravity",
     "name": "Antigravity",
-    "rank": 21,
+    "rank": 22,
     "stars": null,
     "lang": "",
     "native": "electron",
@@ -724,7 +762,7 @@
   {
     "id": "sublime",
     "name": "Sublime Text",
-    "rank": 22,
+    "rank": 23,
     "stars": null,
     "lang": "c++ python",
     "native": "cross native",
@@ -759,7 +797,7 @@
   {
     "id": "nova",
     "name": "Nova",
-    "rank": 23,
+    "rank": 24,
     "stars": null,
     "lang": "",
     "native": "platform native",
@@ -792,7 +830,7 @@
   {
     "id": "notepadqq",
     "name": "Notepadqq",
-    "rank": 24,
+    "rank": 25,
     "stars": 2335,
     "lang": "js c++",
     "native": "cross native",
@@ -818,7 +856,7 @@
   {
     "id": "gnome-builder",
     "name": "GNOME Builder",
-    "rank": 25,
+    "rank": 26,
     "stars": 204,
     "lang": "c",
     "native": "platform native",
@@ -844,7 +882,7 @@
   {
     "id": "pluma",
     "name": "Pluma",
-    "rank": 26,
+    "rank": 27,
     "stars": 190,
     "lang": "c",
     "native": "platform native",
@@ -870,7 +908,7 @@
   {
     "id": "notepad",
     "name": "Notepad++",
-    "rank": 27,
+    "rank": 28,
     "stars": 29610,
     "lang": "c++",
     "native": "platform native",
@@ -896,7 +934,7 @@
   {
     "id": "notepads",
     "name": "Notepads",
-    "rank": 28,
+    "rank": 29,
     "stars": 10281,
     "lang": "c#",
     "native": "platform native",

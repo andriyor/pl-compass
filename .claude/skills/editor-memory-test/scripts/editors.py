@@ -7,6 +7,10 @@ PROJECTS = [("obsidian-tasks", "src/Api/TasksApiV1.ts"), ("jest2vitest", "src/ad
 EDITORS = {
   "zed": {"cli": "/Applications/Zed Preview.app/Contents/MacOS/cli", "main": r"Zed Preview\.app/Contents/MacOS/zed$", "wait": 90,
           "open": lambda c, d, f: [[c, "-n", d], [c, f"{d}/{f}"]]},
+  "vscode": {"cli": "/opt/homebrew/bin/code", "main": r"Visual Studio Code\.app/Contents/MacOS/Code( |$)", "wait": 120,
+          "open": lambda c, d, f: [[c, "-n", d, f"{d}/{f}"]]},
+  "insiders": {"cli": "/Applications/Visual Studio Code - Insiders.app/Contents/Resources/app/bin/code", "main": r"Code - Insiders\.app/Contents/MacOS/Code - Insiders( |$)", "wait": 120,
+          "open": lambda c, d, f: [[c, "-n", d, f"{d}/{f}"]]},
   "webstorm": {"cli": os.path.expanduser("~/Applications/WebStorm.app/Contents/MacOS/webstorm"), "main": r"^/\S*WebStorm\.app/Contents/MacOS/webstorm( |$)", "wait": 240,
           "open": lambda c, d, f: [[c, d], [c, f"{d}/{f}"]]},
 }
@@ -28,7 +32,8 @@ def measure(pat, label):
     helpers = {}
     for p, v, u in per:
         if int(p) == root: continue
-        name = os.path.basename(cmd[int(p)].split()[0])
+        c = cmd[int(p)].split(" --")[0]
+        name = os.path.basename(c) if ".app/" in c else os.path.basename(c.split()[0])
         helpers[name] = helpers.get(name, 0) + float(v) * mult[u]
     total = sum(float(v) * mult[u] for _, v, u in per)
     print(json.dumps({"label": label, "total_MB": round(total), "main_MB": round(main), "helpers_MB": {k: round(v) for k, v in sorted(helpers.items(), key=lambda x: -x[1])}, "processes": len(tree)}), flush=True)
@@ -42,3 +47,5 @@ def run(name):
         time.sleep(e["wait"]); measure(e["main"], f"{name}: {step} project(s) (+{e['wait']}s)")
         time.sleep(60); measure(e["main"], f"{name}: {step} project(s) (+{e['wait'] + 60}s)")
 run(sys.argv[1])
+if int(os.environ.get("MAX", 10)) >= 10:  # one more reading to see if 10 projects settled
+    time.sleep(180); measure(EDITORS[sys.argv[1]]["main"], f"{sys.argv[1]}: 10 project(s) (+{EDITORS[sys.argv[1]]['wait'] + 240}s)")
