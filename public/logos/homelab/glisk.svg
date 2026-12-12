@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+  <!-- glisk: no logo of its own, so a sunburst like its disk-usage chart, on a dark teal tile -->
+  <rect width="180" height="180" fill="#134e4a"/>
+  <g transform="translate(90 90)" fill="none" stroke-width="22">
+    <circle r="22" stroke="#5eead4"/>
+    <path d="M0 -55 A55 55 0 0 1 52.3 17" stroke="#2dd4bf"/>
+    <path d="M52.3 17 A55 55 0 0 1 -32.3 44.5" stroke="#99f6e4"/>
+    <path d="M-32.3 44.5 A55 55 0 0 1 0 -55" stroke="#14b8a6"/>
+  </g>
+</svg>

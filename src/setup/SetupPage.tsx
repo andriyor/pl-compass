@@ -1,6 +1,6 @@
 import {
-  Activity, ArrowUpLeft, ArrowUpRight, Bookmark, Calculator, Calendar, CalendarCheck, CalendarDays, CalendarRange, ChartColumn, ChartLine, ChevronsRight, CircleCheck, Combine, Eye, EyeOff,
-  FileCode2, FileText, FlaskConical, FolderOpen, GitBranch, Hash, History, House, Inbox, LayoutDashboard, LayoutPanelTop, ListTree, Lock, Paintbrush, Palette, PanelTop, PenLine, PenTool,
+  Activity, AppWindow, ArrowUpLeft, ArrowUpRight, Bookmark, Calculator, Calendar, CalendarCheck, CalendarDays, CalendarRange, ChartColumn, ChartLine, ChevronsRight, CircleCheck, Clapperboard, Combine, Download, Eye, EyeOff,
+  FileCode2, FileText, FlaskConical, FolderOpen, GitBranch, Hash, History, House, Inbox, LayoutDashboard, LayoutPanelTop, ListTree, Lock, Network, Paintbrush, Palette, PanelTop, PenLine, PenTool,
   Presentation, RefreshCw, Search, Shapes, Slash, Smile, Square, SquareTerminal, Table2, Tags, Terminal, Waypoints, Wrench, Zap, type LucideIcon,
 } from 'lucide-react'
 import { siObsidian } from 'simple-icons'
@@ -111,6 +111,9 @@ export function IosSetupPage() {
 const HardwareStack = lazy(() => import('./HardwareStack.tsx').then((m) => ({ default: m.HardwareStack })))
 
 const LAB = homelab as { title: string; items: Item[] }[]
+// A Lucide icon per stack, as on the Obsidian page's plugin groups.
+const STACK_ICON: Record<string, LucideIcon> = { 'My own apps': AppWindow, 'Home automation': House, Media: Clapperboard, Downloads: Download,
+  Network, Monitoring: Activity, Files: FolderOpen, Tools: Wrench }
 export const SERVICE_COUNT = LAB.flatMap((g) => g.items).length
 
 // Prices in hryvnias, as paid in Ukrainian shops.
@@ -153,7 +156,7 @@ export function HomelabPage() {
       <div className="gap-2 sm:columns-2 lg:columns-3">
         {LAB.map((g) => (
           <div key={g.title} className="mb-2 break-inside-avoid rounded-lg bg-surface p-3 ring-1 ring-white/10">
-            <p className="mb-1.5 flex items-baseline gap-2 px-2 text-sm font-medium text-ink">{g.title}<span className="text-xs font-normal text-muted">{g.items.length}</span></p>
+            <p className="mb-1.5 flex items-center gap-2 px-2 text-sm font-medium text-ink"><Lucide icon={STACK_ICON[g.title]} className="text-ink-2" />{g.title}<span className="text-xs font-normal text-muted">{g.items.length}</span></p>
             <ul>{g.items.map((i) => <Row key={i.id} i={i} />)}</ul>
           </div>
         ))}

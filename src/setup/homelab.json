@@ -234,6 +234,9 @@
         "id": "glisk",
         "kind": "service",
         "name": "glisk",
+        "icon": {
+          "img": "logos/homelab/glisk.svg"
+        },
         "url": "https://github.com/d0ugal/glisk",
         "desc": "Disk usage as a zoomable sunburst",
         "stars": 2,
