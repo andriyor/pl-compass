@@ -4,9 +4,9 @@ import {
   Presentation, RefreshCw, Search, Shapes, Slash, Smile, Square, SquareTerminal, Table2, Tags, Terminal, Waypoints, Wrench, Zap, type LucideIcon,
 } from 'lucide-react'
 import { siObsidian } from 'simple-icons'
+import { lazy, Suspense } from 'react'
 import { BrandIcon } from '../components/BrandIcon.tsx'
 import { Section } from '../components/Section.tsx'
-import { HardwareStack } from './HardwareStack.tsx'
 import data from './setup.json' with { type: 'json' }
 import obsidian from './obsidian-setup.json' with { type: 'json' }
 import homelab from './homelab.json' with { type: 'json' }
@@ -107,6 +107,9 @@ export function IosSetupPage() {
 
 // ---------- Home lab: generated from the environment repo's Raspberry Pi compose project ----------
 
+// three.js is large, so the 3D model loads only when the Home lab tab opens.
+const HardwareStack = lazy(() => import('./HardwareStack.tsx').then((m) => ({ default: m.HardwareStack })))
+
 const LAB = homelab as { title: string; items: Item[] }[]
 export const SERVICE_COUNT = LAB.flatMap((g) => g.items).length
 
@@ -125,7 +128,7 @@ export function HomelabPage() {
   return (
     <>
     <Section n="01" title="Hardware" lead={`One Raspberry Pi 5 with a battery, a sound card and an SSD stacked on it: ${uah(total)} in all.`}>
-      <HardwareStack />
+      <Suspense fallback={<div className="h-[552px] rounded-xl bg-surface ring-1 ring-white/10" />}><HardwareStack /></Suspense>
       <div className="mt-4 overflow-x-auto rounded-xl bg-surface ring-1 ring-white/10">
         <table className="w-full text-sm">
           <tbody className="divide-y divide-grid">
