@@ -77,6 +77,7 @@ export const TREE: Node[] = [
       { label: 'Obsidian', tab: 'setup-obsidian', icon: ObsidianIcon },
       { label: 'Home lab', tab: 'setup-homelab', icon: HouseWifi },
       { label: 'Music', tab: 'setup-music', icon: Music },
+      // Room (#setup-room) is left out of the menus on purpose: hidden, reachable only by its link.
       { label: 'iOS', tab: 'setup-ios', icon: Smartphone },
       { label: 'Finance', tab: 'setup-finance', icon: Wallet },
     ],

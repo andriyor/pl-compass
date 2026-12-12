@@ -26,6 +26,7 @@ const AgentClisPage = lazy(() => import('./agent-clis/AgentClisPage.tsx').then((
 const FinancePage = lazy(() => import('./setup/FinancePage.tsx').then((m) => ({ default: m.FinancePage })))
 const MusicPage = lazy(() => import('./setup/MusicPage.tsx').then((m) => ({ default: m.MusicPage })))
 const HomelabPage = lazy(() => import('./setup/SetupPage.tsx').then((m) => ({ default: m.HomelabPage })))
+const RoomPage = lazy(() => import('./room/RoomPage.tsx').then((m) => ({ default: m.RoomPage })))
 const ProductivityPage = lazy(() => import('./productivity/ProductivityPage.tsx').then((m) => ({ default: m.ProductivityPage })))
 const DatabasesPage = lazy(() => import('./db/DatabasesPage.tsx').then((m) => ({ default: m.DatabasesPage })))
 const FrameworksPage = lazy(() => import('./frameworks/FrameworksPage.tsx').then((m) => ({ default: m.FrameworksPage })))
@@ -98,6 +99,7 @@ export default function App() {
     'setup-obsidian': <ObsidianSetupPage />,
     'setup-homelab': <HomelabPage />,
     'setup-music': <MusicPage />,
+    'setup-room': <RoomPage />,
     'setup-ios': <IosSetupPage />,
     'setup-finance': <FinancePage />,
     databases: <DatabasesPage />,

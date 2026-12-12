@@ -1,0 +1,34 @@
+MY LIVING ROOM
+
+Size
+  3.4 m x 4.5 m floor, about 15 m2. Ceiling about 2.6 m (assumed, not measured).
+
+Layout, as seen sitting on the sofa looking at the TV
+  Front (long wall, 4.5 m): the TV, an LG OLED65G1 (65", 145 x 83 cm), hung flat on the wall
+    over a low cabinet, 65 cm right of the wall's centre. The speakers stand either side of it on stands,
+    about 2.2 m apart.
+  Back (the other long wall, 4.5 m): the sofa, 235 x 110 cm, against the wall, facing the TV,
+    in line with the TV, 65 cm right of centre.
+  Left (short wall, 3.4 m): the balcony, a glazed balcony door next to a window in one frame.
+  Right (short wall, 3.4 m): the room door, near the corner with the TV wall.
+
+Listening
+  The sound crosses the short side of the room, 3.4 m, from the TV wall to the sofa.
+  Sofa to each speaker: about 2.4 m; the speakers and the seat make a near-equal triangle.
+  Speakers to the side walls: right one about 0.5 m (centre), left one about 1.8 m.
+  Most even bass: about 1.3 m out from the TV wall (38% of 3.4 m); the sofa sits against
+    the back wall instead, where the bass builds up.
+  Room resonances (bare-room estimate): about 50 Hz and 100 Hz between the TV wall and the
+    sofa wall, about 38 Hz along the 4.5 m length, about 66 Hz floor to ceiling.
+  The balcony glass on the left reflects more sound than the plain wall on the right;
+    a curtain over it evens the two sides out.
+
+Not measured, guessed in the 3D model
+  Ceiling height; the TV's height on the wall and the cabinet under it;
+  the balcony block's sizes and which side its door is on; how far the room door is
+  from the TV corner.
+
+Speakers considered for it
+  Klipsch The Fives, Klipsch The Nines, JBL L82 Classic MkII, JBL L100 Classic.
+  For this size and layout: L82 MkII or The Nines; L100 only with the sofa pulled
+  off the wall or room correction.

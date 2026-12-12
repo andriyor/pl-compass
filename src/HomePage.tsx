@@ -72,6 +72,7 @@ const BLURB: Record<string, string> = {
   'setup-obsidian': 'The theme, plugins and hotkeys behind my notes and journal.',
   'setup-homelab': 'The services a Raspberry Pi runs at home, in Docker.',
   'setup-music': 'raspotify, Music Assistant and AirPlay: what each hop does to the sound.',
+  'setup-room': 'My room in 3D, with speakers to compare at their real size.',
   'setup-finance': 'Budgeting apps ranked for automatic monobank import on iPhone and web.',
   'setup-ios': 'The iPhone apps I rely on: one I built, and Tailscale.',
 }

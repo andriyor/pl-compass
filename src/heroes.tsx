@@ -121,6 +121,10 @@ export const HEROES = {
     title: <>Same song, different <span className="text-gc">path</span>.</>,
     lead: <>Ways to get music to the Pi’s speaker, raspotify, Music Assistant and AirPlay, and what each hop does to the sound, for a Spotify account in Ukraine.</>,
   },
+  'setup-room': {
+    title: <>Where the <span className="text-gc">sound</span> lands.</>,
+    lead: <>My 3.4 × 4.5 m room in 3D, with the speakers I’m weighing up on stands, so their size and the listening triangle can be judged before buying.</>,
+  },
   'setup-ios': {
     title: <>On my <span className="text-gc">iPhone</span>.</>,
     lead: <>A short list on purpose: the app I wrote for my speakers, and Tailscale for reaching the Pi from outside.</>,
