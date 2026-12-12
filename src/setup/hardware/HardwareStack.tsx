@@ -100,7 +100,11 @@ export function HardwareStack() {
           </directionalLight>
           {/* A small studio built from light panels, so metal and solder mask have something to reflect; no HDR download. */}
           <Environment resolution={256} environmentIntensity={1.6}>
-            <Lightformer form="rect" intensity={3} position={[0, 6, 0]} rotation-x={Math.PI / 2} scale={[10, 10, 1]} />
+            {/* Two overhead strips either side, not one panel straight above: looking down, the glossy boards mirror the dark
+                gap between them and keep their colour, instead of mirroring a white panel and washing out grey. */}
+            {[-1, 1].map((side) => (
+              <Lightformer key={side} form="rect" intensity={3} position={[side * 5, 6, 0]} rotation={[Math.PI / 2, side * -0.5, 0]} scale={[2.5, 10, 1]} />
+            ))}
             <Lightformer form="rect" intensity={1.5} position={[-6, 2, 3]} rotation-y={Math.PI / 2} scale={[8, 3, 1]} />
             <Lightformer form="rect" intensity={1} position={[6, 1, -4]} rotation-y={-Math.PI / 2} scale={[8, 2, 1]} color="#cfe0ff" />
             <Lightformer form="ring" intensity={2} position={[0, 3, 8]} scale={3} />
