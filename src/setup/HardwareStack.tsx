@@ -373,19 +373,27 @@ function Standoffs({ from, to, holes = PI_HOLES }: { from: number; to: number; h
     </>
   )
 }
-// Pan-head screws with a cross recess, on top of the last board.
-function Screws({ holes, z }: { holes: Hole[]; z: number }) {
-  const [heads, shanks, recess] = useMemo(() => [
-    holes.map(([x, y]) => cyl(x, y, z, 2.3, 1.3)),
-    // M2.5 × 5: the shank runs down through the board into the standoff below
-    holes.map(([x, y]) => thread(x, y, z - 5, 5)),
-    holes.flatMap(([x, y]) => [bx(x - 1.1, y - 0.2, z + 1.2, 2.2, 0.4, 0.15), bx(x - 0.2, y - 1.1, z + 1.2, 0.4, 2.2, 0.15)]),
+// M2.5 hex nuts (5 mm across flats, 2 mm tall) on top of the last board, holding it on the standoff studs that come up
+// through it: a hexagon with a round hole, lightly chamfered, the stud's threaded tip showing in the hole.
+const nutGeo = () =>
+  shared('nut', () => {
+    const R = 5 / Math.sqrt(3) - 0.15 // corner radius, less the chamfer
+    const s = new THREE.Shape(Array.from({ length: 6 }, (_, i) => new THREE.Vector2(Math.cos((i * Math.PI) / 3) * R, Math.sin((i * Math.PI) / 3) * R)))
+    s.holes.push(new THREE.Path().absarc(0, 0, 1.25, 0, Math.PI * 2, true))
+    const g = new THREE.ExtrudeGeometry(s, { depth: 1.7, bevelEnabled: true, bevelThickness: 0.15, bevelSize: 0.15, bevelSegments: 1, curveSegments: 20 })
+    g.rotateX(-Math.PI / 2) // lie flat, extruding up
+    g.translate(0, 0.15 - 1, 0) // centred on the origin, 2 mm tall with the bevels
+    return g
+  })
+function Nuts({ holes, z }: { holes: Hole[]; z: number }) {
+  const [nuts, tips] = useMemo(() => [
+    holes.map(([x, y]): Xf => ({ x, y, z: z + 1, sx: 1, sy: 1, sz: 1 })),
+    holes.map(([x, y]) => thread(x, y, z, 2.4)), // only the stud end inside the nut: the rest belongs to the layer below
   ], [holes, z])
   return (
     <>
-      <Many items={heads} m={metal({ c: '#c3c7cc', r: 0.3 })} geo={cylGeo(24)} shadow />
-      <Many items={shanks} m={metal({ c: '#c3c7cc', r: 0.3 })} geo={threadGeo(5)} />
-      <Many items={recess} m={hole()} />
+      <Many items={nuts} m={metal({ c: '#d0d4d9', r: 0.28 })} geo={nutGeo()} shadow />
+      <Many items={tips} m={brass()} geo={threadGeo(2.4)} />
     </>
   )
 }
@@ -867,7 +875,7 @@ function DacPlus() {
       {/* Its own stacking header: a socket under the board (onto the extender's pins), pins through to the top */}
       <Header z={0} base={8.5} up={0} under />
       <Many items={DAC_PINS} m={gold()} />
-      <Screws holes={PI_HOLES} z={1.6} />
+      <Nuts holes={PI_HOLES} z={1.6} />
       <Chip x={17} y={20} w={10} h={4.4} d={1} lines={['PCM5122']} leads rc={3} />
       <Chip x={43} y={19} w={5} h={5} d={0.9} lines={['TPA6133']} rc={3} />
       <Chip x={38} y={11.5} w={4} h={3} d={0.9} lines={['U6']} leads />
