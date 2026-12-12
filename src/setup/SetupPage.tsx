@@ -1,9 +1,9 @@
 import {
-  Activity, AppWindow, ArrowUpLeft, ArrowUpRight, Bookmark, Calculator, Calendar, CalendarCheck, CalendarDays, CalendarRange, ChartColumn, ChartLine, ChevronsRight, CircleCheck, Clapperboard, Combine, Download, Eye, EyeOff,
+  Activity, AppWindow, ArrowUpLeft, ArrowUpRight, Bookmark, Calculator, Calendar, CalendarCheck, CalendarDays, CalendarRange, ChartColumn, ChartLine, ChevronsRight, CircleCheck, Cable, HardDrive, Clapperboard, Combine, Download, Eye, EyeOff,
   FileCode2, FileText, FlaskConical, FolderOpen, GitBranch, Hash, History, House, Inbox, LayoutDashboard, LayoutPanelTop, ListTree, Lock, Network, Paintbrush, Palette, PanelTop, PenLine, PenTool,
   Presentation, RefreshCw, Search, Shapes, Slash, Smile, Square, SquareTerminal, Table2, Tags, Terminal, Waypoints, Wrench, Zap, type LucideIcon,
 } from 'lucide-react'
-import { siObsidian } from 'simple-icons'
+import { siObsidian, siRaspberrypi } from 'simple-icons'
 import { lazy, Suspense } from 'react'
 import { BrandIcon } from '../components/BrandIcon.tsx'
 import { Section } from '../components/Section.tsx'
@@ -117,14 +117,18 @@ const STACK_ICON: Record<string, LucideIcon> = { 'My own apps': AppWindow, 'Home
 export const SERVICE_COUNT = LAB.flatMap((g) => g.items).length
 
 // Prices in hryvnias, as paid in Ukrainian shops.
-const HARDWARE = [
-  { name: 'Raspberry Pi 5, 8 GB', job: 'The board everything runs on', price: 4600, url: 'https://rozetka.com.ua/ua/411809118/p411809118/' },
-  { name: 'Waveshare UPS HAT (E)', job: 'Keeps the Pi up through power cuts; Home Assistant reads its battery', price: 1700, url: 'https://evo.net.ua/ru/plata-rozshyrennia-ups-hat-e/' },
-  { name: 'IQaudio DAC+', job: 'Sound card: line out to the speakers', price: 1270, url: 'https://evo.net.ua/plata-rasshireniya-iqaudio-dac/' },
-  { name: 'GPIO extender, 2 × 20', job: 'Lifts the GPIO pins 10 mm past the M.2 board so the DAC plugs in on top', price: 39, url: 'https://arduino.ua/prod3423-ydlinitel-portov-gpio-dlya-raspberry-pi-2x20' },
-  { name: 'Waveshare PCIe TO M.2 Board (D)', job: 'Puts an NVMe SSD (2230 to 2280) on the PCIe port, above the cooler', price: 500, url: 'https://arduino.ua/prod7396-adapter-pcie-to-m-2-hat-dlya-raspberry-pi-5-symisnii-z-2280226022422230' },
-  { name: 'Samsung 980 250GB', job: 'NVMe SSD on the M.2 board: M.2 2280, PCIe 3.0 x4, 3-bit MLC V-NAND', price: 6849, url: 'https://www.samsung.com/au/memory-storage/nvme-ssd/980-250gb-nvme-pcie-gen-3-mz-v8v250bw' },
-  { name: 'Raspberry Pi 5 Active Cooler', job: 'Heatsink and fan, so it doesn’t throttle under load', price: 316, url: 'https://evo.net.ua/raspberry-pi-5-active-cooler/' },
+// Maker logos: Raspberry Pi (it also makes the IQaudio boards and the cooler) and Waveshare's site icon. The GPIO extender
+// has no brand and Samsung's logo is a wordmark too wide to read at icon size, so those two get Lucide glyphs.
+const RPI = { path: siRaspberrypi.path, color: `#${siRaspberrypi.hex}` }
+const WAVESHARE = { img: 'logos/hardware/waveshare.png' }
+const HARDWARE: { name: string; job: string; price: number; url: string; icon: NonNullable<Item['icon']> | LucideIcon }[] = [
+  { name: 'Raspberry Pi 5, 8 GB', icon: RPI, job: 'The board everything runs on', price: 4600, url: 'https://rozetka.com.ua/ua/411809118/p411809118/' },
+  { name: 'Waveshare UPS HAT (E)', icon: WAVESHARE, job: 'Keeps the Pi up through power cuts; Home Assistant reads its battery', price: 1700, url: 'https://evo.net.ua/ru/plata-rozshyrennia-ups-hat-e/' },
+  { name: 'IQaudio DAC+', icon: RPI, job: 'Sound card: line out to the speakers', price: 1270, url: 'https://evo.net.ua/plata-rasshireniya-iqaudio-dac/' },
+  { name: 'GPIO extender, 2 × 20', icon: Cable, job: 'Lifts the GPIO pins 10 mm past the M.2 board so the DAC plugs in on top', price: 39, url: 'https://arduino.ua/prod3423-ydlinitel-portov-gpio-dlya-raspberry-pi-2x20' },
+  { name: 'Waveshare PCIe TO M.2 Board (D)', icon: WAVESHARE, job: 'Puts an NVMe SSD (2230 to 2280) on the PCIe port, above the cooler', price: 500, url: 'https://arduino.ua/prod7396-adapter-pcie-to-m-2-hat-dlya-raspberry-pi-5-symisnii-z-2280226022422230' },
+  { name: 'Samsung 980 250GB', icon: HardDrive, job: 'NVMe SSD on the M.2 board: M.2 2280, PCIe 3.0 x4, 3-bit MLC V-NAND', price: 6849, url: 'https://www.samsung.com/au/memory-storage/nvme-ssd/980-250gb-nvme-pcie-gen-3-mz-v8v250bw' },
+  { name: 'Raspberry Pi 5 Active Cooler', icon: RPI, job: 'Heatsink and fan, so it doesn’t throttle under load', price: 316, url: 'https://evo.net.ua/raspberry-pi-5-active-cooler/' },
 ]
 const uah = (n: number) => `${n.toLocaleString('en-US')} ₴`
 
@@ -139,7 +143,12 @@ export function HomelabPage() {
           <tbody className="divide-y divide-grid">
             {HARDWARE.map((h) => (
               <tr key={h.name}>
-                <td className="px-4 py-2"><a href={h.url} target="_blank" rel="noopener noreferrer" title={host(h.url)} className="text-ink hover:underline">{h.name}</a></td>
+                <td className="px-4 py-2">
+                  <a href={h.url} target="_blank" rel="noopener noreferrer" title={host(h.url)} className="flex items-center gap-2.5 text-ink hover:underline">
+                    {'path' in h.icon || 'img' in h.icon ? <BrandIcon id={h.name} name={h.name} size={18} logo={h.icon} /> : <Lucide icon={h.icon} size={18} className="text-ink-2" />}
+                    {h.name}
+                  </a>
+                </td>
                 <td className="px-4 py-2 text-ink-2">{h.job}</td>
                 <td className="px-4 py-2 text-right font-mono text-xs whitespace-nowrap text-muted tabular-nums">{uah(h.price)}</td>
               </tr>
