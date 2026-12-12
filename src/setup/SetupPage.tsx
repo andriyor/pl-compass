@@ -6,6 +6,7 @@ import {
 import { siObsidian } from 'simple-icons'
 import { BrandIcon } from '../components/BrandIcon.tsx'
 import { Section } from '../components/Section.tsx'
+import { HardwareStack } from './HardwareStack.tsx'
 import data from './setup.json' with { type: 'json' }
 import obsidian from './obsidian-setup.json' with { type: 'json' }
 import homelab from './homelab.json' with { type: 'json' }
@@ -124,7 +125,8 @@ export function HomelabPage() {
   return (
     <>
     <Section n="01" title="Hardware" lead={`One Raspberry Pi 5 with a battery, a sound card and an SSD stacked on it: ${uah(total)} in all.`}>
-      <div className="overflow-x-auto rounded-xl bg-surface ring-1 ring-white/10">
+      <HardwareStack />
+      <div className="mt-4 overflow-x-auto rounded-xl bg-surface ring-1 ring-white/10">
         <table className="w-full text-sm">
           <tbody className="divide-y divide-grid">
             {HARDWARE.map((h) => (
