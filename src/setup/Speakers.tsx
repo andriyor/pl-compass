@@ -1,7 +1,7 @@
 // How low and how loud each kind of speaker plays, from makers' specs and reviews (as of Dec 2026).
 // Bass extension is the number that differs most between them; everything here reaches the top of hearing, so the
 // range is cut at 20 kHz. Specs are ±3 dB unless the row says otherwise, so they're only roughly comparable.
-type Row = { kind: string; example: string; low: number; db?: number; how: string; approx?: boolean }
+type Row = { kind: string; example: string; low: number; db?: number; how: string; approx?: boolean; tag?: string }
 const ROWS: Row[] = [
   { kind: 'Laptop speakers', example: 'MacBook Pro 15″', low: 125, how: 'rolls off around 120–130 Hz, a user’s measurement', approx: true },
   { kind: 'Small desk speakers', example: 'Creative Pebble', low: 100, how: '100 Hz – 17 kHz, maker’s spec' },
@@ -9,7 +9,8 @@ const ROWS: Row[] = [
   { kind: 'Passive bookshelf + amp', example: 'KEF LS50 Meta', low: 79, db: 106, how: '79 Hz – 28 kHz; 47 Hz at −6 dB' },
   { kind: 'Powered bookshelf', example: 'Klipsch The Fives', low: 50, db: 109, how: '50 Hz – 25 kHz, built-in amps and DAC' },
   { kind: 'Passive floorstanders + amp', example: 'KEF Q750', low: 48, db: 111, how: '48 Hz – 28 kHz' },
-  { kind: '… + a subwoofer', example: 'KEF Kube 10 MIE', low: 24, db: 111, how: 'the sub plays 24–140 Hz' },
+  { kind: 'Big 3-way bookshelf + amp', example: 'JBL L100 Classic', low: 40, tag: '−6 dB', how: '40 Hz – 40 kHz at −6 dB, from a 12″ woofer' },
+  { kind: 'Floorstanders + a subwoofer', example: 'KEF Kube 10 MIE', low: 24, db: 111, how: 'the sub plays 24–140 Hz' },
 ]
 // What lives in the bottom octaves, so the bars mean something.
 const MARKS: [number, string][] = [[41, 'bass guitar low E'], [60, 'kick drum']]
@@ -50,7 +51,7 @@ export function Speakers() {
                 stroke={r.approx ? 'var(--color-own)' : 'none'} strokeDasharray="3 3">
                 <title>{`${r.kind} (${r.example}): ${r.how}`}</title>
               </rect>
-              <text x={X(r.low) + 6} y={y + 14} fontSize={11} fontWeight={600} fill={r.approx ? '#c3c2b7' : '#0f0f0e'}>{r.low} Hz{r.approx ? ' (approx.)' : ''}</text>
+              <text x={X(r.low) + 6} y={y + 14} fontSize={11} fontWeight={600} fill={r.approx ? '#c3c2b7' : '#0f0f0e'}>{r.low} Hz{r.approx ? ' (approx.)' : ''}{r.tag ? ` (${r.tag})` : ''}</text>
               {r.db && <text x={W - M.r + 8} y={y + 14} fontSize={11} fill="#c3c2b7">{r.db} dB</text>}
             </g>
           )
@@ -77,7 +78,8 @@ const FEEL: { kind: string; scores: number[]; like: string }[] = [
   { kind: 'Passive bookshelf + amp', scores: [2, 3, 3, 5, 5, 3], like: 'Clear and precise, the band hangs between the speakers; the kick has snap but little weight.' },
   { kind: 'Powered bookshelf', scores: [3, 3, 4, 3, 4, 3], like: 'Full and lively in a small room; the kick is heard more than felt, and at party volume the bass is held back.' },
   { kind: 'Passive floorstanders + amp', scores: [4, 4, 5, 4, 4, 4], like: 'Kick drums thump and toms have body; you start to feel the music through the floor, not just hear it.' },
-  { kind: '… + a subwoofer', scores: [5, 5, 5, 4, 4, 5], like: 'The chest-and-trousers feeling of a live kit or a club, at any volume.' },
+  { kind: 'Big 3-way bookshelf + amp', scores: [4, 5, 5, 3, 4, 4], like: 'The classic rock-hi-fi sound: the 12″ woofer makes kicks and snares slam, lively and loud, with a looser stereo image than the KEFs.' },
+  { kind: 'Floorstanders + a subwoofer', scores: [5, 5, 5, 4, 4, 5], like: 'The chest-and-trousers feeling of a live kit or a club, at any volume.' },
 ]
 
 export function SpeakerFeel() {
