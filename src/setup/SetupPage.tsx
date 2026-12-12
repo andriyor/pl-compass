@@ -1,5 +1,5 @@
 import {
-  Activity, AppWindow, ArrowUpLeft, ArrowUpRight, Bookmark, Calculator, Calendar, CalendarCheck, CalendarDays, CalendarRange, ChartColumn, ChartLine, ChevronsRight, CircleCheck, Cable, HardDrive, Clapperboard, Combine, Download, Eye, EyeOff,
+  Activity, AppWindow, AudioLines, ArrowUpLeft, ArrowUpRight, Bookmark, Calculator, Calendar, CalendarCheck, CalendarDays, CalendarRange, ChartColumn, ChartLine, ChevronsRight, CircleCheck, Cable, HardDrive, Clapperboard, Combine, Download, Eye, EyeOff,
   FileCode2, FileText, FlaskConical, FolderOpen, GitBranch, Hash, History, House, Inbox, LayoutDashboard, LayoutPanelTop, ListTree, Lock, Network, Paintbrush, Palette, PanelTop, PenLine, PenTool,
   Presentation, RefreshCw, Search, Shapes, Slash, Smile, Square, SquareTerminal, Table2, Tags, Terminal, Waypoints, Wrench, Zap, type LucideIcon,
 } from 'lucide-react'
@@ -117,14 +117,14 @@ const STACK_ICON: Record<string, LucideIcon> = { 'My own apps': AppWindow, 'Home
 export const SERVICE_COUNT = LAB.flatMap((g) => g.items).length
 
 // Prices in hryvnias, as paid in Ukrainian shops.
-// Maker logos: Raspberry Pi (it also makes the IQaudio boards and the cooler) and Waveshare's site icon. The GPIO extender
-// has no brand and Samsung's logo is a wordmark too wide to read at icon size, so those two get Lucide glyphs.
+// Maker logos: Raspberry Pi (the board and the cooler) and Waveshare's site icon. The rest get Lucide glyphs for what they do:
+// the extender has no brand, Samsung's logo is a wordmark too wide to read at icon size, and the DAC reads better as sound.
 const RPI = { path: siRaspberrypi.path, color: `#${siRaspberrypi.hex}` }
 const WAVESHARE = { img: 'logos/hardware/waveshare.png' }
 const HARDWARE: { name: string; job: string; price: number; url: string; icon: NonNullable<Item['icon']> | LucideIcon }[] = [
   { name: 'Raspberry Pi 5, 8 GB', icon: RPI, job: 'The board everything runs on', price: 4600, url: 'https://rozetka.com.ua/ua/411809118/p411809118/' },
   { name: 'Waveshare UPS HAT (E)', icon: WAVESHARE, job: 'Keeps the Pi up through power cuts; Home Assistant reads its battery', price: 1700, url: 'https://evo.net.ua/ru/plata-rozshyrennia-ups-hat-e/' },
-  { name: 'IQaudio DAC+', icon: RPI, job: 'Sound card: line out to the speakers', price: 1270, url: 'https://evo.net.ua/plata-rasshireniya-iqaudio-dac/' },
+  { name: 'IQaudio DAC+', icon: AudioLines, job: 'Sound card: line out to the speakers', price: 1270, url: 'https://evo.net.ua/plata-rasshireniya-iqaudio-dac/' },
   { name: 'GPIO extender, 2 × 20', icon: Cable, job: 'Lifts the GPIO pins 10 mm past the M.2 board so the DAC plugs in on top', price: 39, url: 'https://arduino.ua/prod3423-ydlinitel-portov-gpio-dlya-raspberry-pi-2x20' },
   { name: 'Waveshare PCIe TO M.2 Board (D)', icon: WAVESHARE, job: 'Puts an NVMe SSD (2230 to 2280) on the PCIe port, above the cooler', price: 500, url: 'https://arduino.ua/prod7396-adapter-pcie-to-m-2-hat-dlya-raspberry-pi-5-symisnii-z-2280226022422230' },
   { name: 'Samsung 980 250GB', icon: HardDrive, job: 'NVMe SSD on the M.2 board: M.2 2280, PCIe 3.0 x4, 3-bit MLC V-NAND', price: 6849, url: 'https://www.samsung.com/au/memory-storage/nvme-ssd/980-250gb-nvme-pcie-gen-3-mz-v8v250bw' },
