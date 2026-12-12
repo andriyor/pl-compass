@@ -465,14 +465,57 @@ function Rj45() {
   )
 }
 
-// USB-C: a rounded stadium shell, its opening and the thin centre tongue.
+// USB-C receptacle (8.94 × 3.26 mm, 7.35 deep): an obround steel tube open at the front, a dark back wall set 4.2 mm in,
+// and the centre tongue carrying 12 contacts on each face, with two shell legs soldered down at the back.
+const USBC = { w: 8.94, h: 3.26, L: 7.35, wall: 0.3, back: 4.2 }
+const obround = <T extends THREE.Path>(p: T, w: number, h: number): T => {
+  const r = h / 2
+  const a = w / 2 - r
+  p.moveTo(-a, -r)
+  p.lineTo(a, -r)
+  p.absarc(a, 0, r, -Math.PI / 2, Math.PI / 2, false)
+  p.lineTo(-a, r)
+  p.absarc(-a, 0, r, Math.PI / 2, (3 * Math.PI) / 2, false)
+  return p
+}
+// An obround prism from x = x0 to x = x1 (mm, port frame), optionally hollow, sitting on y = 0.
+const obroundGeo = (key: string, w: number, h: number, x0: number, x1: number, inner?: [number, number]) =>
+  shared(key, () => {
+    const s = obround(new THREE.Shape(), w, h)
+    if (inner) s.holes.push(obround(new THREE.Path(), ...inner))
+    const g = new THREE.ExtrudeGeometry(s, { depth: x1 - x0, bevelEnabled: false, curveSegments: 16 })
+    g.rotateY(Math.PI / 2) // extrusion depth now runs along +x
+    g.translate(x0, USBC.h / 2, 0)
+    g.scale(0.1, 0.1, 0.1)
+    return g
+  })
+// Gold contact stripes for the tongue's faces: 12 positions at 0.5 mm pitch.
+const usbcPins = () =>
+  shared('usbc-pins', () => {
+    const c = document.createElement('canvas')
+    c.width = 64
+    c.height = 128
+    const g = c.getContext('2d')!
+    g.fillStyle = '#26272b'
+    g.fillRect(0, 0, 64, 128)
+    g.fillStyle = '#d9b45a'
+    for (let i = 0; i < 12; i++) g.fillRect(6, 6 + i * 10, 52, 5)
+    return new THREE.MeshStandardMaterial({ map: canvasTexture(c), metalness: 0.5, roughness: 0.35 })
+  })
 function UsbC() {
+  const { w, h, L, wall, back } = USBC
+  const tube = obroundGeo('usbc-tube', w, h, -L, 0, [w - 2 * wall, h - 2 * wall])
+  const wallGeo = obroundGeo('usbc-back', w - 2 * wall, h - 2 * wall, -L, -back)
+  const [tx0, tx1, tw, tt] = [-back, -0.7, 6.6, 0.7]
   return (
     <>
-      <LB x0={-7.5} x1={0} w={9} z0={0} z1={3.2} r={1.5} m={shell()} />
-      <LB x0={-1.2} x1={0.12} w={8.2} z0={0.4} z1={2.8} r={1.15} m={hole()} />
-      <LB x0={-1.1} x1={0.16} w={6.4} z0={1.3} z1={1.9} r={0.25} m={plastic({ c: '#26272b', r: 0.4 })} />
-      <LB x0={-1.05} x1={0.17} w={5.2} z0={1.88} z1={1.95} m={gold()} />
+      <mesh geometry={tube} material={shell()} />
+      <mesh geometry={wallGeo} material={hole()} />
+      <LB x0={tx0} x1={tx1} w={tw} z0={h / 2 - tt / 2} z1={h / 2 + tt / 2} r={0.12} m={plastic({ c: '#26272b', r: 0.4 })} />
+      {[1, -1].map((side) => (
+        <mesh key={side} geometry={PLANE} material={usbcPins()} position={[(tx0 + tx1) / 20, (h / 2 + (side * tt) / 2 + side * 0.01) / 10, 0]} rotation-x={-side * Math.PI / 2} scale={[(tx1 - tx0 - 0.4) / 10, (tw - 0.6) / 10, 1]} />
+      ))}
+      {[1, -1].map((side) => <LB key={side} x0={-L + 0.8} x1={-L + 2} w={0.5} yc={side * (w / 2 + 0.2)} z0={-0.6} z1={h / 2} m={shell({ dim: true })} />)}
     </>
   )
 }
