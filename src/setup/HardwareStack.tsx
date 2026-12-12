@@ -4,8 +4,8 @@ import { ContactShadows, Environment, Html, Lightformer, OrbitControls, RoundedB
 import * as THREE from 'three'
 
 // An exploded 3D model of the Pi stack, built from primitives in millimetres (1 three.js unit = 10 mm).
-// Parts are placed from the Pi 5 product photos, the Waveshare size drawing of the PCIe TO M.2 Board (D),
-// and shop photos of the UPS HAT (E), IQaudio DAC+ and Active Cooler, so small parts are approximate.
+// The Pi 5's parts are placed from Raspberry Pi's own STEP model and the Active Cooler from its drawing; the rest from the Waveshare size drawing of the
+// PCIe TO M.2 Board (D) and shop photos of the UPS HAT (E), IQaudio DAC+ and Active Cooler, so small parts are approximate.
 // shortcut: the stacking order (UPS under the Pi, M.2 board then DAC on top) is a guess; reorder LAYERS if the build differs.
 
 // mm on the board (x along the 85 mm edge, y away from the GPIO edge, z up) → three.js position, centred on the Pi.
@@ -377,8 +377,13 @@ function Header({ z, base = 2.5, up = 6, under = false }: { z: number; base?: nu
 // A JST-style connector: a white housing, the dark opening on top with its contacts, a latch ridge on the side.
 function Jst({ x, y, w, h, d = 4.5 }: { x: number; y: number; w: number; h: number; d?: number }) {
   const pins = useMemo(() => {
-    const n = Math.max(2, Math.round((w - 1) / 1.25))
-    return Array.from({ length: n }, (_, i) => bx(x + 0.5 + ((w - 1) / n) * (i + 0.5) - 0.25, y + h / 2 - 0.25, 1.6, 0.5, 0.5, d + 0.25))
+    // A row of 1 mm-pitch contacts along the housing's long side.
+    const long = Math.max(w, h)
+    const n = Math.max(2, Math.round((long - 1) / 1.1))
+    return Array.from({ length: n }, (_, i) => {
+      const t = 0.5 + ((long - 1) / n) * (i + 0.5) - 0.25
+      return w >= h ? bx(x + t, y + h / 2 - 0.25, 1.6, 0.5, 0.5, d + 0.25) : bx(x + w / 2 - 0.25, y + t, 1.6, 0.5, 0.5, d + 0.25)
+    })
   }, [x, y, w, h, d])
   return (
     <>
@@ -391,13 +396,13 @@ function Jst({ x, y, w, h, d = 4.5 }: { x: number; y: number; w: number; h: numb
 }
 
 // An FPC socket (the PCIe, camera and display connectors): cream body, the dark flip-lock actuator, gold solder tails behind.
-function Fpc({ x, y, h, z = 1.6 }: { x: number; y: number; h: number; z?: number }) {
+function Fpc({ x, y, h, w = 3.5, z = 1.6 }: { x: number; y: number; h: number; w?: number; z?: number }) {
   const tails = useMemo(() => Array.from({ length: Math.floor((h - 1.5) / 0.5) }, (_, i) => bx(x - 0.6, y + 0.75 + i * 0.5, z, 0.8, 0.22, 0.12)), [x, y, h, z])
   return (
     <>
-      <Box x={x} y={y} z={z} w={3.5} h={h} d={1.5} m={plastic({ c: '#ece5cf' })} />
-      <Box x={x + 2.6} y={y} z={z} w={1} h={h} d={1.9} m={plastic({ c: '#1b1b1b', r: 0.45 })} />
-      {[y - 0.6, y + h].map((ty) => <Box key={ty} x={x + 0.4} y={ty} z={z} w={2.2} h={0.6} d={1.1} m={metal({ c: '#c4c8ce' })} />)}
+      <Box x={x} y={y} z={z} w={w} h={h} d={1.5} m={plastic({ c: '#ece5cf' })} />
+      <Box x={x + w - 0.9} y={y} z={z} w={1} h={h} d={1.9} m={plastic({ c: '#1b1b1b', r: 0.45 })} />
+      {[y - 0.6, y + h].map((ty) => <Box key={ty} x={x + 0.4} y={ty} z={z} w={w - 1.3} h={0.6} d={1.1} m={metal({ c: '#c4c8ce' })} />)}
       <Many items={tails} m={gold()} />
     </>
   )
@@ -431,7 +436,7 @@ const Port = ({ x, y, z = 1.6, face, children }: { x: number; y: number; z?: num
 
 // USB-A receptacles, one or two stacked: a steel shell with spring tabs, dark openings, the coloured tongue and its four contacts.
 function UsbA({ tongue, stack = 1 }: { tongue: string; stack?: 1 | 2 }) {
-  const [L, W, H] = stack === 2 ? [17.6, 14.7, 16] : [14, 14.5, 6.6]
+  const [L, W, H] = stack === 2 ? [17.5, 14.5, 16.2] : [14, 14.5, 6.6]
   const rows = stack === 2 ? [2.2, 9.4] : [0.75]
   return (
     <>
@@ -453,7 +458,7 @@ function UsbA({ tongue, stack = 1 }: { tongue: string; stack?: 1 | 2 }) {
 function Rj45() {
   return (
     <>
-      <LB x0={-21.3} x1={0} w={16} z0={0} z1={13.5} r={0.35} m={shell()} />
+      <LB x0={-21.6} x1={0} w={15.9} z0={0} z1={13.3} r={0.35} m={shell()} />
       <LB x0={-0.15} x1={0.16} w={12.6} z0={1.4} z1={11.4} m={shell({ lip: true })} />
       <LB x0={-3} x1={0.2} w={11.7} z0={2.6} z1={10.9} m={hole()} />
       <LB x0={-3} x1={0.2} w={6.2} z0={1.6} z1={2.7} m={hole()} />
@@ -640,36 +645,56 @@ function raspberry(k: Ink, x: number, y: number, s: number) {
 }
 
 // The Active Cooler: aluminium plate, the blower fan in its housing, pin fins, two spring push-pins and the 4-wire cable.
-const FAN: [number, number] = [42, 20.5]
-// Pin fins on a 3 mm grid, left of and below the fan housing.
+// Placed from Raspberry Pi's drawing, lined up on the Pi's two cooler holes at (3.5, 46.5) and (61.5, 9.5): the plate runs
+// from x 7 to the fan housing's edge at 57.7, 7 × 9 pin fins fill its left side, the 30 mm fan housing sits top right, and
+// below the fan the plate is cut away on a diagonal, leaving room for the Pi logo.
+const FAN: [number, number] = [42.05, 21]
+const COOLER_PINS: Hole[] = [[3.5, 46.5], [61.5, 9.5]]
 const FINS: Xf[] = []
-for (let x = 17.5; x <= 26.5; x += 3) for (let y = 8.5; y <= 44.5; y += 3) FINS.push(bx(x - 0.9, y - 0.9, 4.5, 1.8, 1.8, 6.5))
-for (let x = 29.5; x <= 56.5; x += 3) for (let y = 37.5; y <= 44.5; y += 3) FINS.push(bx(x - 0.9, y - 0.9, 4.5, 1.8, 1.8, 6.5))
-// The blower's impeller, seen through the intake ring: 32 blades from the hub out, swept forward.
+for (let i = 0; i < 7; i++) for (let j = 0; j < 9; j++) FINS.push(bx(8.2 + i * 2.9 - 1.1, 9.3 + j * 4.35 - 1.7, 4.5, 2.2, 3.4, 6.5))
+// The impeller, seen through the intake ring: 32 blades from the hub out, swept forward.
 const BLADES: Xf[] = Array.from({ length: 32 }, (_, i) => {
   const a = (i / 32) * Math.PI * 2
   return { x: FAN[0] + Math.cos(a) * 8.2, y: FAN[1] + Math.sin(a) * 8.2, z: 10.6, sx: 3.2, sy: 0.9, sz: 0.35, ry: -a + 0.5 }
 })
+// A flat part cut from an outline (board mm), lying from height z0 for d mm, with round holes.
+const plateGeo = (key: string, pts: [number, number][], holes: Hole[], z0: number, d: number) =>
+  shared(key, () => {
+    const s = new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y)))
+    for (const [hx, hy] of holes) s.holes.push(new THREE.Path().absarc(hx, hy, 1.2, 0, Math.PI * 2, true))
+    const g = new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: false, curveSegments: 16 })
+    g.rotateX(Math.PI / 2) // the outline's y becomes the board's y; the extrusion runs down
+    g.translate(-42.5, z0 + d, -28)
+    g.scale(0.1, 0.1, 0.1)
+    return g
+  })
+const COOLER_PLATE: [number, number][] = [
+  [7.05, 7.3], [59.4, 7.3], [63.8, 9.5], [59.4, 11.7], [57.65, 11.7], [57.65, 37.4], [46.15, 37.4], [37.05, 46.8],
+  [5.7, 48.8], [3.5, 48.8], [1.2, 46.5], [3.5, 44.2], [7.05, 42.5],
+]
 function ActiveCooler() {
   return (
     <>
-      <Box x={16} y={7} z={3} w={42} h={39.5} d={1.5} r={0.5} m={alu()} />
+      <mesh geometry={plateGeo('cooler-plate', COOLER_PLATE, COOLER_PINS, 3, 1.5)} material={alu()} />
       <Many items={FINS} m={alu()} shadow />
-      <Box x={28} y={6.5} z={4.5} w={28} h={28} d={6.3} r={1} m={alu()} />
-      <Cyl x={FAN[0]} y={FAN[1]} z={10.85} r={10} len={0.12} seg={48} m={plastic({ c: '#0b0b0c', r: 0.8 })} />
+      <Box x={27.55} y={7.4} z={4.5} w={30} h={30} d={6.3} r={1} m={alu()} />
+      <Cyl x={FAN[0]} y={FAN[1]} z={10.85} r={10.8} len={0.12} seg={48} m={plastic({ c: '#0b0b0c', r: 0.8 })} />
       <Many items={BLADES} m={plastic({ c: '#202124', r: 0.6 })} />
       <Cyl x={FAN[0]} y={FAN[1]} z={11.1} r={6.6} len={0.5} seg={48} m={plastic({ c: '#141416', r: 0.45 })} />
       <Cyl x={FAN[0]} y={FAN[1]} z={11.38} r={5.2} len={0.06} seg={48} m={plastic({ c: '#1d1e21', r: 0.3 })} />
       <Cyl x={FAN[0]} y={FAN[1]} z={11.4} r={0.8} len={0.2} m={metal({ c: '#9aa0a8' })} />
-      {[[29.8, 8.3], [29.8, 32.7], [54.2, 32.7]].map(([x, y]) => <Cyl key={`${x}-${y}`} x={x} y={y} z={10.9} r={1.1} len={0.3} m={metal({ c: '#e2e5e9', r: 0.2 })} />)}
-      {[[18, 45], [56.5, 8.5]].map(([x, y]) => (
+      {[[31.55, 9.7], [54.75, 34.3]].map(([x, y]) => <Cyl key={`${x}-${y}`} x={x} y={y} z={10.9} r={1.1} len={0.3} m={metal({ c: '#e2e5e9', r: 0.2 })} />)}
+      {/* Spring-loaded push pins through the Pi's cooler holes */}
+      {COOLER_PINS.map(([x, y]) => (
         <group key={x}>
+          <Cyl x={x} y={y} z={1.1} r={0.9} len={5} m={plastic({ c: '#e9e9e6', r: 0.4 })} />
           <Cyl x={x} y={y} z={6} r={1.5} len={3} m={metal({ c: '#c0c4ca', r: 0.3 })} />
           <Cyl x={x} y={y} z={8.6} r={2.1} len={2.6} m={plastic({ c: '#f2f2f2', r: 0.4 })} />
         </group>
       ))}
+      {/* The fan's 4-wire lead to its connector by the GPIO header */}
       {['#d62f2f', '#e8c23a', '#2f6fd6', '#141414'].map((c, i) => (
-        <Box key={c} x={56} y={5.4 + i * 0.55} z={7.5} w={5} h={0.5} d={0.5} m={plastic({ c: c, r: 0.4 })} />
+        <Box key={c} x={57.6} y={2.2 + i} z={6.1} w={9.4} h={0.5} d={0.5} m={plastic({ c, r: 0.4 })} />
       ))}
     </>
   )
@@ -688,48 +713,49 @@ function GpioExtender() {
   )
 }
 
-const POE_PINS = [[61.7, 41.2], [64.2, 41.2], [61.7, 43.7], [64.2, 43.7]].map(([x, y]) => bx(x - 0.32, y - 0.32, 1.6, 0.64, 0.64, 8))
+const POE_PINS = [[60.23, 45.23], [62.77, 45.23], [60.23, 47.77], [62.77, 47.77]].map(([x, y]) => bx(x - 0.32, y - 0.32, 1.6, 0.64, 0.64, 8))
 function Pi5() {
   return (
     <>
       <Board mask="#2c9a57" edge="#2b5a35" ring="#e8c64a" seed={5} holes={PI_HOLES} draw={(k) => {
         raspberry(k, 9, 30, 0.9)
         k.text(26, 45.5, 3.4, 'HDMI', { weight: 800 })
-        k.text(66, 36.6, 1.3, 'PoE')
-        k.text(62, 9.5, 1.2, 'FAN')
-        k.text(46, 36.5, 1.2, 'CAM/DISP 0  1')
-        k.text(5.5, 21.5, 1.2, 'PCIe')
-        k.text(13, 43.8, 1.1, 'UART')
-        k.text(18, 49, 1.1, 'BAT')
-        k.text(2, 41.5, 1.1, 'PWR')
+        k.text(59, 42.6, 1.3, 'PoE')
+        k.text(65, 8.4, 1.2, 'FAN')
+        k.text(47, 37.8, 1.2, 'CAM/DISP 0  1')
+        k.text(4.8, 18.2, 1.2, 'PCIe')
+        k.text(30.2, 49.3, 1.1, 'UART')
+        k.text(17.2, 48.5, 1.1, 'BAT')
+        k.text(3.4, 37.6, 1.1, 'PWR')
         k.pads(8.37, 2.27, 20, 2, 2.54)
       }} />
       {/* The underside: microSD slot */}
-      <Box x={-2} y={22} z={-1.5} w={13} h={12} d={1.5} m={metal({ c: '#a9aeb5' })} />
-      <Header z={1.6} up={6} base={2.5} />
+      <Box x={2.25} y={21.95} z={-1.42} w={11.4} h={11.95} d={1.42} m={metal({ c: '#a9aeb5' })} />
+      <Header z={1.6} up={8.3} base={2.5} />
       <GpioExtender />
-      {/* The shielded Wi-Fi module by the GPIO header, the power chip, the Ethernet PHY */}
-      <Box x={3} y={7.5} z={1.6} w={10.5} h={11} d={1.6} m={metal({ c: '#c4c9cf', r: 0.38 })} />
-      <Chip x={9} y={37} w={5} h={5} d={0.9} lines={['DA9091']} rc={3} />
-      <Chip x={58.5} y={29} w={6} h={6} d={0.9} lines={['BCM54213']} rc={3} />
+      {/* The shielded Wi-Fi module by the GPIO header (under the cooler's fins), the power chip, the RP1 I/O chip */}
+      <Box x={6.9} y={6.8} z={1.6} w={10.8} h={13} d={1.4} m={metal({ c: '#c4c9cf', r: 0.38 })} />
+      <Chip x={8.7} y={38.3} w={5} h={5} d={0.6} lines={['DA9091']} rc={3} />
+      <Chip x={59.76} y={28.25} w={8.49} h={8.49} d={0.85} lines={['RP1']} rc={3} />
       <ActiveCooler />
-      <Jst x={60} y={3.6} w={5} h={3.5} />
+      {/* The fan connector, its four pins in a row along y */}
+      <Jst x={65.3} y={1} w={2.9} h={6} d={4.25} />
       {/* Right edge, top to bottom: USB 2 (black), USB 3 (blue), Ethernet, overhanging like the real board */}
-      <Port x={87.1} y={9.55} face="+x"><UsbA tongue="#151515" stack={2} /></Port>
-      <Port x={87.1} y={27.55} face="+x"><UsbA tongue="#1f57c8" stack={2} /></Port>
-      <Port x={87.3} y={46.3} face="+x"><Rj45 /></Port>
+      <Port x={88} y={9} face="+x"><UsbA tongue="#151515" stack={2} /></Port>
+      <Port x={88} y={27} face="+x"><UsbA tongue="#1f57c8" stack={2} /></Port>
+      <Port x={88.05} y={45.75} face="+x"><Rj45 /></Port>
       {/* PoE header beside the Ethernet jack */}
-      <Box x={60.5} y={40} z={1.6} w={5} h={5} d={2.5} m={plastic({ c: '#141414' })} />
+      <Box x={58.96} y={43.96} z={1.6} w={5.08} h={5.08} d={2.54} m={plastic({ c: '#141414' })} />
       <Many items={POE_PINS} m={gold()} />
       {/* Bottom edge: USB-C power, UART and RTC battery connectors, two micro HDMI, two MIPI FPC connectors */}
-      <Port x={11.2} y={57} face="+y"><UsbC /></Port>
-      <Jst x={13} y={45} w={4.5} h={3} d={3} />
-      <Jst x={18} y={50.5} w={3.2} h={3} d={3} />
+      <Port x={11.2} y={57.2} face="+y"><UsbC /></Port>
+      <Jst x={17} y={49.8} w={4} h={2.9} d={4.25} />
+      <Jst x={30} y={50.6} w={5} h={2.9} d={4.25} />
       {[25.8, 39.2].map((x) => <Port key={x} x={x} y={57.1} face="+y"><MicroHdmi /></Port>)}
-      {[45, 50.5].map((x) => <Fpc key={x} x={x} y={38.5} h={15} />)}
+      {[47.1, 53.3].map((x) => <Fpc key={x} x={x} y={39.16} h={16.7} w={3} />)}
       {/* Left edge: the PCIe FPC connector and the power button */}
-      <Fpc x={0.6} y={23} h={15} />
-      <Box x={-0.4} y={42.5} z={1.6} w={3} h={3.5} d={2.2} r={0.5} m={plastic({ c: '#1b1b1b' })} />
+      <Fpc x={1.1} y={19.16} h={13.7} w={3} />
+      <Box x={0.35} y={35.35} z={1.6} w={2.6} h={4.5} d={2.2} r={0.5} m={plastic({ c: '#1b1b1b' })} />
       <Standoffs from={1.6} to={PI_HEIGHT} />
     </>
   )
@@ -842,10 +868,11 @@ const M2 = 2
 // The flat PCIe ribbon: from the Pi's connector on the left edge, up through the M.2 board's slot, to its FPC socket.
 function Ribbon({ from, to }: { from: number; to: number }) {
   const mat = shared('ribbon', () => new THREE.MeshPhysicalMaterial({ color: '#c08a35', roughness: 0.35, transmission: 0.25, thickness: 0.1 }))
-  const [y, h] = [22.8, 12.5]
+  // Narrower than the Pi's PCIe socket (y 19.2 to 32.9) so it threads the M.2 board's slot (y 21.5 to 35.5).
+  const [y, h] = [21.7, 11]
   return (
     <>
-      <Box x={4.6} y={y} z={from + 3.2} w={9.5} h={h} d={0.15} m={mat} />
+      <Box x={4.1} y={y} z={from + 3.2} w={9.95} h={h} d={0.15} m={mat} />
       <Box x={13.9} y={y} z={from + 3.2} w={0.15} h={h} d={to - from} m={mat} />
       <Box x={13.9} y={y} z={to + 3.2} w={8.4} h={h} d={0.15} m={mat} />
     </>
