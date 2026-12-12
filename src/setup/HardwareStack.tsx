@@ -633,7 +633,7 @@ function ActiveCooler() {
 }
 
 // The 2 × 20 GPIO extender: a female socket pressed onto the Pi's header, its 10 mm tinned pins standing up for the DAC.
-// Its pins end about 22.6 mm above the Pi, where the DAC's own socket sits once it rests on the M.2 board's standoffs.
+// Its pins end 22.6 mm above the Pi; the DAC's socket, resting on the M.2 board's standoffs, starts at 20.1 mm, so they engage about 2.5 mm.
 const EXTENDER_BODY = shrouds(GPIO_PINS, 1.6 + 2.5, 8.5)
 const EXTENDER_PINS = gpioPins(1.6 + 2.5 + 8.5, 10)
 function GpioExtender() {
@@ -691,7 +691,8 @@ function Pi5() {
     </>
   )
 }
-const PI_HEIGHT = 13
+// 16 mm standoffs: the M.2 board clears the 16 mm stacked USB and Ethernet jacks instead of resting on them.
+const PI_HEIGHT = 1.6 + 16
 
 // Waveshare PCIe TO M.2 Board (D): Pi-sized, notched round the GPIO header, a hole over the cooler fan,
 // a slot for the ribbon, the M.2 slot on the left edge and a gold thermal pad under the SSD. Positions from its size drawing.
