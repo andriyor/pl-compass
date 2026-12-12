@@ -523,11 +523,10 @@ function UpsHat() {
   const cells: [number, number][] = [[17, 13.5], [39, 13.5], [17, 35.5], [39, 35.5]] // (y, z) of each cell's axis
   return (
     <group rotation-y={Math.PI}>
-      {/* A clear acrylic base plate and the long brass standoffs up to the board */}
+      {/* A clear acrylic base plate; no standoffs up to the board, it rests on the battery holder */}
       <Box x={0} y={0} z={0} w={85} h={56} d={2} r={0.6}>
         <meshPhysicalMaterial color="#dfe8ee" roughness={0.08} transmission={0.9} thickness={2} transparent opacity={0.55} />
       </Box>
-      <Standoffs from={2} to={UPS_BOARD} holes={[[3.5, 3.5], [81.5, 3.5], [3.5, 52.5], [81.5, 52.5]]} />
       {/* The black 2 × 2 battery holder: floor, end walls with spring contacts, a middle divider */}
       <Box x={6} y={4.5} z={2} w={73} h={47} d={1.6} m={plastic({ c: '#101010', r: 0.6 })} />
       {[6, 76].map((x) => <Box key={x} x={x} y={4.5} z={2} w={3} h={47} d={44.5} r={0.8} m={plastic({ c: '#101010', r: 0.6 })} />)}
@@ -574,7 +573,8 @@ function UpsHat() {
         ))}
         <Box x={73} y={45} z={1.6} w={7.6} h={2.5} d={2.5} m={plastic({ c: '#151515' })} />
         <Many items={UPS_PINS} m={gold()} />
-        <Standoffs from={1.6} to={9} holes={[[3.5, 3.5], [23.5, 3.5], [3.5, 52.5], [23.5, 52.5]]} />
+        {/* Under the Pi's four holes (x 23.5 and 81.5 here, the Pi's 61.5 and 3.5 once turned); none under its USB jacks */}
+        <Standoffs from={1.6} to={9} holes={[[23.5, 3.5], [23.5, 52.5], [81.5, 3.5], [81.5, 52.5]]} />
       </group>
     </group>
   )
