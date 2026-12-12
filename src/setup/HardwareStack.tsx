@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { ContactShadows, Environment, Html, Lightformer, OrbitControls, RoundedBox } from '@react-three/drei'
 import * as THREE from 'three'
@@ -11,35 +11,84 @@ import * as THREE from 'three'
 // mm on the board (x along the 85 mm edge, y away from the GPIO edge, z up) → three.js position, centred on the Pi.
 const P = (x: number, y: number, z: number): [number, number, number] => [(x - 42.5) / 10, z / 10, (y - 28) / 10]
 
-const Metal = ({ c = '#d4d8de', r = 0.32 }: { c?: string; r?: number }) => <meshStandardMaterial color={c} metalness={1} roughness={r} />
-const Alu = () => <meshStandardMaterial color="#c9ced6" metalness={0.9} roughness={0.42} />
-const Gold = () => <meshStandardMaterial color="#d9b45a" metalness={1} roughness={0.22} />
-const Brass = () => <meshStandardMaterial color="#c8a24a" metalness={1} roughness={0.35} />
-const Plastic = ({ c, r = 0.55 }: { c: string; r?: number }) => <meshStandardMaterial color={c} roughness={r} />
-const Glow = ({ c, on = 2 }: { c: string; on?: number }) => <meshStandardMaterial color={c} emissive={c} emissiveIntensity={on} />
+// ---------- shared GPU resources ----------
+// Every part is drawn from one unit box, one unit cylinder per segment count and one material per look, scaled and placed
+// per mesh, so hundreds of parts cost a handful of geometries and shader programs. Repeated small parts (pins, fins,
+// leads, passives) go further: one InstancedMesh, one draw call, per group. R3F disposes these when the canvas unmounts;
+// three re-uploads a disposed geometry or material the next time it's drawn, so sharing them across mounts is safe.
+const cache = new Map<string, unknown>()
+const shared = <T,>(key: string, make: () => T): T => {
+  if (!cache.has(key)) cache.set(key, make())
+  return cache.get(key) as T
+}
+const BOX = new THREE.BoxGeometry()
+const PLANE = new THREE.PlaneGeometry()
+const cylGeo = (seg: number) => shared(`cyl${seg}`, () => new THREE.CylinderGeometry(1, 1, 1, seg))
+const std = (color: string, metalness: number, roughness: number, glow = 0) =>
+  shared(`${color}|${metalness}|${roughness}|${glow}`, () => new THREE.MeshStandardMaterial({ color, metalness, roughness, emissive: glow ? color : '#000000', emissiveIntensity: glow }))
 
-type BoxProps = { x: number; y: number; z: number; w: number; h: number; d: number; r?: number; children: ReactNode }
+const metal = ({ c = '#d4d8de', r = 0.32 }: { c?: string; r?: number } = {}) => std(c, 1, r)
+const alu = () => std('#c9ced6', 0.9, 0.42)
+const gold = () => std('#d9b45a', 1, 0.22)
+const brass = () => std('#c8a24a', 1, 0.35)
+const plastic = ({ c, r = 0.55 }: { c: string; r?: number }) => std(c, 0, r)
+const glow = ({ c, on = 2 }: { c: string; on?: number }) => std(c, 0, 1, on)
+// Tin-plated steel for port shells: partly metallic so it stays bright against the dark page instead of mirroring it.
+const shell = ({ lip = false, dim = false }: { lip?: boolean; dim?: boolean } = {}) => std(dim ? '#9da3ab' : lip ? '#eef0f3' : '#cfd4da', 0.55, lip ? 0.22 : 0.32)
+const hole = () => std('#050506', 0, 0.9)
+// A material prop only when given, so a mesh with its own material child keeps it.
+const withM = (m?: THREE.Material) => (m ? { material: m } : {})
+
+type BoxProps = { x: number; y: number; z: number; w: number; h: number; d: number; r?: number; m?: THREE.Material; children?: ReactNode }
 // A box from its corner (x, y, z) and size (w along x, h along y, d up), optionally with rounded edges.
-function Box({ x, y, z, w, h, d, r, children }: BoxProps) {
+function Box({ x, y, z, w, h, d, r, m, children }: BoxProps) {
   const pos = P(x + w / 2, y + h / 2, z + d / 2)
-  const args: [number, number, number] = [w / 10, d / 10, h / 10]
   return r ? (
-    <RoundedBox args={args} radius={r / 10} smoothness={3} position={pos}>{children}</RoundedBox>
+    <RoundedBox args={[w / 10, d / 10, h / 10]} radius={r / 10} smoothness={3} position={pos} {...withM(m)}>{children}</RoundedBox>
   ) : (
-    <mesh position={pos}><boxGeometry args={args} />{children}</mesh>
+    <mesh geometry={BOX} position={pos} scale={[w / 10, d / 10, h / 10]} {...withM(m)}>{children}</mesh>
   )
 }
 
-type CylProps = { x: number; y: number; z: number; r: number; len: number; axis?: 'x' | 'y' | 'z'; seg?: number; children: ReactNode }
+type CylProps = { x: number; y: number; z: number; r: number; len: number; axis?: 'x' | 'y' | 'z'; seg?: number; m?: THREE.Material; children?: ReactNode }
 // A cylinder centred on (x, y, z), lying along the board's x or y axis or standing up (z).
-function Cyl({ x, y, z, r, len, axis = 'z', seg = 32, children }: CylProps) {
+function Cyl({ x, y, z, r, len, axis = 'z', seg = 32, m, children }: CylProps) {
   const rot: [number, number, number] = axis === 'x' ? [0, 0, Math.PI / 2] : axis === 'y' ? [Math.PI / 2, 0, 0] : [0, 0, 0]
-  return (
-    <mesh position={P(x, y, z)} rotation={rot}>
-      <cylinderGeometry args={[r / 10, r / 10, len / 10, seg]} />
-      {children}
-    </mesh>
-  )
+  return <mesh geometry={cylGeo(seg)} position={P(x, y, z)} rotation={rot} scale={[r / 10, len / 10, r / 10]} {...withM(m)}>{children}</mesh>
+}
+
+// One instance: its centre (x, y, z) on the board in mm, its size along board x, up and board y, and a turn about the vertical.
+type Xf = { x: number; y: number; z: number; sx: number; sy: number; sz: number; ry?: number }
+const bx = (x: number, y: number, z: number, w: number, h: number, d: number): Xf => ({ x: x + w / 2, y: y + h / 2, z: z + d / 2, sx: w, sy: d, sz: h })
+const cyl = (x: number, y: number, z0: number, r: number, len: number): Xf => ({ x, y, z: z0 + len / 2, sx: r, sy: len, sz: r })
+// Many copies of one part as a single InstancedMesh. Pass a stable (memoised or module-level) list.
+// shadow: let the group cast shadows (standoffs, fins, header bodies), not worth it for pins and passives.
+function Many({ items, m, geo = BOX, shadow = false }: { items: Xf[]; m: THREE.Material; geo?: THREE.BufferGeometry; shadow?: boolean }) {
+  const ref = useRef<THREE.InstancedMesh>(null)
+  useLayoutEffect(() => {
+    const mesh = ref.current
+    if (!mesh) return // an empty list renders nothing
+    const o = new THREE.Object3D()
+    items.forEach((t, i) => {
+      o.position.set(...P(t.x, t.y, t.z))
+      o.rotation.set(0, t.ry ?? 0, 0)
+      o.scale.set(t.sx / 10, t.sy / 10, t.sz / 10)
+      o.updateMatrix()
+      mesh.setMatrixAt(i, o.matrix)
+    })
+    mesh.instanceMatrix.needsUpdate = true
+    // Culling and hover picking use the instances' bounds, not the unit geometry's.
+    mesh.computeBoundingSphere()
+  }, [items])
+  return items.length ? <instancedMesh ref={ref} args={[geo, m, items.length]} castShadow={shadow} /> : null
+}
+
+// A canvas texture owned by a component: rebuilt when its key (everything it's drawn from) changes, freed from the GPU when it goes.
+function useTex(make: () => THREE.Texture, key: string) {
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const t = useMemo(() => make(), [key])
+  useEffect(() => () => t.dispose(), [t])
+  return t
 }
 
 // ---------- canvas textures: solder mask, traces, silkscreen, chip markings ----------
@@ -135,7 +184,7 @@ function boardTexture(w: number, h: number, mask: string, ring: string, seed: nu
   return t
 }
 
-function labelTexture(lines: string[], bg: string, fg: string, w = 256, h = 256) {
+function labelTexture(lines: string[], bg: string, fg: string, w = 256, h = 256, dot = false) {
   const c = document.createElement('canvas')
   c.width = w
   c.height = h
@@ -150,20 +199,78 @@ function labelTexture(lines: string[], bg: string, fg: string, w = 256, h = 256)
     g.font = `${i === 0 ? 700 : 500} ${i === 0 ? size : size * 0.7}px ui-sans-serif, Helvetica, Arial, sans-serif`
     g.fillText(l, w / 2, h / 2 + (i - (lines.length - 1) / 2) * size * 1.1)
   })
+  if (dot) {
+    // The pin-1 mark: a small dimple in one corner, a little darker than the package.
+    g.fillStyle = 'rgba(0,0,0,0.55)'
+    g.beginPath()
+    g.arc(h * 0.16, h * 0.2, h * 0.08, 0, Math.PI * 2)
+    g.fill()
+  }
   return canvasTexture(c)
 }
 
-// A chip: a dark package with its marking printed on top, and gull-wing leads for the TSSOP/SOIC kind.
-function Chip({ x, y, w, h, d = 1, lines, z = 1.6, leads = false, bg = '#17181b' }: { x: number; y: number; w: number; h: number; d?: number; lines: string[]; z?: number; leads?: boolean; bg?: string }) {
-  const tex = useMemo(() => labelTexture(lines, bg, '#9a9ca3', 256, Math.max(32, Math.round((256 * h) / w))), [lines, w, h, bg])
+// A flat printed label lying on a surface at height z: chip markings, the SSD sticker.
+function Label({ x, y, z, w, h, lines, bg, fg, dot = false }: { x: number; y: number; z: number; w: number; h: number; lines: string[]; bg: string; fg: string; dot?: boolean }) {
+  const tex = useTex(() => labelTexture(lines, bg, fg, 256, Math.max(32, Math.round((256 * h) / w)), dot), `${lines.join('|')}|${w}|${h}|${bg}|${fg}|${dot}`)
+  return (
+    <mesh geometry={PLANE} position={P(x + w / 2, y + h / 2, z + 0.02)} rotation-x={-Math.PI / 2} scale={[w / 10, h / 10, 1]}>
+      <meshStandardMaterial map={tex} roughness={0.5} />
+    </mesh>
+  )
+}
+
+// SMD passives (0603): a body, black for resistors and tan for capacitors, with tinned end caps. at = [x, y] of each, lying along y.
+function Passives({ at, z = 1.6 }: { at: [number, number][]; z?: number }) {
+  const [res, caps, ends] = useMemo(() => {
+    const parts: [Xf[], Xf[], Xf[]] = [[], [], []]
+    at.forEach(([px, py], i) => {
+      parts[i % 3 === 1 ? 0 : 1].push(bx(px, py + 0.3, z, 0.8, 1, 0.45))
+      parts[2].push(bx(px - 0.02, py, z, 0.84, 0.32, 0.47), bx(px - 0.02, py + 1.28, z, 0.84, 0.32, 0.47))
+    })
+    return parts
+  }, [at, z])
   return (
     <>
-      <Box x={x} y={y} z={z} w={w} h={h} d={d}><Plastic c={bg} r={0.4} /></Box>
-      <mesh position={P(x + w / 2, y + h / 2, z + d + 0.02)} rotation={[-Math.PI / 2, 0, 0]}>
-        <planeGeometry args={[w / 10, h / 10]} />
-        <meshStandardMaterial map={tex} roughness={0.5} />
-      </mesh>
-      {leads && [y - 0.7, y + h].map((ly) => <Box key={ly} x={x + 0.3} y={ly} z={z} w={w - 0.6} h={0.7} d={0.25}><Metal c="#bfc3c9" /></Box>)}
+      <Many items={res} m={plastic({ c: '#1c1c1e', r: 0.5 })} />
+      <Many items={caps} m={plastic({ c: '#a3845a', r: 0.45 })} />
+      <Many items={ends} m={metal({ c: '#c9cdd2', r: 0.3 })} />
+    </>
+  )
+}
+
+// A chip: a package with its marking and pin-1 dimple on top, gull-wing leads for the TSSOP/SOIC kind, side pads for
+// QFNs, and optionally a column of decoupling passives beside it (rc of them).
+function Chip({ x, y, w, h, d = 1, lines, z = 1.6, leads = false, bg = '#17181b', rc = 0 }: { x: number; y: number; w: number; h: number; d?: number; lines: string[]; z?: number; leads?: boolean; bg?: string; rc?: number }) {
+  const pkg = d >= 0.5 // a package; d < 0.5 is a printed marking on something else (an inductor's top)
+  const [pins, near] = useMemo(() => {
+    const pins: Xf[] = []
+    if (pkg && leads) {
+      // 0.65 mm pitch along the two long sides: a foot on the board and a leg up into the package.
+      const n = Math.floor((w - 0.6) / 0.65)
+      const x0 = x + (w - (n - 1) * 0.65) / 2
+      for (let i = 0; i < n; i++) {
+        const px = x0 + i * 0.65 - 0.14
+        pins.push(bx(px, y - 0.75, z, 0.28, 0.55, 0.14), bx(px, y - 0.3, z, 0.28, 0.32, d * 0.55))
+        pins.push(bx(px, y + h + 0.2, z, 0.28, 0.55, 0.14), bx(px, y + h - 0.02, z, 0.28, 0.32, d * 0.55))
+      }
+    } else if (pkg) {
+      // QFN: tinned pads peeking out from under all four sides at 0.5 mm pitch.
+      const side = (len: number) => {
+        const n = Math.max(2, Math.floor((len - 1) / 0.5))
+        return Array.from({ length: n }, (_, i) => (len - (n - 1) * 0.5) / 2 + i * 0.5)
+      }
+      for (const t of side(w)) pins.push(bx(x + t - 0.12, y - 0.15, z, 0.24, 0.3, 0.18), bx(x + t - 0.12, y + h - 0.15, z, 0.24, 0.3, 0.18))
+      for (const t of side(h)) pins.push(bx(x - 0.15, y + t - 0.12, z, 0.3, 0.24, 0.18), bx(x + w - 0.15, y + t - 0.12, z, 0.3, 0.24, 0.18))
+    }
+    const near = Array.from({ length: rc }, (_, i): [number, number] => [x + w + (leads ? 0.6 : 0.9), y + i * 1.9])
+    return [pins, near]
+  }, [x, y, w, h, z, d, leads, rc, pkg])
+  return (
+    <>
+      <Box x={x} y={y} z={z} w={w} h={h} d={d} m={plastic({ c: bg, r: 0.4 })} />
+      <Label x={x} y={y} z={z + d} w={w} h={h} lines={lines} bg={bg} fg="#9a9ca3" dot={pkg} />
+      <Many items={pins} m={metal({ c: '#c4c8ce', r: 0.28 })} />
+      {rc > 0 && <Passives at={near} z={z} />}
     </>
   )
 }
@@ -214,6 +321,8 @@ function Board({ w = 85, h = 56, mask, edge, ring = '#d6b25e', seed, draw, holes
     // The drawing callback is inline and stable in what it draws, so it isn't a dependency.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [w, h, mask, seed])
+  // R3F frees the geometry with the mesh, but not a texture hung on a material.
+  useEffect(() => () => tex.dispose(), [tex])
   return (
     <mesh geometry={geo}>
       <meshPhysicalMaterial attach="material-0" map={tex} roughness={0.42} clearcoat={0.5} clearcoatRoughness={0.35} />
@@ -223,56 +332,97 @@ function Board({ w = 85, h = 56, mask, edge, ring = '#d6b25e', seed, draw, holes
 }
 
 const PI_HOLES: Hole[] = [[3.5, 3.5], [61.5, 3.5], [3.5, 52.5], [61.5, 52.5]]
-const Standoffs = ({ from, to, holes = PI_HOLES }: { from: number; to: number; holes?: Hole[] }) =>
-  holes.map(([x, y]) => <Cyl key={`${x}-${y}`} x={x} y={y} z={(from + to) / 2} r={2.6} len={to - from} seg={6}><Brass /></Cyl>)
-
-const GPIO_PINS: [number, number][] = []
-for (let i = 0; i < 20; i++) for (let j = 0; j < 2; j++) GPIO_PINS.push([8.37 + i * 2.54, 2.27 + j * 2.54])
-// The 40-pin GPIO header: a plastic base with pins up (and, for a stacking header, long pins down under the board).
-function Header({ z, base = 2.5, up = 6, down = 0, under = false }: { z: number; base?: number; up?: number; down?: number; under?: boolean }) {
-  const b0 = under ? z - base : z
+// Hex brass M2.5 standoffs, each with its threaded stud standing up into the board above.
+function Standoffs({ from, to, holes = PI_HOLES }: { from: number; to: number; holes?: Hole[] }) {
+  const [bodies, studs] = useMemo(() => [holes.map(([x, y]) => cyl(x, y, from, 2.6, to - from)), holes.map(([x, y]) => cyl(x, y, to, 1.15, 4))], [from, to, holes])
   return (
     <>
-      <Box x={7.1} y={1} z={b0} w={50.8} h={5.08} d={base}><Plastic c="#141414" r={0.6} /></Box>
-      {GPIO_PINS.map(([px, py]) => (
-        <group key={`${px}-${py}`}>
-          {up > 0 && <Box x={px - 0.32} y={py - 0.32} z={z} w={0.64} h={0.64} d={up}><Gold /></Box>}
-          {down > 0 && <Box x={px - 0.32} y={py - 0.32} z={b0 - down} w={0.64} h={0.64} d={down}><Gold /></Box>}
-        </group>
-      ))}
+      <Many items={bodies} m={brass()} geo={cylGeo(6)} shadow />
+      <Many items={studs} m={brass()} geo={cylGeo(12)} />
+    </>
+  )
+}
+// Pan-head screws with a cross recess, on top of the last board.
+function Screws({ holes, z }: { holes: Hole[]; z: number }) {
+  const [heads, recess] = useMemo(() => [
+    holes.map(([x, y]) => cyl(x, y, z, 2.3, 1.3)),
+    holes.flatMap(([x, y]) => [bx(x - 1.1, y - 0.2, z + 1.2, 2.2, 0.4, 0.15), bx(x - 0.2, y - 1.1, z + 1.2, 0.4, 2.2, 0.15)]),
+  ], [holes, z])
+  return (
+    <>
+      <Many items={heads} m={metal({ c: '#c3c7cc', r: 0.3 })} geo={cylGeo(24)} shadow />
+      <Many items={recess} m={hole()} />
     </>
   )
 }
 
-// A JST-style connector: a white housing with an opening on top.
-const Jst = ({ x, y, w, h, d = 4.5 }: { x: number; y: number; w: number; h: number; d?: number }) => (
-  <>
-    <Box x={x} y={y} z={1.6} w={w} h={h} d={d}><Plastic c="#efece2" r={0.5} /></Box>
-    <Box x={x + 0.5} y={y + 0.5} z={1.6 + d - 0.9} w={w - 1} h={h - 1} d={1}><Plastic c="#2a2a2a" r={0.9} /></Box>
-  </>
-)
+const GPIO_PINS: [number, number][] = []
+for (let i = 0; i < 20; i++) for (let j = 0; j < 2; j++) GPIO_PINS.push([8.37 + i * 2.54, 2.27 + j * 2.54])
+// Square 0.64 mm pins over the GPIO footprint, from z up len mm.
+const gpioPins = (z: number, len: number) => GPIO_PINS.map(([px, py]) => bx(px - 0.32, py - 0.32, z, 0.64, 0.64, len))
+// A 2.54 mm header body: one plastic shroud per pin, so the row reads as separate positions rather than a bar.
+const shrouds = (pins: [number, number][], z: number, d: number) => pins.map(([px, py]) => bx(px - 1.2, py - 1.2, z, 2.4, 2.4, d))
+// The 40-pin GPIO header: a plastic base with pins up; for the DAC's stacking socket the base hangs under the board.
+function Header({ z, base = 2.5, up = 6, under = false }: { z: number; base?: number; up?: number; under?: boolean }) {
+  const b0 = under ? z - base : z
+  const [body, pins] = useMemo(() => [shrouds(GPIO_PINS, b0, base), up > 0 ? gpioPins(z, up) : []], [b0, base, z, up])
+  return (
+    <>
+      <Many items={body} m={plastic({ c: '#141414', r: 0.6 })} shadow />
+      <Many items={pins} m={gold()} />
+    </>
+  )
+}
 
-// An electrolytic capacitor: an aluminium can with a coloured sleeve and the vent cross on top.
+// A JST-style connector: a white housing, the dark opening on top with its contacts, a latch ridge on the side.
+function Jst({ x, y, w, h, d = 4.5 }: { x: number; y: number; w: number; h: number; d?: number }) {
+  const pins = useMemo(() => {
+    const n = Math.max(2, Math.round((w - 1) / 1.25))
+    return Array.from({ length: n }, (_, i) => bx(x + 0.5 + ((w - 1) / n) * (i + 0.5) - 0.25, y + h / 2 - 0.25, 1.6, 0.5, 0.5, d + 0.25))
+  }, [x, y, w, h, d])
+  return (
+    <>
+      <Box x={x} y={y} z={1.6} w={w} h={h} d={d} m={plastic({ c: '#efece2', r: 0.5 })} />
+      <Box x={x + 0.5} y={y + 0.5} z={1.6 + d - 0.9} w={w - 1} h={h - 1} d={1} m={plastic({ c: '#2a2a2a', r: 0.9 })} />
+      <Box x={x + w * 0.3} y={y - 0.35} z={1.6 + d * 0.35} w={w * 0.4} h={0.4} d={d * 0.4} m={plastic({ c: '#e3dfd2', r: 0.5 })} />
+      <Many items={pins} m={gold()} />
+    </>
+  )
+}
+
+// An FPC socket (the PCIe, camera and display connectors): cream body, the dark flip-lock actuator, gold solder tails behind.
+function Fpc({ x, y, h, z = 1.6 }: { x: number; y: number; h: number; z?: number }) {
+  const tails = useMemo(() => Array.from({ length: Math.floor((h - 1.5) / 0.5) }, (_, i) => bx(x - 0.6, y + 0.75 + i * 0.5, z, 0.8, 0.22, 0.12)), [x, y, h, z])
+  return (
+    <>
+      <Box x={x} y={y} z={z} w={3.5} h={h} d={1.5} m={plastic({ c: '#ece5cf' })} />
+      <Box x={x + 2.6} y={y} z={z} w={1} h={h} d={1.9} m={plastic({ c: '#1b1b1b', r: 0.45 })} />
+      {[y - 0.6, y + h].map((ty) => <Box key={ty} x={x + 0.4} y={ty} z={z} w={2.2} h={0.6} d={1.1} m={metal({ c: '#c4c8ce' })} />)}
+      <Many items={tails} m={gold()} />
+    </>
+  )
+}
+
+// An electrolytic capacitor: a sleeved can with its pale polarity stripe, the bare aluminium top and its pressure-vent cross.
+const STRIPE = new THREE.CylinderGeometry(1.015, 1.015, 1, 12, 1, true, 0.35, 0.9)
 const Cap = ({ x, y, r = 3, h = 5.5 }: { x: number; y: number; r?: number; h?: number }) => (
   <>
-    <Cyl x={x} y={y} z={1.6 + h / 2} r={r} len={h}><Plastic c="#2f6fd6" r={0.35} /></Cyl>
-    <Cyl x={x} y={y} z={1.6 + h + 0.05} r={r * 0.82} len={0.12}><Metal c="#cfd3d8" /></Cyl>
+    <Cyl x={x} y={y} z={1.6 + h / 2} r={r} len={h} m={plastic({ c: '#2f6fd6', r: 0.35 })} />
+    <mesh geometry={STRIPE} material={plastic({ c: '#d6e1f5', r: 0.4 })} position={P(x, y, 1.6 + h / 2)} scale={[r / 10, (h - 0.2) / 10, r / 10]} />
+    <Cyl x={x} y={y} z={1.6 + h + 0.05} r={r * 0.82} len={0.12} m={metal({ c: '#cfd3d8' })} />
+    <Box x={x - r * 0.6} y={y - 0.12} z={1.6 + h + 0.1} w={r * 1.2} h={0.24} d={0.04} m={metal({ c: '#8e949b', r: 0.5 })} />
+    <Box x={x - 0.12} y={y - r * 0.6} z={1.6 + h + 0.1} w={0.24} h={r * 1.2} d={0.04} m={metal({ c: '#8e949b', r: 0.5 })} />
   </>
 )
 
 // ---------- ports, built facing +x in their own frame: front face at x = 0, body back to -L, width centred on y = 0 ----------
 
-type LBProps = { x0: number; x1: number; w: number; z0: number; z1: number; yc?: number; r?: number; children: ReactNode }
-function LB({ x0, x1, w, z0, z1, yc = 0, r, children }: LBProps) {
+type LBProps = { x0: number; x1: number; w: number; z0: number; z1: number; yc?: number; r?: number; m: THREE.Material }
+function LB({ x0, x1, w, z0, z1, yc = 0, r, m }: LBProps) {
   const pos: [number, number, number] = [(x0 + x1) / 20, (z0 + z1) / 20, yc / 10]
-  const args: [number, number, number] = [(x1 - x0) / 10, (z1 - z0) / 10, w / 10]
-  return r ? <RoundedBox args={args} radius={r / 10} smoothness={4} position={pos}>{children}</RoundedBox> : <mesh position={pos}><boxGeometry args={args} />{children}</mesh>
+  const size: [number, number, number] = [(x1 - x0) / 10, (z1 - z0) / 10, w / 10]
+  return r ? <RoundedBox args={size} radius={r / 10} smoothness={4} position={pos} material={m} /> : <mesh geometry={BOX} position={pos} scale={size} material={m} />
 }
-// Tin-plated steel: partly metallic so it stays bright against the dark page instead of mirroring it.
-const Shell = ({ lip = false, dim = false }: { lip?: boolean; dim?: boolean }) => (
-  <meshStandardMaterial color={dim ? '#9da3ab' : lip ? '#eef0f3' : '#cfd4da'} metalness={0.55} roughness={lip ? 0.22 : 0.32} />
-)
-const Hole = () => <meshStandardMaterial color="#050506" roughness={0.9} />
 const FACE = { '+x': 0, '+y': -Math.PI / 2, '-y': Math.PI / 2, '-x': Math.PI }
 // Places a port with its front face centre at (x, y) on the board, sitting on height z, facing out of an edge.
 const Port = ({ x, y, z = 1.6, face, children }: { x: number; y: number; z?: number; face: keyof typeof FACE; children: ReactNode }) => (
@@ -285,16 +435,16 @@ function UsbA({ tongue, stack = 1 }: { tongue: string; stack?: 1 | 2 }) {
   const rows = stack === 2 ? [2.2, 9.4] : [0.75]
   return (
     <>
-      <LB x0={-L} x1={0} w={W} z0={0} z1={H} r={0.35}><Shell /></LB>
+      <LB x0={-L} x1={0} w={W} z0={0} z1={H} r={0.35} m={shell()} />
       {rows.map((oz) => (
         <group key={oz}>
-          <LB x0={-0.15} x1={0.18} w={13.7} z0={oz - 0.45} z1={oz + 5.55}><Shell lip /></LB>
-          <LB x0={-1.5} x1={0.2} w={12.6} z0={oz} z1={oz + 5.1}><Hole /></LB>
-          <LB x0={-1.4} x1={0.24} w={11.2} z0={oz + 2.95} z1={oz + 4.75} r={0.25}><Plastic c={tongue} r={0.35} /></LB>
-          {[-3.5, -1.2, 1.2, 3.5].map((yc) => <LB key={yc} x0={-1.3} x1={0.25} w={1} yc={yc} z0={oz + 2.75} z1={oz + 2.95}><Gold /></LB>)}
+          <LB x0={-0.15} x1={0.18} w={13.7} z0={oz - 0.45} z1={oz + 5.55} m={shell({ lip: true })} />
+          <LB x0={-1.5} x1={0.2} w={12.6} z0={oz} z1={oz + 5.1} m={hole()} />
+          <LB x0={-1.4} x1={0.24} w={11.2} z0={oz + 2.95} z1={oz + 4.75} r={0.25} m={plastic({ c: tongue, r: 0.35 })} />
+          {[-3.5, -1.2, 1.2, 3.5].map((yc) => <LB key={yc} x0={-1.3} x1={0.25} w={1} yc={yc} z0={oz + 2.75} z1={oz + 2.95} m={gold()} />)}
         </group>
       ))}
-      {[-3.6, 3.6].map((yc) => <LB key={yc} x0={-6} x1={-2.5} w={2.2} yc={yc} z0={H} z1={H + 0.2}><Shell dim /></LB>)}
+      {[-3.6, 3.6].map((yc) => <LB key={yc} x0={-6} x1={-2.5} w={2.2} yc={yc} z0={H} z1={H + 0.2} m={shell({ dim: true })} />)}
     </>
   )
 }
@@ -303,14 +453,14 @@ function UsbA({ tongue, stack = 1 }: { tongue: string; stack?: 1 | 2 }) {
 function Rj45() {
   return (
     <>
-      <LB x0={-21.3} x1={0} w={16} z0={0} z1={13.5} r={0.35}><Shell /></LB>
-      <LB x0={-0.15} x1={0.16} w={12.6} z0={1.4} z1={11.4}><Shell lip /></LB>
-      <LB x0={-3} x1={0.2} w={11.7} z0={2.6} z1={10.9}><Hole /></LB>
-      <LB x0={-3} x1={0.2} w={6.2} z0={1.6} z1={2.7}><Hole /></LB>
-      {Array.from({ length: 8 }, (_, i) => <LB key={i} x0={-2.6} x1={-1.2} w={0.38} yc={-4.45 + i * 1.27} z0={9.4} z1={10.9}><Gold /></LB>)}
-      <LB x0={-2.8} x1={-2.6} w={11.7} z0={2.6} z1={10.9}><Plastic c="#1b1b1d" r={0.8} /></LB>
-      <LB x0={-0.3} x1={0.25} w={2.6} yc={-5.6} z0={11.7} z1={13}><Glow c="#3cdc6a" on={1.6} /></LB>
-      <LB x0={-0.3} x1={0.25} w={2.6} yc={5.6} z0={11.7} z1={13}><Glow c="#f5b23a" on={1.6} /></LB>
+      <LB x0={-21.3} x1={0} w={16} z0={0} z1={13.5} r={0.35} m={shell()} />
+      <LB x0={-0.15} x1={0.16} w={12.6} z0={1.4} z1={11.4} m={shell({ lip: true })} />
+      <LB x0={-3} x1={0.2} w={11.7} z0={2.6} z1={10.9} m={hole()} />
+      <LB x0={-3} x1={0.2} w={6.2} z0={1.6} z1={2.7} m={hole()} />
+      {Array.from({ length: 8 }, (_, i) => <LB key={i} x0={-2.6} x1={-1.2} w={0.38} yc={-4.45 + i * 1.27} z0={9.4} z1={10.9} m={gold()} />)}
+      <LB x0={-2.8} x1={-2.6} w={11.7} z0={2.6} z1={10.9} m={plastic({ c: '#1b1b1d', r: 0.8 })} />
+      <LB x0={-0.3} x1={0.25} w={2.6} yc={-5.6} z0={11.7} z1={13} m={glow({ c: '#3cdc6a', on: 1.6 })} />
+      <LB x0={-0.3} x1={0.25} w={2.6} yc={5.6} z0={11.7} z1={13} m={glow({ c: '#f5b23a', on: 1.6 })} />
     </>
   )
 }
@@ -319,10 +469,10 @@ function Rj45() {
 function UsbC() {
   return (
     <>
-      <LB x0={-7.5} x1={0} w={9} z0={0} z1={3.2} r={1.5}><Shell /></LB>
-      <LB x0={-1.2} x1={0.12} w={8.2} z0={0.4} z1={2.8} r={1.15}><Hole /></LB>
-      <LB x0={-1.1} x1={0.16} w={6.4} z0={1.3} z1={1.9} r={0.25}><Plastic c="#26272b" r={0.4} /></LB>
-      <LB x0={-1.05} x1={0.17} w={5.2} z0={1.88} z1={1.95}><Gold /></LB>
+      <LB x0={-7.5} x1={0} w={9} z0={0} z1={3.2} r={1.5} m={shell()} />
+      <LB x0={-1.2} x1={0.12} w={8.2} z0={0.4} z1={2.8} r={1.15} m={hole()} />
+      <LB x0={-1.1} x1={0.16} w={6.4} z0={1.3} z1={1.9} r={0.25} m={plastic({ c: '#26272b', r: 0.4 })} />
+      <LB x0={-1.05} x1={0.17} w={5.2} z0={1.88} z1={1.95} m={gold()} />
     </>
   )
 }
@@ -331,10 +481,10 @@ function UsbC() {
 function MicroHdmi() {
   return (
     <>
-      <LB x0={-7.5} x1={0} w={7} z0={0} z1={3.2} r={0.6}><Shell /></LB>
-      <LB x0={-1.2} x1={0.12} w={6.2} z0={0.9} z1={2.7} r={0.35}><Hole /></LB>
-      <LB x0={-1.2} x1={0.12} w={4.8} z0={0.45} z1={1.1} r={0.25}><Hole /></LB>
-      <LB x0={-1.1} x1={0.16} w={4.6} z0={1.45} z1={2} r={0.2}><Plastic c="#26272b" r={0.4} /></LB>
+      <LB x0={-7.5} x1={0} w={7} z0={0} z1={3.2} r={0.6} m={shell()} />
+      <LB x0={-1.2} x1={0.12} w={6.2} z0={0.9} z1={2.7} r={0.35} m={hole()} />
+      <LB x0={-1.2} x1={0.12} w={4.8} z0={0.45} z1={1.1} r={0.25} m={hole()} />
+      <LB x0={-1.1} x1={0.16} w={4.6} z0={1.45} z1={2} r={0.2} m={plastic({ c: '#26272b', r: 0.4 })} />
     </>
   )
 }
@@ -344,8 +494,9 @@ function MicroHdmi() {
 // UPS HAT (E), drawn the way Waveshare photographs it (ports on the far edge), then turned 180° to line up with the Pi.
 const UPS_HOLES: Hole[] = [[3.5, 3.5], [23.5, 3.5], [81.5, 3.5], [3.5, 52.5], [23.5, 52.5], [81.5, 52.5]]
 const UPS_BOARD = 47
+const UPS_PINS = [0, 1, 2].map((i) => bx(74.2 + i * 2.54, 45.9, 1.6, 0.64, 0.64, 8))
 function UpsHat() {
-  const wrap = useMemo(() => {
+  const wrap = useTex(() => {
     const c = document.createElement('canvas')
     c.width = 512
     c.height = 1024
@@ -368,7 +519,7 @@ function UpsHat() {
       g.restore()
     }
     return canvasTexture(c)
-  }, [])
+  }, 'cells')
   const cells: [number, number][] = [[17, 13.5], [39, 13.5], [17, 35.5], [39, 35.5]] // (y, z) of each cell's axis
   return (
     <group rotation-y={Math.PI}>
@@ -378,15 +529,15 @@ function UpsHat() {
       </Box>
       <Standoffs from={2} to={UPS_BOARD} holes={[[3.5, 3.5], [81.5, 3.5], [3.5, 52.5], [81.5, 52.5]]} />
       {/* The black 2 × 2 battery holder: floor, end walls with spring contacts, a middle divider */}
-      <Box x={6} y={4.5} z={2} w={73} h={47} d={1.6}><Plastic c="#101010" r={0.6} /></Box>
-      {[6, 76].map((x) => <Box key={x} x={x} y={4.5} z={2} w={3} h={47} d={44.5} r={0.8}><Plastic c="#101010" r={0.6} /></Box>)}
-      <Box x={9} y={27.2} z={3.6} w={67} h={1.6} d={42}><Plastic c="#101010" r={0.6} /></Box>
+      <Box x={6} y={4.5} z={2} w={73} h={47} d={1.6} m={plastic({ c: '#101010', r: 0.6 })} />
+      {[6, 76].map((x) => <Box key={x} x={x} y={4.5} z={2} w={3} h={47} d={44.5} r={0.8} m={plastic({ c: '#101010', r: 0.6 })} />)}
+      <Box x={9} y={27.2} z={3.6} w={67} h={1.6} d={42} m={plastic({ c: '#101010', r: 0.6 })} />
       {cells.map(([y, z]) => (
         <group key={`${y}-${z}`}>
           <Cyl x={42.5} y={y} z={z} r={10.5} len={64} axis="x" seg={48}><meshStandardMaterial map={wrap} roughness={0.32} /></Cyl>
-          <Cyl x={10.2} y={y} z={z} r={10.2} len={0.8} axis="x"><Metal /></Cyl>
-          <Cyl x={74.8} y={y} z={z} r={10.2} len={0.8} axis="x"><Metal /></Cyl>
-          <Cyl x={75.4} y={y} z={z} r={3.5} len={0.8} axis="x"><Metal /></Cyl>
+          <Cyl x={10.2} y={y} z={z} r={10.2} len={0.8} axis="x" m={metal()} />
+          <Cyl x={74.8} y={y} z={z} r={10.2} len={0.8} axis="x" m={metal()} />
+          <Cyl x={75.4} y={y} z={z} r={3.5} len={0.8} axis="x" m={metal()} />
         </group>
       ))}
       <group position={[0, UPS_BOARD / 10, 0]}>
@@ -402,27 +553,27 @@ function UpsHat() {
         {/* Ports along the far edge: USB-C in, USB-A out, the power switch */}
         <Port x={34} y={-0.6} face="-y"><UsbC /></Port>
         <Port x={52.75} y={-1} face="-y"><UsbA tongue="#151515" /></Port>
-        <Box x={62.5} y={0} z={1.6} w={9} h={4.5} d={4}><Metal c="#9aa0a8" /></Box>
-        <Box x={64} y={0.8} z={5.6} w={2.2} h={2} d={4}><Plastic c="#151515" /></Box>
-        <Box x={79.3} y={6.3} z={1.6} w={1.6} h={0.8} d={0.6}><Glow c="#59a8ff" /></Box>
+        <Box x={62.5} y={0} z={1.6} w={9} h={4.5} d={4} m={metal({ c: '#9aa0a8' })} />
+        <Box x={64} y={0.8} z={5.6} w={2.2} h={2} d={4} m={plastic({ c: '#151515' })} />
+        <Box x={79.3} y={6.3} z={1.6} w={1.6} h={0.8} d={0.6} m={glow({ c: '#59a8ff' })} />
         {/* The two power inductors, the charger chip and the electrolytic capacitors */}
-        <Box x={28.7} y={33} z={1.6} w={10} h={10} d={5} r={0.5}><Plastic c="#6c6f75" r={0.5} /></Box>
+        <Box x={28.7} y={33} z={1.6} w={10} h={10} d={5} r={0.5} m={plastic({ c: '#6c6f75', r: 0.5 })} />
         <Chip x={29.7} y={34} w={8} h={8} d={0.01} z={6.6} lines={['100']} bg="#6c6f75" />
-        <Box x={59} y={21} z={1.6} w={10} h={10} d={5} r={0.5}><Metal c="#d6d9dd" r={0.45} /></Box>
+        <Box x={59} y={21} z={1.6} w={10} h={10} d={5} r={0.5} m={metal({ c: '#d6d9dd', r: 0.45 })} />
         <Chip x={60} y={22} w={8} h={8} d={0.01} z={6.6} lines={['5R6']} bg="#d6d9dd" />
-        <Chip x={28} y={22.5} w={7} h={7} lines={['IP2368']} />
-        <Chip x={8} y={12.5} w={5} h={5} lines={['SW6106']} />
-        <Chip x={44} y={25} w={4} h={4} d={0.8} lines={['INA219']} />
+        <Chip x={28} y={22.5} w={7} h={7} lines={['IP2368']} rc={4} />
+        <Chip x={8} y={12.5} w={5} h={5} lines={['SW6106']} rc={3} />
+        <Chip x={44} y={25} w={4} h={4} d={0.8} lines={['INA219']} rc={2} />
         {[[23.6, 15.3], [43.6, 15.3], [62.5, 15.3], [70.8, 39.8]].map(([x, y]) => <Cap key={x} x={x} y={y} />)}
         {/* Battery LEDs along the side and the 3-pin header to the Pi */}
         {[0, 1, 2, 3].map((i) => (
           <group key={i}>
-            <Box x={0.8} y={10 + i * 2} z={1.6} w={1.6} h={0.8} d={0.6}><Glow c="#59a8ff" on={i < 3 ? 2.5 : 0.1} /></Box>
-            <Box x={0.8} y={36 + i * 2} z={1.6} w={1.6} h={0.8} d={0.6}><Glow c="#59a8ff" on={i < 3 ? 2.5 : 0.1} /></Box>
+            <Box x={0.8} y={10 + i * 2} z={1.6} w={1.6} h={0.8} d={0.6} m={glow({ c: '#59a8ff', on: i < 3 ? 2.5 : 0.1 })} />
+            <Box x={0.8} y={36 + i * 2} z={1.6} w={1.6} h={0.8} d={0.6} m={glow({ c: '#59a8ff', on: i < 3 ? 2.5 : 0.1 })} />
           </group>
         ))}
-        <Box x={73} y={45} z={1.6} w={7.6} h={2.5} d={2.5}><Plastic c="#151515" /></Box>
-        {[0, 1, 2].map((i) => <Box key={i} x={74.2 + i * 2.54} y={45.9} z={1.6} w={0.64} h={0.64} d={8}><Gold /></Box>)}
+        <Box x={73} y={45} z={1.6} w={7.6} h={2.5} d={2.5} m={plastic({ c: '#151515' })} />
+        <Many items={UPS_PINS} m={gold()} />
         <Standoffs from={1.6} to={9} holes={[[3.5, 3.5], [23.5, 3.5], [3.5, 52.5], [23.5, 52.5]]} />
       </group>
     </group>
@@ -447,36 +598,35 @@ function raspberry(k: Ink, x: number, y: number, s: number) {
 
 // The Active Cooler: aluminium plate, the blower fan in its housing, pin fins, two spring push-pins and the 4-wire cable.
 const FAN: [number, number] = [42, 20.5]
+// Pin fins on a 3 mm grid, left of and below the fan housing.
+const FINS: Xf[] = []
+for (let x = 17.5; x <= 26.5; x += 3) for (let y = 8.5; y <= 44.5; y += 3) FINS.push(bx(x - 0.9, y - 0.9, 4.5, 1.8, 1.8, 6.5))
+for (let x = 29.5; x <= 56.5; x += 3) for (let y = 37.5; y <= 44.5; y += 3) FINS.push(bx(x - 0.9, y - 0.9, 4.5, 1.8, 1.8, 6.5))
+// The blower's impeller, seen through the intake ring: 32 blades from the hub out, swept forward.
+const BLADES: Xf[] = Array.from({ length: 32 }, (_, i) => {
+  const a = (i / 32) * Math.PI * 2
+  return { x: FAN[0] + Math.cos(a) * 8.2, y: FAN[1] + Math.sin(a) * 8.2, z: 10.6, sx: 3.2, sy: 0.9, sz: 0.35, ry: -a + 0.5 }
+})
 function ActiveCooler() {
-  const fins: [number, number][] = []
-  for (let x = 17.5; x <= 26.5; x += 3) for (let y = 8.5; y <= 44.5; y += 3) fins.push([x, y])
-  for (let x = 29.5; x <= 56.5; x += 3) for (let y = 37.5; y <= 44.5; y += 3) fins.push([x, y])
   return (
     <>
-      <Box x={16} y={7} z={3} w={42} h={39.5} d={1.5} r={0.5}><Alu /></Box>
-      {fins.map(([x, y]) => <Box key={`${x}-${y}`} x={x - 0.9} y={y - 0.9} z={4.5} w={1.8} h={1.8} d={6.5}><Alu /></Box>)}
-      <Box x={28} y={6.5} z={4.5} w={28} h={28} d={6.3} r={1}><Alu /></Box>
-      <Cyl x={FAN[0]} y={FAN[1]} z={10.85} r={10} len={0.12} seg={48}><Plastic c="#0b0b0c" r={0.8} /></Cyl>
-      {Array.from({ length: 28 }, (_, i) => {
-        const a = (i / 28) * Math.PI * 2
-        return (
-          <mesh key={i} position={P(FAN[0] + Math.cos(a) * 8.3, FAN[1] + Math.sin(a) * 8.3, 11)} rotation={[0, -a + 0.5, 0]}>
-            <boxGeometry args={[0.3, 0.06, 0.05]} />
-            <Plastic c="#202124" r={0.6} />
-          </mesh>
-        )
-      })}
-      <Cyl x={FAN[0]} y={FAN[1]} z={11.1} r={6.6} len={0.5} seg={48}><Plastic c="#141416" r={0.45} /></Cyl>
-      <Cyl x={FAN[0]} y={FAN[1]} z={11.4} r={0.8} len={0.2}><Metal c="#9aa0a8" /></Cyl>
-      {[[29.8, 8.3], [29.8, 32.7], [54.2, 32.7]].map(([x, y]) => <Cyl key={`${x}-${y}`} x={x} y={y} z={10.9} r={1.1} len={0.3}><Metal c="#e2e5e9" r={0.2} /></Cyl>)}
+      <Box x={16} y={7} z={3} w={42} h={39.5} d={1.5} r={0.5} m={alu()} />
+      <Many items={FINS} m={alu()} shadow />
+      <Box x={28} y={6.5} z={4.5} w={28} h={28} d={6.3} r={1} m={alu()} />
+      <Cyl x={FAN[0]} y={FAN[1]} z={10.85} r={10} len={0.12} seg={48} m={plastic({ c: '#0b0b0c', r: 0.8 })} />
+      <Many items={BLADES} m={plastic({ c: '#202124', r: 0.6 })} />
+      <Cyl x={FAN[0]} y={FAN[1]} z={11.1} r={6.6} len={0.5} seg={48} m={plastic({ c: '#141416', r: 0.45 })} />
+      <Cyl x={FAN[0]} y={FAN[1]} z={11.38} r={5.2} len={0.06} seg={48} m={plastic({ c: '#1d1e21', r: 0.3 })} />
+      <Cyl x={FAN[0]} y={FAN[1]} z={11.4} r={0.8} len={0.2} m={metal({ c: '#9aa0a8' })} />
+      {[[29.8, 8.3], [29.8, 32.7], [54.2, 32.7]].map(([x, y]) => <Cyl key={`${x}-${y}`} x={x} y={y} z={10.9} r={1.1} len={0.3} m={metal({ c: '#e2e5e9', r: 0.2 })} />)}
       {[[18, 45], [56.5, 8.5]].map(([x, y]) => (
         <group key={x}>
-          <Cyl x={x} y={y} z={6} r={1.5} len={3}><Metal c="#c0c4ca" r={0.3} /></Cyl>
-          <Cyl x={x} y={y} z={8.6} r={2.1} len={2.6}><Plastic c="#f2f2f2" r={0.4} /></Cyl>
+          <Cyl x={x} y={y} z={6} r={1.5} len={3} m={metal({ c: '#c0c4ca', r: 0.3 })} />
+          <Cyl x={x} y={y} z={8.6} r={2.1} len={2.6} m={plastic({ c: '#f2f2f2', r: 0.4 })} />
         </group>
       ))}
       {['#d62f2f', '#e8c23a', '#2f6fd6', '#141414'].map((c, i) => (
-        <Box key={c} x={56} y={5.4 + i * 0.55} z={7.5} w={5} h={0.5} d={0.5}><Plastic c={c} r={0.4} /></Box>
+        <Box key={c} x={56} y={5.4 + i * 0.55} z={7.5} w={5} h={0.5} d={0.5} m={plastic({ c: c, r: 0.4 })} />
       ))}
     </>
   )
@@ -484,16 +634,18 @@ function ActiveCooler() {
 
 // The 2 × 20 GPIO extender: a female socket pressed onto the Pi's header, its 10 mm tinned pins standing up for the DAC.
 // Its pins end about 22.6 mm above the Pi, where the DAC's own socket sits once it rests on the M.2 board's standoffs.
+const EXTENDER_BODY = shrouds(GPIO_PINS, 1.6 + 2.5, 8.5)
+const EXTENDER_PINS = gpioPins(1.6 + 2.5 + 8.5, 10)
 function GpioExtender() {
-  const z = 1.6 + 2.5
   return (
     <>
-      <Box x={7.1} y={1} z={z} w={50.8} h={5.08} d={8.5}><Plastic c="#18181a" r={0.55} /></Box>
-      {GPIO_PINS.map(([px, py]) => <Box key={`${px}-${py}`} x={px - 0.32} y={py - 0.32} z={z + 8.5} w={0.64} h={0.64} d={10}><Metal c="#dfe2e6" r={0.25} /></Box>)}
+      <Many items={EXTENDER_BODY} m={plastic({ c: '#18181a', r: 0.55 })} shadow />
+      <Many items={EXTENDER_PINS} m={metal({ c: '#dfe2e6', r: 0.25 })} />
     </>
   )
 }
 
+const POE_PINS = [[61.7, 41.2], [64.2, 41.2], [61.7, 43.7], [64.2, 43.7]].map(([x, y]) => bx(x - 0.32, y - 0.32, 1.6, 0.64, 0.64, 8))
 function Pi5() {
   return (
     <>
@@ -510,13 +662,13 @@ function Pi5() {
         k.pads(8.37, 2.27, 20, 2, 2.54)
       }} />
       {/* The underside: microSD slot */}
-      <Box x={-2} y={22} z={-1.5} w={13} h={12} d={1.5}><Metal c="#a9aeb5" /></Box>
+      <Box x={-2} y={22} z={-1.5} w={13} h={12} d={1.5} m={metal({ c: '#a9aeb5' })} />
       <Header z={1.6} up={6} base={2.5} />
       <GpioExtender />
       {/* The shielded Wi-Fi module by the GPIO header, the power chip, the Ethernet PHY */}
-      <Box x={3} y={7.5} z={1.6} w={10.5} h={11} d={1.6}><Metal c="#c4c9cf" r={0.38} /></Box>
-      <Chip x={9} y={37} w={5} h={5} d={0.9} lines={['DA9091']} />
-      <Chip x={58.5} y={29} w={6} h={6} d={0.9} lines={['BCM54213']} />
+      <Box x={3} y={7.5} z={1.6} w={10.5} h={11} d={1.6} m={metal({ c: '#c4c9cf', r: 0.38 })} />
+      <Chip x={9} y={37} w={5} h={5} d={0.9} lines={['DA9091']} rc={3} />
+      <Chip x={58.5} y={29} w={6} h={6} d={0.9} lines={['BCM54213']} rc={3} />
       <ActiveCooler />
       <Jst x={60} y={3.6} w={5} h={3.5} />
       {/* Right edge, top to bottom: USB 2 (black), USB 3 (blue), Ethernet, overhanging like the real board */}
@@ -524,23 +676,17 @@ function Pi5() {
       <Port x={87.1} y={27.55} face="+x"><UsbA tongue="#1f57c8" stack={2} /></Port>
       <Port x={87.3} y={46.3} face="+x"><Rj45 /></Port>
       {/* PoE header beside the Ethernet jack */}
-      <Box x={60.5} y={40} z={1.6} w={5} h={5} d={2.5}><Plastic c="#141414" /></Box>
-      {[[61.7, 41.2], [64.2, 41.2], [61.7, 43.7], [64.2, 43.7]].map(([x, y]) => <Box key={`${x}-${y}`} x={x - 0.32} y={y - 0.32} z={1.6} w={0.64} h={0.64} d={8}><Gold /></Box>)}
+      <Box x={60.5} y={40} z={1.6} w={5} h={5} d={2.5} m={plastic({ c: '#141414' })} />
+      <Many items={POE_PINS} m={gold()} />
       {/* Bottom edge: USB-C power, UART and RTC battery connectors, two micro HDMI, two MIPI FPC connectors */}
       <Port x={11.2} y={57} face="+y"><UsbC /></Port>
       <Jst x={13} y={45} w={4.5} h={3} d={3} />
       <Jst x={18} y={50.5} w={3.2} h={3} d={3} />
       {[25.8, 39.2].map((x) => <Port key={x} x={x} y={57.1} face="+y"><MicroHdmi /></Port>)}
-      {[45, 50.5].map((x) => (
-        <group key={x}>
-          <Box x={x} y={38.5} z={1.6} w={3.5} h={15} d={1.5}><Plastic c="#ece5cf" /></Box>
-          <Box x={x + 2.6} y={38.5} z={1.6} w={0.9} h={15} d={1.9}><Plastic c="#1b1b1b" /></Box>
-        </group>
-      ))}
+      {[45, 50.5].map((x) => <Fpc key={x} x={x} y={38.5} h={15} />)}
       {/* Left edge: the PCIe FPC connector and the power button */}
-      <Box x={0.6} y={23} z={1.6} w={3.5} h={15} d={1.5}><Plastic c="#ece5cf" /></Box>
-      <Box x={3.6} y={23} z={1.6} w={1} h={15} d={1.9}><Plastic c="#1b1b1b" /></Box>
-      <Box x={-0.4} y={42.5} z={1.6} w={3} h={3.5} d={2.2} r={0.5}><Plastic c="#1b1b1b" /></Box>
+      <Fpc x={0.6} y={23} h={15} />
+      <Box x={-0.4} y={42.5} z={1.6} w={3} h={3.5} d={2.2} r={0.5} m={plastic({ c: '#1b1b1b' })} />
       <Standoffs from={1.6} to={PI_HEIGHT} />
     </>
   )
@@ -578,21 +724,20 @@ function M2Board() {
           k.text(13.5, 52.5, 1.1, 'PWR ACT', { rot: Math.PI, align: 'center' })
         }} />
       {/* M.2 M-key slot on the left edge, a 2242 NVMe SSD screwed down over the thermal pad, standoffs for the other lengths */}
-      <Box x={0.6} y={27.5} z={1.6} w={8.5} h={22.5} d={3.4}><Plastic c="#111" r={0.4} /></Box>
-      <Box x={5} y={SSD_Y - 11} z={3.2} w={42} h={22} d={0.8}><Plastic c="#0d2418" r={0.5} /></Box>
-      <Box x={5} y={SSD_Y - 10.5} z={3.2} w={1.6} h={21} d={0.82}><Gold /></Box>
-      <Chip x={10} y={SSD_Y - 8} w={8} h={8} d={1} z={4} lines={['NVMe', 'CTRL']} />
+      <Box x={0.6} y={27.5} z={1.6} w={8.5} h={22.5} d={3.4} m={plastic({ c: '#111', r: 0.4 })} />
+      <Box x={5} y={SSD_Y - 11} z={3.2} w={42} h={22} d={0.8} m={plastic({ c: '#0d2418', r: 0.5 })} />
+      <Chip x={10} y={SSD_Y - 8} w={8} h={8} d={1} z={4} lines={['NVMe', 'CTRL']} rc={4} />
       <Chip x={21} y={SSD_Y - 9} w={14} h={12} d={1} z={4} lines={['NAND', '256GB']} />
-      <Box x={21} y={SSD_Y + 4} z={4} w={14} h={5} d={0.12}><Plastic c="#e8e8e8" r={0.7} /></Box>
-      <Cyl x={47.1} y={SSD_Y} z={4.4} r={2.4} len={0.8}><Metal c="#c3c7cc" r={0.25} /></Cyl>
-      {[[35.3, SSD_Y], [65.1, SSD_Y], [84, SSD_Y]].map(([x, y]) => <Cyl key={x} x={x} y={y} z={2.4} r={2.2} len={1.6}><Metal c="#c3c7cc" r={0.3} /></Cyl>)}
+      <Box x={36.5} y={SSD_Y - 9} z={4} w={9} h={18} d={0.08} m={plastic({ c: '#e8e8e8', r: 0.7 })} />
+      <Label x={36.5} y={SSD_Y - 9} z={4.08} w={9} h={18} lines={['M.2', '2242', 'NVMe', 'PCIe 3.0']} bg="#e8e8e8" fg="#26272b" />
+      <Cyl x={47.1} y={SSD_Y} z={4.4} r={2.4} len={0.8} m={metal({ c: '#c3c7cc', r: 0.25 })} />
+      {[[35.3, SSD_Y], [65.1, SSD_Y], [84, SSD_Y]].map(([x, y]) => <Cyl key={x} x={x} y={y} z={2.4} r={2.2} len={1.6} m={metal({ c: '#c3c7cc', r: 0.3 })} />)}
       {/* FPC socket for the ribbon, the 4R7 inductor, the 5 V fan header, two LEDs */}
-      <Box x={22.2} y={19.7} z={1.6} w={3.5} h={14.2} d={1.5}><Plastic c="#ece5cf" /></Box>
-      <Box x={25.2} y={19.7} z={1.6} w={1} h={14.2} d={1.9}><Plastic c="#1b1b1b" /></Box>
-      <Box x={1.5} y={15.2} z={1.6} w={7.5} h={6.3} d={3} r={0.4}><Plastic c="#6c6f75" r={0.5} /></Box>
+      <Fpc x={22.2} y={19.7} h={14.2} />
+      <Box x={1.5} y={15.2} z={1.6} w={7.5} h={6.3} d={3} r={0.4} m={plastic({ c: '#6c6f75', r: 0.5 })} />
       <Jst x={13.5} y={7} w={7.5} h={8.5} d={6} />
-      <Box x={10} y={54.2} z={1.6} w={1.6} h={0.8} d={0.6}><Glow c="#ff4040" /></Box>
-      <Box x={14} y={54.2} z={1.6} w={1.6} h={0.8} d={0.6}><Glow c="#3cdc6a" /></Box>
+      <Box x={10} y={54.2} z={1.6} w={1.6} h={0.8} d={0.6} m={glow({ c: '#ff4040' })} />
+      <Box x={14} y={54.2} z={1.6} w={1.6} h={0.8} d={0.6} m={glow({ c: '#3cdc6a' })} />
       <Standoffs from={1.6} to={M2_HEIGHT} />
     </>
   )
@@ -600,6 +745,7 @@ function M2Board() {
 const M2_HEIGHT = 11
 
 // IQaudio Pi-DAC+: black board on a stacking header, PCM5122 DAC, the double RCA block and a 3.5 mm headphone jack.
+const DAC_PINS = gpioPins(1.6, 5.5)
 function DacPlus() {
   return (
     <>
@@ -616,25 +762,26 @@ function DacPlus() {
       }} />
       {/* Its own stacking header: a socket under the board (onto the extender's pins), pins through to the top */}
       <Header z={0} base={8.5} up={0} under />
-      {GPIO_PINS.map(([px, py]) => <Box key={`${px}-${py}`} x={px - 0.32} y={py - 0.32} z={1.6} w={0.64} h={0.64} d={5.5}><Gold /></Box>)}
-      <Chip x={17} y={20} w={10} h={4.4} d={1} lines={['PCM5122']} leads />
-      <Chip x={43} y={19} w={5} h={5} d={0.9} lines={['TPA6133']} />
+      <Many items={DAC_PINS} m={gold()} />
+      <Screws holes={PI_HOLES} z={1.6} />
+      <Chip x={17} y={20} w={10} h={4.4} d={1} lines={['PCM5122']} leads rc={3} />
+      <Chip x={43} y={19} w={5} h={5} d={0.9} lines={['TPA6133']} rc={3} />
       <Chip x={38} y={11.5} w={4} h={3} d={0.9} lines={['U6']} leads />
       <Chip x={33} y={33} w={3} h={2} d={0.8} lines={['U5']} />
-      <Box x={4.5} y={32} z={1.6} w={1.6} h={0.8} d={0.6}><Glow c="#ff4040" /></Box>
+      <Box x={4.5} y={32} z={1.6} w={1.6} h={0.8} d={0.6} m={glow({ c: '#ff4040' })} />
       {/* The double RCA jack (red right channel, white left) in one black housing, facing out of the bottom edge */}
-      <Box x={13} y={40} z={1.6} w={27} h={16} d={13} r={1}><Plastic c="#121212" r={0.5} /></Box>
+      <Box x={13} y={40} z={1.6} w={27} h={16} d={13} r={1} m={plastic({ c: '#121212', r: 0.5 })} />
       {[{ x: 20, c: '#d92b2b' }, { x: 33, c: '#e9e9e9' }].map(({ x, c }) => (
         <group key={x}>
-          <Cyl x={x} y={58.5} z={8.2} r={4.2} len={5} axis="y" seg={40}><Metal c="#dcdfe2" r={0.18} /></Cyl>
-          <Cyl x={x} y={58.7} z={8.2} r={2.8} len={5.2} axis="y"><Plastic c={c} r={0.4} /></Cyl>
-          <Cyl x={x} y={58.9} z={8.2} r={1} len={5.6} axis="y"><Metal c="#c9a54a" r={0.2} /></Cyl>
-          <Cyl x={x} y={59.3} z={8.2} r={0.55} len={5.8} axis="y"><Plastic c="#050505" /></Cyl>
+          <Cyl x={x} y={58.5} z={8.2} r={4.2} len={5} axis="y" seg={40} m={metal({ c: '#dcdfe2', r: 0.18 })} />
+          <Cyl x={x} y={58.7} z={8.2} r={2.8} len={5.2} axis="y" m={plastic({ c: c, r: 0.4 })} />
+          <Cyl x={x} y={58.9} z={8.2} r={1} len={5.6} axis="y" m={metal({ c: '#c9a54a', r: 0.2 })} />
+          <Cyl x={x} y={59.3} z={8.2} r={0.55} len={5.8} axis="y" m={plastic({ c: '#050505' })} />
         </group>
       ))}
-      <Box x={50} y={42} z={1.6} w={7} h={14} d={6} r={0.6}><Plastic c="#121212" /></Box>
-      <Cyl x={53.5} y={56.3} z={4.6} r={3} len={1.4} axis="y"><Metal c="#c9ccd0" /></Cyl>
-      <Cyl x={53.5} y={56.6} z={4.6} r={1.8} len={1.6} axis="y"><Plastic c="#050505" /></Cyl>
+      <Box x={50} y={42} z={1.6} w={7} h={14} d={6} r={0.6} m={plastic({ c: '#121212' })} />
+      <Cyl x={53.5} y={56.3} z={4.6} r={3} len={1.4} axis="y" m={metal({ c: '#c9ccd0' })} />
+      <Cyl x={53.5} y={56.6} z={4.6} r={1.8} len={1.6} axis="y" m={plastic({ c: '#050505' })} />
     </>
   )
 }
@@ -650,13 +797,13 @@ const M2 = 2
 
 // The flat PCIe ribbon: from the Pi's connector on the left edge, up through the M.2 board's slot, to its FPC socket.
 function Ribbon({ from, to }: { from: number; to: number }) {
-  const mat = <meshPhysicalMaterial color="#c08a35" roughness={0.35} transmission={0.25} thickness={0.1} />
+  const mat = shared('ribbon', () => new THREE.MeshPhysicalMaterial({ color: '#c08a35', roughness: 0.35, transmission: 0.25, thickness: 0.1 }))
   const [y, h] = [22.8, 12.5]
   return (
     <>
-      <Box x={4.6} y={y} z={from + 3.2} w={9.5} h={h} d={0.15}>{mat}</Box>
-      <Box x={13.9} y={y} z={from + 3.2} w={0.15} h={h} d={to - from}>{mat}</Box>
-      <Box x={13.9} y={y} z={to + 3.2} w={8.4} h={h} d={0.15}>{mat}</Box>
+      <Box x={4.6} y={y} z={from + 3.2} w={9.5} h={h} d={0.15} m={mat} />
+      <Box x={13.9} y={y} z={from + 3.2} w={0.15} h={h} d={to - from} m={mat} />
+      <Box x={13.9} y={y} z={to + 3.2} w={8.4} h={h} d={0.15} m={mat} />
     </>
   )
 }
@@ -666,10 +813,19 @@ function Scene({ gap, hover, setHover }: { gap: number; hover: number | null; se
   const total = bases.at(-1)! + LAYERS.at(-1)!.height
   const root = useRef<THREE.Group>(null)
   useLayoutEffect(() => {
+    // Everything receives shadows; only parts bigger than ~1.5 mm cast them, since pins, leads and passives would
+    // vanish in the shadow map anyway and each caster costs a draw in the shadow pass.
+    const v = new THREE.Vector3()
     root.current?.traverse((o) => {
-      if ((o as THREE.Mesh).isMesh) o.castShadow = o.receiveShadow = true
+      const mesh = o as THREE.Mesh
+      if (!mesh.isMesh) return
+      mesh.receiveShadow = true
+      const g = mesh.geometry
+      if (!g.boundingSphere) g.computeBoundingSphere()
+      if ((mesh as THREE.InstancedMesh).isInstancedMesh) return // Many sets its own
+      mesh.castShadow = g.boundingSphere!.radius * Math.max(...mesh.getWorldScale(v).toArray()) > 0.15
     })
-  })
+  }, [])
   return (
     <>
       <group ref={root} position={[0, -total / 20, 0]}>
@@ -691,7 +847,8 @@ function Scene({ gap, hover, setHover }: { gap: number; hover: number | null; se
         ))}
         <Ribbon from={bases[PI]} to={bases[M2]} />
       </group>
-      <ContactShadows position={[0, -total / 20 - 0.01, 0]} scale={20} blur={2.4} opacity={0.55} far={10} resolution={512} />
+      {/* Drawn once: orbiting doesn't change it, and the stack only moves up and down with it. */}
+      <ContactShadows frames={1} position={[0, -total / 20 - 0.01, 0]} scale={20} blur={2.4} opacity={0.55} far={10} resolution={512} />
     </>
   )
 }
