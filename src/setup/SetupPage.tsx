@@ -120,6 +120,7 @@ const HARDWARE = [
   { name: 'IQaudio DAC+', job: 'Sound card: line out to the speakers', price: 1270, url: 'https://evo.net.ua/plata-rasshireniya-iqaudio-dac/' },
   { name: 'GPIO extender, 2 × 20', job: 'Lifts the GPIO pins 10 mm past the M.2 board so the DAC plugs in on top', price: 39, url: 'https://arduino.ua/prod3423-ydlinitel-portov-gpio-dlya-raspberry-pi-2x20' },
   { name: 'Waveshare PCIe TO M.2 Board (D)', job: 'Puts an NVMe SSD (2230 to 2280) on the PCIe port, above the cooler', price: 500, url: 'https://arduino.ua/prod7396-adapter-pcie-to-m-2-hat-dlya-raspberry-pi-5-symisnii-z-2280226022422230' },
+  { name: 'Samsung 980 250GB', job: 'NVMe SSD on the M.2 board: M.2 2280, PCIe 3.0 x4, 3-bit MLC V-NAND', price: 6849, url: 'https://www.samsung.com/au/memory-storage/nvme-ssd/980-250gb-nvme-pcie-gen-3-mz-v8v250bw' },
   { name: 'Raspberry Pi 5 Active Cooler', job: 'Heatsink and fan, so it doesn’t throttle under load', price: 316, url: 'https://evo.net.ua/raspberry-pi-5-active-cooler/' },
 ]
 const uah = (n: number) => `${n.toLocaleString('en-US')} ₴`

@@ -835,14 +835,14 @@ function M2Board() {
           k.text(17, 14.5, 1.1, '5V 5V GND', { rot: Math.PI, align: 'center' })
           k.text(13.5, 52.5, 1.1, 'PWR ACT', { rot: Math.PI, align: 'center' })
         }} />
-      {/* M.2 M-key slot on the left edge, a 2242 NVMe SSD screwed down over the thermal pad, standoffs for the other lengths */}
+      {/* M.2 M-key slot on the left edge; a Samsung 980 (M.2 2280) runs from it to the far nut at x 84, over the thermal pad.
+          Its black label covers the DRAM-less controller and the one V-NAND package, which show through as raised blocks. */}
       <Box x={0.6} y={27.5} z={1.6} w={8.5} h={22.5} d={3.4} m={plastic({ c: '#111', r: 0.4 })} />
-      <Box x={5} y={SSD_Y - 11} z={3.2} w={42} h={22} d={0.8} m={plastic({ c: '#0d2418', r: 0.5 })} />
-      <Chip x={10} y={SSD_Y - 8} w={8} h={8} d={1} z={4} lines={['NVMe', 'CTRL']} rc={4} />
-      <Chip x={21} y={SSD_Y - 9} w={14} h={12} d={1} z={4} lines={['NAND', '256GB']} />
-      <Box x={36.5} y={SSD_Y - 9} z={4} w={9} h={18} d={0.08} m={plastic({ c: '#e8e8e8', r: 0.7 })} />
-      <Label x={36.5} y={SSD_Y - 9} z={4.08} w={9} h={18} lines={['M.2', '2242', 'NVMe', 'PCIe 3.0']} bg="#e8e8e8" fg="#26272b" />
-      <Cyl x={47.1} y={SSD_Y} z={4.4} r={2.4} len={0.8} m={metal({ c: '#c3c7cc', r: 0.25 })} />
+      <Box x={5} y={SSD_Y - 11} z={3.2} w={79} h={22} d={0.8} m={plastic({ c: '#121316', r: 0.5 })} />
+      <Box x={13} y={SSD_Y - 7.5} z={4} w={8} h={8} d={1} r={0.2} m={plastic({ c: '#121316', r: 0.55 })} />
+      <Box x={30} y={SSD_Y - 7} z={4} w={14} h={14} d={1.2} r={0.2} m={plastic({ c: '#121316', r: 0.55 })} />
+      <Label x={46} y={SSD_Y - 9} z={4.02} w={30} h={18} lines={['SAMSUNG', 'SSD 980', 'NVMe M.2 250GB']} bg="#121316" fg="#e9eaee" />
+      <Cyl x={84} y={SSD_Y} z={4.4} r={2.4} len={0.8} m={metal({ c: '#c3c7cc', r: 0.25 })} />
       {[[35.3, SSD_Y], [65.1, SSD_Y], [84, SSD_Y]].map(([x, y]) => <Cyl key={x} x={x} y={y} z={2.4} r={2.2} len={1.6} m={metal({ c: '#c3c7cc', r: 0.3 })} />)}
       {/* FPC socket for the ribbon, the 4R7 inductor, the 5 V fan header, two LEDs */}
       <Fpc x={22.2} y={19.7} h={14.2} />
