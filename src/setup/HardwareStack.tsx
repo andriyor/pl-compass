@@ -260,6 +260,85 @@ const Cap = ({ x, y, r = 3, h = 5.5 }: { x: number; y: number; r?: number; h?: n
   </>
 )
 
+// ---------- ports, built facing +x in their own frame: front face at x = 0, body back to -L, width centred on y = 0 ----------
+
+type LBProps = { x0: number; x1: number; w: number; z0: number; z1: number; yc?: number; r?: number; children: ReactNode }
+function LB({ x0, x1, w, z0, z1, yc = 0, r, children }: LBProps) {
+  const pos: [number, number, number] = [(x0 + x1) / 20, (z0 + z1) / 20, yc / 10]
+  const args: [number, number, number] = [(x1 - x0) / 10, (z1 - z0) / 10, w / 10]
+  return r ? <RoundedBox args={args} radius={r / 10} smoothness={4} position={pos}>{children}</RoundedBox> : <mesh position={pos}><boxGeometry args={args} />{children}</mesh>
+}
+// Tin-plated steel: partly metallic so it stays bright against the dark page instead of mirroring it.
+const Shell = ({ lip = false, dim = false }: { lip?: boolean; dim?: boolean }) => (
+  <meshStandardMaterial color={dim ? '#9da3ab' : lip ? '#eef0f3' : '#cfd4da'} metalness={0.55} roughness={lip ? 0.22 : 0.32} />
+)
+const Hole = () => <meshStandardMaterial color="#050506" roughness={0.9} />
+const FACE = { '+x': 0, '+y': -Math.PI / 2, '-y': Math.PI / 2, '-x': Math.PI }
+// Places a port with its front face centre at (x, y) on the board, sitting on height z, facing out of an edge.
+const Port = ({ x, y, z = 1.6, face, children }: { x: number; y: number; z?: number; face: keyof typeof FACE; children: ReactNode }) => (
+  <group position={P(x, y, z)} rotation-y={FACE[face]}>{children}</group>
+)
+
+// USB-A receptacles, one or two stacked: a steel shell with spring tabs, dark openings, the coloured tongue and its four contacts.
+function UsbA({ tongue, stack = 1 }: { tongue: string; stack?: 1 | 2 }) {
+  const [L, W, H] = stack === 2 ? [17.6, 14.7, 16] : [14, 14.5, 6.6]
+  const rows = stack === 2 ? [2.2, 9.4] : [0.75]
+  return (
+    <>
+      <LB x0={-L} x1={0} w={W} z0={0} z1={H} r={0.35}><Shell /></LB>
+      {rows.map((oz) => (
+        <group key={oz}>
+          <LB x0={-0.15} x1={0.18} w={13.7} z0={oz - 0.45} z1={oz + 5.55}><Shell lip /></LB>
+          <LB x0={-1.5} x1={0.2} w={12.6} z0={oz} z1={oz + 5.1}><Hole /></LB>
+          <LB x0={-1.4} x1={0.24} w={11.2} z0={oz + 2.95} z1={oz + 4.75} r={0.25}><Plastic c={tongue} r={0.35} /></LB>
+          {[-3.5, -1.2, 1.2, 3.5].map((yc) => <LB key={yc} x0={-1.3} x1={0.25} w={1} yc={yc} z0={oz + 2.75} z1={oz + 2.95}><Gold /></LB>)}
+        </group>
+      ))}
+      {[-3.6, 3.6].map((yc) => <LB key={yc} x0={-6} x1={-2.5} w={2.2} yc={yc} z0={H} z1={H + 0.2}><Shell dim /></LB>)}
+    </>
+  )
+}
+
+// RJ45: steel shell, the opening with its latch notch, eight contact fingers and two LED light pipes.
+function Rj45() {
+  return (
+    <>
+      <LB x0={-21.3} x1={0} w={16} z0={0} z1={13.5} r={0.35}><Shell /></LB>
+      <LB x0={-0.15} x1={0.16} w={12.6} z0={1.4} z1={11.4}><Shell lip /></LB>
+      <LB x0={-3} x1={0.2} w={11.7} z0={2.6} z1={10.9}><Hole /></LB>
+      <LB x0={-3} x1={0.2} w={6.2} z0={1.6} z1={2.7}><Hole /></LB>
+      {Array.from({ length: 8 }, (_, i) => <LB key={i} x0={-2.6} x1={-1.2} w={0.38} yc={-4.45 + i * 1.27} z0={9.4} z1={10.9}><Gold /></LB>)}
+      <LB x0={-2.8} x1={-2.6} w={11.7} z0={2.6} z1={10.9}><Plastic c="#1b1b1d" r={0.8} /></LB>
+      <LB x0={-0.3} x1={0.25} w={2.6} yc={-5.6} z0={11.7} z1={13}><Glow c="#3cdc6a" on={1.6} /></LB>
+      <LB x0={-0.3} x1={0.25} w={2.6} yc={5.6} z0={11.7} z1={13}><Glow c="#f5b23a" on={1.6} /></LB>
+    </>
+  )
+}
+
+// USB-C: a rounded stadium shell, its opening and the thin centre tongue.
+function UsbC() {
+  return (
+    <>
+      <LB x0={-7.5} x1={0} w={9} z0={0} z1={3.2} r={1.5}><Shell /></LB>
+      <LB x0={-1.2} x1={0.12} w={8.2} z0={0.4} z1={2.8} r={1.15}><Hole /></LB>
+      <LB x0={-1.1} x1={0.16} w={6.4} z0={1.3} z1={1.9} r={0.25}><Plastic c="#26272b" r={0.4} /></LB>
+      <LB x0={-1.05} x1={0.17} w={5.2} z0={1.88} z1={1.95}><Gold /></LB>
+    </>
+  )
+}
+
+// Micro HDMI: a smaller shell with a tapered-looking opening and its tongue.
+function MicroHdmi() {
+  return (
+    <>
+      <LB x0={-7.5} x1={0} w={7} z0={0} z1={3.2} r={0.6}><Shell /></LB>
+      <LB x0={-1.2} x1={0.12} w={6.2} z0={0.9} z1={2.7} r={0.35}><Hole /></LB>
+      <LB x0={-1.2} x1={0.12} w={4.8} z0={0.45} z1={1.1} r={0.25}><Hole /></LB>
+      <LB x0={-1.1} x1={0.16} w={4.6} z0={1.45} z1={2} r={0.2}><Plastic c="#26272b" r={0.4} /></LB>
+    </>
+  )
+}
+
 // ---------- the four layers, each drawn from its own bottom (z = 0) ----------
 
 // UPS HAT (E), drawn the way Waveshare photographs it (ports on the far edge), then turned 180° to line up with the Pi.
@@ -321,9 +400,8 @@ function UpsHat() {
           k.text(79, 9.5, 1.3, 'LED', { align: 'center' })
         }} />
         {/* Ports along the far edge: USB-C in, USB-A out, the power switch */}
-        <Box x={29.5} y={-0.6} z={1.6} w={9} h={7.5} d={3.2} r={1.3}><Metal /></Box>
-        <Box x={45.5} y={-1} z={1.6} w={14.5} h={14} d={6.5} r={0.3}><Metal /></Box>
-        <Box x={46.5} y={-1.1} z={3} w={12.5} h={1} d={1.8}><Plastic c="#151515" /></Box>
+        <Port x={34} y={-0.6} face="-y"><UsbC /></Port>
+        <Port x={52.75} y={-1} face="-y"><UsbA tongue="#151515" /></Port>
         <Box x={62.5} y={0} z={1.6} w={9} h={4.5} d={4}><Metal c="#9aa0a8" /></Box>
         <Box x={64} y={0.8} z={5.6} w={2.2} h={2} d={4}><Plastic c="#151515" /></Box>
         <Box x={79.3} y={6.3} z={1.6} w={1.6} h={0.8} d={0.6}><Glow c="#59a8ff" /></Box>
@@ -429,24 +507,17 @@ function Pi5() {
       <ActiveCooler />
       <Jst x={60} y={3.6} w={5} h={3.5} />
       {/* Right edge, top to bottom: USB 2 (black), USB 3 (blue), Ethernet, overhanging like the real board */}
-      {[{ y: 2.2, c: '#151515' }, { y: 20.2, c: '#1f57c8' }].map(({ y, c }) => (
-        <group key={y}>
-          <Box x={69.5} y={y} z={1.6} w={17.6} h={14.7} d={16} r={0.4}><Metal /></Box>
-          {[0, 1].map((n) => <Box key={n} x={86.9} y={y + 2.5} z={4.2 + n * 7.2} w={0.4} h={9.5} d={1.8}><Plastic c={c} r={0.4} /></Box>)}
-        </group>
-      ))}
-      <Box x={66} y={38.3} z={1.6} w={21.3} h={16} d={13.5} r={0.4}><Metal /></Box>
-      <Box x={87.25} y={41} z={4} w={0.15} h={10.5} d={8}><Plastic c="#0a0a0a" r={0.9} /></Box>
-      <Box x={87.2} y={39} z={12} w={0.2} h={2.5} d={1.4}><Glow c="#3cdc6a" on={1.5} /></Box>
-      <Box x={87.2} y={51} z={12} w={0.2} h={2.5} d={1.4}><Glow c="#f5b23a" on={1.5} /></Box>
+      <Port x={87.1} y={9.55} face="+x"><UsbA tongue="#151515" stack={2} /></Port>
+      <Port x={87.1} y={27.55} face="+x"><UsbA tongue="#1f57c8" stack={2} /></Port>
+      <Port x={87.3} y={46.3} face="+x"><Rj45 /></Port>
       {/* PoE header beside the Ethernet jack */}
       <Box x={60.5} y={40} z={1.6} w={5} h={5} d={2.5}><Plastic c="#141414" /></Box>
       {[[61.7, 41.2], [64.2, 41.2], [61.7, 43.7], [64.2, 43.7]].map(([x, y]) => <Box key={`${x}-${y}`} x={x - 0.32} y={y - 0.32} z={1.6} w={0.64} h={0.64} d={8}><Gold /></Box>)}
       {/* Bottom edge: USB-C power, UART and RTC battery connectors, two micro HDMI, two MIPI FPC connectors */}
-      <Box x={6.7} y={49.5} z={1.6} w={9} h={7.5} d={3.2} r={1.3}><Metal /></Box>
+      <Port x={11.2} y={57} face="+y"><UsbC /></Port>
       <Jst x={13} y={45} w={4.5} h={3} d={3} />
       <Jst x={18} y={50.5} w={3.2} h={3} d={3} />
-      {[22.3, 35.7].map((x) => <Box key={x} x={x} y={49.6} z={1.6} w={7} h={7.5} d={3.2} r={0.6}><Metal /></Box>)}
+      {[25.8, 39.2].map((x) => <Port key={x} x={x} y={57.1} face="+y"><MicroHdmi /></Port>)}
       {[45, 50.5].map((x) => (
         <group key={x}>
           <Box x={x} y={38.5} z={1.6} w={3.5} h={15} d={1.5}><Plastic c="#ece5cf" /></Box>
