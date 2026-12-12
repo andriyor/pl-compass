@@ -482,6 +482,18 @@ function ActiveCooler() {
   )
 }
 
+// The 2 × 20 GPIO extender: a female socket pressed onto the Pi's header, its 10 mm tinned pins standing up for the DAC.
+// Its pins end about 22.6 mm above the Pi, where the DAC's own socket sits once it rests on the M.2 board's standoffs.
+function GpioExtender() {
+  const z = 1.6 + 2.5
+  return (
+    <>
+      <Box x={7.1} y={1} z={z} w={50.8} h={5.08} d={8.5}><Plastic c="#18181a" r={0.55} /></Box>
+      {GPIO_PINS.map(([px, py]) => <Box key={`${px}-${py}`} x={px - 0.32} y={py - 0.32} z={z + 8.5} w={0.64} h={0.64} d={10}><Metal c="#dfe2e6" r={0.25} /></Box>)}
+    </>
+  )
+}
+
 function Pi5() {
   return (
     <>
@@ -500,6 +512,7 @@ function Pi5() {
       {/* The underside: microSD slot */}
       <Box x={-2} y={22} z={-1.5} w={13} h={12} d={1.5}><Metal c="#a9aeb5" /></Box>
       <Header z={1.6} up={6} base={2.5} />
+      <GpioExtender />
       {/* The shielded Wi-Fi module by the GPIO header, the power chip, the Ethernet PHY */}
       <Box x={3} y={7.5} z={1.6} w={10.5} h={11} d={1.6}><Metal c="#c4c9cf" r={0.38} /></Box>
       <Chip x={9} y={37} w={5} h={5} d={0.9} lines={['DA9091']} />
@@ -601,8 +614,8 @@ function DacPlus() {
         k.pads(5, 45, 2, 4, 2.54)
         k.pads(46.5, 34, 4, 1, 2.54)
       }} />
-      {/* A stacking header: socket under the board, pins through to the top */}
-      <Header z={0} base={8.5} up={0} down={5} under />
+      {/* Its own stacking header: a socket under the board (onto the extender's pins), pins through to the top */}
+      <Header z={0} base={8.5} up={0} under />
       {GPIO_PINS.map(([px, py]) => <Box key={`${px}-${py}`} x={px - 0.32} y={py - 0.32} z={1.6} w={0.64} h={0.64} d={5.5}><Gold /></Box>)}
       <Chip x={17} y={20} w={10} h={4.4} d={1} lines={['PCM5122']} leads />
       <Chip x={43} y={19} w={5} h={5} d={0.9} lines={['TPA6133']} />
@@ -628,7 +641,7 @@ function DacPlus() {
 
 const LAYERS = [
   { name: 'Waveshare UPS HAT (E)', job: 'Four 21700 cells in a 2 × 2 holder under the board keep the Pi up through power cuts', height: UPS_BOARD + 9, el: <UpsHat /> },
-  { name: 'Raspberry Pi 5, 8 GB', job: 'The board, with the Active Cooler on the SoC and the GPIO header carrying the DAC above', height: PI_HEIGHT, el: <Pi5 /> },
+  { name: 'Raspberry Pi 5, 8 GB', job: 'The board, with the Active Cooler on the SoC and the GPIO header; a 2 × 20 extender lifts the pins past the M.2 board to the DAC', height: PI_HEIGHT, el: <Pi5 /> },
   { name: 'PCIe TO M.2 Board (D)', job: 'An NVMe SSD on the Pi’s PCIe lane; the ribbon comes up through the slot', height: M2_HEIGHT, el: <M2Board /> },
   { name: 'IQaudio DAC+', job: 'The sound card: RCA line out to the speakers, plus a headphone jack', height: 15, el: <DacPlus /> },
 ]
