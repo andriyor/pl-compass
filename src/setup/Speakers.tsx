@@ -65,3 +65,54 @@ export function Speakers() {
     </div>
   )
 }
+
+// The same setups by how they feel, not how they measure: my rough 1–5 judgement from listening and reviews, relative to
+// each other, in a living room at a fairly loud volume. Drums are where the gap shows: a kick drum's thump is 50–100 Hz
+// pushed hard, and only big woofers in a big box (or a sub) move enough air for it to land in your chest at volume.
+const FEELS = ['Bass you feel', 'Drum punch', 'Loud without strain', 'Stereo image', 'Voices and detail', 'Fills a room'] as const
+const FEEL: { kind: string; scores: number[]; like: string }[] = [
+  { kind: 'Laptop speakers', scores: [1, 1, 1, 2, 3, 1], like: 'Voices and melody are there; drums are clicks and the bass line is gone.' },
+  { kind: 'Small desk speakers', scores: [1, 1, 1, 2, 2, 1], like: 'Background music at the desk, a little warmer than the laptop.' },
+  { kind: 'Bluetooth speaker', scores: [2, 2, 2, 1, 3, 2], like: 'Fun and boomy close up; one box, so no stereo, and the bass thins out as you turn it up.' },
+  { kind: 'Passive bookshelf + amp', scores: [2, 3, 3, 5, 5, 3], like: 'Clear and precise, the band hangs between the speakers; the kick has snap but little weight.' },
+  { kind: 'Powered bookshelf', scores: [3, 3, 4, 3, 4, 3], like: 'Full and lively in a small room; the kick is heard more than felt, and at party volume the bass is held back.' },
+  { kind: 'Passive floorstanders + amp', scores: [4, 4, 5, 4, 4, 4], like: 'Kick drums thump and toms have body; you start to feel the music through the floor, not just hear it.' },
+  { kind: '… + a subwoofer', scores: [5, 5, 5, 4, 4, 5], like: 'The chest-and-trousers feeling of a live kit or a club, at any volume.' },
+]
+
+export function SpeakerFeel() {
+  return (
+    <div className="mb-6 overflow-x-auto rounded-xl bg-surface p-3 ring-1 ring-white/10">
+      <table className="w-full min-w-[760px] text-sm">
+        <thead>
+          <tr className="text-left text-xs text-muted">
+            <th className="pb-2 font-medium">How it feels</th>
+            {FEELS.map((f) => <th key={f} className="pb-2 text-center font-medium">{f}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {FEEL.map((r) => (
+            <tr key={r.kind} className="border-t border-white/5 align-top">
+              <td className="py-2.5 pr-4">
+                <div className="text-ink">{r.kind} <span className="text-xs text-muted">{ROWS.find((x) => x.kind === r.kind)?.example}</span></div>
+                <div className="mt-0.5 max-w-xs text-xs text-ink-2">{r.like}</div>
+              </td>
+              {r.scores.map((n, i) => (
+                <td key={FEELS[i]} className="py-3 text-center" aria-label={`${FEELS[i]}: ${n} of 5`}>
+                  <span className="inline-flex gap-1" aria-hidden="true">
+                    {[1, 2, 3, 4, 5].map((d) => <span key={d} className={`size-2 rounded-full ${d <= n ? 'bg-own' : 'bg-white/10'}`} />)}
+                  </span>
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="px-1 pt-2 text-xs text-muted">
+        My rough judgement, 1–5 relative to each other, not a measurement. Why floorstanders hit harder than The Fives on drums: The Fives has
+        one small woofer per side, and its Dynamic Bass EQ eases the bass off as the volume goes up, so the small woofer doesn’t distort; floorstanders
+        have bigger woofers in a much bigger box, driven by a separate amp, so the kick’s 50–100 Hz punch holds up when it’s loud.
+      </p>
+    </div>
+  )
+}

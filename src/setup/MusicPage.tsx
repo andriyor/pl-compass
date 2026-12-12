@@ -1,7 +1,7 @@
 import { Fragment, type ReactNode } from 'react'
 import { BrandIcon } from '../components/BrandIcon.tsx'
 import { Codecs } from './Codecs.tsx'
-import { Speakers } from './Speakers.tsx'
+import { SpeakerFeel, Speakers } from './Speakers.tsx'
 import { Section } from '../components/Section.tsx'
 
 // How each way of playing music on the Pi's speaker (IQaudIO DAC) treats the audio, hop by hop.
@@ -358,6 +358,7 @@ export function MusicPage() {
       </Section>
 
       <Section n="07" title="What you can actually hear" lead="The format is rarely the weak link. Roughly in order of how much each one changes the sound:">
+        <SpeakerFeel />
         <Speakers />
         <ol className="max-w-3xl list-decimal space-y-3 pl-5 text-ink-2">
           <li><b className="text-ink">Speakers and the room.</b> They change the sound far more than any step above.</li>
