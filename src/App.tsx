@@ -3,6 +3,7 @@ import { siGithub } from 'simple-icons'
 import { TREE } from './frameworks/frameworks.ts'
 import type { LangId } from './languages/languages.ts'
 import { Hero } from './components/Section.tsx'
+import { CommandPalette } from './CommandPalette.tsx'
 import { parseHash } from './hash.ts'
 import { HEROES, isTab, type Tab } from './heroes.tsx'
 import { SiteNav, SubNav } from './SiteNav.tsx'
@@ -113,21 +114,24 @@ export default function App() {
             <a href="./" onClick={(e) => { e.preventDefault(); go('home') }} className="hover:text-ink" aria-current={tab === 'home' ? 'page' : undefined}>STACK COMPASS</a>
             <SiteNav tab={tab} go={(t) => go(t as Tab)} />
           </div>
-          <a
-            href="https://github.com/andriyor/pl-compass"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 hover:text-ink"
-          >
-            <svg viewBox="0 0 24 24" width={18} height={18} fill="currentColor" aria-hidden="true">
-              <path d={siGithub.path} />
-            </svg>
-            GitHub
-            <svg viewBox="0 0 24 24" width={14} height={14} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-            </svg>
-            <span className="sr-only">(opens in a new tab)</span>
-          </a>
+          <div className="flex items-center gap-4">
+            <CommandPalette go={(t) => go(t as Tab)} />
+            <a
+              href="https://github.com/andriyor/pl-compass"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 hover:text-ink"
+            >
+              <svg viewBox="0 0 24 24" width={18} height={18} fill="currentColor" aria-hidden="true">
+                <path d={siGithub.path} />
+              </svg>
+              GitHub
+              <svg viewBox="0 0 24 24" width={14} height={14} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+              </svg>
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+          </div>
         </div>
         <SubNav tab={tab} go={(t) => go(t as Tab)} />
         <Hero {...HEROES[tab]} />
