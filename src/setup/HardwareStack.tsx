@@ -333,24 +333,58 @@ function Board({ w = 85, h = 56, mask, edge, ring = '#d6b25e', seed, draw, holes
 
 const PI_HOLES: Hole[] = [[3.5, 3.5], [61.5, 3.5], [3.5, 52.5], [61.5, 52.5]]
 // Hex brass M2.5 standoffs, each with its threaded stud standing up into the board above.
+// An M2.5 thread (0.45 mm pitch) len mm long, centred on the origin, in mm: the radius follows a helical sawtooth
+// between the minor and major diameters, so the thread winds instead of stacking rings.
+const threadGeo = (len: number) =>
+  shared(`thread${len}`, () => {
+    const [seg, perPitch, pitch, r0, r1] = [24, 8, 0.45, 1.0, 1.25]
+    const rows = Math.round((len / pitch) * perPitch)
+    const pos: number[] = []
+    const idx: number[] = []
+    for (let j = 0; j <= rows; j++) {
+      const h = (j / rows) * len
+      for (let i = 0; i <= seg; i++) {
+        const a = (i / seg) * Math.PI * 2
+        const f = (h / pitch + a / (Math.PI * 2)) % 1
+        const r = r0 + (r1 - r0) * (1 - Math.abs(2 * f - 1))
+        pos.push(Math.cos(a) * r, h - len / 2, -Math.sin(a) * r)
+      }
+    }
+    for (let j = 0; j < rows; j++)
+      for (let i = 0; i < seg; i++) {
+        const [a, b] = [j * (seg + 1) + i, (j + 1) * (seg + 1) + i]
+        idx.push(a, a + 1, b, b, a + 1, b + 1)
+      }
+    const g = new THREE.BufferGeometry()
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3))
+    g.setIndex(idx)
+    g.computeVertexNormals()
+    return g
+  })
+// A threaded part from z0 up len mm; the geometry is already in mm, so the instance gets only the mm-to-unit scale.
+const thread = (x: number, y: number, z0: number, len: number): Xf => ({ x, y, z: z0 + len / 2, sx: 1, sy: 1, sz: 1 })
+
 function Standoffs({ from, to, holes = PI_HOLES }: { from: number; to: number; holes?: Hole[] }) {
-  const [bodies, studs] = useMemo(() => [holes.map(([x, y]) => cyl(x, y, from, 2.6, to - from)), holes.map(([x, y]) => cyl(x, y, to, 1.15, 4))], [from, to, holes])
+  const [bodies, studs] = useMemo(() => [holes.map(([x, y]) => cyl(x, y, from, 2.6, to - from)), holes.map(([x, y]) => thread(x, y, to, 4))], [from, to, holes])
   return (
     <>
       <Many items={bodies} m={brass()} geo={cylGeo(6)} shadow />
-      <Many items={studs} m={brass()} geo={cylGeo(12)} />
+      <Many items={studs} m={brass()} geo={threadGeo(4)} />
     </>
   )
 }
 // Pan-head screws with a cross recess, on top of the last board.
 function Screws({ holes, z }: { holes: Hole[]; z: number }) {
-  const [heads, recess] = useMemo(() => [
+  const [heads, shanks, recess] = useMemo(() => [
     holes.map(([x, y]) => cyl(x, y, z, 2.3, 1.3)),
+    // M2.5 × 5: the shank runs down through the board into the standoff below
+    holes.map(([x, y]) => thread(x, y, z - 5, 5)),
     holes.flatMap(([x, y]) => [bx(x - 1.1, y - 0.2, z + 1.2, 2.2, 0.4, 0.15), bx(x - 0.2, y - 1.1, z + 1.2, 0.4, 2.2, 0.15)]),
   ], [holes, z])
   return (
     <>
       <Many items={heads} m={metal({ c: '#c3c7cc', r: 0.3 })} geo={cylGeo(24)} shadow />
+      <Many items={shanks} m={metal({ c: '#c3c7cc', r: 0.3 })} geo={threadGeo(5)} />
       <Many items={recess} m={hole()} />
     </>
   )
