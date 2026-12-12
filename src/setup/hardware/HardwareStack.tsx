@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState, type RefObject } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { ContactShadows, Environment, Html, Lightformer, OrbitControls } from '@react-three/drei'
 import * as THREE from 'three'
@@ -38,7 +38,9 @@ function Ribbon({ from, to }: { from: number; to: number }) {
   )
 }
 
-function Scene({ gap, hover, setHover }: { gap: number; hover: number | null; setHover: (i: number | null) => void }) {
+// portal: the wrapper the layer numbers mount into; left to pick its own, drei's Html swaps targets once the canvas's
+// event layer connects, and the first number comes up empty.
+function Scene({ gap, hover, setHover, portal }: { gap: number; hover: number | null; setHover: (i: number | null) => void; portal: RefObject<HTMLDivElement> }) {
   const bases = LAYERS.map((_, i) => LAYERS.slice(0, i).reduce((sum, l) => sum + l.height, 0) + i * gap)
   const total = bases.at(-1)! + LAYERS.at(-1)!.height
   const root = useRef<THREE.Group>(null)
@@ -70,7 +72,7 @@ function Scene({ gap, hover, setHover }: { gap: number; hover: number | null; se
             onPointerOut={() => setHover(null)}
           >
             {l.el}
-            <Html position={P(-12, 28, l.height / 2)} center zIndexRange={[10, 0]}>
+            <Html position={P(-12, 28, l.height / 2)} center zIndexRange={[10, 0]} portal={portal}>
               <span className={`grid size-6 place-items-center rounded-full text-xs font-semibold tabular-nums ring-1 transition ${hover === i ? 'bg-ink text-page ring-ink' : 'bg-surface/80 text-ink-2 ring-white/20'}`}>{i + 1}</span>
             </Html>
           </group>
@@ -86,9 +88,11 @@ function Scene({ gap, hover, setHover }: { gap: number; hover: number | null; se
 export function HardwareStack() {
   const [gap, setGap] = useState(12)
   const [hover, setHover] = useState<number | null>(null)
+  const wrap = useRef<HTMLDivElement>(null!)
   return (
     <div className="grid gap-4 rounded-xl bg-surface p-4 ring-1 ring-white/10 lg:grid-cols-[1fr_18rem]">
       <div
+        ref={wrap}
         className="relative h-[560px] cursor-grab overflow-hidden select-none rounded-lg bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,.07),transparent_70%)] active:cursor-grabbing"
         role="img"
         aria-label={`3D model of the stack, bottom to top: ${LAYERS.map((l) => l.name).join(', ')}`}
@@ -109,7 +113,7 @@ export function HardwareStack() {
             <Lightformer form="rect" intensity={1} position={[6, 1, -4]} rotation-y={-Math.PI / 2} scale={[8, 2, 1]} color="#cfe0ff" />
             <Lightformer form="ring" intensity={2} position={[0, 3, 8]} scale={3} />
           </Environment>
-          <Scene gap={gap} hover={hover} setHover={setHover} />
+          <Scene gap={gap} hover={hover} setHover={setHover} portal={wrap} />
           <OrbitControls makeDefault enablePan={false} minDistance={8} maxDistance={40} maxPolarAngle={Math.PI / 2 - 0.05} />
         </Canvas>
         <p className="pointer-events-none absolute bottom-2 left-3 text-[11px] text-muted">Drag to turn · scroll to zoom</p>
