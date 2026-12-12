@@ -949,7 +949,7 @@ function M2Board() {
 const M2_HEIGHT = 11
 
 // IQaudio Pi-DAC+, from the shop photo: black HAT on a stacking header, PCM5122 DAC and TPA6133 headphone amp among
-// dozens of 0603 passives, two separate right-angle RCA jacks (chrome barrels, red right channel, white left) and a 3.5 mm
+// dozens of 0603 passives, a dual RCA block (chrome barrels, red right channel, white left, a third socket on top) and a 3.5 mm
 // headphone jack along the bottom edge, the P5 mute/output pads by the corner.
 const DAC_PINS = gpioPins(1.6, 5.5)
 // Passives scattered over the open board, kept off the chips, the header, the jacks and the silkscreen title.
@@ -967,18 +967,31 @@ const DAC_PASSIVES: [number, number][] = (() => {
   }
   return out
 })()
-// A right-angle PCB RCA socket at the bottom edge: a black housing, a chrome barrel out past the edge, the coloured
-// insulator in its mouth and the centre contact.
-function Rca({ x, c }: { x: number; c: string }) {
+// The dual right-angle RCA block at the bottom edge, as in the close-up photo: one black housing for both sockets (red right
+// channel, white left), each a chrome barrel out past the edge with the coloured insulator in its mouth, and a third black
+// round socket riding on top of the housing, centred between them and set back from the edge.
+const RCA = [{ x: 20, c: '#d92b2b' }, { x: 33, c: '#ececec' }]
+function RcaBlock() {
   const z = 8.2
+  const black = plastic({ c: '#111113', r: 0.55 })
   return (
     <>
-      <Box x={x - 5.25} y={44} z={1.6} w={10.5} h={12} d={12.6} r={0.6} m={plastic({ c: '#111113', r: 0.55 })} />
-      <Box x={x - 4.6} y={55.6} z={z - 4.6} w={9.2} h={1} d={9.2} r={0.4} m={plastic({ c: '#18181b', r: 0.5 })} />
-      <Cyl x={x} y={59.6} z={z} r={4} len={7} axis="y" seg={40} m={metal({ c: '#e4e7ea', r: 0.12 })} />
-      <Cyl x={x} y={63.15} z={z} r={3.15} len={0.2} axis="y" seg={40} m={plastic({ c, r: 0.35 })} />
-      <Cyl x={x} y={63.25} z={z} r={1.25} len={0.2} axis="y" m={metal({ c: '#c9a54a', r: 0.2 })} />
-      <Cyl x={x} y={63.3} z={z} r={0.65} len={0.2} axis="y" m={hole()} />
+      <Box x={13.8} y={43.5} z={1.6} w={25.4} h={12.5} d={12.6} r={0.6} m={black} />
+      {/* The front plate round the barrels, with a rib between them */}
+      <Box x={14.2} y={55.6} z={3.2} w={24.6} h={1} d={9.8} r={0.4} m={plastic({ c: '#18181b', r: 0.5 })} />
+      <Box x={25.9} y={56.4} z={3.2} w={1.2} h={1.2} d={9.8} r={0.3} m={black} />
+      {RCA.map(({ x, c }) => (
+        <group key={x}>
+          <Cyl x={x} y={59.6} z={z} r={4} len={7} axis="y" seg={40} m={metal({ c: '#e4e7ea', r: 0.12 })} />
+          <Cyl x={x} y={63.15} z={z} r={3.15} len={0.2} axis="y" seg={40} m={plastic({ c, r: 0.35 })} />
+          <Cyl x={x} y={63.25} z={z} r={1.25} len={0.2} axis="y" m={metal({ c: '#c9a54a', r: 0.2 })} />
+          <Cyl x={x} y={63.3} z={z} r={0.65} len={0.2} axis="y" m={hole()} />
+        </group>
+      ))}
+      {/* The socket on top: a raised seat on the housing and a black round nose facing out like the others */}
+      <Box x={21.7} y={44.5} z={14.2} w={9.6} h={8} d={5.2} r={0.5} m={black} />
+      <Cyl x={26.5} y={54.2} z={17} r={3.3} len={3.6} axis="y" seg={32} m={plastic({ c: '#151517', r: 0.45 })} />
+      <Cyl x={26.5} y={56.05} z={17} r={1.9} len={0.2} axis="y" m={hole()} />
     </>
   )
 }
@@ -1015,8 +1028,7 @@ function DacPlus() {
       <Chip x={33} y={33} w={3} h={2} d={0.8} lines={['U5']} />
       <Passives at={DAC_PASSIVES} />
       <Box x={4.5} y={32} z={1.6} w={1.6} h={0.8} d={0.6} m={glow({ c: '#ff4040' })} />
-      <Rca x={20} c="#d92b2b" />
-      <Rca x={33} c="#ececec" />
+      <RcaBlock />
       {/* The 3.5 mm headphone jack: a black block with a round nose through the edge */}
       <Box x={49.5} y={43.5} z={1.6} w={8} h={12.5} d={6} r={0.6} m={plastic({ c: '#111113', r: 0.55 })} />
       <Cyl x={53.5} y={57.2} z={4.6} r={3} len={2.6} axis="y" seg={32} m={plastic({ c: '#151517', r: 0.45 })} />
@@ -1104,7 +1116,7 @@ export function HardwareStack() {
         role="img"
         aria-label={`3D model of the stack, bottom to top: ${LAYERS.map((l) => l.name).join(', ')}`}
       >
-        <Canvas shadows frameloop="demand" dpr={[1, 2]} camera={{ position: [13.5, 9.5, 16], fov: 35 }} fallback={<p className="p-4 text-sm text-muted">This view needs WebGL.</p>}>
+        <Canvas shadows frameloop="demand" dpr={[1, 2]} camera={{ position: [15, 10.5, 17.8], fov: 35 }} fallback={<p className="p-4 text-sm text-muted">This view needs WebGL.</p>}>
           <ambientLight intensity={0.45} />
           <directionalLight position={[6, 14, 6]} intensity={1.6} castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004}>
             <orthographicCamera attach="shadow-camera" args={[-10, 10, 10, -10, 0.1, 50]} />
