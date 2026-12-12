@@ -108,7 +108,7 @@ export function IosSetupPage() {
 // ---------- Home lab: generated from the environment repo's Raspberry Pi compose project ----------
 
 // three.js is large, so the 3D model loads only when the Home lab tab opens.
-const HardwareStack = lazy(() => import('./HardwareStack.tsx').then((m) => ({ default: m.HardwareStack })))
+const HardwareStack = lazy(() => import('./hardware/HardwareStack.tsx').then((m) => ({ default: m.HardwareStack })))
 
 const LAB = homelab as { title: string; items: Item[] }[]
 // A Lucide icon per stack, as on the Obsidian page's plugin groups.
