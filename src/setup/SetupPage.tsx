@@ -109,9 +109,40 @@ export function IosSetupPage() {
 const LAB = homelab as { title: string; items: Item[] }[]
 export const SERVICE_COUNT = LAB.flatMap((g) => g.items).length
 
+// Prices in hryvnias, as paid in Ukrainian shops.
+const HARDWARE = [
+  { name: 'Raspberry Pi 5, 8 GB', job: 'The board everything runs on', price: 4600, url: 'https://rozetka.com.ua/ua/411809118/p411809118/' },
+  { name: 'Waveshare UPS HAT (E)', job: 'Keeps the Pi up through power cuts; Home Assistant reads its battery', price: 1700, url: 'https://evo.net.ua/ru/plata-rozshyrennia-ups-hat-e/' },
+  { name: 'IQaudio DAC+', job: 'Sound card: line out to the speakers', price: 1270, url: 'https://evo.net.ua/plata-rasshireniya-iqaudio-dac/' },
+  { name: 'PCIe to M.2 HAT', job: 'Puts an NVMe SSD on the PCIe port (2230 to 2280)', price: 500, url: 'https://arduino.ua/prod7396-adapter-pcie-to-m-2-hat-dlya-raspberry-pi-5-symisnii-z-2280226022422230' },
+  { name: 'Raspberry Pi 5 Active Cooler', job: 'Heatsink and fan, so it doesn’t throttle under load', price: 316, url: 'https://evo.net.ua/raspberry-pi-5-active-cooler/' },
+]
+const uah = (n: number) => `${n.toLocaleString('en-US')} ₴`
+
 export function HomelabPage() {
+  const total = HARDWARE.reduce((sum, h) => sum + h.price, 0)
   return (
-    <Section n="01" title="Services" lead={`${SERVICE_COUNT} services in one compose project, split into a stack file per job; my own apps build straight from their GitHub repos.`}>
+    <>
+    <Section n="01" title="Hardware" lead={`One Raspberry Pi 5 with a battery, a sound card and an SSD stacked on it: ${uah(total)} in all.`}>
+      <div className="overflow-x-auto rounded-xl bg-surface ring-1 ring-white/10">
+        <table className="w-full text-sm">
+          <tbody className="divide-y divide-grid">
+            {HARDWARE.map((h) => (
+              <tr key={h.name}>
+                <td className="px-4 py-2"><a href={h.url} target="_blank" rel="noopener noreferrer" title={host(h.url)} className="text-ink hover:underline">{h.name}</a></td>
+                <td className="px-4 py-2 text-ink-2">{h.job}</td>
+                <td className="px-4 py-2 text-right font-mono text-xs whitespace-nowrap text-muted tabular-nums">{uah(h.price)}</td>
+              </tr>
+            ))}
+            <tr>
+              <td className="px-4 py-2 font-medium text-ink" colSpan={2}>Total</td>
+              <td className="px-4 py-2 text-right font-mono text-xs whitespace-nowrap text-ink tabular-nums">{uah(total)}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </Section>
+    <Section n="02" title="Services" lead={`${SERVICE_COUNT} services in one compose project, split into a stack file per job; my own apps build straight from their GitHub repos.`}>
       <div className="gap-2 sm:columns-2 lg:columns-3">
         {LAB.map((g) => (
           <div key={g.title} className="mb-2 break-inside-avoid rounded-lg bg-surface p-3 ring-1 ring-white/10">
@@ -121,6 +152,7 @@ export function HomelabPage() {
         ))}
       </div>
     </Section>
+    </>
   )
 }
 
