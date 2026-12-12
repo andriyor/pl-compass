@@ -4,16 +4,19 @@ import { ContactShadows, Environment, Html, Lightformer, OrbitControls, RoundedB
 import * as THREE from 'three'
 
 // An exploded 3D model of the Pi stack, built from primitives in millimetres (1 three.js unit = 10 mm).
-// Layout follows the Pi 5 mechanical drawing; the HATs are drawn from product photos, so their small parts are approximate.
-// shortcut: the stacking order (UPS under the Pi, M.2 HAT then DAC on top) is a guess; reorder LAYERS if the build differs.
+// Parts are placed from the Pi 5 product photos, the Waveshare size drawing of the PCIe TO M.2 Board (D),
+// and shop photos of the UPS HAT (E), IQaudio DAC+ and Active Cooler, so small parts are approximate.
+// shortcut: the stacking order (UPS under the Pi, M.2 board then DAC on top) is a guess; reorder LAYERS if the build differs.
 
 // mm on the board (x along the 85 mm edge, y away from the GPIO edge, z up) → three.js position, centred on the Pi.
 const P = (x: number, y: number, z: number): [number, number, number] => [(x - 42.5) / 10, z / 10, (y - 28) / 10]
 
 const Metal = ({ c = '#d4d8de', r = 0.32 }: { c?: string; r?: number }) => <meshStandardMaterial color={c} metalness={1} roughness={r} />
+const Alu = () => <meshStandardMaterial color="#c9ced6" metalness={0.9} roughness={0.42} />
 const Gold = () => <meshStandardMaterial color="#d9b45a" metalness={1} roughness={0.22} />
 const Brass = () => <meshStandardMaterial color="#c8a24a" metalness={1} roughness={0.35} />
 const Plastic = ({ c, r = 0.55 }: { c: string; r?: number }) => <meshStandardMaterial color={c} roughness={r} />
+const Glow = ({ c, on = 2 }: { c: string; on?: number }) => <meshStandardMaterial color={c} emissive={c} emissiveIntensity={on} />
 
 type BoxProps = { x: number; y: number; z: number; w: number; h: number; d: number; r?: number; children: ReactNode }
 // A box from its corner (x, y, z) and size (w along x, h along y, d up), optionally with rounded edges.
@@ -50,8 +53,19 @@ function rng(seed: number) {
   }
 }
 const S = 12 // texture px per mm
-type Ink = { text: (x: number, y: number, size: number, s: string, weight?: number) => void; outline: (x: number, y: number, w: number, h: number) => void; pads: (x: number, y: number, cols: number, rows: number, pitch: number) => void }
-function boardTexture(w: number, h: number, mask: string, seed: number, holes: [number, number][], draw: (ink: Ink) => void) {
+const SILK = '#f4f4f0'
+type Ink = {
+  g: CanvasRenderingContext2D
+  text: (x: number, y: number, size: number, s: string, o?: { weight?: number; rot?: number; color?: string; align?: CanvasTextAlign }) => void
+  pads: (x: number, y: number, cols: number, rows: number, pitch: number) => void
+}
+function canvasTexture(c: HTMLCanvasElement) {
+  const t = new THREE.CanvasTexture(c)
+  t.colorSpace = THREE.SRGBColorSpace
+  t.anisotropy = 8
+  return t
+}
+function boardTexture(w: number, h: number, mask: string, ring: string, seed: number, holes: [number, number][], draw: (ink: Ink) => void) {
   const c = document.createElement('canvas')
   c.width = w * S
   c.height = h * S
@@ -59,14 +73,14 @@ function boardTexture(w: number, h: number, mask: string, seed: number, holes: [
   g.scale(S, S)
   g.fillStyle = mask
   g.fillRect(0, 0, w, h)
-  // Copper traces under the mask: a slightly lighter shade, routed in 0/45/90 degree runs.
+  // Copper traces under the mask: a slightly lighter shade, routed in 0/45/90 degree runs, ending in vias.
   const rand = rng(seed)
-  g.strokeStyle = 'rgba(255,255,255,0.07)'
+  g.strokeStyle = 'rgba(255,255,255,0.08)'
   g.lineCap = 'round'
-  for (let i = 0; i < 90; i++) {
+  for (let i = 0; i < 110; i++) {
     let px = rand() * w
     let py = rand() * h
-    g.lineWidth = rand() < 0.15 ? 0.8 : 0.25
+    g.lineWidth = rand() < 0.15 ? 0.8 : 0.22
     g.beginPath()
     g.moveTo(px, py)
     for (let k = 0; k < 3; k++) {
@@ -77,39 +91,46 @@ function boardTexture(w: number, h: number, mask: string, seed: number, holes: [
       g.lineTo(px, py)
     }
     g.stroke()
-    g.fillStyle = 'rgba(214,180,90,0.55)'
+    g.fillStyle = 'rgba(214,180,90,0.6)'
     g.beginPath()
     g.arc(px, py, 0.3, 0, Math.PI * 2)
     g.fill()
   }
+  // Tiny passives (0402 resistors and capacitors) scattered as printed pads.
+  for (let i = 0; i < 70; i++) {
+    const px = rand() * (w - 4) + 2
+    const py = rand() * (h - 4) + 2
+    const vert = rand() < 0.5
+    g.fillStyle = rand() < 0.5 ? '#2a2a2a' : '#8a6b3c'
+    g.fillRect(px, py, vert ? 0.5 : 1, vert ? 1 : 0.5)
+  }
   for (const [hx, hy] of holes) {
-    g.fillStyle = '#d6b25e'
+    g.fillStyle = ring
     g.beginPath()
     g.arc(hx, hy, 3, 0, Math.PI * 2)
     g.fill()
   }
   const ink: Ink = {
-    text: (x, y, size, s, weight = 600) => {
-      g.fillStyle = '#f4f4f0'
-      g.font = `${weight} ${size}px ui-sans-serif, Helvetica, Arial, sans-serif`
+    g,
+    text: (x, y, size, s, o = {}) => {
+      g.save()
+      g.translate(x, y)
+      g.rotate(o.rot ?? 0)
+      g.fillStyle = o.color ?? SILK
+      g.font = `${o.weight ?? 600} ${size}px ui-sans-serif, Helvetica, Arial, sans-serif`
       g.textBaseline = 'middle'
-      g.fillText(s, x, y)
-    },
-    outline: (x, y, bw, bh) => {
-      g.strokeStyle = '#f4f4f0'
-      g.lineWidth = 0.2
-      g.strokeRect(x, y, bw, bh)
+      g.textAlign = o.align ?? 'left'
+      g.fillText(s, 0, 0)
+      g.restore()
     },
     pads: (x, y, cols, rows, pitch) => {
       g.fillStyle = '#d6b25e'
-      for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) g.fillRect(x + i * pitch - 0.4, y + j * pitch - 0.4, 0.8, 0.8)
+      for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) g.fillRect(x + i * pitch - 0.45, y + j * pitch - 0.45, 0.9, 0.9)
     },
   }
   draw(ink)
-  const t = new THREE.CanvasTexture(c)
-  t.colorSpace = THREE.SRGBColorSpace
+  const t = canvasTexture(c)
   t.flipY = false
-  t.anisotropy = 8
   t.repeat.set(1 / w, 1 / h)
   return t
 }
@@ -124,37 +145,46 @@ function labelTexture(lines: string[], bg: string, fg: string, w = 256, h = 256)
   g.fillStyle = fg
   g.textAlign = 'center'
   g.textBaseline = 'middle'
+  const size = Math.min(h * 0.24, (w * 0.8) / Math.max(...lines.map((l) => l.length)) / 0.6)
   lines.forEach((l, i) => {
-    g.font = `${i === 0 ? 700 : 500} ${i === 0 ? h * 0.2 : h * 0.12}px ui-sans-serif, Helvetica, Arial, sans-serif`
-    g.fillText(l, w / 2, h / 2 + (i - (lines.length - 1) / 2) * h * 0.22)
+    g.font = `${i === 0 ? 700 : 500} ${i === 0 ? size : size * 0.7}px ui-sans-serif, Helvetica, Arial, sans-serif`
+    g.fillText(l, w / 2, h / 2 + (i - (lines.length - 1) / 2) * size * 1.1)
   })
-  const t = new THREE.CanvasTexture(c)
-  t.colorSpace = THREE.SRGBColorSpace
-  t.anisotropy = 8
-  return t
+  return canvasTexture(c)
 }
 
-// A chip: a dark package with its marking printed on top.
-function Chip({ x, y, w, h, d = 1, lines, z = 1.6 }: { x: number; y: number; w: number; h: number; d?: number; lines: string[]; z?: number }) {
-  const tex = useMemo(() => labelTexture(lines, '#17181b', '#9a9ca3', 256, Math.round((256 * h) / w)), [lines, w, h])
+// A chip: a dark package with its marking printed on top, and gull-wing leads for the TSSOP/SOIC kind.
+function Chip({ x, y, w, h, d = 1, lines, z = 1.6, leads = false, bg = '#17181b' }: { x: number; y: number; w: number; h: number; d?: number; lines: string[]; z?: number; leads?: boolean; bg?: string }) {
+  const tex = useMemo(() => labelTexture(lines, bg, '#9a9ca3', 256, Math.max(32, Math.round((256 * h) / w))), [lines, w, h, bg])
   return (
     <>
-      <Box x={x} y={y} z={z} w={w} h={h} d={d}><Plastic c="#17181b" r={0.4} /></Box>
+      <Box x={x} y={y} z={z} w={w} h={h} d={d}><Plastic c={bg} r={0.4} /></Box>
       <mesh position={P(x + w / 2, y + h / 2, z + d + 0.02)} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[w / 10, h / 10]} />
         <meshStandardMaterial map={tex} roughness={0.5} />
       </mesh>
+      {leads && [y - 0.7, y + h].map((ly) => <Box key={ly} x={x + 0.3} y={ly} z={z} w={w - 0.6} h={0.7} d={0.25}><Metal c="#bfc3c9" /></Box>)}
     </>
   )
 }
 
-// A PCB: a rounded rectangle with real mounting holes, solder mask and silkscreen on top.
-const HAT_HOLES: [number, number][] = [[3.5, 3.5], [61.5, 3.5], [3.5, 52.5], [61.5, 52.5]]
-function Board({ w = 85, h = 56, mask, edge, seed, draw, holes = HAT_HOLES }: { w?: number; h?: number; mask: string; edge: string; seed: number; draw: (ink: Ink) => void; holes?: [number, number][] }) {
+type Hole = [number, number]
+type Cuts = { circles?: [number, number, number][]; slots?: [number, number, number, number][]; notch?: [number, number, number] }
+// A PCB: a rounded outline (optionally notched along the GPIO edge) with real holes and cut-outs, solder mask and silkscreen on top.
+function Board({ w = 85, h = 56, mask, edge, ring = '#d6b25e', seed, draw, holes, cuts = {} }: { w?: number; h?: number; mask: string; edge: string; ring?: string; seed: number; draw: (ink: Ink) => void; holes: Hole[]; cuts?: Cuts }) {
   const [geo, tex] = useMemo(() => {
     const s = new THREE.Shape()
     const r = 3
     s.moveTo(r, 0)
+    if (cuts.notch) {
+      const [x0, x1, depth] = cuts.notch
+      s.lineTo(x0, 0)
+      s.lineTo(x0, depth - 1)
+      s.quadraticCurveTo(x0, depth, x0 + 1, depth)
+      s.lineTo(x1 - 1, depth)
+      s.quadraticCurveTo(x1, depth, x1, depth - 1)
+      s.lineTo(x1, 0)
+    }
     s.lineTo(w - r, 0)
     s.quadraticCurveTo(w, 0, w, r)
     s.lineTo(w, h - r)
@@ -164,103 +194,212 @@ function Board({ w = 85, h = 56, mask, edge, seed, draw, holes = HAT_HOLES }: { 
     s.lineTo(0, r)
     s.quadraticCurveTo(0, 0, r, 0)
     for (const [hx, hy] of holes) s.holes.push(new THREE.Path().absarc(hx, hy, 1.375, 0, Math.PI * 2, true))
+    for (const [cx, cy, cr] of cuts.circles ?? []) s.holes.push(new THREE.Path().absarc(cx, cy, cr, 0, Math.PI * 2, true))
+    for (const [sx, sy, sw, sh] of cuts.slots ?? []) {
+      // A vertical pill: half circles at the top and bottom.
+      const rr = sw / 2
+      const p = new THREE.Path()
+      p.absarc(sx + rr, sy + rr, rr, Math.PI, 0, false)
+      p.lineTo(sx + sw, sy + sh - rr)
+      p.absarc(sx + rr, sy + sh - rr, rr, 0, Math.PI, false)
+      p.lineTo(sx, sy + rr)
+      s.holes.push(p)
+    }
     const g = new THREE.ExtrudeGeometry(s, { depth: 1.6, bevelEnabled: false, curveSegments: 24 })
     // Extruded along +z, so turn it to lie flat with the shape's y running away from the GPIO edge.
     g.rotateX(Math.PI / 2)
     g.scale(0.1, 0.1, 0.1)
     g.translate(-4.25, 0.16, -2.8)
-    return [g, boardTexture(w, h, mask, seed, holes, draw)]
+    return [g, boardTexture(w, h, mask, ring, seed, holes, draw)]
+    // The drawing callback is inline and stable in what it draws, so it isn't a dependency.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [w, h, mask, seed])
   return (
     <mesh geometry={geo}>
-      <meshPhysicalMaterial attach="material-0" map={tex} roughness={0.45} clearcoat={0.4} clearcoatRoughness={0.4} />
+      <meshPhysicalMaterial attach="material-0" map={tex} roughness={0.42} clearcoat={0.5} clearcoatRoughness={0.35} />
       <meshStandardMaterial attach="material-1" color={edge} roughness={0.8} />
     </mesh>
   )
 }
 
-const Standoffs = ({ from, to }: { from: number; to: number }) =>
-  HAT_HOLES.map(([x, y]) => (
-    <Cyl key={`${x}-${y}`} x={x} y={y} z={(from + to) / 2} r={2.6} len={to - from} seg={6}><Brass /></Cyl>
-  ))
+const PI_HOLES: Hole[] = [[3.5, 3.5], [61.5, 3.5], [3.5, 52.5], [61.5, 52.5]]
+const Standoffs = ({ from, to, holes = PI_HOLES }: { from: number; to: number; holes?: Hole[] }) =>
+  holes.map(([x, y]) => <Cyl key={`${x}-${y}`} x={x} y={y} z={(from + to) / 2} r={2.6} len={to - from} seg={6}><Brass /></Cyl>)
 
-// The 40-pin GPIO header: a plastic base with gold pins; `long` for a stacking header with pins through the HAT.
-function Header({ z, pin = 6, base = 2.5, down = false }: { z: number; pin?: number; base?: number; down?: boolean }) {
-  const pins = []
-  for (let i = 0; i < 20; i++) for (let j = 0; j < 2; j++) pins.push([8.37 + i * 2.54, 2.27 + j * 2.54])
+const GPIO_PINS: [number, number][] = []
+for (let i = 0; i < 20; i++) for (let j = 0; j < 2; j++) GPIO_PINS.push([8.37 + i * 2.54, 2.27 + j * 2.54])
+// The 40-pin GPIO header: a plastic base with pins up (and, for a stacking header, long pins down under the board).
+function Header({ z, base = 2.5, up = 6, down = 0, under = false }: { z: number; base?: number; up?: number; down?: number; under?: boolean }) {
+  const b0 = under ? z - base : z
   return (
     <>
-      <Box x={7.1} y={1} z={down ? z - base : z} w={50.8} h={5.08} d={base}><Plastic c="#141414" r={0.6} /></Box>
-      {!down && pins.map(([px, py]) => <Box key={`${px}-${py}`} x={px - 0.32} y={py - 0.32} z={z} w={0.64} h={0.64} d={pin}><Gold /></Box>)}
+      <Box x={7.1} y={1} z={b0} w={50.8} h={5.08} d={base}><Plastic c="#141414" r={0.6} /></Box>
+      {GPIO_PINS.map(([px, py]) => (
+        <group key={`${px}-${py}`}>
+          {up > 0 && <Box x={px - 0.32} y={py - 0.32} z={z} w={0.64} h={0.64} d={up}><Gold /></Box>}
+          {down > 0 && <Box x={px - 0.32} y={py - 0.32} z={b0 - down} w={0.64} h={0.64} d={down}><Gold /></Box>}
+        </group>
+      ))}
     </>
   )
 }
 
+// A JST-style connector: a white housing with an opening on top.
+const Jst = ({ x, y, w, h, d = 4.5 }: { x: number; y: number; w: number; h: number; d?: number }) => (
+  <>
+    <Box x={x} y={y} z={1.6} w={w} h={h} d={d}><Plastic c="#efece2" r={0.5} /></Box>
+    <Box x={x + 0.5} y={y + 0.5} z={1.6 + d - 0.9} w={w - 1} h={h - 1} d={1}><Plastic c="#2a2a2a" r={0.9} /></Box>
+  </>
+)
+
+// An electrolytic capacitor: an aluminium can with a coloured sleeve and the vent cross on top.
+const Cap = ({ x, y, r = 3, h = 5.5 }: { x: number; y: number; r?: number; h?: number }) => (
+  <>
+    <Cyl x={x} y={y} z={1.6 + h / 2} r={r} len={h}><Plastic c="#2f6fd6" r={0.35} /></Cyl>
+    <Cyl x={x} y={y} z={1.6 + h + 0.05} r={r * 0.82} len={0.12}><Metal c="#cfd3d8" /></Cyl>
+  </>
+)
+
 // ---------- the four layers, each drawn from its own bottom (z = 0) ----------
 
+// UPS HAT (E), drawn the way Waveshare photographs it (ports on the far edge), then turned 180° to line up with the Pi.
+const UPS_HOLES: Hole[] = [[3.5, 3.5], [23.5, 3.5], [81.5, 3.5], [3.5, 52.5], [23.5, 52.5], [81.5, 52.5]]
+const UPS_BOARD = 47
 function UpsHat() {
   const wrap = useMemo(() => {
     const c = document.createElement('canvas')
-    c.width = 256
+    c.width = 512
     c.height = 1024
     const g = c.getContext('2d')!
-    const grad = g.createLinearGradient(0, 0, 256, 0)
-    grad.addColorStop(0, '#2f7f4f')
+    const grad = g.createLinearGradient(0, 0, 512, 0)
+    grad.addColorStop(0, '#2c7a4b')
     grad.addColorStop(1, '#3a9a60')
     g.fillStyle = grad
-    g.fillRect(0, 0, 256, 1024)
-    g.save()
-    g.translate(128, 512)
-    g.rotate(-Math.PI / 2)
-    g.fillStyle = '#f2f2f2'
-    g.textAlign = 'center'
-    g.font = '700 70px ui-sans-serif, Helvetica, Arial'
-    g.fillText('SAMSUNG', 0, -10)
-    g.font = '500 40px ui-sans-serif, Helvetica, Arial'
-    g.fillText('INR21700-50S  5000mAh', 0, 50)
-    g.restore()
-    const t = new THREE.CanvasTexture(c)
-    t.colorSpace = THREE.SRGBColorSpace
-    return t
+    g.fillRect(0, 0, 512, 1024)
+    for (const x of [100, 360]) {
+      g.save()
+      g.translate(x, 512)
+      g.rotate(Math.PI / 2)
+      g.fillStyle = '#f2f2f2'
+      g.textAlign = 'center'
+      g.font = '700 74px ui-sans-serif, Helvetica, Arial'
+      g.fillText('SAMSUNG', 0, -12)
+      g.font = '500 40px ui-sans-serif, Helvetica, Arial'
+      g.fillText('INR21700-50S  5000mAh', 0, 46)
+      g.restore()
+    }
+    return canvasTexture(c)
   }, [])
+  const cells: [number, number][] = [[17, 13.5], [39, 13.5], [17, 35.5], [39, 35.5]] // (y, z) of each cell's axis
+  return (
+    <group rotation-y={Math.PI}>
+      {/* A clear acrylic base plate and the long brass standoffs up to the board */}
+      <Box x={0} y={0} z={0} w={85} h={56} d={2} r={0.6}>
+        <meshPhysicalMaterial color="#dfe8ee" roughness={0.08} transmission={0.9} thickness={2} transparent opacity={0.55} />
+      </Box>
+      <Standoffs from={2} to={UPS_BOARD} holes={[[3.5, 3.5], [81.5, 3.5], [3.5, 52.5], [81.5, 52.5]]} />
+      {/* The black 2 × 2 battery holder: floor, end walls with spring contacts, a middle divider */}
+      <Box x={6} y={4.5} z={2} w={73} h={47} d={1.6}><Plastic c="#101010" r={0.6} /></Box>
+      {[6, 76].map((x) => <Box key={x} x={x} y={4.5} z={2} w={3} h={47} d={44.5} r={0.8}><Plastic c="#101010" r={0.6} /></Box>)}
+      <Box x={9} y={27.2} z={3.6} w={67} h={1.6} d={42}><Plastic c="#101010" r={0.6} /></Box>
+      {cells.map(([y, z]) => (
+        <group key={`${y}-${z}`}>
+          <Cyl x={42.5} y={y} z={z} r={10.5} len={64} axis="x" seg={48}><meshStandardMaterial map={wrap} roughness={0.32} /></Cyl>
+          <Cyl x={10.2} y={y} z={z} r={10.2} len={0.8} axis="x"><Metal /></Cyl>
+          <Cyl x={74.8} y={y} z={z} r={10.2} len={0.8} axis="x"><Metal /></Cyl>
+          <Cyl x={75.4} y={y} z={z} r={3.5} len={0.8} axis="x"><Metal /></Cyl>
+        </group>
+      ))}
+      <group position={[0, UPS_BOARD / 10, 0]}>
+        <Board mask="#1d58a8" edge="#203a66" ring="#d9d9d9" seed={4} holes={UPS_HOLES} draw={(k) => {
+          k.text(47, 52, 2.8, 'UPS HAT (E)', { weight: 700, align: 'center' })
+          k.text(36, 12.5, 2.6, 'W', { weight: 800 })
+          k.text(36, 15.5, 1.3, 'Waveshare', { weight: 500 })
+          k.text(34, 8.5, 1.3, 'POWER', { align: 'center' })
+          k.text(50, 15.5, 1.3, '5V OUT', { align: 'center' })
+          k.text(67, 8.5, 1.3, 'ON    OFF', { align: 'center' })
+          k.text(79, 9.5, 1.3, 'LED', { align: 'center' })
+        }} />
+        {/* Ports along the far edge: USB-C in, USB-A out, the power switch */}
+        <Box x={29.5} y={-0.6} z={1.6} w={9} h={7.5} d={3.2} r={1.3}><Metal /></Box>
+        <Box x={45.5} y={-1} z={1.6} w={14.5} h={14} d={6.5} r={0.3}><Metal /></Box>
+        <Box x={46.5} y={-1.1} z={3} w={12.5} h={1} d={1.8}><Plastic c="#151515" /></Box>
+        <Box x={62.5} y={0} z={1.6} w={9} h={4.5} d={4}><Metal c="#9aa0a8" /></Box>
+        <Box x={64} y={0.8} z={5.6} w={2.2} h={2} d={4}><Plastic c="#151515" /></Box>
+        <Box x={79.3} y={6.3} z={1.6} w={1.6} h={0.8} d={0.6}><Glow c="#59a8ff" /></Box>
+        {/* The two power inductors, the charger chip and the electrolytic capacitors */}
+        <Box x={28.7} y={33} z={1.6} w={10} h={10} d={5} r={0.5}><Plastic c="#6c6f75" r={0.5} /></Box>
+        <Chip x={29.7} y={34} w={8} h={8} d={0.01} z={6.6} lines={['100']} bg="#6c6f75" />
+        <Box x={59} y={21} z={1.6} w={10} h={10} d={5} r={0.5}><Metal c="#d6d9dd" r={0.45} /></Box>
+        <Chip x={60} y={22} w={8} h={8} d={0.01} z={6.6} lines={['5R6']} bg="#d6d9dd" />
+        <Chip x={28} y={22.5} w={7} h={7} lines={['IP2368']} />
+        <Chip x={8} y={12.5} w={5} h={5} lines={['SW6106']} />
+        <Chip x={44} y={25} w={4} h={4} d={0.8} lines={['INA219']} />
+        {[[23.6, 15.3], [43.6, 15.3], [62.5, 15.3], [70.8, 39.8]].map(([x, y]) => <Cap key={x} x={x} y={y} />)}
+        {/* Battery LEDs along the side and the 3-pin header to the Pi */}
+        {[0, 1, 2, 3].map((i) => (
+          <group key={i}>
+            <Box x={0.8} y={10 + i * 2} z={1.6} w={1.6} h={0.8} d={0.6}><Glow c="#59a8ff" on={i < 3 ? 2.5 : 0.1} /></Box>
+            <Box x={0.8} y={36 + i * 2} z={1.6} w={1.6} h={0.8} d={0.6}><Glow c="#59a8ff" on={i < 3 ? 2.5 : 0.1} /></Box>
+          </group>
+        ))}
+        <Box x={73} y={45} z={1.6} w={7.6} h={2.5} d={2.5}><Plastic c="#151515" /></Box>
+        {[0, 1, 2].map((i) => <Box key={i} x={74.2 + i * 2.54} y={45.9} z={1.6} w={0.64} h={0.64} d={8}><Gold /></Box>)}
+        <Standoffs from={1.6} to={9} holes={[[3.5, 3.5], [23.5, 3.5], [3.5, 52.5], [23.5, 52.5]]} />
+      </group>
+    </group>
+  )
+}
+
+// The Raspberry Pi logo as silkscreen: three leaves over a berry of nine dots.
+function raspberry(k: Ink, x: number, y: number, s: number) {
+  const g = k.g
+  g.fillStyle = SILK
+  for (const [dx, dy] of [[-0.9, -2.1], [0, -2.3], [0.9, -2.1]]) {
+    g.beginPath()
+    g.ellipse(x + dx * s, y + dy * s, 0.5 * s, 0.9 * s, dx * 0.6, 0, Math.PI * 2)
+    g.fill()
+  }
+  for (const [dx, dy] of [[-1, -0.6], [0, -0.8], [1, -0.6], [-1.3, 0.5], [0, 0.4], [1.3, 0.5], [-0.7, 1.5], [0.7, 1.5], [0, 2.3]]) {
+    g.beginPath()
+    g.arc(x + dx * s, y + dy * s, 0.55 * s, 0, Math.PI * 2)
+    g.fill()
+  }
+}
+
+// The Active Cooler: aluminium plate, the blower fan in its housing, pin fins, two spring push-pins and the 4-wire cable.
+const FAN: [number, number] = [42, 20.5]
+function ActiveCooler() {
+  const fins: [number, number][] = []
+  for (let x = 17.5; x <= 26.5; x += 3) for (let y = 8.5; y <= 44.5; y += 3) fins.push([x, y])
+  for (let x = 29.5; x <= 56.5; x += 3) for (let y = 37.5; y <= 44.5; y += 3) fins.push([x, y])
   return (
     <>
-      {/* The battery holder under the board, and the four 21700 cells in it */}
-      <Box x={4} y={1} z={0} w={77} h={54} d={2} r={0.8}><Plastic c="#121212" /></Box>
-      {[0, 1, 2, 3].map((i) => {
-        const y = 7.5 + i * 13.6
+      <Box x={16} y={7} z={3} w={42} h={39.5} d={1.5} r={0.5}><Alu /></Box>
+      {fins.map(([x, y]) => <Box key={`${x}-${y}`} x={x - 0.9} y={y - 0.9} z={4.5} w={1.8} h={1.8} d={6.5}><Alu /></Box>)}
+      <Box x={28} y={6.5} z={4.5} w={28} h={28} d={6.3} r={1}><Alu /></Box>
+      <Cyl x={FAN[0]} y={FAN[1]} z={10.85} r={10} len={0.12} seg={48}><Plastic c="#0b0b0c" r={0.8} /></Cyl>
+      {Array.from({ length: 28 }, (_, i) => {
+        const a = (i / 28) * Math.PI * 2
         return (
-          <group key={i}>
-            <Cyl x={42.5} y={y} z={8.5} r={6.4} len={66} axis="x" seg={40}><meshStandardMaterial map={wrap} roughness={0.35} /></Cyl>
-            <Cyl x={8.9} y={y} z={8.5} r={6.2} len={0.8} axis="x"><Metal /></Cyl>
-            <Cyl x={76.1} y={y} z={8.5} r={6.2} len={0.8} axis="x"><Metal /></Cyl>
-            <Cyl x={77} y={y} z={8.5} r={2.2} len={1.2} axis="x"><Metal /></Cyl>
-            <Box x={5} y={y - 4} z={2} w={2} h={8} d={11}><Metal c="#b9bec6" r={0.4} /></Box>
-            <Box x={78} y={y - 4} z={2} w={2} h={8} d={11}><Metal c="#b9bec6" r={0.4} /></Box>
-          </group>
+          <mesh key={i} position={P(FAN[0] + Math.cos(a) * 8.3, FAN[1] + Math.sin(a) * 8.3, 11)} rotation={[0, -a + 0.5, 0]}>
+            <boxGeometry args={[0.3, 0.06, 0.05]} />
+            <Plastic c="#202124" r={0.6} />
+          </mesh>
         )
       })}
-      <group position={[0, 1.5, 0]}>
-        <Board mask="#1c3e78" edge="#20314f" seed={4} draw={(k) => {
-          k.text(30, 8.5, 3.2, 'UPS HAT (E)', 700)
-          k.text(30, 12, 1.8, 'waveshare', 500)
-          k.outline(28, 20, 9, 9)
-          k.text(66, 44, 1.5, 'BAT1  BAT2  BAT3  BAT4')
-          k.pads(8.37, 2.27, 20, 2, 2.54)
-        }} />
-        <Chip x={29} y={21} w={7} h={7} lines={['IP2368', 'UPS']} />
-        <Box x={40} y={20} z={1.6} w={7} h={7} d={3.2} r={0.6}><Plastic c="#3a3d42" r={0.7} /></Box>
-        <Chip x={50} y={23} w={4} h={3} d={0.8} lines={['INA219']} />
-        {/* USB-C input on the edge, a power switch, four charge LEDs */}
-        <Box x={-1} y={20} z={1.6} w={7.5} h={9} d={3.2} r={1.2}><Metal /></Box>
-        <Box x={74} y={47} z={1.6} w={7} h={4} d={3}><Plastic c="#1a1a1a" /></Box>
-        <Box x={76.5} y={45.5} z={2.6} w={2} h={1.5} d={1.6}><Plastic c="#e6e6e6" /></Box>
-        {[0, 1, 2, 3].map((i) => (
-          <Box key={i} x={62 + i * 3} y={47.5} z={1.6} w={1.6} h={0.8} d={0.6}><meshStandardMaterial color="#5aa9ff" emissive="#3d8bff" emissiveIntensity={i < 3 ? 2.5 : 0.2} /></Box>
-        ))}
-        <Standoffs from={1.6} to={4.5} />
-      </group>
+      <Cyl x={FAN[0]} y={FAN[1]} z={11.1} r={6.6} len={0.5} seg={48}><Plastic c="#141416" r={0.45} /></Cyl>
+      <Cyl x={FAN[0]} y={FAN[1]} z={11.4} r={0.8} len={0.2}><Metal c="#9aa0a8" /></Cyl>
+      {[[29.8, 8.3], [29.8, 32.7], [54.2, 32.7]].map(([x, y]) => <Cyl key={`${x}-${y}`} x={x} y={y} z={10.9} r={1.1} len={0.3}><Metal c="#e2e5e9" r={0.2} /></Cyl>)}
+      {[[18, 45], [56.5, 8.5]].map(([x, y]) => (
+        <group key={x}>
+          <Cyl x={x} y={y} z={6} r={1.5} len={3}><Metal c="#c0c4ca" r={0.3} /></Cyl>
+          <Cyl x={x} y={y} z={8.6} r={2.1} len={2.6}><Plastic c="#f2f2f2" r={0.4} /></Cyl>
+        </group>
+      ))}
+      {['#d62f2f', '#e8c23a', '#2f6fd6', '#141414'].map((c, i) => (
+        <Box key={c} x={56} y={5.4 + i * 0.55} z={7.5} w={5} h={0.5} d={0.5}><Plastic c={c} r={0.4} /></Box>
+      ))}
     </>
   )
 }
@@ -268,150 +407,172 @@ function UpsHat() {
 function Pi5() {
   return (
     <>
-      <Board mask="#1d6a38" edge="#2b4a2a" seed={5} draw={(k) => {
-        k.text(55, 45, 3.2, 'Raspberry Pi 5', 700)
-        k.text(55, 48.6, 1.7, '© 2023 Raspberry Pi Ltd', 500)
-        k.text(4.5, 44, 1.5, 'PCIe')
-        k.text(44.5, 44.2, 1.4, 'CAM/DISP 0')
-        k.text(52.5, 44.2, 1.4, 'CAM/DISP 1')
-        k.text(60, 15.2, 1.4, 'FAN')
-        k.outline(17, 9, 36, 40)
+      <Board mask="#2c9a57" edge="#2b5a35" ring="#e8c64a" seed={5} holes={PI_HOLES} draw={(k) => {
+        raspberry(k, 9, 30, 0.9)
+        k.text(26, 45.5, 3.4, 'HDMI', { weight: 800 })
+        k.text(66, 36.6, 1.3, 'PoE')
+        k.text(62, 9.5, 1.2, 'FAN')
+        k.text(46, 36.5, 1.2, 'CAM/DISP 0  1')
+        k.text(5.5, 21.5, 1.2, 'PCIe')
+        k.text(13, 43.8, 1.1, 'UART')
+        k.text(18, 49, 1.1, 'BAT')
+        k.text(2, 41.5, 1.1, 'PWR')
         k.pads(8.37, 2.27, 20, 2, 2.54)
       }} />
       {/* The underside: microSD slot */}
       <Box x={-2} y={22} z={-1.5} w={13} h={12} d={1.5}><Metal c="#a9aeb5" /></Box>
-      <Header z={1.6} pin={8.5} />
-      {/* Active Cooler: aluminium plate, fins, and the blower fan in its black housing */}
-      <Box x={17} y={9} z={1.6} w={36} h={40} d={1.6}><Metal c="#b5bcc6" r={0.45} /></Box>
-      {Array.from({ length: 13 }, (_, i) => (
-        <Box key={i} x={41} y={10 + i * 2.95} z={3.2} w={11} h={0.9} d={6}><Metal c="#b5bcc6" r={0.45} /></Box>
-      ))}
-      <Box x={17.5} y={9.5} z={3.2} w={23} h={39} d={6.5} r={1.5}><Plastic c="#18191c" r={0.45} /></Box>
-      <Cyl x={29} y={29} z={9.8} r={9.5} len={0.3}><Plastic c="#0c0c0d" r={0.8} /></Cyl>
-      {Array.from({ length: 9 }, (_, i) => {
-        const a = (i / 9) * Math.PI * 2
-        return (
-          <mesh key={i} position={P(29 + Math.cos(a) * 6, 29 + Math.sin(a) * 6, 10.3)} rotation={[0, -a, 0.35]}>
-            <boxGeometry args={[0.55, 0.06, 0.18]} />
-            <Plastic c="#222327" r={0.5} />
-          </mesh>
-        )
-      })}
-      <Cyl x={29} y={29} z={10.4} r={3.4} len={0.8}><Plastic c="#cf2a4b" r={0.4} /></Cyl>
-      {/* Fan cable to its connector */}
-      <Box x={41} y={11.5} z={9.6} w={19} h={0.7} d={0.7}><Plastic c="#111" /></Box>
-      <Box x={58} y={10} z={1.6} w={5} h={3.5} d={4.5}><Plastic c="#efefe8" /></Box>
-      <Chip x={57} y={26} w={8.5} h={8.5} lines={['RP1', 'C0']} />
-      <Chip x={7} y={33} w={6} h={6} d={0.9} lines={['DA9091']} />
-      <Chip x={9} y={14} w={4} h={3} d={0.8} lines={['RTC']} />
-      {/* Ethernet, USB 3 (blue) and USB 2 stacks, overhanging the right edge like the real board */}
-      <Box x={66} y={1.8} z={1.6} w={21.3} h={16} d={13.5} r={0.4}><Metal /></Box>
-      <Box x={87.25} y={4.5} z={4} w={0.15} h={10.5} d={8}><Plastic c="#0a0a0a" r={0.9} /></Box>
-      <Box x={87.2} y={2.5} z={12} w={0.2} h={2.5} d={1.4}><meshStandardMaterial color="#3cdc6a" emissive="#3cdc6a" emissiveIntensity={1.5} /></Box>
-      <Box x={87.2} y={14.5} z={12} w={0.2} h={2.5} d={1.4}><meshStandardMaterial color="#f5b23a" emissive="#f5b23a" emissiveIntensity={1.5} /></Box>
-      {[{ y: 20.5, c: '#1f57c8' }, { y: 38.5, c: '#151515' }].map(({ y, c }) => (
+      <Header z={1.6} up={6} base={2.5} />
+      {/* The shielded Wi-Fi module by the GPIO header, the power chip, the Ethernet PHY */}
+      <Box x={3} y={7.5} z={1.6} w={10.5} h={11} d={1.6}><Metal c="#c4c9cf" r={0.38} /></Box>
+      <Chip x={9} y={37} w={5} h={5} d={0.9} lines={['DA9091']} />
+      <Chip x={58.5} y={29} w={6} h={6} d={0.9} lines={['BCM54213']} />
+      <ActiveCooler />
+      <Jst x={60} y={3.6} w={5} h={3.5} />
+      {/* Right edge, top to bottom: USB 2 (black), USB 3 (blue), Ethernet, overhanging like the real board */}
+      {[{ y: 2.2, c: '#151515' }, { y: 20.2, c: '#1f57c8' }].map(({ y, c }) => (
         <group key={y}>
           <Box x={69.5} y={y} z={1.6} w={17.6} h={14.7} d={16} r={0.4}><Metal /></Box>
-          {[0, 1].map((k) => (
-            <Box key={k} x={86.9} y={y + 2.5} z={4.2 + k * 7.2} w={0.4} h={9.5} d={1.8}><Plastic c={c} r={0.4} /></Box>
-          ))}
+          {[0, 1].map((n) => <Box key={n} x={86.9} y={y + 2.5} z={4.2 + n * 7.2} w={0.4} h={9.5} d={1.8}><Plastic c={c} r={0.4} /></Box>)}
         </group>
       ))}
-      {/* Power side: USB-C, two micro HDMI, two MIPI FPC connectors, the power button; PCIe FPC on the left edge */}
-      <Box x={7.25} y={49} z={1.6} w={9} h={8.2} d={3.2} r={1.3}><Metal /></Box>
-      {[22.1, 35.6].map((x) => <Box key={x} x={x} y={49.5} z={1.6} w={7} h={7.5} d={3.2} r={0.6}><Metal /></Box>)}
-      {[44.5, 52.5].map((x) => (
+      <Box x={66} y={38.3} z={1.6} w={21.3} h={16} d={13.5} r={0.4}><Metal /></Box>
+      <Box x={87.25} y={41} z={4} w={0.15} h={10.5} d={8}><Plastic c="#0a0a0a" r={0.9} /></Box>
+      <Box x={87.2} y={39} z={12} w={0.2} h={2.5} d={1.4}><Glow c="#3cdc6a" on={1.5} /></Box>
+      <Box x={87.2} y={51} z={12} w={0.2} h={2.5} d={1.4}><Glow c="#f5b23a" on={1.5} /></Box>
+      {/* PoE header beside the Ethernet jack */}
+      <Box x={60.5} y={40} z={1.6} w={5} h={5} d={2.5}><Plastic c="#141414" /></Box>
+      {[[61.7, 41.2], [64.2, 41.2], [61.7, 43.7], [64.2, 43.7]].map(([x, y]) => <Box key={`${x}-${y}`} x={x - 0.32} y={y - 0.32} z={1.6} w={0.64} h={0.64} d={8}><Gold /></Box>)}
+      {/* Bottom edge: USB-C power, UART and RTC battery connectors, two micro HDMI, two MIPI FPC connectors */}
+      <Box x={6.7} y={49.5} z={1.6} w={9} h={7.5} d={3.2} r={1.3}><Metal /></Box>
+      <Jst x={13} y={45} w={4.5} h={3} d={3} />
+      <Jst x={18} y={50.5} w={3.2} h={3} d={3} />
+      {[22.3, 35.7].map((x) => <Box key={x} x={x} y={49.6} z={1.6} w={7} h={7.5} d={3.2} r={0.6}><Metal /></Box>)}
+      {[45, 50.5].map((x) => (
         <group key={x}>
-          <Box x={x} y={45.5} z={1.6} w={7} h={3.5} d={1.5}><Plastic c="#ece5cf" /></Box>
-          <Box x={x} y={48.6} z={1.6} w={7} h={1} d={1.9}><Plastic c="#1b1b1b" /></Box>
+          <Box x={x} y={38.5} z={1.6} w={3.5} h={15} d={1.5}><Plastic c="#ece5cf" /></Box>
+          <Box x={x + 2.6} y={38.5} z={1.6} w={0.9} h={15} d={1.9}><Plastic c="#1b1b1b" /></Box>
         </group>
       ))}
-      <Box x={0.6} y={21} z={1.6} w={3.5} h={15} d={1.5}><Plastic c="#ece5cf" /></Box>
-      <Box x={3.6} y={21} z={1.6} w={1} h={15} d={1.9}><Plastic c="#1b1b1b" /></Box>
-      <Box x={0.2} y={47} z={1.6} w={3} h={4} d={2.2} r={0.5}><Plastic c="#1b1b1b" /></Box>
-      <Standoffs from={1.6} to={18} />
+      {/* Left edge: the PCIe FPC connector and the power button */}
+      <Box x={0.6} y={23} z={1.6} w={3.5} h={15} d={1.5}><Plastic c="#ece5cf" /></Box>
+      <Box x={3.6} y={23} z={1.6} w={1} h={15} d={1.9}><Plastic c="#1b1b1b" /></Box>
+      <Box x={-0.4} y={42.5} z={1.6} w={3} h={3.5} d={2.2} r={0.5}><Plastic c="#1b1b1b" /></Box>
+      <Standoffs from={1.6} to={PI_HEIGHT} />
     </>
   )
 }
+const PI_HEIGHT = 13
 
-function M2Hat() {
+// Waveshare PCIe TO M.2 Board (D): Pi-sized, notched round the GPIO header, a hole over the cooler fan,
+// a slot for the ribbon, the M.2 slot on the left edge and a gold thermal pad under the SSD. Positions from its size drawing.
+const SSD_Y = 39
+function M2Board() {
   return (
     <>
-      <Board w={65} mask="#17181c" edge="#25262b" seed={7} draw={(k) => {
-        k.text(16, 50, 2.6, 'PCIe TO M.2 HAT', 700)
-        k.text(16, 53, 1.5, '2230 / 2242', 500)
-        k.text(26.5, 17.5, 1.4, '2230')
-        k.text(38.5, 17.5, 1.4, '2242')
-        k.pads(8.37, 2.27, 20, 2, 2.54)
-      }} />
-      {/* PCIe FPC socket on the left edge, the M.2 M-key slot and a 2242 NVMe SSD screwed down at the far end */}
-      <Box x={0.6} y={21} z={1.6} w={3.5} h={15} d={1.5}><Plastic c="#ece5cf" /></Box>
-      <Box x={3.6} y={21} z={1.6} w={1} h={15} d={1.9}><Plastic c="#1b1b1b" /></Box>
-      <Box x={6} y={18} z={1.6} w={5} h={22} d={3.2}><Plastic c="#121212" r={0.4} /></Box>
-      <Box x={9} y={18} z={2.6} w={42} h={22} d={1}><Plastic c="#0f2a1a" r={0.5} /></Box>
-      <Box x={9} y={18.5} z={2.6} w={1.2} h={21} d={1.02}><Gold /></Box>
-      <Chip x={13} y={21} w={9} h={9} d={1.1} z={3.6} lines={['NVMe', 'CTRL']} />
-      <Chip x={25} y={20} w={14} h={14} d={1.1} z={3.6} lines={['NAND']} />
-      <Cyl x={37} y={29} z={1.8} r={2.1} len={0.4}><Brass /></Cyl>
-      <Cyl x={49} y={29} z={4.1} r={2.3} len={1.2}><Metal c="#9aa0a8" /></Cyl>
-      <Cyl x={49} y={29} z={2.6} r={2.1} len={2}><Brass /></Cyl>
-      <Box x={56} y={46} z={1.6} w={1.6} h={0.8} d={0.6}><meshStandardMaterial color="#3cdc6a" emissive="#3cdc6a" emissiveIntensity={2} /></Box>
-      {/* GPIO passes through on a tall stacking header so the DAC plugs in above */}
-      <Header z={1.6} pin={11} base={8.5} />
-      <Standoffs from={1.6} to={12} />
+      <Board h={56.5} mask="#131417" edge="#24252a" ring="#d6b25e" seed={7} holes={PI_HOLES}
+        cuts={{ notch: [5.5, 58, 6.7], circles: [[42.3, 20.3, 10]], slots: [[11.5, 21.5, 5, 14]] }}
+        draw={(k) => {
+          const g = k.g
+          // The gold thermal pad with its chevron pattern, under where the SSD lies.
+          g.fillStyle = '#c99a3c'
+          g.fillRect(11, 28.5, 74, 19.7)
+          g.strokeStyle = '#a77a26'
+          g.lineWidth = 0.5
+          for (let x = 11; x < 85; x += 5) {
+            g.beginPath()
+            for (let y = 28.5; y <= 48.2; y += 4.9) {
+              g.moveTo(x, y)
+              g.lineTo(x + 2.5, y + 2.45)
+              g.lineTo(x, y + 4.9)
+            }
+            g.stroke()
+          }
+          k.text(64.5, 15, 3.6, 'W', { weight: 800, rot: Math.PI, align: 'center' })
+          k.text(64.5, 11.5, 1.5, 'Waveshare', { weight: 500, rot: Math.PI, align: 'center' })
+          k.text(64.5, 8.5, 1.8, 'PCIe TO M.2 Board (D)', { weight: 700, rot: Math.PI, align: 'center' })
+          k.text(17, 14.5, 1.1, '5V 5V GND', { rot: Math.PI, align: 'center' })
+          k.text(13.5, 52.5, 1.1, 'PWR ACT', { rot: Math.PI, align: 'center' })
+        }} />
+      {/* M.2 M-key slot on the left edge, a 2242 NVMe SSD screwed down over the thermal pad, standoffs for the other lengths */}
+      <Box x={0.6} y={27.5} z={1.6} w={8.5} h={22.5} d={3.4}><Plastic c="#111" r={0.4} /></Box>
+      <Box x={5} y={SSD_Y - 11} z={3.2} w={42} h={22} d={0.8}><Plastic c="#0d2418" r={0.5} /></Box>
+      <Box x={5} y={SSD_Y - 10.5} z={3.2} w={1.6} h={21} d={0.82}><Gold /></Box>
+      <Chip x={10} y={SSD_Y - 8} w={8} h={8} d={1} z={4} lines={['NVMe', 'CTRL']} />
+      <Chip x={21} y={SSD_Y - 9} w={14} h={12} d={1} z={4} lines={['NAND', '256GB']} />
+      <Box x={21} y={SSD_Y + 4} z={4} w={14} h={5} d={0.12}><Plastic c="#e8e8e8" r={0.7} /></Box>
+      <Cyl x={47.1} y={SSD_Y} z={4.4} r={2.4} len={0.8}><Metal c="#c3c7cc" r={0.25} /></Cyl>
+      {[[35.3, SSD_Y], [65.1, SSD_Y], [84, SSD_Y]].map(([x, y]) => <Cyl key={x} x={x} y={y} z={2.4} r={2.2} len={1.6}><Metal c="#c3c7cc" r={0.3} /></Cyl>)}
+      {/* FPC socket for the ribbon, the 4R7 inductor, the 5 V fan header, two LEDs */}
+      <Box x={22.2} y={19.7} z={1.6} w={3.5} h={14.2} d={1.5}><Plastic c="#ece5cf" /></Box>
+      <Box x={25.2} y={19.7} z={1.6} w={1} h={14.2} d={1.9}><Plastic c="#1b1b1b" /></Box>
+      <Box x={1.5} y={15.2} z={1.6} w={7.5} h={6.3} d={3} r={0.4}><Plastic c="#6c6f75" r={0.5} /></Box>
+      <Jst x={13.5} y={7} w={7.5} h={8.5} d={6} />
+      <Box x={10} y={54.2} z={1.6} w={1.6} h={0.8} d={0.6}><Glow c="#ff4040" /></Box>
+      <Box x={14} y={54.2} z={1.6} w={1.6} h={0.8} d={0.6}><Glow c="#3cdc6a" /></Box>
+      <Standoffs from={1.6} to={M2_HEIGHT} />
     </>
   )
 }
+const M2_HEIGHT = 11
 
+// IQaudio Pi-DAC+: black board on a stacking header, PCM5122 DAC, the double RCA block and a 3.5 mm headphone jack.
 function DacPlus() {
   return (
     <>
-      <Board w={65} mask="#1d6a38" edge="#2b4a2a" seed={9} draw={(k) => {
-        k.text(20, 10, 3.2, 'IQaudIO', 700)
-        k.text(20, 14, 2.4, 'DAC+', 700)
-        k.text(4, 41, 1.5, 'L')
-        k.text(18, 41, 1.5, 'R')
-        k.text(34, 41, 1.5, 'HP')
-        k.pads(8.37, 2.27, 20, 2, 2.54)
+      <Board w={65} mask="#141518" edge="#26272b" ring="#d6b25e" seed={9} holes={PI_HOLES} draw={(k) => {
+        k.text(8, 9.5, 2.2, 'IQaudIO', { weight: 700 })
+        k.text(20, 9.5, 2.4, 'Pi-DAC+', { weight: 700 })
+        k.text(34, 9.5, 1.1, '(C) Copyright IQaudIO Limited 2015')
+        k.text(55, 16, 1.2, 'Made in the UK', { rot: Math.PI / 2 })
+        k.text(5, 34.5, 1.2, 'POWER')
+        k.text(4, 42.5, 1.2, 'MUTE')
+        k.text(48, 38, 1.2, 'P3')
+        k.pads(5, 45, 2, 4, 2.54)
+        k.pads(46.5, 34, 4, 1, 2.54)
       }} />
-      {/* The female GPIO header underneath */}
-      <Header z={0} base={8.5} down />
-      <Chip x={30} y={20} w={7.8} h={4.4} d={1} lines={['PCM5122']} />
-      <Chip x={44} y={22} w={3} h={3} d={0.8} lines={['6133']} />
-      <Box x={40} y={30} z={1.6} w={3.2} h={2} d={1.2} r={0.4}><Metal /></Box>
-      <Box x={26} y={30} z={1.6} w={3.2} h={2} d={1.2} r={0.4}><Metal /></Box>
-      {/* Two RCA phono jacks (red right, white left) and the 3.5 mm headphone jack, facing out of the edge */}
-      {[{ x: 8.5, c: '#d92b2b' }, { x: 22.5, c: '#ededed' }].map(({ x, c }) => (
+      {/* A stacking header: socket under the board, pins through to the top */}
+      <Header z={0} base={8.5} up={0} down={5} under />
+      {GPIO_PINS.map(([px, py]) => <Box key={`${px}-${py}`} x={px - 0.32} y={py - 0.32} z={1.6} w={0.64} h={0.64} d={5.5}><Gold /></Box>)}
+      <Chip x={17} y={20} w={10} h={4.4} d={1} lines={['PCM5122']} leads />
+      <Chip x={43} y={19} w={5} h={5} d={0.9} lines={['TPA6133']} />
+      <Chip x={38} y={11.5} w={4} h={3} d={0.9} lines={['U6']} leads />
+      <Chip x={33} y={33} w={3} h={2} d={0.8} lines={['U5']} />
+      <Box x={4.5} y={32} z={1.6} w={1.6} h={0.8} d={0.6}><Glow c="#ff4040" /></Box>
+      {/* The double RCA jack (red right channel, white left) in one black housing, facing out of the bottom edge */}
+      <Box x={13} y={40} z={1.6} w={27} h={16} d={13} r={1}><Plastic c="#121212" r={0.5} /></Box>
+      {[{ x: 20, c: '#d92b2b' }, { x: 33, c: '#e9e9e9' }].map(({ x, c }) => (
         <group key={x}>
-          <Box x={x - 5.5} y={43} z={1.6} w={11} h={12} d={12.5} r={1}><Plastic c={c} r={0.45} /></Box>
-          <Cyl x={x} y={58} z={8} r={4.1} len={6} axis="y"><Metal c="#d7d9dc" r={0.2} /></Cyl>
-          <Cyl x={x} y={58.2} z={8} r={2.6} len={6.2} axis="y"><Plastic c={c} /></Cyl>
-          <Cyl x={x} y={58.4} z={8} r={0.9} len={6.6} axis="y"><Gold /></Cyl>
+          <Cyl x={x} y={58.5} z={8.2} r={4.2} len={5} axis="y" seg={40}><Metal c="#dcdfe2" r={0.18} /></Cyl>
+          <Cyl x={x} y={58.7} z={8.2} r={2.8} len={5.2} axis="y"><Plastic c={c} r={0.4} /></Cyl>
+          <Cyl x={x} y={58.9} z={8.2} r={1} len={5.6} axis="y"><Metal c="#c9a54a" r={0.2} /></Cyl>
+          <Cyl x={x} y={59.3} z={8.2} r={0.55} len={5.8} axis="y"><Plastic c="#050505" /></Cyl>
         </group>
       ))}
-      <Box x={31} y={44} z={1.6} w={6.5} h={12} d={5.2} r={0.6}><Plastic c="#121212" /></Box>
-      <Cyl x={34.25} y={56.5} z={4.2} r={2.6} len={1.5} axis="y"><Plastic c="#121212" /></Cyl>
+      <Box x={50} y={42} z={1.6} w={7} h={14} d={6} r={0.6}><Plastic c="#121212" /></Box>
+      <Cyl x={53.5} y={56.3} z={4.6} r={3} len={1.4} axis="y"><Metal c="#c9ccd0" /></Cyl>
+      <Cyl x={53.5} y={56.6} z={4.6} r={1.8} len={1.6} axis="y"><Plastic c="#050505" /></Cyl>
     </>
   )
 }
 
 const LAYERS = [
-  { name: 'Waveshare UPS HAT (E)', job: 'Four 21700 cells under the board keep the Pi up through power cuts', height: 19.5, el: <UpsHat /> },
-  { name: 'Raspberry Pi 5, 8 GB', job: 'The board, with the Active Cooler on the SoC and the GPIO header carrying everything above', height: 18, el: <Pi5 /> },
-  { name: 'PCIe to M.2 HAT', job: 'An NVMe SSD on the Pi’s PCIe lane, via the ribbon cable', height: 12, el: <M2Hat /> },
-  { name: 'IQaudio DAC+', job: 'The sound card: RCA line out to the speakers', height: 14, el: <DacPlus /> },
+  { name: 'Waveshare UPS HAT (E)', job: 'Four 21700 cells in a 2 × 2 holder under the board keep the Pi up through power cuts', height: UPS_BOARD + 9, el: <UpsHat /> },
+  { name: 'Raspberry Pi 5, 8 GB', job: 'The board, with the Active Cooler on the SoC and the GPIO header carrying the DAC above', height: PI_HEIGHT, el: <Pi5 /> },
+  { name: 'PCIe TO M.2 Board (D)', job: 'An NVMe SSD on the Pi’s PCIe lane; the ribbon comes up through the slot', height: M2_HEIGHT, el: <M2Board /> },
+  { name: 'IQaudio DAC+', job: 'The sound card: RCA line out to the speakers, plus a headphone jack', height: 15, el: <DacPlus /> },
 ]
 const PI = 1
 const M2 = 2
 
-// The flat PCIe ribbon from the Pi's connector, out past the left edge, up to the M.2 HAT. It follows the gap.
+// The flat PCIe ribbon: from the Pi's connector on the left edge, up through the M.2 board's slot, to its FPC socket.
 function Ribbon({ from, to }: { from: number; to: number }) {
-  const mat = <meshPhysicalMaterial color="#b9852e" roughness={0.35} transmission={0.2} thickness={0.1} />
+  const mat = <meshPhysicalMaterial color="#c08a35" roughness={0.35} transmission={0.25} thickness={0.1} />
+  const [y, h] = [22.8, 12.5]
   return (
     <>
-      <Box x={-4} y={22} z={from + 2.6} w={6} h={13} d={0.15}>{mat}</Box>
-      <Box x={-4.15} y={22} z={from + 2.6} w={0.15} h={13} d={to - from}>{mat}</Box>
-      <Box x={-4} y={22} z={to + 2.6} w={6} h={13} d={0.15}>{mat}</Box>
+      <Box x={4.6} y={y} z={from + 3.2} w={9.5} h={h} d={0.15}>{mat}</Box>
+      <Box x={13.9} y={y} z={from + 3.2} w={0.15} h={h} d={to - from}>{mat}</Box>
+      <Box x={13.9} y={y} z={to + 3.2} w={8.4} h={h} d={0.15}>{mat}</Box>
     </>
   )
 }
@@ -439,32 +600,32 @@ function Scene({ gap, hover, setHover }: { gap: number; hover: number | null; se
             onPointerOut={() => setHover(null)}
           >
             {l.el}
-            <Html position={P(-12, 28, LAYERS[i].height / 2)} center zIndexRange={[10, 0]}>
+            <Html position={P(-12, 28, l.height / 2)} center zIndexRange={[10, 0]}>
               <span className={`grid size-6 place-items-center rounded-full text-xs font-semibold tabular-nums ring-1 transition ${hover === i ? 'bg-ink text-page ring-ink' : 'bg-surface/80 text-ink-2 ring-white/20'}`}>{i + 1}</span>
             </Html>
           </group>
         ))}
         <Ribbon from={bases[PI]} to={bases[M2]} />
       </group>
-      <ContactShadows position={[0, -total / 20 - 0.01, 0]} scale={18} blur={2.4} opacity={0.55} far={8} resolution={512} />
+      <ContactShadows position={[0, -total / 20 - 0.01, 0]} scale={20} blur={2.4} opacity={0.55} far={10} resolution={512} />
     </>
   )
 }
 
 export function HardwareStack() {
-  const [gap, setGap] = useState(14)
+  const [gap, setGap] = useState(12)
   const [hover, setHover] = useState<number | null>(null)
   return (
     <div className="grid gap-4 rounded-xl bg-surface p-4 ring-1 ring-white/10 lg:grid-cols-[1fr_18rem]">
       <div
-        className="relative h-[520px] cursor-grab overflow-hidden rounded-lg bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,.07),transparent_70%)] active:cursor-grabbing"
+        className="relative h-[560px] cursor-grab overflow-hidden select-none rounded-lg bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,.07),transparent_70%)] active:cursor-grabbing"
         role="img"
         aria-label={`3D model of the stack, bottom to top: ${LAYERS.map((l) => l.name).join(', ')}`}
       >
-        <Canvas shadows frameloop="demand" dpr={[1, 2]} camera={{ position: [13, 9, 15.5], fov: 35 }} fallback={<p className="p-4 text-sm text-muted">This view needs WebGL.</p>}>
+        <Canvas shadows frameloop="demand" dpr={[1, 2]} camera={{ position: [13.5, 9.5, 16], fov: 35 }} fallback={<p className="p-4 text-sm text-muted">This view needs WebGL.</p>}>
           <ambientLight intensity={0.45} />
-          <directionalLight position={[6, 12, 6]} intensity={1.6} castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004}>
-            <orthographicCamera attach="shadow-camera" args={[-8, 8, 8, -8, 0.1, 40]} />
+          <directionalLight position={[6, 14, 6]} intensity={1.6} castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004}>
+            <orthographicCamera attach="shadow-camera" args={[-10, 10, 10, -10, 0.1, 50]} />
           </directionalLight>
           {/* A small studio built from light panels, so metal and solder mask have something to reflect; no HDR download. */}
           <Environment resolution={256} environmentIntensity={1.6}>
@@ -474,7 +635,7 @@ export function HardwareStack() {
             <Lightformer form="ring" intensity={2} position={[0, 3, 8]} scale={3} />
           </Environment>
           <Scene gap={gap} hover={hover} setHover={setHover} />
-          <OrbitControls makeDefault enablePan={false} minDistance={8} maxDistance={30} maxPolarAngle={Math.PI / 2 - 0.05} />
+          <OrbitControls makeDefault enablePan={false} minDistance={8} maxDistance={40} maxPolarAngle={Math.PI / 2 - 0.05} />
         </Canvas>
         <p className="pointer-events-none absolute bottom-2 left-3 text-[11px] text-muted">Drag to turn · scroll to zoom</p>
       </div>

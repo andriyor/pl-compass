@@ -118,7 +118,7 @@ const HARDWARE = [
   { name: 'Raspberry Pi 5, 8 GB', job: 'The board everything runs on', price: 4600, url: 'https://rozetka.com.ua/ua/411809118/p411809118/' },
   { name: 'Waveshare UPS HAT (E)', job: 'Keeps the Pi up through power cuts; Home Assistant reads its battery', price: 1700, url: 'https://evo.net.ua/ru/plata-rozshyrennia-ups-hat-e/' },
   { name: 'IQaudio DAC+', job: 'Sound card: line out to the speakers', price: 1270, url: 'https://evo.net.ua/plata-rasshireniya-iqaudio-dac/' },
-  { name: 'PCIe to M.2 HAT', job: 'Puts an NVMe SSD on the PCIe port (2230 to 2280)', price: 500, url: 'https://arduino.ua/prod7396-adapter-pcie-to-m-2-hat-dlya-raspberry-pi-5-symisnii-z-2280226022422230' },
+  { name: 'Waveshare PCIe TO M.2 Board (D)', job: 'Puts an NVMe SSD (2230 to 2280) on the PCIe port, above the cooler', price: 500, url: 'https://arduino.ua/prod7396-adapter-pcie-to-m-2-hat-dlya-raspberry-pi-5-symisnii-z-2280226022422230' },
   { name: 'Raspberry Pi 5 Active Cooler', job: 'Heatsink and fan, so it doesn’t throttle under load', price: 316, url: 'https://evo.net.ua/raspberry-pi-5-active-cooler/' },
 ]
 const uah = (n: number) => `${n.toLocaleString('en-US')} ₴`
