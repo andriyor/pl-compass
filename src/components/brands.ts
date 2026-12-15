@@ -64,7 +64,7 @@ export const LOGOS: Record<string, { path: string; color: string } | { img: stri
   'ed-sublime': of(siSublimetext), 'ed-notepad': of(siNotepadplusplus), 'ed-cursor': of(siCursor, '#f0efec'), 'ed-windsurf': of(siWindsurf, '#58e5bb'), 'ed-lapce': of(siLapce),
   'ed-kate': of(siKde), 'ed-gnome-builder': of(siGnome), 'ed-fleet': of(siJetbrains, '#f0efec'),
   // app icons from each editor's repo, or its site for VS Code, Kiro, Antigravity and Nova; Pluma uses MATE's
-  ...Object.fromEntries(['vscode', 'codeedit', 'coteditor', 'komodoedit', 'ninja', 'notepads', 'atom', 'textmate', 'lighttable', 'lite', 'oni2', 'antigravity', 'nova', 'pluma']
+  ...Object.fromEntries(['vscode', 'codeedit', 'coteditor', 'komodoedit', 'ninja', 'notepads', 'atom', 'textmate', 'lighttable', 'lite', 'oni2', 'antigravity', 'nova', 'pluma', 'rscode']
     .map((id) => [`ed-${id}`, { img: `logos/ed-${id}.png` }])),
   ...Object.fromEntries(['pulsar', 'lite-xl', 'cudatext', 'geany', 'codelite', 'notepadnext', 'notepadqq', 'brackets', 'kiro']
     .map((id) => [`ed-${id}`, { img: `logos/ed-${id}.svg` }])),
