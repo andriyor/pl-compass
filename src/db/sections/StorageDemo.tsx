@@ -3,6 +3,9 @@ import { useState } from 'react'
 const COLS = ['id', 'user', 'item', 'amount', 'date']
 // Spreadsheet-style column letter: cell labels on disk read as C6 = item of row 6.
 const tag = (c: number) => String.fromCharCode(65 + c)
+// One hue per column (dataviz dark categorical slots 1–5, validated on #1a1a19), so the
+// row store reads as a repeating stripe and the column store as solid blocks.
+const HUE = ['#338ced', '#e76624', '#00a888', '#d28e05', '#e24d8b']
 const ROWS = 8
 const PAGE = 8 // cells per disk page
 const DATA = Array.from({ length: ROWS }, (_, r) => [
@@ -70,13 +73,17 @@ export function StorageDemo() {
 function LogicalTable({ needed }: { needed: (r: number, c: number) => boolean }) {
   return (
     <figure className="rounded-xl bg-surface p-4 ring-1 ring-white/10">
-      <figcaption className="mb-3 text-xs uppercase tracking-wide text-muted">The table you think about</figcaption>
+      <figcaption className="mb-3 text-xs uppercase tracking-wide text-muted">
+        The table you think about <span className="normal-case tracking-normal">· one colour per column</span>
+      </figcaption>
       <table className="w-full font-mono text-xs">
         <thead>
           <tr>
             {COLS.map((name, c) => (
               <th key={name} className="pb-2 text-left font-medium text-muted">
-                <span className="mr-1 rounded bg-raised px-1 text-ink-2">{tag(c)}</span>
+                <span className="mr-1 rounded px-1 font-semibold text-page" style={{ background: HUE[c] }}>
+                  {tag(c)}
+                </span>
                 {name}
               </th>
             ))}
@@ -89,8 +96,9 @@ function LogicalTable({ needed }: { needed: (r: number, c: number) => boolean })
                 <td key={c} className="py-0.5 pr-1">
                   <span
                     className={`block rounded px-1.5 py-1 transition-colors duration-300 ${
-                      needed(r, c) ? 'bg-ink text-page' : 'text-ink-2'
+                      needed(r, c) ? 'font-semibold text-page' : 'text-ink-2'
                     }`}
+                    style={needed(r, c) ? { background: HUE[c] } : undefined}
                   >
                     {v}
                   </span>
@@ -160,8 +168,9 @@ function DiskStrip({ layout, needed }: { layout: Layout; needed: (r: number, c: 
                     width={cw - 2}
                     height={30}
                     rx={3}
-                    fill={needed(r, c) ? '#f0efec' : isRead ? '#52514e' : '#2c2c2a'}
-                    className="transition-colors duration-300"
+                    fill={HUE[c]}
+                    fillOpacity={needed(r, c) ? 1 : isRead ? 0.4 : 0.15}
+                    className="transition-all duration-300"
                   >
                     <title>{`${tag(c)}${r + 1}: ${COLS[c]} of row ${r + 1}`}</title>
                   </rect>
@@ -171,15 +180,16 @@ function DiskStrip({ layout, needed }: { layout: Layout; needed: (r: number, c: 
                     textAnchor="middle"
                     fontSize={8}
                     className="pointer-events-none font-mono"
-                    fill={needed(r, c) ? '#0b0b0b' : '#898781'}
+                    fill={needed(r, c) ? '#0b0b0b' : isRead ? '#c3c2b7' : '#898781'}
+                    fontWeight={needed(r, c) ? 700 : 400}
                   >
                     {tag(c)}
                     {r + 1}
                   </text>
                 </g>
               ))}
-              <text x={x + pw / 2} y={66} textAnchor="middle" fontSize={11} fill="#898781">
-                page {p + 1}
+              <text x={x + pw / 2} y={66} textAnchor="middle" fontSize={11} fill={isRead ? '#f0efec' : '#898781'}>
+                page {p + 1} · {isRead ? 'read' : 'skipped'}
               </text>
             </g>
           )
