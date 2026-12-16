@@ -1,6 +1,8 @@
 import { useState } from 'react'
 
 const COLS = ['id', 'user', 'item', 'amount', 'date']
+// Spreadsheet-style column letter: cell labels on disk read as C6 = item of row 6.
+const tag = (c: number) => String.fromCharCode(65 + c)
 const ROWS = 8
 const PAGE = 8 // cells per disk page
 const DATA = Array.from({ length: ROWS }, (_, r) => [
@@ -72,9 +74,10 @@ function LogicalTable({ needed }: { needed: (r: number, c: number) => boolean })
       <table className="w-full font-mono text-xs">
         <thead>
           <tr>
-            {COLS.map((c) => (
-              <th key={c} className="pb-2 text-left font-medium text-muted">
-                {c}
+            {COLS.map((name, c) => (
+              <th key={name} className="pb-2 text-left font-medium text-muted">
+                <span className="mr-1 rounded bg-raised px-1 text-ink-2">{tag(c)}</span>
+                {name}
               </th>
             ))}
           </tr>
@@ -160,7 +163,7 @@ function DiskStrip({ layout, needed }: { layout: Layout; needed: (r: number, c: 
                     fill={needed(r, c) ? '#f0efec' : isRead ? '#52514e' : '#2c2c2a'}
                     className="transition-colors duration-300"
                   >
-                    <title>{`${COLS[c]} of row ${r + 1}`}</title>
+                    <title>{`${tag(c)}${r + 1}: ${COLS[c]} of row ${r + 1}`}</title>
                   </rect>
                   <text
                     x={x + i * cw + cw / 2}
@@ -170,7 +173,7 @@ function DiskStrip({ layout, needed }: { layout: Layout; needed: (r: number, c: 
                     className="pointer-events-none font-mono"
                     fill={needed(r, c) ? '#0b0b0b' : '#898781'}
                   >
-                    {COLS[c][0]}
+                    {tag(c)}
                     {r + 1}
                   </text>
                 </g>
