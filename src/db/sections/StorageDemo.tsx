@@ -34,10 +34,25 @@ type Layout = 'row' | 'column'
 // Position of a cell on disk for each layout.
 const pos = (layout: Layout, r: number, c: number) => (layout === 'row' ? r * COLS.length + c : c * ROWS + r)
 
+// What the pointer is on: one cell, or a whole column (header). Shared by the table and both disk strips.
+type Hover = { r?: number; c: number } | null
+type Ctx = {
+  needed: (r: number, c: number) => boolean
+  hover: Hover
+  setHover: (h: Hover) => void
+  hit: (r: number, c: number) => boolean
+}
+
 export function StorageDemo() {
   const [q, setQ] = useState<QueryId>('point')
   const query = QUERIES[q]
-  const needed = (r: number, c: number) => query.needs(r, c)
+  const [hover, setHover] = useState<Hover>(null)
+  const ctx: Ctx = {
+    needed: (r, c) => query.needs(r, c),
+    hover,
+    setHover,
+    hit: (r, c) => !!hover && hover.c === c && (hover.r === undefined || hover.r === r),
+  }
 
   return (
     <div className="space-y-6">
@@ -59,10 +74,10 @@ export function StorageDemo() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-        <LogicalTable needed={needed} />
+        <LogicalTable {...ctx} />
         <div className="space-y-5">
           {(['row', 'column'] as Layout[]).map((l) => (
-            <DiskStrip key={l} layout={l} needed={needed} />
+            <DiskStrip key={l} layout={l} {...ctx} />
           ))}
         </div>
       </div>
@@ -70,17 +85,30 @@ export function StorageDemo() {
   )
 }
 
-function LogicalTable({ needed }: { needed: (r: number, c: number) => boolean }) {
+function LogicalTable({ needed, hover, setHover, hit }: Ctx) {
   return (
     <figure className="rounded-xl bg-surface p-4 ring-1 ring-white/10">
-      <figcaption className="mb-3 text-xs uppercase tracking-wide text-muted">
-        The table you think about <span className="normal-case tracking-normal">· one colour per column</span>
+      <figcaption className="mb-3 flex items-baseline justify-between gap-3 text-xs text-muted">
+        <span className="uppercase tracking-wide">The table you think about</span>
+        <span className="font-mono text-ink-2" aria-live="polite">
+          {hover === null
+            ? 'hover a cell or column'
+            : hover.r === undefined
+              ? `column ${tag(hover.c)} · ${COLS[hover.c]}`
+              : `${tag(hover.c)}${hover.r + 1} · ${COLS[hover.c]} = ${DATA[hover.r][hover.c]}`}
+        </span>
       </figcaption>
-      <table className="w-full font-mono text-xs">
+      <table className="w-full font-mono text-xs" onMouseLeave={() => setHover(null)}>
         <thead>
           <tr>
             {COLS.map((name, c) => (
-              <th key={name} className="pb-2 text-left font-medium text-muted">
+              <th
+                key={name}
+                onMouseEnter={() => setHover({ c })}
+                className={`cursor-default pb-2 text-left font-medium transition-colors ${
+                  hover?.c === c && hover.r === undefined ? 'text-ink' : 'text-muted'
+                }`}
+              >
                 <span className="mr-1 rounded px-1 font-semibold text-page" style={{ background: HUE[c] }}>
                   {tag(c)}
                 </span>
@@ -93,11 +121,11 @@ function LogicalTable({ needed }: { needed: (r: number, c: number) => boolean })
           {DATA.map((row, r) => (
             <tr key={r}>
               {row.map((v, c) => (
-                <td key={c} className="py-0.5 pr-1">
+                <td key={c} className="py-0.5 pr-1" onMouseEnter={() => setHover({ r, c })}>
                   <span
-                    className={`block rounded px-1.5 py-1 transition-colors duration-300 ${
+                    className={`block cursor-default rounded px-1.5 py-1 transition-colors duration-300 ${
                       needed(r, c) ? 'font-semibold text-page' : 'text-ink-2'
-                    }`}
+                    } ${hit(r, c) ? 'ring-2 ring-ink' : ''}`}
                     style={needed(r, c) ? { background: HUE[c] } : undefined}
                   >
                     {v}
@@ -112,7 +140,7 @@ function LogicalTable({ needed }: { needed: (r: number, c: number) => boolean })
   )
 }
 
-function DiskStrip({ layout, needed }: { layout: Layout; needed: (r: number, c: number) => boolean }) {
+function DiskStrip({ layout, needed, setHover, hit }: Ctx & { layout: Layout }) {
   const total = ROWS * COLS.length
   const pages = total / PAGE
   const cells = Array.from({ length: total }, () => ({ r: 0, c: 0 }))
@@ -144,7 +172,7 @@ function DiskStrip({ layout, needed }: { layout: Layout; needed: (r: number, c: 
           </span>
         </span>
       </figcaption>
-      <svg viewBox={`0 0 ${W} 74`} className="w-full" role="img" aria-label={`${layout} store: ${read} of ${pages} pages read`}>
+      <svg viewBox={`0 0 ${W} 74`} className="w-full" onMouseLeave={() => setHover(null)} role="img" aria-label={`${layout} store: ${read} of ${pages} pages read`}>
         {pageRead.map((isRead, p) => {
           const x = p * (pw + gap)
           return (
@@ -161,7 +189,7 @@ function DiskStrip({ layout, needed }: { layout: Layout; needed: (r: number, c: 
                 className="transition-all duration-300"
               />
               {cells.slice(p * PAGE, p * PAGE + PAGE).map(({ r, c }, i) => (
-                <g key={i}>
+                <g key={i} onMouseEnter={() => setHover({ r, c })} className="cursor-default">
                   <rect
                     x={x + i * cw + 1}
                     y={10}
@@ -169,7 +197,9 @@ function DiskStrip({ layout, needed }: { layout: Layout; needed: (r: number, c: 
                     height={30}
                     rx={3}
                     fill={HUE[c]}
-                    fillOpacity={needed(r, c) ? 1 : isRead ? 0.4 : 0.15}
+                    fillOpacity={needed(r, c) || hit(r, c) ? 1 : isRead ? 0.4 : 0.15}
+                    stroke={hit(r, c) ? '#f0efec' : 'none'}
+                    strokeWidth={2}
                     className="transition-all duration-300"
                   >
                     <title>{`${tag(c)}${r + 1}: ${COLS[c]} of row ${r + 1}`}</title>
@@ -180,8 +210,8 @@ function DiskStrip({ layout, needed }: { layout: Layout; needed: (r: number, c: 
                     textAnchor="middle"
                     fontSize={8}
                     className="pointer-events-none font-mono"
-                    fill={needed(r, c) ? '#0b0b0b' : isRead ? '#c3c2b7' : '#898781'}
-                    fontWeight={needed(r, c) ? 700 : 400}
+                    fill={needed(r, c) || hit(r, c) ? '#0b0b0b' : isRead ? '#c3c2b7' : '#898781'}
+                    fontWeight={needed(r, c) || hit(r, c) ? 700 : 400}
                   >
                     {tag(c)}
                     {r + 1}
