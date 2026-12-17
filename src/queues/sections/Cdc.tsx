@@ -1,5 +1,5 @@
 import { type ReactNode, useState } from "react";
-import { CDC_FRAMES, CDC_MODES, type CdcMode } from "../cdc.ts";
+import { CDC_ADVICE, CDC_COMPARE, CDC_FRAMES, CDC_MODES, type CdcMode } from "../cdc.ts";
 
 function Box({
   title,
@@ -40,6 +40,13 @@ function Rows({ items, label, mark }: { items: string[]; label: string; mark?: n
     </ul>
   );
 }
+
+// What the app itself writes in each mode; everything after the database is someone else's job except in dual write.
+const APP_DOES: Record<CdcMode, string> = {
+  dual: "saves the order, then publishes to the topic itself",
+  cdc: "saves the order; never talks to the topic",
+  outbox: "saves the order and its event in one transaction",
+};
 
 const Arrow = () => (
   <span aria-hidden className="hidden self-center text-muted md:block">
@@ -93,8 +100,22 @@ export function Cdc() {
         </button>
       </div>
 
-      <div className="grid gap-3 md:grid-cols-[1fr_auto_1fr_auto_1fr]">
-        <Box title={mode === "dual" ? "app → database" : "database"} down={f.down === "app"}>
+      <div className="grid gap-3 md:grid-cols-[0.8fr_auto_1fr_auto_1fr_auto_0.8fr_auto_1fr]">
+        <Box title="app" down={f.down === "app"}>
+          <div className="grid gap-1 text-xs">
+            <p className="text-ink">order service</p>
+            <p>
+              {f.down === "app" ? (
+                <span className="text-ch">crashed</span>
+              ) : (
+                <span className="text-own">running</span>
+              )}
+            </p>
+            <p className="text-ink-2">{APP_DOES[mode]}</p>
+          </div>
+        </Box>
+        <Arrow />
+        <Box title="database">
           <p className="mb-1 text-[11px] text-muted">orders</p>
           <Rows items={f.table} label="orders table" />
           {f.outbox && (
@@ -106,17 +127,31 @@ export function Cdc() {
         </Box>
         <Arrow />
         <Box
-          title={
-            mode === "dual"
-              ? "write-ahead log · not read"
-              : `write-ahead log · connector at ${f.pos}`
-          }
-          down={f.down === "connector"}
+          title={mode === "dual" ? "write-ahead log · not read" : "write-ahead log"}
           dim={mode === "dual"}
         >
           <Rows items={f.log} label="write-ahead log" mark={f.pos} />
-          {mode === "outbox" && (
-            <p className="mt-2 text-[11px] text-muted">connector publishes outbox rows only</p>
+        </Box>
+        <Arrow />
+        <Box title="connector" down={f.down === "connector"} dim={mode === "dual"}>
+          {mode === "dual" ? (
+            <p className="text-xs text-muted">none: the app publishes itself</p>
+          ) : (
+            <div className="grid gap-1 text-xs">
+              <p className="text-ink">Debezium</p>
+              <p className="text-ink-2">
+                {f.down === "connector" ? (
+                  <span className="text-ch">stopped</span>
+                ) : (
+                  <span className="text-own">running</span>
+                )}
+              </p>
+              <p className="text-ink-2">
+                saved position: <span className="font-mono text-ink">{f.pos}</span>
+                <span className="text-muted"> of {f.log.length}</span>
+              </p>
+              {mode === "outbox" && <p className="text-muted">publishes outbox rows only</p>}
+            </div>
           )}
         </Box>
         <Arrow />
@@ -129,9 +164,44 @@ export function Cdc() {
         {f.note}
       </p>
       <p className="text-xs text-muted">
-        Greyed log entries are not read yet. In dual write the app publishes itself, so the log
-        plays no part.
+        Greyed log entries are past the connector’s saved position: not yet recorded as published, so a restart reads them again. In dual write
+        the app publishes itself, so the log and connector play no part.
       </p>
+
+      <h3 className="mt-6 mb-2 text-sm font-medium text-ink">Which one?</h3>
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[40rem] text-sm">
+          <thead>
+            <tr className="text-left text-muted">
+              <th className="p-2 font-normal" />
+              {CDC_MODES.map((m) => (
+                <th key={m.id} className={`p-2 font-normal ${m.id === mode ? "text-ink" : ""}`}>
+                  {m.label}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {CDC_COMPARE.map((row) => (
+              <tr key={row.label} className="border-t border-grid align-top">
+                <th scope="row" className="p-2 text-left font-normal text-muted">
+                  {row.label}
+                </th>
+                {CDC_MODES.map((m) => (
+                  <td key={m.id} className={`p-2 ${m.id === mode ? "bg-raised" : ""} ${row.cells[m.id].bad ? "text-ch" : "text-ink-2"}`}>
+                    {row.cells[m.id].text}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-ink-2">
+        {CDC_ADVICE.map((a) => (
+          <li key={a}>{a}</li>
+        ))}
+      </ul>
     </div>
   );
 }

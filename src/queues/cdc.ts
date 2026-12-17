@@ -65,16 +65,24 @@ export const CDC_FRAMES: Record<CdcMode, CdcFrame[]> = {
     {
       table: ["#41 paid", "#42 new"],
       log: ["insert #41", "update #41 paid", "insert #42"],
-      pos: 3,
+      pos: 2,
+      topic: ["insert #41", "update #41 paid"],
+      note: "It restarts from its saved position and catches up in commit order: the update to 41 is published and the position moves to 2. Nothing committed is lost.",
+    },
+    {
+      table: ["#41 paid", "#42 new"],
+      log: ["insert #41", "update #41 paid", "insert #42"],
+      pos: 2,
       topic: ["insert #41", "update #41 paid", "insert #42"],
-      note: "It restarts from its saved position and catches up. Nothing committed is lost, and changes arrive in commit order.",
+      down: "connector",
+      note: "It publishes insert #42, then crashes before saving its position. The topic has #42, but the saved position still says 2.",
     },
     {
       table: ["#41 paid", "#42 new"],
       log: ["insert #41", "update #41 paid", "insert #42"],
       pos: 3,
       topic: ["insert #41", "update #41 paid", "insert #42", "insert #42"],
-      note: "Crash after publishing but before saving the position, and it sends those changes again: at-least-once. Consumers skip what they’ve seen, by log position or event ID.",
+      note: "It restarts from position 2, reads insert #42 again and publishes it again. That is at-least-once delivery: nothing is lost, but a change can arrive twice, so consumers skip what they’ve seen, by log position or event ID.",
     },
   ],
   outbox: [
@@ -104,3 +112,20 @@ export const CDC_FRAMES: Record<CdcMode, CdcFrame[]> = {
     },
   ],
 };
+
+// The "which one?" table under the step-through; `bad` marks a cell that argues against the approach.
+export type Cell = { text: string; bad?: boolean }
+export const CDC_COMPARE: { label: string; cells: Record<CdcMode, Cell> }[] = [
+  { label: "Can lose an event", cells: { dual: { text: "yes, silently, on a crash between the two writes", bad: true }, cdc: { text: "no" }, outbox: { text: "no" } } },
+  { label: "Can send one twice", cells: { dual: { text: "yes, if the app retries" }, cdc: { text: "yes, at-least-once" }, outbox: { text: "yes, at-least-once" } } },
+  { label: "What consumers get", cells: { dual: { text: "whatever the app sends" }, cdc: { text: "a copy of your table’s columns" }, outbox: { text: "an event you designed" } } },
+  { label: "Renaming a column breaks consumers", cells: { dual: { text: "no" }, cdc: { text: "yes", bad: true }, outbox: { text: "no" } } },
+  { label: "Extra to run", cells: { dual: { text: "nothing" }, cdc: { text: "a connector, and a replication slot to watch" }, outbox: { text: "a connector or a poller, and outbox cleanup" } } },
+  { label: "Best for", cells: { dual: { text: "prototypes; events you can afford to lose" }, cdc: { text: "copying data: search index, cache, warehouse" }, outbox: { text: "business events other services act on" } } },
+]
+export const CDC_ADVICE = [
+  "Other services act on the event (bill, ship, email): use the outbox. Losing one is a real bug, and you want a stable contract.",
+  "You are mirroring a table somewhere (a search index, a warehouse): plain CDC. Consumers really want the row.",
+  "You can’t run a connector: an outbox with a small polling worker still fixes the data loss.",
+  "Whichever you pick, a change can arrive twice, so consumers dedupe.",
+]

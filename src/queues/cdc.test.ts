@@ -19,3 +19,10 @@ test("the connector never reads past the end of the log", () => {
   for (const frames of Object.values(CDC_FRAMES))
     for (const f of frames) assert.ok((f.pos ?? 0) <= f.log.length);
 });
+
+test("the CDC duplicate follows a crash between publishing and saving the position", () => {
+  const frames = CDC_FRAMES.cdc;
+  const crash = frames[frames.length - 2];
+  assert.equal(crash.down, "connector");
+  assert.ok(crash.topic.length > (crash.pos ?? 0), "published past the saved position");
+});
