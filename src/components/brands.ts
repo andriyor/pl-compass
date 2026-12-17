@@ -9,6 +9,7 @@ import {
   siBabel, siBiome, siBun, siChai, siCloudflareworkers, siDeno, siEsbuild, siEslint, siJasmine, siJest, siMocha, siNodedotjs, siNpm, siNvm, siOxc,
   siArc, siBrave, siDuckduckgo, siEcosia, siGnuicecat, siMeizu, siFirefoxbrowser, siFloorp, siGooglechrome, siHelium, siLibrewolf, siMullvad, siOpera, siSafari, siSamsung, siTorbrowser, siVivaldi, siZenbrowser,
   siApplemusic, siDeezer, siSoundcloud, siSpotify, siTidal, siYoutubemusic,
+  siApachekafka, siCelery, siNatsdotio, siRabbitmq, siRedis,
   siPnpm, siPostcss, siPrettier, siRolldown, siRollupdotjs, siSwc, siTsnode, siTurbo, siTypescript, siUnjs, siVite, siVitest, siWebpack, siYarn,
 } from 'simple-icons'
 
@@ -90,5 +91,9 @@ export const LOGOS: Record<string, { path: string; color: string } | { img: stri
   // File managers: app icons from the installed apps, their sites or repos.
   ...Object.fromEntries(['commander-one', 'forklift', 'octal', 'nimble-commander', 'cocoatech', 'marta', 'mucommander', 'doublecmd', 'tilde', 'finder', 'fileside', 'freeman', 'altap-salamander', 'quokka', 'files', 'spacefm', 'sigma-file-manager', 'kodexplorer', 'elfinder', 'krusader', 'onecommander', 'explorerpp', 'total-commander', 'directory-opus', 'xyplorer'].map((id) => [`fm-${id}`, { img: `logos/fm/${id}.png` }])),
   ...Object.fromEntries(['file-commander', 'sunflower', 'farmanager', 'polo', 'pcmanfm-qt', 'filegator', 'nautilus', 'dolphin'].map((id) => [`fm-${id}`, { img: `logos/fm/${id}.svg` }])),
+  // Queues tab: Kafka is black, so ink. Images: GitHub org avatars, ActiveMQ's site icon and SQS from AWS's Architecture Icons, Bull's bull cut from its repo logo in the wordmark's lighter blue (the navy vanishes on dark); Beanstalkd has none and gets the letter badge.
+  'mq-kafka': of(siApachekafka, '#f0efec'), 'mq-rabbitmq': of(siRabbitmq), 'mq-nats': of(siNatsdotio), 'mq-redis': of(siRedis), 'mq-celery': of(siCelery),
+  ...Object.fromEntries(['nsq', 'zeromq', 'vernemq', 'graphile-worker', 'liftbridge', 'activemq'].map((id) => [`mq-${id}`, { img: `logos/mq/${id}.png` }])),
+  'mq-amazon-sqs': { img: 'logos/mq/amazon-sqs.svg' }, 'mq-bull': { img: 'logos/mq/bull.svg' },
   biome: of(siBiome), prettier: of(siPrettier), nvm: of(siNvm), mocha: of(siMocha), vitest: of(siVitest), jest: of(siJest), jasmine: of(siJasmine), chai: of(siChai),
 }

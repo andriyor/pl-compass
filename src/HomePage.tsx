@@ -1,5 +1,5 @@
 import { Wrench } from 'lucide-react'
-import { siApachekafka, siNatsdotio, siRabbitmq, siActualbudget, siClaudecode, siFireflyiii, siGooglegemini, siOpencode, siBruno, siClickhouse, siHoppscotch, siObsidian, siPostgresql, siPostman, siRedis, siSqlite, siThings, siTodoist, siYaak } from 'simple-icons'
+import { siActualbudget, siClaudecode, siFireflyiii, siGooglegemini, siOpencode, siBruno, siClickhouse, siHoppscotch, siObsidian, siPostgresql, siPostman, siRedis, siSqlite, siThings, siTodoist, siYaak } from 'simple-icons'
 import { BrandIcon } from './components/BrandIcon.tsx'
 import { LangIcon } from './components/LangIcon.tsx'
 import type { LangId } from './languages/languages.ts'
@@ -22,7 +22,7 @@ const ICONS: Record<string, Logo[]> = {
   'py-types': ['ty', 'pyrefly'],
   frameworks: ['nest', 'fastapi', 'spring-boot', 'rails'],
   orms: ['prisma', 'drizzle', 'typeorm', 'hibernate'],
-  queues: [si(siApachekafka), si(siRabbitmq), si(siNatsdotio), si(siRedis)],
+  queues: ['mq-kafka', 'mq-rabbitmq', 'mq-nats', 'mq-redis'],
   databases: [si(siSqlite), si(siPostgresql), si(siRedis), si(siClickhouse)],
   gui: ['flutter', 'electron', 'tauri', 'qt'],
   editors: ['ed-zed', 'ed-vscode', 'ed-jetbrains-webstorm', 'ed-sublime'],

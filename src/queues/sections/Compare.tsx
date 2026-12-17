@@ -1,3 +1,4 @@
+import { BrandIcon } from '../../components/BrandIcon.tsx'
 import { KIND_LABEL, QUEUES, type QueueKind } from '../queues.ts'
 
 const ORDER: QueueKind[] = ['log', 'broker', 'queue', 'managed', 'pubsub', 'job-queue', 'library']
@@ -19,7 +20,7 @@ export function Compare() {
                 {rows.map((q) => (
                   <tr key={q.id} className="border-t border-grid align-top">
                     <td className="max-w-64 p-3">
-                      <a href={q.repo || q.site} target="_blank" rel="noreferrer" className="font-medium text-ink hover:underline">{q.name}</a>
+                      <a href={q.repo || q.site} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 font-medium text-ink hover:underline"><BrandIcon id={`mq-${q.id}`} name={q.name} size={16} />{q.name}</a>
                       <span className="text-xs text-muted"> · {q.lang || 'hosted'} · {q.year}</span>
                       <p className="mt-1 text-xs text-ink-2">{q.verdict}</p>
                     </td>
