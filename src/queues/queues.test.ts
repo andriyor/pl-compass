@@ -50,3 +50,15 @@ test('every Venn slot sits inside exactly its region, clear of the edges and of 
     for (let j = i + 1; j < placed.length; j++) assert.ok(Math.hypot(placed[i][0] - placed[j][0], placed[i][1] - placed[j][1]) >= 55, `${placed[i]} and ${placed[j]} overlap`)
   assert.equal(placed.length, QUEUES.length)
 })
+
+test('the chooser’s top pick for typical projects', async () => {
+  const { recommend } = await import('./recommend.ts')
+  const top = (a: Parameters<typeof recommend>[0]) => recommend(a)[0].q.id
+  assert.equal(top({ job: 'jobs', loss: 'no-loss', hosting: 'none', stack: 'node' }), 'graphile-worker')
+  assert.equal(top({ job: 'jobs', loss: 'no-loss', hosting: 'none', stack: 'python' }), 'celery')
+  assert.equal(top({ job: 'jobs', loss: 'no-loss', hosting: 'managed', stack: 'other' }), 'amazon-sqs')
+  assert.equal(top({ job: 'stream', loss: 'no-repeat', hosting: 'self', stack: 'other' }), 'kafka')
+  assert.equal(top({ job: 'iot', loss: 'no-loss', hosting: 'self', stack: 'other' }), 'vernemq')
+  // Stack-only libraries never win for another stack.
+  for (const r of recommend({ job: 'jobs', loss: 'no-loss', hosting: 'none', stack: 'python' }).slice(0, 1)) assert.notEqual(r.q.id, 'bull')
+})
