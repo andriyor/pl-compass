@@ -2,9 +2,7 @@ import { siErlang } from 'simple-icons'
 import { BrandIcon } from '../../components/BrandIcon.tsx'
 import { LangIcon } from '../../components/LangIcon.tsx'
 import { LANG_IDS, LANGS } from '../../languages/languages.ts'
-import { KIND_LABEL, KIND_SHORT, QUEUES, type QueueKind } from '../queues.ts'
-
-const ORDER: QueueKind[] = ['log', 'broker', 'queue', 'managed', 'pubsub', 'job-queue', 'library']
+import { KIND_LABEL, KIND_SHORT, ORDER, QUEUES } from '../queues.ts'
 
 // Erlang isn't on the Languages tab, so it has no LangIcon; its maroon is lifted to read on the dark surface.
 const ERLANG = { path: siErlang.path, color: '#d9476d' }
@@ -19,7 +17,7 @@ function Lang({ name }: { name: string }) {
   )
 }
 
-export function Compare() {
+export function Compare({ hover, onHover }: { hover: string | null; onHover: (id: string | null) => void }) {
   return (
       <div className="overflow-x-auto rounded-xl ring-1 ring-white/10">
         <table className="w-full min-w-[64rem] text-sm">
@@ -34,7 +32,7 @@ export function Compare() {
               <tbody key={k}>
                 <tr className="border-t border-grid"><td colSpan={8} className="px-3 pt-4 pb-1 text-xs tracking-wide text-muted uppercase">{KIND_LABEL[k]}</td></tr>
                 {rows.map((q) => (
-                  <tr key={q.id} className="border-t border-grid align-top">
+                  <tr key={q.id} onMouseEnter={() => onHover(q.id)} onMouseLeave={() => onHover(null)} className={`border-t border-grid align-top transition-colors ${hover === q.id ? 'bg-raised' : ''}`}>
                     <td className="max-w-64 p-3">
                       <a href={q.repo || q.site} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 font-medium text-ink hover:underline"><BrandIcon id={`mq-${q.id}`} name={q.name} size={16} />{q.name}</a>
                       <span className="text-xs text-muted"> · {q.year}</span>

@@ -1,6 +1,8 @@
+import { useState } from 'react'
 import { BrandIcon } from '../components/BrandIcon.tsx'
 import { Section } from '../components/Section.tsx'
 import { Compare } from './sections/Compare.tsx'
+import { Matrix } from './sections/Matrix.tsx'
 import { Modes } from './sections/Modes.tsx'
 import { Partitions } from './sections/Partitions.tsx'
 import { Replicas } from './sections/Replicas.tsx'
@@ -9,6 +11,8 @@ import { Replicas } from './sections/Replicas.tsx'
 const KAFKA = <BrandIcon id="mq-kafka" name="Kafka" size={22} />
 
 export function QueuesPage() {
+  // One hovered tool, shared so the matrix row and its table row light up together.
+  const [hover, setHover] = useState<string | null>(null)
   return (
     <>
       <Section n="01" title="Queue, log or pub/sub" lead="Message tools differ in one thing above all: what happens to a message once it is read. A queue deletes it, a log keeps it, pub/sub never stored it. Step through each with two consumers.">
@@ -23,8 +27,12 @@ export function QueuesPage() {
         <Replicas />
       </Section>
 
-      <Section n="04" title="Compare the tools" lead="Every queue, broker and stream in my notes, grouped by kind: what delivery they promise, what order they keep, whether you can read old messages again, and how consumers get them.">
-        <Compare />
+      <Section n="04" title="What each tool can be" lead="Most tools are built around one pattern and can stretch to others. Filled dots are what a tool is and does by default; rings are what it can also do, usually with an add-on. Read down a column to see every tool that can replay, or that never loses a message.">
+        <Matrix hover={hover} onHover={setHover} />
+      </Section>
+
+      <Section n="05" title="Compare the tools" lead="Every queue, broker and stream in my notes, grouped by main kind: what delivery they promise, what order they keep, whether you can read old messages again, and how consumers get them.">
+        <Compare hover={hover} onHover={setHover} />
       </Section>
     </>
   )

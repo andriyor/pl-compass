@@ -161,7 +161,16 @@
     "site": "https://zeromq.org",
     "stars": 11080,
     "year": 2007,
-    "also": [],
+    "also": [
+      {
+        "kind": "pubsub",
+        "how": "PUB/SUB sockets"
+      },
+      {
+        "kind": "queue",
+        "how": "PUSH/PULL sockets share work between workers, nothing stored"
+      }
+    ],
     "delivery": "at-most-once",
     "ordering": "per connection",
     "replay": "no",
