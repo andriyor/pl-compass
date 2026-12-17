@@ -96,6 +96,18 @@ const str = (v) => (v == null ? '' : Array.isArray(v) ? v.join(' · ') : String(
 const queues = []
 const MQ_KINDS = ['log', 'broker', 'queue', 'pubsub', 'job-queue', 'library', 'managed']
 const MQ_FIELDS = ['delivery', 'ordering', 'replay', 'consume', 'protocol']
+// Observability tools: every note with an `obs` property (the observability folder, plus Prometheus, Grafana and friends,
+// which keep `type: server-monitoring`, and Elasticsearch and VictoriaMetrics, which stay `type: database`).
+const observability = []
+const OBS_KINDS = ['cloud', 'hosted', 'self-hosted', 'standard']
+const OBS_SIGNALS = ['metrics', 'logs', 'traces', 'errors', 'alerts', 'dashboards']
+const OBS_NAMES = { prometheus: 'Prometheus', grafana: 'Grafana', netdata: 'Netdata', beszel: 'Beszel', zabbix: 'Zabbix' }
+// "key: how" list entries, where key must be one of `allowed` (and not `not`).
+const howList = (file, prop, list, allowed, not) => (list ?? []).map((s) => {
+  const [key, ...how] = String(s).split(':')
+  if (!allowed.includes(key.trim()) || key.trim() === not || !how.length) throw new Error(`${file}: ${prop} entries are "key: how" with key one of ${allowed.join(', ')}`)
+  return { key: key.trim(), how: how.join(':').trim() }
+})
 
 for (const file of walk(root)) {
   const text = readFileSync(file, 'utf8')
@@ -132,6 +144,33 @@ for (const file of walk(root)) {
       year: Number(fm.first_release),
       also,
       ...Object.fromEntries(MQ_FIELDS.map((k) => [k, str(fm[k])])),
+    })
+  }
+  if (fm?.obs != null) {
+    if (!OBS_KINDS.includes(fm.obs)) throw new Error(`${file}: obs must be one of ${OBS_KINDS.join(', ')}`)
+    for (const k of ['verdict', 'first_release', 'query', 'pricing', 'obs_signals']) if (!fm[k]) throw new Error(`${file}: observability note needs ${k}`)
+    const signals = fm.obs_signals.map(String)
+    if (signals.some((x) => !OBS_SIGNALS.includes(x))) throw new Error(`${file}: obs_signals must be from ${OBS_SIGNALS.join(', ')}`)
+    const addon = howList(file, 'obs_addon', fm.obs_addon, OBS_SIGNALS)
+    if (addon.some((a) => signals.includes(a.key))) throw new Error(`${file}: a signal is in both obs_signals and obs_addon`)
+    const stem = basename(file, '.md')
+    observability.push({
+      id: stem.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+      name: OBS_NAMES[stem] ?? NAMES[stem] ?? stem,
+      kind: fm.obs,
+      also: howList(file, 'obs_also', fm.obs_also, OBS_KINDS, fm.obs),
+      signals,
+      addon,
+      verdict: fm.verdict,
+      query: str(fm.query),
+      retention: str(fm.retention),
+      pricing: str(fm.pricing),
+      license: str(fm.license),
+      lang: str(fm.language ?? fm.backend_lang),
+      repo: str(fm.repo ?? fm.github),
+      site: str(fm.site),
+      stars: typeof fm.stars === 'number' ? fm.stars : null,
+      year: Number(fm.first_release),
     })
   }
   if (fm?.compass === true && (fm.type === 'py-tool' || fm.type === 'python-package-manager' || Array.isArray(fm.py_tool))) {
@@ -401,6 +440,9 @@ for (const file of walk(root)) {
 queues.sort((a, b) => (b.stars ?? 0) - (a.stars ?? 0))
 writeFileSync(new URL('../src/queues/queues.json', import.meta.url), JSON.stringify(queues, null, 2) + '\n')
 console.log(`wrote ${queues.length} queue notes to src/queues/queues.json`)
+observability.sort((a, b) => (b.stars ?? 0) - (a.stars ?? 0))
+writeFileSync(new URL('../src/observability/tools.json', import.meta.url), JSON.stringify(observability, null, 2) + '\n')
+console.log(`wrote ${observability.length} observability notes to src/observability/tools.json`)
 apiClients.sort((a, b) => a.rankFeatures - b.rankFeatures)
 writeFileSync(new URL('../src/api-clients/apiclients.json', import.meta.url), JSON.stringify(apiClients, null, 2) + '\n')
 console.log(`wrote ${apiClients.length} API client notes to src/api-clients/apiclients.json`)

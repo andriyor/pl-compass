@@ -47,6 +47,16 @@ A tab (`#queues`) under Back end, on message queues, logs and pub/sub, with Kafk
 5. **What each tool can be.** A Venn diagram of queue, log and pub/sub with every tool in the region of the patterns it reaches, ringed in its main pattern's colour, then a dot matrix of every tool against queue, log and pub/sub and against at-most, at-least and exactly-once delivery: filled for its main kind or default, a ring for `mq_also` or a guarantee that needs an add-on (read from the `delivery` text: the first `;` clause is the default). Hovering a row highlights it in the table.
 6. **Compare the tools.** Every vault note with an `mq` property (the `CICD/message brokers` folder, plus Kafka and Redis, which stay `type: database`) on language, delivery, ordering, replay, consumers and protocol, grouped by main kind, with an "also" tag for each other kind a tool can act as (`mq_also` in the note: Kafka is also pub/sub and, with share groups, a queue). `pnpm sync` writes them to `src/queues/queues.json`.
 
+### Observability tab
+
+A tab (`#observability`) under Back end, built from every vault note with an `obs` property (the `CICD/observability` folder, plus Prometheus, Grafana, Netdata, Beszel and Zabbix, which stay `type: server-monitoring`, and Elasticsearch and VictoriaMetrics, which stay `type: database`):
+
+1. **Metrics, logs and traces.** One failing checkout as a counter, a log line and a trace, with what each answers and what it costs to keep; a trace ID ties them together.
+2. **Knowing when something is broken.** Pick busy, uneven or quiet traffic and a failure (a short burst, every message failing, the consumer stopping) and watch four alarms period by period: an error rate that skips periods under 50 messages flaps or never fires, one period of errors raises false alarms on bursts, two periods in a row fires once, and a "no messages" check can't fire because a stopped consumer sends no datapoint. Rules in `src/observability/alerting.ts`.
+3. **Which one for me?** Four questions (where it runs, who runs the monitoring, what you need most, budget) rank every tool from the notes' `obs_signals`, `obs_addon`, `obs_also` and `pricing`.
+4. **What each tool covers.** A dot matrix of every tool against metrics, logs, traces, errors, alerts and dashboards: filled for built in (`obs_signals`), a ring for a companion product or add-on (`obs_addon`, each "signal: how").
+5. **Compare the tools.** Query language, default retention, pricing, licence and stars, grouped by cloud, hosted, self-hosted and standard, with "also" tags for other ways to run a tool (`obs_also`). `pnpm sync` writes them to `src/observability/tools.json`.
+
 ### Editors tab
 
 A tab (`#editors`) under Dev, built from every `type: editor` note in the vault:

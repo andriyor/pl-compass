@@ -10,6 +10,7 @@ import {
   siArc, siBrave, siDuckduckgo, siEcosia, siGnuicecat, siMeizu, siFirefoxbrowser, siFloorp, siGooglechrome, siHelium, siLibrewolf, siMullvad, siOpera, siSafari, siSamsung, siTorbrowser, siVivaldi, siZenbrowser,
   siApplemusic, siDeezer, siSoundcloud, siSpotify, siTidal, siYoutubemusic,
   siApachekafka, siCelery, siNatsdotio, siRabbitmq, siRedis,
+  siDatadog, siElasticsearch, siGooglecloud, siGrafana, siJaeger, siNetdata, siNewrelic, siOpentelemetry, siPrometheus, siSentry, siVictoriametrics,
   siPnpm, siPostcss, siPrettier, siRolldown, siRollupdotjs, siSwc, siTsnode, siTurbo, siTypescript, siUnjs, siVite, siVitest, siWebpack, siYarn,
 } from 'simple-icons'
 
@@ -92,6 +93,12 @@ export const LOGOS: Record<string, { path: string; color: string } | { img: stri
   ...Object.fromEntries(['commander-one', 'forklift', 'octal', 'nimble-commander', 'cocoatech', 'marta', 'mucommander', 'doublecmd', 'tilde', 'finder', 'fileside', 'freeman', 'altap-salamander', 'quokka', 'files', 'spacefm', 'sigma-file-manager', 'kodexplorer', 'elfinder', 'krusader', 'onecommander', 'explorerpp', 'total-commander', 'directory-opus', 'xyplorer'].map((id) => [`fm-${id}`, { img: `logos/fm/${id}.png` }])),
   ...Object.fromEntries(['file-commander', 'sunflower', 'farmanager', 'polo', 'pcmanfm-qt', 'filegator', 'nautilus', 'dolphin'].map((id) => [`fm-${id}`, { img: `logos/fm/${id}.svg` }])),
   // Queues tab: Kafka is black, so ink. Images: GitHub org avatars, ActiveMQ's site icon and SQS from AWS's Architecture Icons, Bull's bull cut from its repo logo in the wordmark's lighter blue (the navy vanishes on dark); Beanstalkd has none and gets the letter badge.
+  // observability (dark logos lifted for the dark surface; Loki uses Grafana's)
+  'obs-prometheus': of(siPrometheus), 'obs-grafana': of(siGrafana), 'obs-loki': of(siGrafana), 'obs-datadog': of(siDatadog, '#a27cd8'), 'obs-new-relic': of(siNewrelic),
+  'obs-sentry': of(siSentry, '#f0efec'), 'obs-opentelemetry': of(siOpentelemetry, '#f0efec'), 'obs-elasticsearch': of(siElasticsearch, '#00bfb3'), 'obs-jaeger': of(siJaeger),
+  'obs-netdata': of(siNetdata), 'obs-victoriametrics': of(siVictoriametrics, '#b06fd0'), 'obs-google-cloud-observability': of(siGooglecloud),
+  // Logos Simple Icons lacks, from Iconify (logos, selfhst sets); Azure Monitor uses the Azure mark, Honeycomb its hexagons cut from the wordmark.
+  ...Object.fromEntries(['cloudwatch', 'azure-monitor', 'honeycomb', 'signoz', 'beszel', 'zabbix'].map((id) => [`obs-${id}`, { img: `logos/obs/${id}.svg` }])),
   'mq-kafka': of(siApachekafka, '#f0efec'), 'mq-rabbitmq': of(siRabbitmq), 'mq-nats': of(siNatsdotio), 'mq-redis': of(siRedis), 'mq-celery': of(siCelery),
   ...Object.fromEntries(['nsq', 'zeromq', 'vernemq', 'graphile-worker', 'liftbridge', 'activemq'].map((id) => [`mq-${id}`, { img: `logos/mq/${id}.png` }])),
   'mq-amazon-sqs': { img: 'logos/mq/amazon-sqs.svg' }, 'mq-bull': { img: 'logos/mq/bull.svg' },

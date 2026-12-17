@@ -8,6 +8,7 @@ import { FRONTS } from './frontend/frontends.ts'
 import { GUIS } from './gui/guis.ts'
 import { ORMS } from './orms/orms.ts'
 import { QUEUES } from './queues/queues.ts'
+import { TOOLS as OBS_TOOLS } from './observability/tools.ts'
 import { PMS } from './packages/packages.ts'
 import FINANCE_APPS from './setup/financeapps.json' with { type: 'json' }
 
@@ -156,6 +157,10 @@ export const HEROES = {
   queues: {
     title: <>Delete it, <span className="text-gc">keep</span> it, or never <span className="text-manual">store</span> it?</>,
     lead: <>Queues, logs and pub/sub: what happens to a message after it is read, how Kafka splits a topic into partitions and survives a broker dying, and {QUEUES.length} tools from my notes side by side.</>,
+  },
+  observability: {
+    title: <>Did it <span className="text-ch">break</span>, and would anyone <span className="text-gc">know</span>?</>,
+    lead: <>Metrics, logs and traces: what each one tells you, which alarm actually fires when a service fails, and {OBS_TOOLS.length} tools from CloudWatch to Prometheus side by side.</>,
   },
   orms: {
     title: <>How far from <span className="text-gc">SQL</span> do you want to be?</>,

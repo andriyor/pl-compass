@@ -1,0 +1,527 @@
+[
+  {
+    "id": "netdata",
+    "name": "Netdata",
+    "kind": "self-hosted",
+    "also": [
+      {
+        "key": "hosted",
+        "how": "Netdata Cloud"
+      }
+    ],
+    "signals": [
+      "metrics",
+      "alerts",
+      "dashboards"
+    ],
+    "addon": [
+      {
+        "key": "logs",
+        "how": "systemd journal explorer"
+      }
+    ],
+    "verdict": "Deepest per-process metrics on one host, but heavier RAM and a cloud upsell.",
+    "query": "none, built-in charts",
+    "retention": "",
+    "pricing": "free agent; Netdata Cloud paid per node",
+    "license": "GPL-3.0",
+    "lang": "c go",
+    "repo": "https://github.com/netdata/netdata",
+    "site": "",
+    "stars": 81264,
+    "year": 2016
+  },
+  {
+    "id": "elasticsearch",
+    "name": "Elasticsearch",
+    "kind": "self-hosted",
+    "also": [
+      {
+        "key": "hosted",
+        "how": "Elastic Cloud, Amazon OpenSearch Service (the fork)"
+      }
+    ],
+    "signals": [
+      "logs"
+    ],
+    "addon": [
+      {
+        "key": "metrics",
+        "how": "Metricbeat or Elastic Agent"
+      },
+      {
+        "key": "traces",
+        "how": "Elastic APM"
+      },
+      {
+        "key": "errors",
+        "how": "Elastic APM"
+      },
+      {
+        "key": "alerts",
+        "how": "Kibana rules"
+      },
+      {
+        "key": "dashboards",
+        "how": "Kibana"
+      }
+    ],
+    "verdict": "Full-text search and log analytics on an inverted index; sync it from your main database.",
+    "query": "KQL, ES|QL, Query DSL",
+    "retention": "you set it with index lifecycle policies; nothing is deleted by default",
+    "pricing": "free self-hosted; Elastic Cloud per resources used",
+    "license": "AGPL-3.0, SSPL or Elastic License",
+    "lang": "Java",
+    "repo": "https://github.com/elastic/elasticsearch",
+    "site": "https://www.elastic.co",
+    "stars": 78892,
+    "year": 2010
+  },
+  {
+    "id": "grafana",
+    "name": "Grafana",
+    "kind": "self-hosted",
+    "also": [
+      {
+        "key": "hosted",
+        "how": "Grafana Cloud"
+      }
+    ],
+    "signals": [
+      "dashboards",
+      "alerts"
+    ],
+    "addon": [
+      {
+        "key": "metrics",
+        "how": "with Prometheus or Mimir"
+      },
+      {
+        "key": "logs",
+        "how": "with Loki"
+      },
+      {
+        "key": "traces",
+        "how": "with Tempo"
+      }
+    ],
+    "verdict": "Dashboards only, it stores no metrics: needs Prometheus (or another source) behind it. Worth it once beszel's built-in charts are not enough.",
+    "query": "each source's own (PromQL, LogQL, SQL)",
+    "retention": "stores no data",
+    "pricing": "free; Grafana Cloud has a free tier",
+    "license": "AGPL-3.0",
+    "lang": "typescript",
+    "repo": "https://github.com/grafana/grafana",
+    "site": "https://grafana.com",
+    "stars": 77659,
+    "year": 2014
+  },
+  {
+    "id": "prometheus",
+    "name": "Prometheus",
+    "kind": "self-hosted",
+    "also": [
+      {
+        "key": "hosted",
+        "how": "Amazon Managed Prometheus, Grafana Cloud"
+      }
+    ],
+    "signals": [
+      "metrics",
+      "alerts"
+    ],
+    "addon": [
+      {
+        "key": "dashboards",
+        "how": "basic graphs; Grafana for real dashboards"
+      }
+    ],
+    "verdict": "Metrics database and scraper with alert rules; the standard backend for Grafana. Needs exporters (node_exporter, cAdvisor) and Alertmanager, so more setup than beszel.",
+    "query": "PromQL",
+    "retention": "15 days by default (local storage)",
+    "pricing": "free; you run it",
+    "license": "Apache-2.0",
+    "lang": "go",
+    "repo": "https://github.com/prometheus/prometheus",
+    "site": "https://prometheus.io/",
+    "stars": 66922,
+    "year": 2012
+  },
+  {
+    "id": "sentry",
+    "name": "Sentry",
+    "kind": "hosted",
+    "also": [
+      {
+        "key": "self-hosted",
+        "how": "one Docker Compose install, same code"
+      }
+    ],
+    "signals": [
+      "errors",
+      "traces",
+      "alerts",
+      "dashboards"
+    ],
+    "addon": [
+      {
+        "key": "logs",
+        "how": "newer, shown next to errors and traces"
+      }
+    ],
+    "verdict": "Exceptions with the stack trace, the release and the user who hit it. Add it next to a metrics tool, not instead of one.",
+    "query": "search syntax, Discover",
+    "retention": "",
+    "pricing": "per error and span volume; a free tier for one user",
+    "license": "FSL-1.1",
+    "lang": "Python",
+    "repo": "https://github.com/getsentry/sentry",
+    "site": "https://sentry.io",
+    "stars": 46005,
+    "year": 2010
+  },
+  {
+    "id": "signoz",
+    "name": "SigNoz",
+    "kind": "self-hosted",
+    "also": [
+      {
+        "key": "hosted",
+        "how": "SigNoz Cloud"
+      }
+    ],
+    "signals": [
+      "metrics",
+      "logs",
+      "traces",
+      "errors",
+      "alerts",
+      "dashboards"
+    ],
+    "addon": [],
+    "verdict": "An open-source Datadog: metrics, logs and traces in one app on ClickHouse, fed by OpenTelemetry.",
+    "query": "query builder, ClickHouse SQL, PromQL",
+    "retention": "",
+    "pricing": "free self-hosted; hosted priced per GB and per million samples",
+    "license": "MIT (core), enterprise parts separate",
+    "lang": "Go",
+    "repo": "https://github.com/SigNoz/signoz",
+    "site": "https://signoz.io",
+    "stars": 32859,
+    "year": 2021
+  },
+  {
+    "id": "loki",
+    "name": "Loki",
+    "kind": "self-hosted",
+    "also": [
+      {
+        "key": "hosted",
+        "how": "Grafana Cloud"
+      }
+    ],
+    "signals": [
+      "logs"
+    ],
+    "addon": [
+      {
+        "key": "alerts",
+        "how": "the ruler sends LogQL alerts to Alertmanager"
+      },
+      {
+        "key": "dashboards",
+        "how": "through Grafana"
+      }
+    ],
+    "verdict": "Like Prometheus, but for logs: indexes only labels, not the text, so storage is cheap and full-text search is slower.",
+    "query": "LogQL",
+    "retention": "keeps everything until you turn on retention in the compactor",
+    "pricing": "free; you run it",
+    "license": "AGPL-3.0",
+    "lang": "Go",
+    "repo": "https://github.com/grafana/loki",
+    "site": "https://grafana.com/oss/loki/",
+    "stars": 29614,
+    "year": 2018
+  },
+  {
+    "id": "beszel",
+    "name": "Beszel",
+    "kind": "self-hosted",
+    "also": [],
+    "signals": [
+      "metrics",
+      "alerts",
+      "dashboards"
+    ],
+    "addon": [],
+    "verdict": "Best fit for a few VPSes: hub plus tiny agent, Docker stats, alerts, low RAM.",
+    "query": "none, built-in charts",
+    "retention": "",
+    "pricing": "free; you run it",
+    "license": "MIT",
+    "lang": "go",
+    "repo": "https://github.com/henrygd/beszel",
+    "site": "",
+    "stars": 26809,
+    "year": 2024
+  },
+  {
+    "id": "jaeger",
+    "name": "Jaeger",
+    "kind": "self-hosted",
+    "also": [],
+    "signals": [
+      "traces"
+    ],
+    "addon": [],
+    "verdict": "Distributed tracing from Uber, now a CNCF project: a trace UI over Cassandra, Elasticsearch, OpenSearch or memory. Traces only.",
+    "query": "search by service, operation and tags",
+    "retention": "whatever the storage backend keeps",
+    "pricing": "free; you run it",
+    "license": "Apache-2.0",
+    "lang": "Go",
+    "repo": "https://github.com/jaegertracing/jaeger",
+    "site": "https://www.jaegertracing.io",
+    "stars": 23533,
+    "year": 2017
+  },
+  {
+    "id": "victoriametrics",
+    "name": "VictoriaMetrics",
+    "kind": "self-hosted",
+    "also": [
+      {
+        "key": "hosted",
+        "how": "VictoriaMetrics Cloud"
+      }
+    ],
+    "signals": [
+      "metrics"
+    ],
+    "addon": [
+      {
+        "key": "alerts",
+        "how": "vmalert, with Alertmanager"
+      },
+      {
+        "key": "logs",
+        "how": "VictoriaLogs, a separate product"
+      },
+      {
+        "key": "dashboards",
+        "how": "through Grafana"
+      }
+    ],
+    "verdict": "Prometheus-compatible metrics storage that uses far less memory and disk.",
+    "query": "MetricsQL (PromQL-compatible)",
+    "retention": "1 month by default",
+    "pricing": "free; you run it",
+    "license": "Apache-2.0",
+    "lang": "Go",
+    "repo": "https://github.com/VictoriaMetrics/VictoriaMetrics",
+    "site": "https://victoriametrics.com",
+    "stars": 18265,
+    "year": 2018
+  },
+  {
+    "id": "opentelemetry",
+    "name": "OpenTelemetry",
+    "kind": "standard",
+    "also": [],
+    "signals": [
+      "metrics",
+      "logs",
+      "traces"
+    ],
+    "addon": [],
+    "verdict": "Not a backend: one set of SDKs and a collector that send metrics, logs and traces to any tool here, so switching vendors needs no code change.",
+    "query": "none, it stores nothing",
+    "retention": "stores nothing",
+    "pricing": "free",
+    "license": "Apache-2.0",
+    "lang": "Go",
+    "repo": "https://github.com/open-telemetry/opentelemetry-collector",
+    "site": "https://opentelemetry.io",
+    "stars": 7883,
+    "year": 2019
+  },
+  {
+    "id": "zabbix",
+    "name": "Zabbix",
+    "kind": "self-hosted",
+    "also": [],
+    "signals": [
+      "metrics",
+      "alerts",
+      "dashboards"
+    ],
+    "addon": [],
+    "verdict": "Enterprise monitoring; heavy setup for a few servers.",
+    "query": "none, item and trigger expressions",
+    "retention": "",
+    "pricing": "free; paid support",
+    "license": "AGPL-3.0",
+    "lang": "c",
+    "repo": "https://github.com/zabbix/zabbix",
+    "site": "",
+    "stars": 6533,
+    "year": 2001
+  },
+  {
+    "id": "datadog",
+    "name": "Datadog",
+    "kind": "hosted",
+    "also": [],
+    "signals": [
+      "metrics",
+      "logs",
+      "traces",
+      "errors",
+      "alerts",
+      "dashboards"
+    ],
+    "addon": [],
+    "verdict": "Everything in one hosted product with the best integrations; the bill grows with hosts and log volume and is hard to predict.",
+    "query": "Datadog query syntax",
+    "retention": "metrics 15 months; indexed logs 3 to 30 days by index (15 by default); spans 15 days",
+    "pricing": "per host per month, plus per GB ingested and per million logs indexed",
+    "license": "proprietary (agent Apache-2.0)",
+    "lang": "Go",
+    "repo": "https://github.com/DataDog/datadog-agent",
+    "site": "https://www.datadoghq.com",
+    "stars": 3788,
+    "year": 2010
+  },
+  {
+    "id": "azure-monitor",
+    "name": "Azure Monitor",
+    "kind": "cloud",
+    "also": [],
+    "signals": [
+      "metrics",
+      "logs",
+      "traces",
+      "errors",
+      "alerts",
+      "dashboards"
+    ],
+    "addon": [],
+    "verdict": "The default on Azure: platform metrics come free, Log Analytics and Application Insights add logs, traces and exceptions, all queried with KQL.",
+    "query": "KQL",
+    "retention": "platform metrics 93 days; Log Analytics 30 days by default, up to 2 years",
+    "pricing": "per GB of logs ingested; platform metrics free",
+    "license": "proprietary",
+    "lang": "",
+    "repo": "",
+    "site": "https://azure.microsoft.com/products/monitor",
+    "stars": null,
+    "year": 2016
+  },
+  {
+    "id": "cloudwatch",
+    "name": "CloudWatch",
+    "kind": "cloud",
+    "also": [],
+    "signals": [
+      "metrics",
+      "logs",
+      "alerts",
+      "dashboards"
+    ],
+    "addon": [
+      {
+        "key": "traces",
+        "how": "X-Ray and Application Signals, in the same console"
+      }
+    ],
+    "verdict": "The default on AWS: every service already sends it metrics and logs, and alarms are cheap. Clunky for searching logs across many services.",
+    "query": "Metric Math, Logs Insights",
+    "retention": "metrics 15 months (1-minute points for 15 days, hourly after); logs: you set it, never expire by default; alarm history 30 days",
+    "pricing": "per metric, alarm and dashboard, and per GB of logs ingested",
+    "license": "proprietary",
+    "lang": "",
+    "repo": "",
+    "site": "https://aws.amazon.com/cloudwatch/",
+    "stars": null,
+    "year": 2009
+  },
+  {
+    "id": "google-cloud-observability",
+    "name": "Google Cloud Observability",
+    "kind": "cloud",
+    "also": [],
+    "signals": [
+      "metrics",
+      "logs",
+      "traces",
+      "errors",
+      "alerts",
+      "dashboards"
+    ],
+    "addon": [],
+    "verdict": "The default on Google Cloud (formerly Stackdriver): Monitoring, Logging, Trace and Error Reporting, with PromQL for metrics.",
+    "query": "PromQL, Logging query language, SQL (Log Analytics)",
+    "retention": "metrics 6 weeks to 24 months by metric type; logs 30 days by default",
+    "pricing": "per GB of logs and per metric sample ingested",
+    "license": "proprietary",
+    "lang": "",
+    "repo": "",
+    "site": "https://cloud.google.com/products/observability",
+    "stars": null,
+    "year": 2016
+  },
+  {
+    "id": "honeycomb",
+    "name": "Honeycomb",
+    "kind": "hosted",
+    "also": [],
+    "signals": [
+      "traces",
+      "logs",
+      "alerts",
+      "dashboards"
+    ],
+    "addon": [
+      {
+        "key": "metrics",
+        "how": "supported, but built around events and traces"
+      }
+    ],
+    "verdict": "Traces and wide events first: slice by any field to find which requests are slow. Less suited to classic host metrics.",
+    "query": "visual query builder, BubbleUp",
+    "retention": "events and logs 60 days; metrics 13 months",
+    "pricing": "per million events; a free tier of 20 million a month",
+    "license": "proprietary",
+    "lang": "",
+    "repo": "",
+    "site": "https://www.honeycomb.io",
+    "stars": null,
+    "year": 2016
+  },
+  {
+    "id": "new-relic",
+    "name": "New Relic",
+    "kind": "hosted",
+    "also": [],
+    "signals": [
+      "metrics",
+      "logs",
+      "traces",
+      "errors",
+      "alerts",
+      "dashboards"
+    ],
+    "addon": [],
+    "verdict": "Full hosted observability priced by data ingested and by user rather than by host; NRQL queries everything like SQL.",
+    "query": "NRQL",
+    "retention": "logs 30 days; traces 8 days; aggregated metrics 13 months (longer on Data Plus)",
+    "pricing": "per GB ingested beyond a monthly free allowance, plus per full user",
+    "license": "proprietary",
+    "lang": "",
+    "repo": "",
+    "site": "https://newrelic.com",
+    "stars": null,
+    "year": 2008
+  }
+]
