@@ -92,6 +92,10 @@ const agentClis = []
 const AGENT_NAMES = { claude: 'Claude Code', codex: 'Codex CLI', 'gemini-cli': 'Gemini CLI', opencode: 'OpenCode', 'pi-mono': 'Pi', qwen: 'Qwen Code', goose: 'Goose', aider: 'Aider', 'hermes-agent': 'Hermes Agent', antigravity: 'Antigravity CLI', fx: 'fx', 'kimi-code': 'Kimi Code CLI' }
 const AGENT_FEATURES = ['subscription_login', 'local_models', 'mcp', 'skills', 'hooks', 'plugins', 'sandbox', 'subagents', 'headless', 'statusline', 'notifications', 'prompt_suggestions', 'browser_extension', 'agents_md']
 const str = (v) => (v == null ? '' : Array.isArray(v) ? v.join(' · ') : String(v))
+// Queues and streams: every note with an `mq` property (the message brokers folder, plus Kafka and Redis, which stay `type: database`).
+const queues = []
+const MQ_KINDS = ['log', 'broker', 'queue', 'pubsub', 'job-queue', 'library', 'managed']
+const MQ_FIELDS = ['delivery', 'ordering', 'replay', 'consume', 'protocol']
 
 for (const file of walk(root)) {
   const text = readFileSync(file, 'utf8')
@@ -105,6 +109,23 @@ for (const file of walk(root)) {
     if (new RegExp(`^type:\\s*["']?(${Object.keys(KINDS).join('|')})["']?\\s*$`, 'm').test(m[1])) throw new Error(`Bad frontmatter in ${file}: ${e.message}`)
     console.warn(`skipped (bad frontmatter, not a synced type): ${file}`)
     continue
+  }
+  if (fm?.mq != null) {
+    if (!MQ_KINDS.includes(fm.mq)) throw new Error(`${file}: mq must be one of ${MQ_KINDS.join(', ')}`)
+    for (const k of ['verdict', 'first_release', ...MQ_FIELDS]) if (!fm[k]) throw new Error(`${file}: queue note needs ${k}`)
+    const stem = basename(file, '.md')
+    queues.push({
+      id: stem.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+      name: NAMES[stem] ?? stem,
+      kind: fm.mq,
+      verdict: fm.verdict,
+      lang: str(fm.language),
+      repo: str(fm.repo),
+      site: str(fm.site),
+      stars: typeof fm.stars === 'number' ? fm.stars : null,
+      year: Number(fm.first_release),
+      ...Object.fromEntries(MQ_FIELDS.map((k) => [k, str(fm[k])])),
+    })
   }
   if (fm?.compass === true && (fm.type === 'py-tool' || fm.type === 'python-package-manager' || Array.isArray(fm.py_tool))) {
     const stem = basename(file, '.md')
@@ -370,6 +391,9 @@ for (const file of walk(root)) {
     features: Object.fromEntries(kind.fields.map((k) => [k, fm[k] == null ? '' : Array.isArray(fm[k]) ? fm[k].join(' · ') : String(fm[k])])),
   })
 }
+queues.sort((a, b) => (b.stars ?? 0) - (a.stars ?? 0))
+writeFileSync(new URL('../src/queues/queues.json', import.meta.url), JSON.stringify(queues, null, 2) + '\n')
+console.log(`wrote ${queues.length} queue notes to src/queues/queues.json`)
 apiClients.sort((a, b) => a.rankFeatures - b.rankFeatures)
 writeFileSync(new URL('../src/api-clients/apiclients.json', import.meta.url), JSON.stringify(apiClients, null, 2) + '\n')
 console.log(`wrote ${apiClients.length} API client notes to src/api-clients/apiclients.json`)

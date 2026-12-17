@@ -36,6 +36,15 @@ Nuxt and Astro notes live with the vault's static-site generators and join throu
 
 Navigation is a tree with no menus: **Dev** (Languages → All languages, JavaScript, Python; Back end; Databases; GUI) and **Productivity**. Each level is a labelled row under the header.
 
+### Queues tab
+
+A tab (`#queues`) under Back end, on message queues, logs and pub/sub, with Kafka in depth:
+
+1. **Queue, log or pub/sub.** Step through each with one producer and two consumers: a queue hands a message to one consumer and deletes it on ack (and redelivers after a crash), a log keeps it and each group tracks an offset it can rewind, pub/sub copies it to whoever is connected.
+2. **Partitions and consumer groups.** Send keyed orders into a three-partition topic and watch the key pick the partition and the offsets grow; change the group from 1 to 4 consumers to see the partitions split and the fourth consumer sit idle.
+3. **Brokers, leaders and replicas.** Stop and start three brokers: leadership moves to the follower, and a partition with no running copy goes offline. Notes on the controller, ZooKeeper and KRaft.
+4. **Compare the tools.** Every vault note with an `mq` property (the `CICD/message brokers` folder, plus Kafka and Redis, which stay `type: database`) on delivery, ordering, replay, consumers and protocol. `pnpm sync` writes them to `src/queues/queues.json`.
+
 ### Editors tab
 
 A tab (`#editors`) under Dev, built from every `type: editor` note in the vault:
@@ -126,7 +135,7 @@ A tab (`#databases`) on **OLTP vs OLAP**, and on when you'd reach for SQLite, Po
 3. **B-tree or LSM tree.** Write, read and background work shown on a small B-tree and LSM tree side by side, plus which databases use each.
 4. **The map.** Workload (transactional → analytical) against scale (device → cluster), with each database as a region and Cube as a layer above them.
 5. **Which one for my project?** Six questions give each tool a fit score and move a "you" dot on the map.
-6. **How they fit together.** An animated diagram of a typical setup: app → Postgres, phone → SQLite, CDC/events → ClickHouse → Cube → dashboards. Switch on Kafka to see the streaming path.
+6. **How they fit together.** An animated diagram of a typical setup: app → Postgres, phone → SQLite, CDC/events → ClickHouse → Cube → dashboards. Switch on Kafka to see the streaming path; a link leads to the Queues tab.
 7. **Cheat sheet.** Common scenarios against each tool, rated great / good / meh / —.
 8. **When one server isn't enough.** Replicas, partitioning and sharding as diagrams, and which databases support each natively.
 9. **Beyond tables and columns.** The same tiny shop stored as relational, key-value, document, wide-column, graph, time-series, search and vector data, with what each is good and bad at.
@@ -243,4 +252,5 @@ React, Vite, Tailwind CSS v4 and hand-written SVG, with no chart library, and a 
 | `src/components/brands.ts`, `src/components/BrandIcon.tsx` | Tool and package-manager logos, with a letter badge when Simple Icons has none |
 | `src/productivity/` | The Productivity tab: `tools.ts`, `recommend.ts` (chooser scoring), `sections/`, `ToolIcon.tsx` (incl. hand-drawn logos), `ProductivityPage.tsx` |
 | `src/db/` | The Databases tab: `tools.ts` (tool data), `recommend.ts` (chooser), `databases.ts` (types for `src/db/databases.json`), `sections/`, `DatabasesPage.tsx` |
+| `src/queues/` | The Queues tab: `queues.ts` (types for `src/queues/queues.json`), `kafka.ts` (partition, consumer and leader rules for the demos), `sections/`, `QueuesPage.tsx` |
 | `src/components/StarsTimeline.tsx` | The release-year vs stars chart used by both tabs |

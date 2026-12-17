@@ -7,6 +7,7 @@ import { FRAMEWORKS } from './frameworks/frameworks.ts'
 import { FRONTS } from './frontend/frontends.ts'
 import { GUIS } from './gui/guis.ts'
 import { ORMS } from './orms/orms.ts'
+import { QUEUES } from './queues/queues.ts'
 import { PMS } from './packages/packages.ts'
 import FINANCE_APPS from './setup/financeapps.json' with { type: 'json' }
 
@@ -151,6 +152,10 @@ export const HEROES = {
         <b className="text-ch">ClickHouse</b>, <b className="text-ink">DuckDB</b> and <b className="text-ink">Cube</b>, explained by how data moves, not by feature lists.
       </>
     ),
+  },
+  queues: {
+    title: <>Delete it, <span className="text-gc">keep</span> it, or never <span className="text-manual">store</span> it?</>,
+    lead: <>Queues, logs and pub/sub: what happens to a message after it is read, how Kafka splits a topic into partitions and survives a broker dying, and {QUEUES.length} tools from my notes side by side.</>,
   },
   orms: {
     title: <>How far from <span className="text-gc">SQL</span> do you want to be?</>,

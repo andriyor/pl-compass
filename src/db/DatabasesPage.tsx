@@ -90,6 +90,7 @@ export function DatabasesPage() {
 
       <Section n="06" title="How they fit together" lead="They are not rivals. A typical product uses several, each doing the job it is shaped for. Switch on Kafka to see the conveyor belt between them: it moves data, it doesn’t answer queries.">
         <Pipeline />
+        <p className="mt-2 text-xs text-muted">Kafka next to RabbitMQ, NATS and the other queues, with partitions and replicas: <a href="#queues" className="text-ink-2 underline hover:text-ink">Queues</a>.</p>
       </Section>
 
       <Section n="07" title="Cheat sheet" lead="Common scenarios and how well each tool fits.">
