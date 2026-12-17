@@ -3,6 +3,7 @@ import { BrandIcon } from '../components/BrandIcon.tsx'
 import { Section } from '../components/Section.tsx'
 import { Compare } from './sections/Compare.tsx'
 import { Matrix } from './sections/Matrix.tsx'
+import { Venn } from './sections/Venn.tsx'
 import { Modes } from './sections/Modes.tsx'
 import { Partitions } from './sections/Partitions.tsx'
 import { Replicas } from './sections/Replicas.tsx'
@@ -27,7 +28,9 @@ export function QueuesPage() {
         <Replicas />
       </Section>
 
-      <Section n="04" title="What each tool can be" lead="Most tools are built around one pattern and can stretch to others. Filled dots are what a tool is and does by default; rings are what it can also do, usually with an add-on. Read down a column to see every tool that can replay, or that never loses a message.">
+      <Section n="04" title="What each tool can be" lead="Most tools are built around one pattern and can stretch to others. The diagram shows which patterns each tool reaches; the matrix below adds what it guarantees, with filled dots for what a tool is and does by default and rings for what it can also do, usually with an add-on.">
+        <Venn hover={hover} onHover={setHover} />
+        <div className="mt-6" />
         <Matrix hover={hover} onHover={setHover} />
       </Section>
 

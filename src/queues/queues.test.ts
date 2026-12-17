@@ -31,3 +31,22 @@ test('matrix marks come from the kinds and the delivery text', async () => {
     assert.ok((['at-most', 'at-least', 'exactly'] as const).some((g) => deliveryMark(q, g)), q.id)
   }
 })
+
+test('every Venn slot sits inside exactly its region, clear of the edges and of other tools', async () => {
+  const { CIRCLES, PATTERN_ORDER, POS, SLOTS } = await import('./venn.ts')
+  const margin = 20
+  for (const [k, slots] of Object.entries(SLOTS)) {
+    for (const [x, y] of slots) {
+      for (const p of PATTERN_ORDER) {
+        const c = CIRCLES[p]
+        const d = Math.hypot(x - c.cx, y - c.cy)
+        if (k.split('+').includes(p)) assert.ok(d < c.r - margin, `${k} slot ${x},${y} too close to the ${p} edge`)
+        else assert.ok(d > c.r + margin, `${k} slot ${x},${y} inside ${p}`)
+      }
+    }
+  }
+  const placed = Object.values(POS)
+  for (let i = 0; i < placed.length; i++)
+    for (let j = i + 1; j < placed.length; j++) assert.ok(Math.hypot(placed[i][0] - placed[j][0], placed[i][1] - placed[j][1]) >= 55, `${placed[i]} and ${placed[j]} overlap`)
+  assert.equal(placed.length, QUEUES.length)
+})
