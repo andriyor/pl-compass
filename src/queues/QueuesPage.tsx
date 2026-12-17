@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { BrandIcon } from '../components/BrandIcon.tsx'
 import { Section } from '../components/Section.tsx'
+import { Cdc } from './sections/Cdc.tsx'
 import { Chooser } from './sections/Chooser.tsx'
 import { Compare } from './sections/Compare.tsx'
 import { Matrix } from './sections/Matrix.tsx'
@@ -46,6 +47,10 @@ export function QueuesPage() {
 
       <Section n="07" title="Producers, consumers and common shapes" lead="Anything that writes a message is a producer and anything that reads one is a consumer: services, databases, functions, connectors, devices. Most systems combine a few of the same shapes. Pick one to see it, and what tends to go wrong.">
         <Shapes />
+      </Section>
+
+      <Section n="08" title="Getting database changes onto a topic" lead="A service that saves a row and also publishes an event has two writes that can fail apart. Change data capture (CDC) publishes from the database's own log instead, and an outbox table decides what the event looks like. Step through all three.">
+        <Cdc />
       </Section>
     </>
   )
