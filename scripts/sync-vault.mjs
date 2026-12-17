@@ -113,6 +113,12 @@ for (const file of walk(root)) {
   if (fm?.mq != null) {
     if (!MQ_KINDS.includes(fm.mq)) throw new Error(`${file}: mq must be one of ${MQ_KINDS.join(', ')}`)
     for (const k of ['verdict', 'first_release', ...MQ_FIELDS]) if (!fm[k]) throw new Error(`${file}: queue note needs ${k}`)
+    // `mq_also` lists the other kinds it can act as, each "kind: how".
+    const also = (fm.mq_also ?? []).map((s) => {
+      const [kind, ...how] = String(s).split(':')
+      if (!MQ_KINDS.includes(kind.trim()) || kind.trim() === fm.mq || !how.length) throw new Error(`${file}: mq_also entries are "kind: how" with another kind`)
+      return { kind: kind.trim(), how: how.join(':').trim() }
+    })
     const stem = basename(file, '.md')
     queues.push({
       id: stem.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
@@ -124,6 +130,7 @@ for (const file of walk(root)) {
       site: str(fm.site),
       stars: typeof fm.stars === 'number' ? fm.stars : null,
       year: Number(fm.first_release),
+      also,
       ...Object.fromEntries(MQ_FIELDS.map((k) => [k, str(fm[k])])),
     })
   }

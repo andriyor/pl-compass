@@ -2,7 +2,7 @@ import { siErlang } from 'simple-icons'
 import { BrandIcon } from '../../components/BrandIcon.tsx'
 import { LangIcon } from '../../components/LangIcon.tsx'
 import { LANG_IDS, LANGS } from '../../languages/languages.ts'
-import { KIND_LABEL, QUEUES, type QueueKind } from '../queues.ts'
+import { KIND_LABEL, KIND_SHORT, QUEUES, type QueueKind } from '../queues.ts'
 
 const ORDER: QueueKind[] = ['log', 'broker', 'queue', 'managed', 'pubsub', 'job-queue', 'library']
 
@@ -39,6 +39,11 @@ export function Compare() {
                       <a href={q.repo || q.site} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 font-medium text-ink hover:underline"><BrandIcon id={`mq-${q.id}`} name={q.name} size={16} />{q.name}</a>
                       <span className="text-xs text-muted"> · {q.year}</span>
                       <p className="mt-1 text-xs text-ink-2">{q.verdict}</p>
+                      {q.also.map((a) => (
+                        <p key={a.kind} className="mt-1 text-xs text-muted">
+                          <span className="mr-1.5 rounded px-1.5 py-px text-ink-2 ring-1 ring-white/15">also {KIND_SHORT[a.kind]}</span>{a.how}
+                        </p>
+                      ))}
                     </td>
                     <td className="p-3 text-ink-2"><Lang name={q.lang} /></td>
                     <td className="p-3 text-ink-2">{q.delivery}</td>

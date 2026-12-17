@@ -9,6 +9,12 @@
     "site": "https://redis.io",
     "stars": 77851,
     "year": 2009,
+    "also": [
+      {
+        "kind": "log",
+        "how": "Streams with consumer groups and replay"
+      }
+    ],
     "delivery": "at-most-once (Pub/Sub); at-least-once (Streams, consumer groups)",
     "ordering": "per stream",
     "replay": "Streams only",
@@ -25,6 +31,16 @@
     "site": "https://kafka.apache.org",
     "stars": 34394,
     "year": 2011,
+    "also": [
+      {
+        "kind": "pubsub",
+        "how": "several consumer groups each read every message"
+      },
+      {
+        "kind": "queue",
+        "how": "share groups (KIP-932), per-message acks; early access in 4.0, production-ready from 4.2"
+      }
+    ],
     "delivery": "at-least-once; exactly-once with transactions",
     "ordering": "per partition",
     "replay": "yes, for the retention period",
@@ -41,6 +57,7 @@
     "site": "https://docs.celeryq.dev",
     "stars": 29379,
     "year": 2009,
+    "also": [],
     "delivery": "at-most-once by default; at-least-once with acks_late",
     "ordering": "none",
     "replay": "no",
@@ -57,6 +74,12 @@
     "site": "https://nsq.io",
     "stars": 25779,
     "year": 2012,
+    "also": [
+      {
+        "kind": "pubsub",
+        "how": "each channel on a topic gets its own copy"
+      }
+    ],
     "delivery": "at-least-once",
     "ordering": "none",
     "replay": "no",
@@ -73,6 +96,12 @@
     "site": "https://nats.io",
     "stars": 21374,
     "year": 2011,
+    "also": [
+      {
+        "kind": "log",
+        "how": "JetStream stores streams for replay"
+      }
+    ],
     "delivery": "at-most-once (core); at-least-once, exactly-once dedup (JetStream)",
     "ordering": "per subject",
     "replay": "JetStream only",
@@ -89,6 +118,7 @@
     "site": "",
     "stars": 16265,
     "year": 2013,
+    "also": [],
     "delivery": "at-least-once",
     "ordering": "FIFO or LIFO, with priorities",
     "replay": "no",
@@ -105,6 +135,16 @@
     "site": "https://www.rabbitmq.com",
     "stars": 14012,
     "year": 2007,
+    "also": [
+      {
+        "kind": "pubsub",
+        "how": "fanout and topic exchanges copy to every bound queue"
+      },
+      {
+        "kind": "log",
+        "how": "Streams (3.9+) keep messages for replay"
+      }
+    ],
     "delivery": "at-least-once (acks, publisher confirms)",
     "ordering": "per queue",
     "replay": "no (yes with Streams, 3.9+)",
@@ -121,6 +161,7 @@
     "site": "https://zeromq.org",
     "stars": 11080,
     "year": 2007,
+    "also": [],
     "delivery": "at-most-once",
     "ordering": "per connection",
     "replay": "no",
@@ -137,6 +178,7 @@
     "site": "https://beanstalkd.github.io",
     "stars": 6700,
     "year": 2007,
+    "also": [],
     "delivery": "at-least-once (job returns after its TTR)",
     "ordering": "by priority, then FIFO",
     "replay": "no",
@@ -153,6 +195,7 @@
     "site": "https://vernemq.com",
     "stars": 3668,
     "year": 2015,
+    "also": [],
     "delivery": "QoS 0/1/2: at-most, at-least, exactly-once",
     "ordering": "per topic",
     "replay": "retained last message only",
@@ -169,6 +212,7 @@
     "site": "https://liftbridge.io",
     "stars": 2807,
     "year": 2017,
+    "also": [],
     "delivery": "at-least-once",
     "ordering": "per partition",
     "replay": "yes",
@@ -185,6 +229,7 @@
     "site": "https://worker.graphile.org",
     "stars": 2464,
     "year": 2019,
+    "also": [],
     "delivery": "at-least-once",
     "ordering": "by run_at and priority",
     "replay": "no",
@@ -201,6 +246,12 @@
     "site": "https://activemq.apache.org",
     "stars": 2462,
     "year": 2004,
+    "also": [
+      {
+        "kind": "pubsub",
+        "how": "JMS topics"
+      }
+    ],
     "delivery": "at-least-once",
     "ordering": "per queue",
     "replay": "no",
@@ -217,6 +268,7 @@
     "site": "https://aws.amazon.com/sqs/",
     "stars": null,
     "year": 2006,
+    "also": [],
     "delivery": "at-least-once (standard); exactly-once processing (FIFO)",
     "ordering": "FIFO queues only",
     "replay": "no",

@@ -12,6 +12,8 @@ export type Queue = {
   site: string
   stars: number | null
   year: number
+  // Other kinds it can also act as, and how.
+  also: { kind: QueueKind; how: string }[]
   delivery: string
   ordering: string
   replay: string
@@ -20,6 +22,8 @@ export type Queue = {
 }
 
 export const QUEUES = data as Queue[]
+// Short names for the “also” tags.
+export const KIND_SHORT: Record<QueueKind, string> = { log: 'log', broker: 'broker', queue: 'queue', managed: 'managed queue', pubsub: 'pub/sub', 'job-queue': 'job queue', library: 'library' }
 export const KIND_LABEL: Record<QueueKind, string> = {
   log: 'Log: keeps messages, consumers track an offset',
   broker: 'Broker: routes to queues, deletes on ack',

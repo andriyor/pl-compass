@@ -43,7 +43,7 @@ A tab (`#queues`) under Back end, on message queues, logs and pub/sub, with Kafk
 1. **Queue, log or pub/sub.** Step through each with one producer and two consumers: a queue hands a message to one consumer and deletes it on ack (and redelivers after a crash), a log keeps it and each group tracks an offset it can rewind, pub/sub copies it to whoever is connected.
 2. **Partitions and consumer groups.** Send keyed orders into a three-partition topic and watch the key pick the partition and the offsets grow; change the group from 1 to 4 consumers to see the partitions split and the fourth consumer sit idle.
 3. **Brokers, leaders and replicas.** Stop and start three brokers: leadership moves to the follower, and a partition with no running copy goes offline. Notes on the controller, ZooKeeper and KRaft.
-4. **Compare the tools.** Every vault note with an `mq` property (the `CICD/message brokers` folder, plus Kafka and Redis, which stay `type: database`) on delivery, ordering, replay, consumers and protocol. `pnpm sync` writes them to `src/queues/queues.json`.
+4. **Compare the tools.** Every vault note with an `mq` property (the `CICD/message brokers` folder, plus Kafka and Redis, which stay `type: database`) on language, delivery, ordering, replay, consumers and protocol, grouped by main kind, with an "also" tag for each other kind a tool can act as (`mq_also` in the note: Kafka is also pub/sub and, with share groups, a queue). `pnpm sync` writes them to `src/queues/queues.json`.
 
 ### Editors tab
 
