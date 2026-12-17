@@ -8,6 +8,7 @@ import { Venn } from './sections/Venn.tsx'
 import { Modes } from './sections/Modes.tsx'
 import { Partitions } from './sections/Partitions.tsx'
 import { Replicas } from './sections/Replicas.tsx'
+import { Shapes } from './sections/Shapes.tsx'
 
 // Sections 02 and 03 are about Kafka specifically; the others cover every tool.
 const KAFKA = <BrandIcon id="mq-kafka" name="Kafka" size={22} />
@@ -41,6 +42,10 @@ export function QueuesPage() {
 
       <Section n="06" title="Compare the tools" lead="Every queue, broker and stream in my notes, grouped by main kind: what delivery they promise, what order they keep, whether you can read old messages again, and how consumers get them.">
         <Compare hover={hover} onHover={setHover} />
+      </Section>
+
+      <Section n="07" title="Producers, consumers and common shapes" lead="Anything that writes a message is a producer and anything that reads one is a consumer: services, databases, functions, connectors, devices. Most systems combine a few of the same shapes. Pick one to see it, and what tends to go wrong.">
+        <Shapes />
       </Section>
     </>
   )
