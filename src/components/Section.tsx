@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { parseHash, slug } from '../hash.ts'
+import { ErrorBoundary } from './ErrorBoundary.tsx'
 
 export function Group({ title }: { title: string }) {
   return <p className="mt-16 pb-4 text-xs font-medium tracking-[0.2em] text-ink-2 uppercase">{title}</p>
@@ -34,7 +35,7 @@ export function Section({ n, title, lead, icon, children }: { n: string; title: 
           <p className="mt-2 max-w-3xl text-ink-2">{lead}</p>
         </div>
       </div>
-      {children}
+      <ErrorBoundary what={`“${title}”`}>{children}</ErrorBoundary>
     </section>
   )
 }

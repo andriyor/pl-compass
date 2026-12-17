@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
+import { ErrorBoundary } from './components/ErrorBoundary.tsx'
 import { siGithub } from 'simple-icons'
 import { TREE } from './frameworks/frameworks.ts'
 import type { LangId } from './languages/languages.ts'
@@ -141,9 +142,12 @@ export default function App() {
         <Hero {...HEROES[tab]} />
       </header>
 
-      <Suspense fallback={<p className="py-14 text-sm text-muted">Loading…</p>}>
-        {pages[tab]}
-      </Suspense>
+      {/* Keyed by tab, so moving to another tab clears a crashed page. */}
+      <ErrorBoundary key={tab} what="This page">
+        <Suspense fallback={<p className="py-14 text-sm text-muted">Loading…</p>}>
+          {pages[tab]}
+        </Suspense>
+      </ErrorBoundary>
     </main>
   )
 }
