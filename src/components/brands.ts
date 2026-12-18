@@ -11,7 +11,7 @@ import {
   siApplemusic, siDeezer, siSoundcloud, siSpotify, siTidal, siYoutubemusic,
   siApachekafka, siCelery, siNatsdotio, siRabbitmq, siRedis,
   siAlibabacloud, siApacheflink, siClickhouse, siMongodb, siPostgresql,
-  siDatadog, siElasticsearch, siGooglecloud, siGrafana, siJaeger, siNetdata, siNewrelic, siOpentelemetry, siPrometheus, siSentry, siVictoriametrics,
+  siDatadog, siElasticsearch, siPosthog, siGooglecloud, siGrafana, siJaeger, siNetdata, siNewrelic, siOpentelemetry, siPrometheus, siSentry, siVictoriametrics,
   siPnpm, siPostcss, siPrettier, siRolldown, siRollupdotjs, siSwc, siTsnode, siTurbo, siTypescript, siUnjs, siVite, siVitest, siWebpack, siYarn,
 } from 'simple-icons'
 
@@ -97,7 +97,7 @@ export const LOGOS: Record<string, { path: string; color: string } | { img: stri
   // observability (dark logos lifted for the dark surface; Loki uses Grafana's)
   'obs-prometheus': of(siPrometheus), 'obs-grafana': of(siGrafana), 'obs-loki': of(siGrafana), 'obs-datadog': of(siDatadog, '#a27cd8'), 'obs-new-relic': of(siNewrelic),
   'obs-sentry': of(siSentry, '#f0efec'), 'obs-opentelemetry': of(siOpentelemetry, '#f0efec'), 'obs-elasticsearch': of(siElasticsearch, '#00bfb3'), 'obs-jaeger': of(siJaeger),
-  'obs-netdata': of(siNetdata), 'obs-victoriametrics': of(siVictoriametrics, '#b06fd0'), 'obs-google-cloud-observability': of(siGooglecloud),
+  'obs-netdata': of(siNetdata), 'obs-victoriametrics': of(siVictoriametrics, '#b06fd0'), 'obs-google-cloud-observability': of(siGooglecloud), 'obs-posthog': of(siPosthog, '#f0efec'),
   // Logos Simple Icons lacks, from Iconify (logos, selfhst sets); Azure Monitor uses the Azure mark, Honeycomb its hexagons cut from the wordmark.
   ...Object.fromEntries(['cloudwatch', 'azure-monitor', 'honeycomb', 'signoz', 'beszel', 'zabbix'].map((id) => [`obs-${id}`, { img: `logos/obs/${id}.svg` }])),
   // CDC tools: project avatars from GitHub for Debezium, Conduit, Sequin and Estuary; PeerDB uses ClickHouse's mark, Canal Alibaba's.

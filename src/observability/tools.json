@@ -181,6 +181,39 @@
     "year": 2010
   },
   {
+    "id": "posthog",
+    "name": "PostHog",
+    "kind": "hosted",
+    "also": [
+      {
+        "key": "self-hosted",
+        "how": "hobby Docker Compose deploy, officially unsupported and for small volumes"
+      }
+    ],
+    "signals": [
+      "errors",
+      "logs",
+      "alerts",
+      "dashboards"
+    ],
+    "addon": [
+      {
+        "key": "metrics",
+        "how": "product analytics events and trends, not infrastructure metrics"
+      }
+    ],
+    "verdict": "Product analytics first: what users do, with session replay and feature flags, plus error tracking and OpenTelemetry logs linked to the session that hit them. Not a replacement for infrastructure metrics.",
+    "query": "HogQL (SQL), visual insights",
+    "retention": "1 year on the free plan",
+    "pricing": "usage-based with a monthly free tier (1M events, 5,000 recordings, 100k exceptions, 10 GB of logs)",
+    "license": "MIT (core), ee/ separate",
+    "lang": "Python",
+    "repo": "https://github.com/PostHog/posthog",
+    "site": "https://posthog.com",
+    "stars": 41628,
+    "year": 2020
+  },
+  {
     "id": "signoz",
     "name": "SigNoz",
     "kind": "self-hosted",
