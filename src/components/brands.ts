@@ -10,6 +10,7 @@ import {
   siArc, siBrave, siDuckduckgo, siEcosia, siGnuicecat, siMeizu, siFirefoxbrowser, siFloorp, siGooglechrome, siHelium, siLibrewolf, siMullvad, siOpera, siSafari, siSamsung, siTorbrowser, siVivaldi, siZenbrowser,
   siApplemusic, siDeezer, siSoundcloud, siSpotify, siTidal, siYoutubemusic,
   siApachekafka, siCelery, siNatsdotio, siRabbitmq, siRedis,
+  siAlibabacloud, siApacheflink, siClickhouse, siMongodb, siPostgresql,
   siDatadog, siElasticsearch, siGooglecloud, siGrafana, siJaeger, siNetdata, siNewrelic, siOpentelemetry, siPrometheus, siSentry, siVictoriametrics,
   siPnpm, siPostcss, siPrettier, siRolldown, siRollupdotjs, siSwc, siTsnode, siTurbo, siTypescript, siUnjs, siVite, siVitest, siWebpack, siYarn,
 } from 'simple-icons'
@@ -99,6 +100,10 @@ export const LOGOS: Record<string, { path: string; color: string } | { img: stri
   'obs-netdata': of(siNetdata), 'obs-victoriametrics': of(siVictoriametrics, '#b06fd0'), 'obs-google-cloud-observability': of(siGooglecloud),
   // Logos Simple Icons lacks, from Iconify (logos, selfhst sets); Azure Monitor uses the Azure mark, Honeycomb its hexagons cut from the wordmark.
   ...Object.fromEntries(['cloudwatch', 'azure-monitor', 'honeycomb', 'signoz', 'beszel', 'zabbix'].map((id) => [`obs-${id}`, { img: `logos/obs/${id}.svg` }])),
+  // CDC tools: project avatars from GitHub for Debezium, Conduit, Sequin and Estuary; PeerDB uses ClickHouse's mark, Canal Alibaba's.
+  'cdc-flink-cdc': of(siApacheflink), 'cdc-peerdb': of(siClickhouse), 'cdc-canal': of(siAlibabacloud), 'cdc-mongodb-change-streams': of(siMongodb), 'cdc-postgres-logical-replication': of(siPostgresql), 'cdc-google-datastream': of(siGooglecloud),
+  ...Object.fromEntries(['debezium', 'conduit', 'sequin', 'estuary-flow'].map((id) => [`cdc-${id}`, { img: `logos/cdc/${id}.png` }])),
+  'cdc-dynamodb-streams': { img: 'logos/cdc/dynamodb-streams.svg' },
   'mq-kafka': of(siApachekafka, '#f0efec'), 'mq-rabbitmq': of(siRabbitmq), 'mq-nats': of(siNatsdotio), 'mq-redis': of(siRedis), 'mq-celery': of(siCelery),
   ...Object.fromEntries(['nsq', 'zeromq', 'vernemq', 'graphile-worker', 'liftbridge', 'activemq'].map((id) => [`mq-${id}`, { img: `logos/mq/${id}.png` }])),
   'mq-amazon-sqs': { img: 'logos/mq/amazon-sqs.svg' }, 'mq-bull': { img: 'logos/mq/bull.svg' },

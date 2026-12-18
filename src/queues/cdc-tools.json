@@ -1,0 +1,282 @@
+[
+  {
+    "id": "canal",
+    "name": "Canal",
+    "kind": "connector",
+    "verdict": "Alibaba’s MySQL binlog reader, widely used in China; pretends to be a MySQL replica.",
+    "sources": [
+      "MySQL",
+      "MariaDB"
+    ],
+    "targets": "Kafka, RocketMQ, RabbitMQ, Pulsar, Elasticsearch",
+    "kafka": "no",
+    "run": "server plus client or adapter processes",
+    "status": "",
+    "license": "Apache-2.0",
+    "lang": "Java",
+    "repo": "https://github.com/alibaba/canal",
+    "site": "",
+    "stars": 29747,
+    "year": 2013
+  },
+  {
+    "id": "debezium",
+    "name": "Debezium",
+    "kind": "connector",
+    "verdict": "The standard: log-based CDC for most databases, run in Kafka Connect, or as Debezium Server to publish to Kinesis, Pub/Sub, NATS or Redis without Kafka.",
+    "sources": [
+      "PostgreSQL",
+      "MySQL",
+      "MariaDB",
+      "MongoDB",
+      "SQL Server",
+      "Oracle",
+      "Db2",
+      "Cassandra",
+      "Spanner",
+      "Vitess"
+    ],
+    "targets": "Kafka; with Debezium Server: Kinesis, Pub/Sub, Pulsar, NATS, Redis, HTTP",
+    "kafka": "optional",
+    "run": "Kafka Connect cluster, or Debezium Server as one process",
+    "status": "",
+    "license": "Apache-2.0",
+    "lang": "Java",
+    "repo": "https://github.com/debezium/debezium",
+    "site": "https://debezium.io",
+    "stars": 13442,
+    "year": 2016
+  },
+  {
+    "id": "flink-cdc",
+    "name": "Flink CDC",
+    "kind": "pipeline",
+    "verdict": "CDC as a Flink source: read changes and join, filter or aggregate them in the same job. Uses Debezium’s parsers inside.",
+    "sources": [
+      "MySQL",
+      "PostgreSQL",
+      "MongoDB",
+      "Oracle",
+      "SQL Server",
+      "Db2",
+      "TiDB",
+      "OceanBase"
+    ],
+    "targets": "anything Flink writes to: Kafka, Doris, StarRocks, Paimon, Iceberg",
+    "kafka": "no",
+    "run": "a Flink cluster",
+    "status": "",
+    "license": "Apache-2.0",
+    "lang": "Java",
+    "repo": "https://github.com/apache/flink-cdc",
+    "site": "https://nightlies.apache.org/flink/flink-cdc-docs-stable/",
+    "stars": 6496,
+    "year": 2020
+  },
+  {
+    "id": "maxwell",
+    "name": "Maxwell",
+    "kind": "connector",
+    "verdict": "Reads the MySQL binlog and writes each change as JSON. Simple and long-lived, MySQL only.",
+    "sources": [
+      "MySQL",
+      "MariaDB"
+    ],
+    "targets": "Kafka, Kinesis, SQS, SNS, Pub/Sub, RabbitMQ, Redis",
+    "kafka": "no",
+    "run": "one Java process",
+    "status": "",
+    "license": "Apache-2.0",
+    "lang": "Java",
+    "repo": "https://github.com/zendesk/maxwell",
+    "site": "https://maxwells-daemon.io",
+    "stars": 4267,
+    "year": 2015
+  },
+  {
+    "id": "peerdb",
+    "name": "PeerDB",
+    "kind": "pipeline",
+    "verdict": "Fast Postgres replication into ClickHouse; now part of ClickHouse, which runs it as ClickPipes.",
+    "sources": [
+      "PostgreSQL"
+    ],
+    "targets": "ClickHouse, Postgres",
+    "kafka": "no",
+    "run": "self-hosted services, or ClickPipes in ClickHouse Cloud",
+    "status": "",
+    "license": "AGPL-3.0",
+    "lang": "Go",
+    "repo": "https://github.com/PeerDB-io/peerdb",
+    "site": "https://www.peerdb.io",
+    "stars": 3341,
+    "year": 2023
+  },
+  {
+    "id": "sequin",
+    "name": "Sequin",
+    "kind": "pipeline",
+    "verdict": "Postgres changes to queues, search indexes and webhooks from one container, with backfills and filtering.",
+    "sources": [
+      "PostgreSQL"
+    ],
+    "targets": "Kafka, SQS, SNS, NATS, RabbitMQ, Redis, Elasticsearch, Typesense, webhooks",
+    "kafka": "no",
+    "run": "one Docker container",
+    "status": "last release v0.14.6 in February 2026, no commits since",
+    "license": "MIT",
+    "lang": "Elixir",
+    "repo": "https://github.com/sequinstream/sequin",
+    "site": "https://sequinstream.com",
+    "stars": 2244,
+    "year": 2024
+  },
+  {
+    "id": "estuary-flow",
+    "name": "Estuary Flow",
+    "kind": "managed",
+    "verdict": "Hosted real-time pipelines from databases and SaaS into warehouses, with a Kafka-compatible API on its own storage.",
+    "sources": [
+      "PostgreSQL",
+      "MySQL",
+      "SQL Server",
+      "Oracle",
+      "MongoDB",
+      "DynamoDB"
+    ],
+    "targets": "warehouses, lakes, Kafka-compatible readers",
+    "kafka": "no",
+    "run": "hosted, or in your own cloud account",
+    "status": "",
+    "license": "BSL 1.1 (runtime)",
+    "lang": "Rust",
+    "repo": "https://github.com/estuary/flow",
+    "site": "https://estuary.dev",
+    "stars": 1000,
+    "year": 2020
+  },
+  {
+    "id": "conduit",
+    "name": "Conduit",
+    "kind": "pipeline",
+    "verdict": "A single Go binary that moves data between connectors. Postgres CDC is solid; other databases are early by its own roadmap.",
+    "sources": [
+      "PostgreSQL",
+      "MySQL",
+      "MongoDB"
+    ],
+    "targets": "Kafka, S3, Postgres, NATS and other connectors",
+    "kafka": "no",
+    "run": "one binary",
+    "status": "",
+    "license": "Apache-2.0",
+    "lang": "Go",
+    "repo": "https://github.com/ConduitIO/conduit",
+    "site": "https://conduit.io",
+    "stars": 618,
+    "year": 2022
+  },
+  {
+    "id": "aws-dms",
+    "name": "AWS DMS",
+    "kind": "managed",
+    "verdict": "AWS’s migration service with ongoing replication. Good for moving a database; less suited to a long-running event stream.",
+    "sources": [
+      "Oracle",
+      "SQL Server",
+      "MySQL",
+      "PostgreSQL",
+      "MongoDB",
+      "Db2"
+    ],
+    "targets": "databases, S3, Kinesis, Kafka (MSK), Redshift, OpenSearch",
+    "kafka": "no",
+    "run": "hosted on AWS",
+    "status": "",
+    "license": "proprietary",
+    "lang": "",
+    "repo": "",
+    "site": "https://aws.amazon.com/dms/",
+    "stars": null,
+    "year": 2016
+  },
+  {
+    "id": "dynamodb-streams",
+    "name": "DynamoDB Streams",
+    "kind": "built-in",
+    "verdict": "Every write to a DynamoDB table becomes a stream record for 24 hours; Lambda reads it with nothing else to run.",
+    "sources": [
+      "DynamoDB"
+    ],
+    "targets": "Lambda, or any Kinesis client",
+    "kafka": "no",
+    "run": "a table setting",
+    "status": "",
+    "license": "proprietary",
+    "lang": "",
+    "repo": "",
+    "site": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html",
+    "stars": null,
+    "year": 2014
+  },
+  {
+    "id": "google-datastream",
+    "name": "Google Datastream",
+    "kind": "managed",
+    "verdict": "Google Cloud’s serverless CDC, built to land database changes in BigQuery.",
+    "sources": [
+      "MySQL",
+      "PostgreSQL",
+      "Oracle",
+      "SQL Server"
+    ],
+    "targets": "BigQuery, Cloud Storage",
+    "kafka": "no",
+    "run": "hosted on Google Cloud",
+    "status": "",
+    "license": "proprietary",
+    "lang": "",
+    "repo": "",
+    "site": "https://cloud.google.com/datastream",
+    "stars": null,
+    "year": 2021
+  },
+  {
+    "id": "mongodb-change-streams",
+    "name": "MongoDB change streams",
+    "kind": "built-in",
+    "verdict": "Your app subscribes to changes on a collection directly and resumes from a token after a restart.",
+    "sources": [
+      "MongoDB"
+    ],
+    "targets": "your own code",
+    "kafka": "no",
+    "run": "a replica set or sharded cluster",
+    "status": "",
+    "license": "SSPL (server)",
+    "lang": "",
+    "repo": "",
+    "site": "https://www.mongodb.com/docs/manual/changeStreams/",
+    "stars": null,
+    "year": 2017
+  },
+  {
+    "id": "postgres-logical-replication",
+    "name": "Postgres logical replication",
+    "kind": "built-in",
+    "verdict": "What Debezium, Sequin and PeerDB read underneath: a replication slot plus an output plugin such as pgoutput or wal2json.",
+    "sources": [
+      "PostgreSQL"
+    ],
+    "targets": "your own code, or another Postgres",
+    "kafka": "no",
+    "run": "a replication slot; watch how much WAL it holds",
+    "status": "",
+    "license": "PostgreSQL",
+    "lang": "",
+    "repo": "",
+    "site": "https://www.postgresql.org/docs/current/logical-replication.html",
+    "stars": null,
+    "year": 2017
+  }
+]

@@ -101,6 +101,9 @@ const MQ_FIELDS = ['delivery', 'ordering', 'replay', 'consume', 'protocol']
 const observability = []
 const OBS_KINDS = ['cloud', 'hosted', 'self-hosted', 'standard']
 const OBS_SIGNALS = ['metrics', 'logs', 'traces', 'errors', 'alerts', 'dashboards']
+// CDC tools: every note with a `cdc` property (the cdc folder).
+const cdcTools = []
+const CDC_KINDS = ['connector', 'pipeline', 'managed', 'built-in']
 const OBS_NAMES = { prometheus: 'Prometheus', grafana: 'Grafana', netdata: 'Netdata', beszel: 'Beszel', zabbix: 'Zabbix' }
 // "key: how" list entries, where key must be one of `allowed` (and not `not`).
 const howList = (file, prop, list, allowed, not) => (list ?? []).map((s) => {
@@ -144,6 +147,29 @@ for (const file of walk(root)) {
       year: Number(fm.first_release),
       also,
       ...Object.fromEntries(MQ_FIELDS.map((k) => [k, str(fm[k])])),
+    })
+  }
+  if (fm?.cdc != null) {
+    if (!CDC_KINDS.includes(fm.cdc)) throw new Error(`${file}: cdc must be one of ${CDC_KINDS.join(', ')}`)
+    for (const k of ['verdict', 'first_release', 'sources', 'targets', 'kafka', 'run']) if (!fm[k]) throw new Error(`${file}: CDC note needs ${k}`)
+    if (!['yes', 'no', 'optional'].includes(fm.kafka)) throw new Error(`${file}: kafka must be yes, no or optional`)
+    const stem = basename(file, '.md')
+    cdcTools.push({
+      id: stem.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+      name: stem,
+      kind: fm.cdc,
+      verdict: fm.verdict,
+      sources: fm.sources.map(String),
+      targets: str(fm.targets),
+      kafka: fm.kafka,
+      run: str(fm.run),
+      status: str(fm.status),
+      license: str(fm.license),
+      lang: str(fm.language),
+      repo: str(fm.repo),
+      site: str(fm.site),
+      stars: typeof fm.stars === 'number' ? fm.stars : null,
+      year: Number(fm.first_release),
     })
   }
   if (fm?.obs != null) {
@@ -440,6 +466,9 @@ for (const file of walk(root)) {
 queues.sort((a, b) => (b.stars ?? 0) - (a.stars ?? 0))
 writeFileSync(new URL('../src/queues/queues.json', import.meta.url), JSON.stringify(queues, null, 2) + '\n')
 console.log(`wrote ${queues.length} queue notes to src/queues/queues.json`)
+cdcTools.sort((a, b) => (b.stars ?? 0) - (a.stars ?? 0))
+writeFileSync(new URL('../src/queues/cdc-tools.json', import.meta.url), JSON.stringify(cdcTools, null, 2) + '\n')
+console.log(`wrote ${cdcTools.length} CDC tool notes to src/queues/cdc-tools.json`)
 observability.sort((a, b) => (b.stars ?? 0) - (a.stars ?? 0))
 writeFileSync(new URL('../src/observability/tools.json', import.meta.url), JSON.stringify(observability, null, 2) + '\n')
 console.log(`wrote ${observability.length} observability notes to src/observability/tools.json`)

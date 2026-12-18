@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { BrandIcon } from '../components/BrandIcon.tsx'
 import { Section } from '../components/Section.tsx'
 import { Cdc } from './sections/Cdc.tsx'
+import { CdcTools } from './sections/CdcTools.tsx'
 import { Chooser } from './sections/Chooser.tsx'
 import { Compare } from './sections/Compare.tsx'
 import { Matrix } from './sections/Matrix.tsx'
@@ -51,6 +52,10 @@ export function QueuesPage() {
 
       <Section n="08" title="Getting database changes onto a topic" lead="A service that saves a row and also publishes an event has two writes that can fail apart. Change data capture (CDC) publishes from the database's own log instead, and an outbox table decides what the event looks like. Step through all three.">
         <Cdc />
+      </Section>
+
+      <Section n="09" title="Debezium and the alternatives" lead="Every CDC tool in my notes, grouped by how much you run: connectors that publish to a broker, pipelines with their own runtime, managed services, and the change streams some databases have built in. Pick your database to narrow the list.">
+        <CdcTools />
       </Section>
     </>
   )
