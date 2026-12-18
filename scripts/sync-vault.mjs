@@ -104,6 +104,10 @@ const OBS_SIGNALS = ['metrics', 'logs', 'traces', 'errors', 'alerts', 'dashboard
 // CDC tools: every note with a `cdc` property (the cdc folder).
 const cdcTools = []
 const CDC_KINDS = ['connector', 'pipeline', 'managed', 'built-in']
+// Serverless platforms: every note with a `faas` property (the serverless folder).
+const faas = []
+const FAAS_KINDS = ['functions', 'edge', 'platform', 'containers', 'self-hosted']
+const FAAS_TRIGGERS = ['http', 'queue', 'schedule', 'storage', 'database']
 const OBS_NAMES = { prometheus: 'Prometheus', grafana: 'Grafana', netdata: 'Netdata', beszel: 'Beszel', zabbix: 'Zabbix' }
 // "key: how" list entries, where key must be one of `allowed` (and not `not`).
 const howList = (file, prop, list, allowed, not) => (list ?? []).map((s) => {
@@ -164,6 +168,37 @@ for (const file of walk(root)) {
       kafka: fm.kafka,
       run: str(fm.run),
       status: str(fm.status),
+      license: str(fm.license),
+      lang: str(fm.language),
+      repo: str(fm.repo),
+      site: str(fm.site),
+      stars: typeof fm.stars === 'number' ? fm.stars : null,
+      year: Number(fm.first_release),
+    })
+  }
+  if (fm?.faas != null) {
+    if (!FAAS_KINDS.includes(fm.faas)) throw new Error(`${file}: faas must be one of ${FAAS_KINDS.join(', ')}`)
+    for (const k of ['verdict', 'first_release', 'runtimes', 'triggers', 'concurrency', 'scale_to_zero', 'cold_start', 'pricing']) if (!fm[k]) throw new Error(`${file}: serverless note needs ${k}`)
+    const triggers = fm.triggers.map(String)
+    if (triggers.some((x) => !FAAS_TRIGGERS.includes(x))) throw new Error(`${file}: triggers must be from ${FAAS_TRIGGERS.join(', ')}`)
+    if (!['one', 'many'].includes(fm.concurrency)) throw new Error(`${file}: concurrency must be one or many`)
+    if (!['yes', 'no', 'paid'].includes(fm.scale_to_zero)) throw new Error(`${file}: scale_to_zero must be yes, no or paid`)
+    if (fm.faas_cloud != null && !['aws', 'azure', 'gcp'].includes(fm.faas_cloud)) throw new Error(`${file}: faas_cloud must be aws, azure or gcp`)
+    const stem = basename(file, '.md')
+    faas.push({
+      id: stem.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-+$/, ''),
+      name: stem,
+      kind: fm.faas,
+      cloud: str(fm.faas_cloud),
+      verdict: fm.verdict,
+      runtimes: str(fm.runtimes),
+      triggers,
+      maxDuration: str(fm.max_duration),
+      memory: str(fm.memory),
+      concurrency: fm.concurrency,
+      scaleToZero: fm.scale_to_zero,
+      coldStart: str(fm.cold_start),
+      pricing: str(fm.pricing),
       license: str(fm.license),
       lang: str(fm.language),
       repo: str(fm.repo),
@@ -469,6 +504,8 @@ console.log(`wrote ${queues.length} queue notes to src/queues/queues.json`)
 cdcTools.sort((a, b) => (b.stars ?? 0) - (a.stars ?? 0))
 writeFileSync(new URL('../src/queues/cdc-tools.json', import.meta.url), JSON.stringify(cdcTools, null, 2) + '\n')
 console.log(`wrote ${cdcTools.length} CDC tool notes to src/queues/cdc-tools.json`)
+writeFileSync(new URL('../src/serverless/platforms.json', import.meta.url), JSON.stringify(faas.sort((a, b) => a.year - b.year), null, 2) + '\n')
+console.log(`wrote ${faas.length} serverless notes to src/serverless/platforms.json`)
 observability.sort((a, b) => (b.stars ?? 0) - (a.stars ?? 0))
 writeFileSync(new URL('../src/observability/tools.json', import.meta.url), JSON.stringify(observability, null, 2) + '\n')
 console.log(`wrote ${observability.length} observability notes to src/observability/tools.json`)

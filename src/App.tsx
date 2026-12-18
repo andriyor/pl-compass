@@ -41,6 +41,7 @@ const TestingPage = tool('TestingPage')
 const PackagesPage = lazy(() => import('./packages/PackagesPage.tsx').then((m) => ({ default: m.PackagesPage })))
 const LanguagesPage = lazy(() => import('./languages/LanguagesPage.tsx').then((m) => ({ default: m.LanguagesPage })))
 const QueuesPage = lazy(() => import('./queues/QueuesPage.tsx').then((m) => ({ default: m.QueuesPage })))
+const ServerlessPage = lazy(() => import('./serverless/ServerlessPage.tsx').then((m) => ({ default: m.ServerlessPage })))
 const ObservabilityPage = lazy(() => import('./observability/ObservabilityPage.tsx').then((m) => ({ default: m.ObservabilityPage })))
 const OrmsPage = lazy(() => import('./orms/OrmsPage.tsx').then((m) => ({ default: m.OrmsPage })))
 
@@ -108,6 +109,7 @@ export default function App() {
     databases: <DatabasesPage />,
     queues: <QueuesPage />,
     observability: <ObservabilityPage />,
+    serverless: <ServerlessPage />,
     orms: <OrmsPage group={group} onGroup={setGroup} onFrameworks={frameworksFor} />,
     languages: <LanguagesPage onFrameworks={frameworksFor} />,
   }

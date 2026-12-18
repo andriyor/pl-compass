@@ -11,6 +11,7 @@ import {
   siApplemusic, siDeezer, siSoundcloud, siSpotify, siTidal, siYoutubemusic,
   siApachekafka, siCelery, siNatsdotio, siRabbitmq, siRedis,
   siAlibabacloud, siApacheflink, siClickhouse, siMongodb, siPostgresql,
+  siFastly, siFlydotio, siKnative, siNetlify, siOpenfaas, siVercel,
   siDatadog, siElasticsearch, siPosthog, siGooglecloud, siGrafana, siJaeger, siNetdata, siNewrelic, siOpentelemetry, siPrometheus, siSentry, siVictoriametrics,
   siPnpm, siPostcss, siPrettier, siRolldown, siRollupdotjs, siSwc, siTsnode, siTurbo, siTypescript, siUnjs, siVite, siVitest, siWebpack, siYarn,
 } from 'simple-icons'
@@ -99,6 +100,10 @@ export const LOGOS: Record<string, { path: string; color: string } | { img: stri
   'obs-sentry': of(siSentry, '#f0efec'), 'obs-opentelemetry': of(siOpentelemetry, '#f0efec'), 'obs-elasticsearch': of(siElasticsearch, '#00bfb3'), 'obs-jaeger': of(siJaeger),
   'obs-netdata': of(siNetdata), 'obs-victoriametrics': of(siVictoriametrics, '#b06fd0'), 'obs-google-cloud-observability': of(siGooglecloud), 'obs-posthog': of(siPosthog, '#f0efec'),
   // Logos Simple Icons lacks, from Iconify (logos, selfhst sets); Azure Monitor uses the Azure mark, Honeycomb its hexagons cut from the wordmark.
+  ...Object.fromEntries(['aws-lambda', 'aws-fargate', 'cloud-run', 'cloud-run-functions'].map((id) => [`faas-${id}`, { img: `logos/faas/${id}.svg` }])),
+  'faas-azure-functions': { img: 'logos/faas/azure.svg' }, 'faas-azure-container-apps': { img: 'logos/faas/azure.svg' },
+  'faas-cloudflare-workers': of(siCloudflareworkers), 'faas-vercel-functions': of(siVercel, '#f0efec'), 'faas-netlify-functions': of(siNetlify, '#32e6e2'),
+  'faas-deno-deploy': DENO, 'faas-fastly-compute': of(siFastly), 'faas-fly-io': of(siFlydotio, '#a78bfa'), 'faas-knative': of(siKnative, '#4a9fe8'), 'faas-openfaas': of(siOpenfaas),
   ...Object.fromEntries(['cloudwatch', 'azure-monitor', 'honeycomb', 'signoz', 'beszel', 'zabbix'].map((id) => [`obs-${id}`, { img: `logos/obs/${id}.svg` }])),
   // CDC tools: project avatars from GitHub for Debezium, Conduit, Sequin and Estuary; PeerDB uses ClickHouse's mark, Canal Alibaba's.
   'cdc-flink-cdc': of(siApacheflink), 'cdc-peerdb': of(siClickhouse), 'cdc-canal': of(siAlibabacloud), 'cdc-mongodb-change-streams': of(siMongodb), 'cdc-postgres-logical-replication': of(siPostgresql), 'cdc-google-datastream': of(siGooglecloud),

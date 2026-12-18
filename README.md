@@ -60,6 +60,16 @@ A tab (`#observability`) under Back end, built from every vault note with an `ob
 4. **What each tool covers.** A dot matrix of every tool against metrics, logs, traces, errors, alerts and dashboards: filled for built in (`obs_signals`), a ring for a companion product or add-on (`obs_addon`, each "signal: how").
 5. **Compare the tools.** Query language, default retention, pricing, licence and stars, grouped by cloud, hosted, self-hosted and standard, with "also" tags for other ways to run a tool (`obs_also`). `pnpm sync` writes them to `src/observability/tools.json`.
 
+### Serverless tab
+
+A tab (`#serverless`) under Back end, built from every vault note with a `faas` property (the `CICD/serverless` folder):
+
+1. **How a function runs.** Five moments (first request, a second later, three at once, quiet, quiet for a while) with instances starting, warm, frozen and reclaimed, once with one request per instance (Lambda) and once with many (Cloud Run, Workers). Frames in `src/serverless/coldstart.ts`.
+2. **What starts a function.** Every platform against HTTP, queue or stream, schedule, file upload and row change (`triggers`), with how queue triggers poll and retry.
+3. **Function or server?** Requests, duration, memory and architecture give a Lambda bill at list price, free tier included, against the monthly price of a server you enter, with the break-even traffic. Maths in `src/serverless/cost.ts`.
+4. **Which one for me?** Four questions (your cloud, what it will do, handlers or a container, who runs the platform) rank every platform from the notes' `faas_cloud`, `triggers`, `max_duration`, `concurrency`, `scale_to_zero` and `license`.
+5. **Compare the platforms.** Runtimes, longest run, memory, cold start, scale to zero, pricing and licence, grouped by cloud functions, edge, hosting platforms, serverless containers and Kubernetes. `pnpm sync` writes them to `src/serverless/platforms.json`.
+
 ### Editors tab
 
 A tab (`#editors`) under Dev, built from every `type: editor` note in the vault:

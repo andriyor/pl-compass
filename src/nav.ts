@@ -1,4 +1,4 @@
-import { Activity, AppWindow, Bot, Globe, Braces, CodeXml, Command, Database, FileCode2, FolderOpen, HouseWifi, Laptop, Wallet, ListChecks, Music, Send, Server, Smartphone, SquareTerminal } from 'lucide-react'
+import { Activity, Zap, AppWindow, Bot, Globe, Braces, CodeXml, Command, Database, FileCode2, FolderOpen, HouseWifi, Laptop, Wallet, ListChecks, Music, Send, Server, Smartphone, SquareTerminal } from 'lucide-react'
 import { Cpu, FlaskConical, Hammer, Languages, Layers, Package, PanelsTopLeft, ShieldCheck, TableProperties, WandSparkles, Workflow } from 'lucide-react'
 import { createElement, type ComponentType } from 'react'
 import { siObsidian } from 'simple-icons'
@@ -58,6 +58,7 @@ export const TREE: Node[] = [
           { label: 'ORMs', tab: 'orms', icon: TableProperties },
           { label: 'Queues', tab: 'queues', icon: Workflow },
           { label: 'Observability', tab: 'observability', icon: Activity },
+          { label: 'Serverless', tab: 'serverless', icon: Zap },
         ],
       },
       { label: 'Databases', tab: 'databases', icon: Database },

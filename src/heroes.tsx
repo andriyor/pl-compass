@@ -9,6 +9,7 @@ import { GUIS } from './gui/guis.ts'
 import { ORMS } from './orms/orms.ts'
 import { QUEUES } from './queues/queues.ts'
 import { TOOLS as OBS_TOOLS } from './observability/tools.ts'
+import { PLATFORMS as FAAS } from './serverless/platforms.ts'
 import { PMS } from './packages/packages.ts'
 import FINANCE_APPS from './setup/financeapps.json' with { type: 'json' }
 
@@ -161,6 +162,10 @@ export const HEROES = {
   observability: {
     title: <>Did it <span className="text-ch">break</span>, and would anyone <span className="text-gc">know</span>?</>,
     lead: <>Metrics, logs and traces: what each one tells you, which alarm actually fires when a service fails, and {OBS_TOOLS.length} tools from CloudWatch to Prometheus side by side.</>,
+  },
+  serverless: {
+    title: <>No server, until a <span className="text-ch">request</span> starts one.</>,
+    lead: <>How a function starts cold and stays warm, what can trigger it, when Lambda is cheaper than a server, and {FAAS.length} platforms from Lambda to Knative side by side.</>,
   },
   orms: {
     title: <>How far from <span className="text-gc">SQL</span> do you want to be?</>,
