@@ -346,5 +346,55 @@
     "site": "https://fly.io",
     "stars": null,
     "year": 2022
+  },
+  {
+    "id": "supabase-edge-functions",
+    "name": "Supabase Edge Functions",
+    "kind": "platform",
+    "cloud": "",
+    "verdict": "TypeScript functions next to a Supabase Postgres: called from your app, on a schedule with pg_cron, or by a database webhook when a row changes. Short limits: 2 s of CPU and 256 MB per worker.",
+    "runtimes": "TypeScript, JavaScript (Deno), WebAssembly",
+    "triggers": [
+      "http",
+      "schedule",
+      "database"
+    ],
+    "maxDuration": "150 s on Free, 400 s on Pro; 2 s of CPU time, waiting on I/O does not count",
+    "memory": "256 MB",
+    "concurrency": "many",
+    "scaleToZero": "yes",
+    "coldStart": "a Deno isolate: fast, slower with a large bundle",
+    "pricing": "Free: 500,000 invocations a month. Pro ($25 a month): 2M, then $2 per million",
+    "license": "proprietary (Edge Runtime MIT)",
+    "lang": "",
+    "repo": "https://github.com/supabase/edge-runtime",
+    "site": "https://supabase.com/edge-functions",
+    "stars": null,
+    "year": 2022
+  },
+  {
+    "id": "cloudflare-containers",
+    "name": "Cloudflare Containers",
+    "kind": "containers",
+    "cloud": "",
+    "verdict": "Any container, started on demand by a Worker on Cloudflare’s network: for code that can’t run in a Worker (a full Linux toolchain, more memory). Each instance belongs to a Durable Object and sleeps when idle.",
+    "runtimes": "any container image",
+    "triggers": [
+      "http",
+      "queue",
+      "schedule"
+    ],
+    "maxDuration": "none while active; sleeps after an idle timeout, 10 min by default",
+    "memory": "256 MiB to 12 GiB",
+    "concurrency": "many",
+    "scaleToZero": "yes",
+    "coldStart": "a container start: seconds",
+    "pricing": "Workers Paid ($5 a month) with an allowance, then per GiB-second of memory, per vCPU-second of active CPU, and disk; nothing while asleep",
+    "license": "proprietary",
+    "lang": "",
+    "repo": "",
+    "site": "https://developers.cloudflare.com/containers/",
+    "stars": null,
+    "year": 2025
   }
 ]

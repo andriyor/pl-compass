@@ -10,7 +10,7 @@ export type Scored = { p: Platform; score: number; why: string[] };
 
 const CLOUD_NAME = { aws: "AWS", azure: "Azure", gcp: "Google Cloud" } as const;
 const ANY_CONTAINER = (p: Platform) => p.runtimes.includes("any container");
-const NO_LIMIT = (p: Platform) => ["none", "you set it"].includes(p.maxDuration);
+const NO_LIMIT = (p: Platform) => p.maxDuration.startsWith("none") || p.maxDuration === "you set it";
 
 // shortcut: hand-tuned weights for teaching, not a benchmark.
 export function recommend(a: Answers): Scored[] {
