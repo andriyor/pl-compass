@@ -113,3 +113,43 @@ export const PICKS: { when: string; use: StyleId[]; why: string }[] = [
   { when: 'Tools and editors talking to a local or remote process', use: ['jsonrpc'], why: 'A tiny envelope over stdio or a socket: LSP and MCP both use it.' },
   { when: 'Integrating with an older bank, payment or government system', use: ['soap'], why: 'It’s what they offer; generate the client from their WSDL.' },
 ]
+
+// Where a REST API's OpenAPI document comes from. `from` is what you write, `to` is what checks or produces the spec.
+export const CONTRACTS: ImportForm[] = [
+  {
+    id: 'spec-first',
+    title: 'Hand-written spec',
+    from: { file: 'openapi.yaml', code: 'paths:\n  /users/{id}:\n    get:\n      description: >\n        Prose you write once, for people.\n      responses:\n        "200": { $ref: "#/components/schemas/User" }' },
+    to: { file: 'routes.ts', code: 'app.get("/users/:id", (req, res) => {\n  const id = Number(req.params.id)\n  if (!Number.isInteger(id)) return res.sendStatus(400)\n  res.json(findUser(id))   // nothing checks this matches the YAML\n})' },
+    get: 'The YAML is the contract, and the routes and their validation are written separately by hand.',
+    note: 'Good for docs with real prose and for designing the API before building it. The catch is drift: rename a field in code and the spec still promises the old one, with nothing to tell you. Fine while the API is small or frozen; risky once many people change routes.',
+    links: [['OpenAPI: getting started', 'https://learn.openapis.org/']],
+  },
+  {
+    id: 'spec-checked',
+    title: 'Hand-written spec, checked',
+    from: { file: 'openapi.yaml', code: '# same hand-written file\npaths:\n  /users/{id}:\n    get: ...' },
+    to: { file: 'app.ts', code: 'import * as OpenApiValidator from "express-openapi-validator"\n\napp.use(OpenApiValidator.middleware({\n  apiSpec: "./openapi.yaml",\n  validateRequests: true,\n  validateResponses: true, // in tests: a mismatch fails CI\n}))' },
+    get: 'Keep writing the YAML, but make the server or the test suite validate real requests and responses against it.',
+    note: 'The cheap fix for an existing hand-written spec: no route rewrites, and drift turns into a failing test instead of wrong docs. Response validation costs time per request, so many teams turn it on in tests and staging only. The spec still has to be updated by hand; the check only tells you when you forgot.',
+    links: [['express-openapi-validator', 'https://github.com/cdimascio/express-openapi-validator']],
+  },
+  {
+    id: 'code-first-fastapi',
+    title: 'Generated: FastAPI',
+    from: { file: 'main.py', code: 'class User(BaseModel):\n    id: int\n    name: str\n\n@app.get("/users/{id}")\ndef get_user(id: int) -> User:\n    return find_user(id)' },
+    to: { file: 'GET /openapi.json', code: '{ "paths": { "/users/{id}": { "get": {\n  "parameters": [{ "name": "id",\n    "schema": { "type": "integer" } }],\n  "responses": { "200": { "content": {\n    "application/json": { "schema":\n      { "$ref": "#/components/schemas/User" } } } } }\n} } } }', lang: 'json' },
+    get: 'Type hints and Pydantic models are the contract: the same types validate input, serialize output and produce the spec, served at /openapi.json with docs at /docs.',
+    note: 'The spec can’t drift, because it is read from the code that runs. Validation comes free from the same types. Long prose and examples are clumsier, written as docstrings and field descriptions, and the API is designed by writing code rather than a document.',
+    links: [['FastAPI: first steps', 'https://fastapi.tiangolo.com/tutorial/first-steps/']],
+  },
+  {
+    id: 'code-first-fastify',
+    title: 'Generated: Fastify',
+    from: { file: 'server.ts', code: 'await app.register(swagger, {\n  openapi: { info: { title: "Users", version: "1.0.0" } },\n}) // before the routes\n\napp.get("/users/:id", { schema: {\n  params: { type: "object",\n    properties: { id: { type: "integer" } } },\n  response: { 200: UserSchema },\n} }, (req) => findUser(req.params.id))' },
+    to: { file: 'after app.ready()', code: 'app.swagger()              // the OpenAPI document\napp.swagger({ yaml: true }) // the same, as YAML', lang: 'typescript' },
+    get: 'Each route declares a JSON Schema; Fastify validates requests and serializes responses with it, and @fastify/swagger collects the schemas into the spec.',
+    note: 'The Node answer to FastAPI. In Express there is no built-in schema per route, so code-first means adding one yourself, usually Zod plus zod-to-openapi; on an existing API that is a rewrite of every route, which is why the checked hand-written spec is often the better move there.',
+    links: [['@fastify/swagger', 'https://github.com/fastify/fastify-swagger'], ['zod-to-openapi', 'https://github.com/asteasolutions/zod-to-openapi']],
+  },
+]

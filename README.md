@@ -43,6 +43,7 @@ A hand-written tab (`#api-styles`) under Back end, in `src/api-styles/styles.ts`
 1. **Each style, defined and called.** REST, GraphQL, gRPC, tRPC, JSON-RPC, SOAP, WebSocket, server-sent events and webhooks: what the server declares next to what a call looks like, what you get, and when to use it.
 2. **Side by side.** Transport, format, contract, who starts, streaming, HTTP caching and browser support per style.
 3. **Which one for my project?** Common situations and the style that fits each.
+4. **Where the OpenAPI spec comes from.** A hand-written spec, the same spec checked against real traffic (express-openapi-validator), and specs generated from code (FastAPI, Fastify with @fastify/swagger), with when each fits.
 
 ### Queues tab
 

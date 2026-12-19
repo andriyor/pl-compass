@@ -1,6 +1,6 @@
 import { ImportForms } from '../components/ImportForms.tsx'
 import { Section } from '../components/Section.tsx'
-import { COLUMNS, COMPARE, PICKS, STYLES } from './styles.ts'
+import { COLUMNS, COMPARE, CONTRACTS, PICKS, STYLES } from './styles.ts'
 
 const title = (id: string) => STYLES.find((s) => s.id === id)!.title
 
@@ -52,6 +52,9 @@ export function ApiStylesPage() {
       </Section>
       <Section n="03" title="Which one for my project?" lead="Most systems use more than one: REST or GraphQL for clients, gRPC between services, webhooks from partners, SSE or WebSocket for live updates.">
         <Picks />
+      </Section>
+      <Section n="04" title="Where the OpenAPI spec comes from" lead="Written by hand, checked against the running server, or generated from the code. Generated can't drift, so start there on a new API; on an existing hand-written one, adding a check is usually worth more than a rewrite.">
+        <ImportForms forms={CONTRACTS} />
       </Section>
     </>
   )
