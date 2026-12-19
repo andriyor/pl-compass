@@ -1,8 +1,20 @@
 import { useState } from 'react'
 import { Section } from '../components/Section.tsx'
-import { COMPARE, FORMS, formatOf, type Ext, type PkgType } from './imports.ts'
+import { COMPARE, COMPARE_LINKS, FORMS, RESOLVER_LINKS, formatOf, type Ext, type PkgType } from './imports.ts'
 
 const tabBtn = (on: boolean) => `rounded-md px-3 py-1.5 text-sm whitespace-nowrap transition ${on ? 'bg-ink text-page shadow' : 'text-ink-2 hover:bg-raised'}`
+
+function Links({ links }: { links: [string, string][] }) {
+  return (
+    <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+      {links.map(([label, url]) => (
+        <a key={url} href={url} target="_blank" rel="noopener noreferrer" className="text-ink-2 underline decoration-axis underline-offset-4 hover:decoration-ink-2">
+          {label} ↗<span className="sr-only"> (opens in a new tab)</span>
+        </a>
+      ))}
+    </p>
+  )
+}
 
 function Code({ file, code }: { file: string; code: string }) {
   return (
@@ -33,6 +45,7 @@ function ImportForms() {
         <p><b className="font-medium text-ink">You get:</b> {f.get}</p>
         <p>{f.note}</p>
         <p className="text-xs text-muted">Works in: {[f.esm && 'ES modules', f.cjs && 'CommonJS'].filter(Boolean).join(' and ')}</p>
+        <Links links={f.links} />
       </div>
     </div>
   )
@@ -108,9 +121,11 @@ export function ModulesPage() {
       </Section>
       <Section n="02" title="ES modules or CommonJS?" lead="JavaScript has two module systems. ES modules are the standard, in browsers and Node; CommonJS is Node’s original, still in many packages. They differ in more than syntax.">
         <Compare />
+        <div className="mt-4"><Links links={COMPARE_LINKS} /></div>
       </Section>
       <Section n="03" title="Which one is this file?" lead="Node picks the module system per file, from the extension, the nearest package.json and, as a last resort, the code itself. Set the three and see what Node does.">
         <Resolver />
+        <div className="mt-4"><Links links={RESOLVER_LINKS} /></div>
       </Section>
     </>
   )

@@ -8,11 +8,13 @@ export type ImportForm = {
   note: string
   esm: boolean
   cjs: boolean
+  links: [label: string, url: string][]
 }
 
 export const FORMS: ImportForm[] = [
   {
     id: 'named',
+    links: [['MDN: import', 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import'], ['MDN: export', 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/export']],
     title: 'Named',
     from: { file: 'math.js', code: 'export function add(a, b) {\n  return a + b\n}\nexport const PI = 3.14159' },
     to: { file: 'app.js', code: "import { add, PI } from './math.js'\n\nadd(PI, 1)" },
@@ -23,6 +25,7 @@ export const FORMS: ImportForm[] = [
   },
   {
     id: 'default',
+    links: [['MDN: import', 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import'], ['MDN: export', 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/export']],
     title: 'Default',
     from: { file: 'cart.js', code: 'export default class Cart {\n  items = []\n}' },
     to: { file: 'app.js', code: "import Cart from './cart.js'\nimport Basket from './cart.js' // same thing, any name" },
@@ -33,6 +36,7 @@ export const FORMS: ImportForm[] = [
   },
   {
     id: 'mixed',
+    links: [['MDN: import', 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import']],
     title: 'Default + named',
     from: { file: 'react', code: 'export default React\nexport { useState, useEffect }' },
     to: { file: 'app.js', code: "import React, { useState } from 'react'" },
@@ -43,6 +47,7 @@ export const FORMS: ImportForm[] = [
   },
   {
     id: 'rename',
+    links: [['MDN: import', 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import']],
     title: 'Rename (as)',
     from: { file: 'math.js', code: 'export function add(a, b) { return a + b }' },
     to: { file: 'app.js', code: "import { add as sum } from './math.js'\nimport { add } from './vectors.js' // no clash now" },
@@ -53,6 +58,7 @@ export const FORMS: ImportForm[] = [
   },
   {
     id: 'namespace',
+    links: [['MDN: import', 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import'], ['import/no-namespace (ESLint)', 'https://github.com/import-js/eslint-plugin-import/blob/main/docs/rules/no-namespace.md'], ['import/no-namespace (Oxlint)', 'https://oxc.rs/docs/guide/usage/linter/rules/import/no-namespace'], ['Vitest: mocking modules', 'https://vitest.dev/guide/mocking/modules']],
     title: 'Namespace (* as)',
     from: { file: 'math.js', code: 'export function add(a, b) { return a + b }\nexport const PI = 3.14159' },
     to: { file: 'app.js', code: "import * as math from './math.js'\n\nmath.add(math.PI, 1)" },
@@ -63,6 +69,7 @@ export const FORMS: ImportForm[] = [
   },
   {
     id: 'side-effect',
+    links: [['MDN: import', 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import'], ['webpack: sideEffects', 'https://webpack.js.org/guides/tree-shaking/']],
     title: 'Side effect only',
     from: { file: 'polyfills.js', code: 'Array.prototype.last ??= function () {\n  return this[this.length - 1]\n}' },
     to: { file: 'app.js', code: "import './polyfills.js'\nimport './styles.css' // with a bundler" },
@@ -73,6 +80,7 @@ export const FORMS: ImportForm[] = [
   },
   {
     id: 'dynamic',
+    links: [['MDN: import()', 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import']],
     title: 'Dynamic import()',
     from: { file: 'chart.js', code: 'export function draw(el, data) {\n  /* a big charting library */\n}' },
     to: { file: 'app.js', code: "button.onclick = async () => {\n  const { draw } = await import('./chart.js')\n  draw(el, data)\n}" },
@@ -83,6 +91,7 @@ export const FORMS: ImportForm[] = [
   },
   {
     id: 'json',
+    links: [['MDN: import attributes', 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import/with']],
     title: 'JSON (with)',
     from: { file: 'config.json', code: '{ "port": 3000 }' },
     to: { file: 'app.js', code: "import config from './config.json' with { type: 'json' }\n\nconfig.port // 3000" },
@@ -93,6 +102,7 @@ export const FORMS: ImportForm[] = [
   },
   {
     id: 'type',
+    links: [['TypeScript: verbatimModuleSyntax', 'https://www.typescriptlang.org/tsconfig/verbatimModuleSyntax.html']],
     title: 'Type only (TS)',
     from: { file: 'types.ts', code: 'export interface User {\n  id: string\n  name: string\n}' },
     to: { file: 'app.ts', code: "import type { User } from './types.ts'\nimport { save, type Draft } from './store.ts'" },
@@ -103,6 +113,7 @@ export const FORMS: ImportForm[] = [
   },
   {
     id: 'reexport',
+    links: [['MDN: export', 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/export']],
     title: 'Re-export',
     from: { file: 'index.js', code: "export { add, PI } from './math.js'\nexport * from './vectors.js'\nexport { default as Cart } from './cart.js'" },
     to: { file: 'app.js', code: "import { add, Cart } from './index.js'" },
@@ -113,6 +124,7 @@ export const FORMS: ImportForm[] = [
   },
   {
     id: 'require',
+    links: [['Node: CommonJS modules', 'https://nodejs.org/api/modules.html']],
     title: 'CommonJS require',
     from: { file: 'math.cjs', code: 'function add(a, b) { return a + b }\nmodule.exports = { add, PI: 3.14159 }' },
     to: { file: 'app.cjs', code: "const { add, PI } = require('./math.cjs')\nconst fs = require('node:fs')" },
@@ -122,6 +134,10 @@ export const FORMS: ImportForm[] = [
     cjs: true,
   },
 ]
+
+// Further reading under the other two sections.
+export const COMPARE_LINKS: [string, string][] = [['MDN: JavaScript modules', 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules'], ['Node: ES modules', 'https://nodejs.org/api/esm.html'], ['Node: CommonJS modules', 'https://nodejs.org/api/modules.html']]
+export const RESOLVER_LINKS: [string, string][] = [['Node: determining the module system', 'https://nodejs.org/api/packages.html#determining-module-system'], ['TypeScript: module reference', 'https://www.typescriptlang.org/docs/handbook/modules/reference.html']]
 
 // ESM against CommonJS, row by row.
 export const COMPARE: { topic: string; esm: string; cjs: string }[] = [

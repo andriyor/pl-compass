@@ -20,3 +20,10 @@ test('import forms have unique ids and work somewhere', () => {
   assert.equal(new Set(FORMS.map((f) => f.id)).size, FORMS.length)
   for (const f of FORMS) assert.ok(f.esm || f.cjs, f.id)
 })
+
+test('every import form links to its docs over https', () => {
+  for (const f of FORMS) {
+    assert.ok(f.links.length > 0, f.id)
+    for (const [, url] of f.links) assert.match(url, /^https:\/\//, f.id)
+  }
+})
