@@ -1,5 +1,5 @@
 import { Activity, Zap, AppWindow, Bot, Globe, Braces, CodeXml, Command, Database, FileCode2, FolderOpen, HouseWifi, Laptop, Wallet, ListChecks, Music, Send, Server, Smartphone, SquareTerminal } from 'lucide-react'
-import { Cpu, FlaskConical, Hammer, Languages, Layers, Package, PanelsTopLeft, ShieldCheck, TableProperties, WandSparkles, Workflow } from 'lucide-react'
+import { Cpu, FileInput, FlaskConical, Hammer, Languages, Layers, Package, PanelsTopLeft, ShieldCheck, TableProperties, WandSparkles, Workflow } from 'lucide-react'
 import { createElement, type ComponentType } from 'react'
 import { siObsidian } from 'simple-icons'
 import { LangIcon } from './components/LangIcon.tsx'
@@ -33,6 +33,7 @@ export const TREE: Node[] = [
             children: [
               { label: 'Front-end', tab: 'frontend', icon: PanelsTopLeft },
               { label: 'Runtimes', tab: 'runtimes', icon: Cpu },
+              { label: 'Modules', tab: 'js-modules', icon: FileInput },
               { label: 'Package managers', tab: 'packages', icon: Package },
               { label: 'Build', tab: 'build', icon: Hammer },
               { label: 'Lint & format', tab: 'quality', icon: WandSparkles },

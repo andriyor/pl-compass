@@ -38,6 +38,7 @@ const RuntimesPage = tool('RuntimesPage')
 const BuildPage = tool('BuildPage')
 const QualityPage = tool('QualityPage')
 const TestingPage = tool('TestingPage')
+const ModulesPage = lazy(() => import('./js-modules/ModulesPage.tsx').then((m) => ({ default: m.ModulesPage })))
 const PackagesPage = lazy(() => import('./packages/PackagesPage.tsx').then((m) => ({ default: m.PackagesPage })))
 const LanguagesPage = lazy(() => import('./languages/LanguagesPage.tsx').then((m) => ({ default: m.LanguagesPage })))
 const QueuesPage = lazy(() => import('./queues/QueuesPage.tsx').then((m) => ({ default: m.QueuesPage })))
@@ -85,6 +86,7 @@ export default function App() {
     frontend: <FrontendPage />,
     gui: <GuiPage group={group} onGroup={setGroup} />,
     runtimes: <RuntimesPage />,
+    'js-modules': <ModulesPage />,
     build: <BuildPage />,
     quality: <QualityPage />,
     testing: <TestingPage />,

@@ -41,6 +41,10 @@ export const HEROES = {
     title: <>Where your <span className="text-gc">JavaScript</span> actually runs.</>,
     lead: <>Runtimes, TypeScript runners and Node version managers: the engine under each, how TypeScript gets run, and how versions switch.</>,
   },
+  'js-modules': {
+    title: <>Eleven ways to <span className="text-gc">import</span>, two module <span className="text-manual">systems</span>.</>,
+    lead: <>Named, default, namespace, dynamic, JSON and the rest, what each gives you back, how ES modules differ from CommonJS, and how Node decides which one a file is.</>,
+  },
   build: {
     title: <>From <span className="text-gc">source</span> to <span className="text-manual">bundle</span>.</>,
     lead: <>Bundlers, compilers and parsers: which step each does, what it is built on, and how much is now native.</>,

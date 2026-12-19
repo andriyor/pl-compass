@@ -121,6 +121,14 @@ Four tabs (`#runtimes`, `#build`, `#quality`, `#testing`) read the vault's `type
 3. **The native rewrite.** How much of each group is now written in Rust, Go, Zig or C++.
 4. **Age and attention.** First release against stars, with brand logos.
 
+### Modules tab
+
+A learning tab (`#js-modules`) under JavaScript, hand-written in `src/js-modules/imports.ts`:
+
+1. **Ways to import.** Named, default, mixed, renamed, namespace, side-effect, dynamic `import()`, JSON with import attributes, TypeScript `import type`, re-exports and CommonJS `require`, each with the exporting and importing file side by side.
+2. **ES modules or CommonJS?** The two systems compared on loading, bindings, paths, tree shaking and interop.
+3. **Which one is this file?** Pick an extension, the package.json `type` and whether the code uses `import`, and see how Node runs it (`formatOf`).
+
 ### Package managers tab
 
 A tab (`#packages`) for npm, pnpm, Yarn, Bun and the 2026 newcomers aube, nub and upm, synced from the vault's `type: package-manager` notes:
