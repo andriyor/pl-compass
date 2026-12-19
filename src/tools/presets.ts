@@ -48,6 +48,14 @@ export const PRESETS: Preset[] = [
   { name: 'GitHub', pkg: 'eslint-plugin-github', url: 'https://github.com/github/eslint-plugin-github', kind: 'style', covers: 'GitHub’s own rules plus import, i18n and accessibility checks, with browser, React and TypeScript configs.', formatting: 'prettier', ts: 'yes', flat: true, weekly: 199_158, version: '6.1.2', released: '2026-07-29' },
 ]
 
+// Oxlint reuses ESLint's rule names but is its own linter, so its presets and helpers sit apart from the table.
+export const OXLINT: { name: string; pkg: string; url: string; covers: string; weekly?: number; version: string; released: string }[] = [
+  { name: 'Oxlint defaults', pkg: 'oxlint', url: 'https://oxc.rs/docs/guide/usage/linter/rules.html', covers: 'With no config, only the correctness category: code that is outright wrong or useless. Turn on more categories and plugins (react, import, unicorn…) yourself.', version: '1.98.0', released: '2026-12-14' },
+  { name: 'nkzw', pkg: '@nkzw/oxlint-config', url: 'https://github.com/nkzw-tech/oxlint-config', covers: 'Nakazawa Tech’s full config: errors only, no style rules, type-aware through tsrs. Bans instanceof, console.log, test.only and import * as; React, a11y and unicorn rules included.', weekly: 858_109, version: '4.2.1', released: '2026-12-12' },
+  { name: 'Run both', pkg: 'eslint-plugin-oxlint', url: 'https://github.com/oxc-project/eslint-plugin-oxlint', covers: 'For ESLint: turns off every rule Oxlint already checks, so Oxlint runs first and fast and ESLint keeps only the rules Oxlint lacks.', weekly: 2_053_035, version: '1.98.0', released: '2026-12-14' },
+  { name: 'Migrate', pkg: '@oxlint/migrate', url: 'https://github.com/oxc-project/oxlint-migrate', covers: 'npx @oxlint/migrate writes a .oxlintrc.json from your ESLint flat config, keeping plugins Oxlint lacks as JS plugins; --details lists the rules it couldn’t carry over.', weekly: 99_947, version: '1.98.0', released: '2026-12-14' },
+]
+
 export const FORMATTING: Record<Formatting, string> = {
   none: 'none',
   off: 'turns them off',
@@ -56,12 +64,12 @@ export const FORMATTING: Record<Formatting, string> = {
 }
 
 // The same opinions across the style guides, with each one's default options. '' means the preset leaves the rule alone.
-export const OPINION_COLS = ['Airbnb', 'Standard', 'neostandard', 'antfu', 'XO', 'GitHub'] as const
+export const OPINION_COLS = ['Airbnb', 'Standard', 'neostandard', 'antfu', 'XO', 'GitHub', 'nkzw'] as const
 export const OPINIONS: { rule: string; values: Record<(typeof OPINION_COLS)[number], string> }[] = [
-  { rule: 'Semicolons', values: { Airbnb: 'always', Standard: 'never', neostandard: 'never (option)', antfu: 'never (option)', XO: 'always (option)', GitHub: 'Prettier: always' } },
-  { rule: 'Quotes', values: { Airbnb: 'single', Standard: 'single', neostandard: 'single', antfu: 'single', XO: 'single', GitHub: 'Prettier: double' } },
-  { rule: 'Indent', values: { Airbnb: '2 spaces', Standard: '2 spaces', neostandard: '2 spaces', antfu: '2 spaces', XO: 'tabs (option)', GitHub: 'Prettier: 2 spaces' } },
-  { rule: 'console.log', values: { Airbnb: 'warn', Standard: '', neostandard: '', antfu: 'error (warn/error allowed)', XO: '', GitHub: 'error' } },
-  { rule: 'Default exports', values: { Airbnb: 'preferred when a file exports one thing', Standard: '', neostandard: '', antfu: '', XO: '', GitHub: '' } },
-  { rule: 'import * as', values: { Airbnb: 'allowed (rule off)', Standard: '', neostandard: '', antfu: '', XO: '', GitHub: 'banned' } },
+  { rule: 'Semicolons', values: { Airbnb: 'always', Standard: 'never', neostandard: 'never (option)', antfu: 'never (option)', XO: 'always (option)', GitHub: 'Prettier: always', nkzw: '' } },
+  { rule: 'Quotes', values: { Airbnb: 'single', Standard: 'single', neostandard: 'single', antfu: 'single', XO: 'single', GitHub: 'Prettier: double', nkzw: '' } },
+  { rule: 'Indent', values: { Airbnb: '2 spaces', Standard: '2 spaces', neostandard: '2 spaces', antfu: '2 spaces', XO: 'tabs (option)', GitHub: 'Prettier: 2 spaces', nkzw: '' } },
+  { rule: 'console.log', values: { Airbnb: 'warn', Standard: '', neostandard: '', antfu: 'error (warn/error allowed)', XO: '', GitHub: 'error', nkzw: 'error' } },
+  { rule: 'Default exports', values: { Airbnb: 'preferred when a file exports one thing', Standard: '', neostandard: '', antfu: '', XO: '', GitHub: '', nkzw: '' } },
+  { rule: 'import * as', values: { Airbnb: 'allowed (rule off)', Standard: '', neostandard: '', antfu: '', XO: '', GitHub: 'banned', nkzw: 'banned' } },
 ]

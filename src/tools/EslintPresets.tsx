@@ -1,4 +1,4 @@
-import { FORMATTING, KINDS, OPINIONS, OPINION_COLS, PRESETS, PRESETS_AS_OF, type PresetKind } from './presets.ts'
+import { FORMATTING, KINDS, OPINIONS, OPINION_COLS, OXLINT, PRESETS, PRESETS_AS_OF, type PresetKind } from './presets.ts'
 
 const fmt = (n: number) => (n >= 1e6 ? `${Math.round(n / 1e5) / 10}M` : `${Math.round(n / 1e3)}k`)
 const th = 'px-3 py-2.5 font-medium'
@@ -62,7 +62,23 @@ export function EslintPresets() {
       </p>
 
       <div>
-        <p className="mb-3 text-sm text-ink-2">Where the style guides disagree, with each one’s defaults. A dash means the preset leaves the rule off.</p>
+        <p className="mb-3 text-sm text-ink-2">Using Oxlint? It reuses ESLint’s rule names but takes its own config, so ESLint presets don’t load in it. What to start from instead:</p>
+        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          {OXLINT.map((o) => (
+            <div key={o.pkg} className="rounded-lg bg-surface p-3 ring-1 ring-white/10">
+              <a href={o.url} target="_blank" rel="noopener noreferrer" className={`text-sm font-medium text-ink ${link}`}>
+                {o.name}<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+              <p className="font-mono text-xs text-muted">{o.pkg}</p>
+              <p className="mt-2 text-sm text-ink-2">{o.covers}</p>
+              <p className="mt-2 font-mono text-xs text-muted">{o.weekly ? `${fmt(o.weekly)}/week · ` : ''}{o.released}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <p className="mb-3 text-sm text-ink-2">Where the style guides disagree, with each one’s defaults. A dash means the preset leaves the rule off. nkzw is the Oxlint config above.</p>
         <div className="overflow-x-auto rounded-xl bg-surface ring-1 ring-white/10">
           <table className="w-full min-w-[48rem] text-left text-sm">
             <thead className="text-xs text-muted">
