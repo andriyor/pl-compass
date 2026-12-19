@@ -62,8 +62,8 @@ export function EslintPresets() {
       </p>
 
       <div>
-        <p className="mb-3 text-sm text-ink-2">Using Oxlint? It reuses ESLint’s rule names but takes its own config, so ESLint presets don’t load in it. What to start from instead:</p>
-        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+        <p className="mb-3 text-sm text-ink-2">Using Oxlint? It reuses ESLint’s rule names but takes its own config, so ESLint presets don’t load in it directly. What to start from instead:</p>
+        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {OXLINT.map((o) => (
             <div key={o.pkg} className="rounded-lg bg-surface p-3 ring-1 ring-white/10">
               <a href={o.url} target="_blank" rel="noopener noreferrer" className={`text-sm font-medium text-ink ${link}`}>
@@ -75,6 +75,9 @@ export function EslintPresets() {
             </div>
           ))}
         </div>
+        <p className="mt-3 max-w-3xl text-sm text-ink-2">
+          Two traps when you combine configs with <code className="font-mono text-[13px]">extends</code>: <code className="font-mono text-[13px]">env</code> and <code className="font-mono text-[13px]">ignorePatterns</code> are not inherited, so repeat them in your own config; and leaving out <code className="font-mono text-[13px]">plugins</code> adds Oxlint’s default plugins on top, so write <code className="font-mono text-[13px]">plugins: []</code> to get exactly what you extended.
+        </p>
       </div>
 
       <div>
