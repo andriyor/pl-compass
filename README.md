@@ -117,7 +117,7 @@ Logos: Simple Icons where one exists, otherwise each project's own logo from its
 Four tabs (`#runtimes`, `#build`, `#quality`, `#testing`) read the vault's `type: js-tool` notes marked `compass: true`. Each note lists its categories in `js_tool`, so a tool like swc shows up as a compiler, a JS parser and a CSS parser. Every tab has the same frame:
 
 1. **Who does what.** Tools grouped by job, with a detail panel.
-2. **Concept sections per tab.** Runtimes: the engine under each runtime, how TypeScript runners strip types, how version managers switch. Build: the parse → transform → bundle → minify pipeline, and which bundlers sit on esbuild, SWC or Oxc. Lint & format: the four common setups. Testing: what each setup includes.
+2. **Concept sections per tab.** Runtimes: the engine under each runtime, how TypeScript runners strip types, how version managers switch. Build: the parse → transform → bundle → minify pipeline, and which bundlers sit on esbuild, SWC or Oxc. Lint & format: the four common setups, and which ESLint preset to start from (base layers, framework, extra rules and style guides, with where the style guides disagree; hand-written in `src/tools/presets.ts`). Testing: what each setup includes.
 3. **The native rewrite.** How much of each group is now written in Rust, Go, Zig or C++.
 4. **Age and attention.** First release against stars, with brand logos.
 

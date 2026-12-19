@@ -1,0 +1,78 @@
+import { FORMATTING, KINDS, OPINIONS, OPINION_COLS, PRESETS, PRESETS_AS_OF, type PresetKind } from './presets.ts'
+
+const fmt = (n: number) => (n >= 1e6 ? `${Math.round(n / 1e5) / 10}M` : `${Math.round(n / 1e3)}k`)
+const th = 'px-3 py-2.5 font-medium'
+const td = 'px-3 py-2.5 align-top'
+const link = 'underline decoration-axis underline-offset-4 hover:decoration-ink-2'
+
+export function EslintPresets() {
+  return (
+    <div className="space-y-8">
+      <div className="overflow-x-auto rounded-xl bg-surface ring-1 ring-white/10">
+        <table className="w-full min-w-[56rem] text-left text-sm">
+          <thead className="text-xs text-muted">
+            <tr className="border-b border-grid">
+              <th scope="col" className={th}>Preset</th>
+              <th scope="col" className={th}>What it covers</th>
+              <th scope="col" className={th}>Formatting</th>
+              <th scope="col" className={th}>TypeScript</th>
+              <th scope="col" className={th}>Flat config</th>
+              <th scope="col" className={`${th} text-right`}>Weekly</th>
+              <th scope="col" className={th}>Last release</th>
+            </tr>
+          </thead>
+          {(Object.keys(KINDS) as PresetKind[]).map((k) => (
+            <tbody key={k}>
+              <tr className="border-b border-grid bg-raised/40">
+                <th scope="rowgroup" colSpan={7} className="px-3 py-2 text-xs font-normal text-muted">
+                  <span className="font-medium tracking-[0.14em] text-ink-2 uppercase">{KINDS[k].title}</span> · {KINDS[k].note}
+                </th>
+              </tr>
+              {PRESETS.filter((p) => p.kind === k).map((p) => (
+                <tr key={p.pkg} className="border-b border-grid last:border-0">
+                  <th scope="row" className={`${td} font-medium whitespace-nowrap text-ink`}>
+                    <a href={p.url} target="_blank" rel="noopener noreferrer" className={link}>
+                      {p.name}<span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                    <p className="font-mono text-xs font-normal text-muted">{p.pkg}</p>
+                  </th>
+                  <td className={`${td} text-ink-2`}>{p.covers}</td>
+                  <td className={`${td} whitespace-nowrap text-ink-2`}>{FORMATTING[p.formatting]}</td>
+                  <td className={`${td} text-ink-2`}>{p.ts}</td>
+                  <td className={`${td} ${p.flat ? 'text-own' : 'text-manual'}`}>{p.flat ? 'yes' : 'no, ESLint ≤ 8'}</td>
+                  <td className={`${td} text-right font-mono text-ink-2`}>{fmt(p.weekly)}</td>
+                  <td className={`${td} font-mono whitespace-nowrap ${p.released < '2025' ? 'text-manual' : 'text-ink-2'}`}>{p.released}</td>
+                </tr>
+              ))}
+            </tbody>
+          ))}
+        </table>
+      </div>
+      <p className="max-w-3xl text-sm text-ink-2">
+        Most projects need only the base layer: ESLint recommended and typescript-eslint, with Prettier or another formatter for style, plus the framework’s config. A style guide replaces the formatter’s choices with its own. Downloads and versions from npm on {PRESETS_AS_OF}; red dates are over a year old.
+      </p>
+
+      <div>
+        <p className="mb-3 text-sm text-ink-2">Where the style guides disagree, with each one’s defaults. A dash means the preset leaves the rule off.</p>
+        <div className="overflow-x-auto rounded-xl bg-surface ring-1 ring-white/10">
+          <table className="w-full min-w-[48rem] text-left text-sm">
+            <thead className="text-xs text-muted">
+              <tr className="border-b border-grid">
+                <th scope="col" className={th} />
+                {OPINION_COLS.map((c) => <th key={c} scope="col" className={th}>{c}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {OPINIONS.map((o) => (
+                <tr key={o.rule} className="border-b border-grid last:border-0">
+                  <th scope="row" className={`${td} font-medium whitespace-nowrap text-ink`}>{o.rule}</th>
+                  {OPINION_COLS.map((c) => <td key={c} className={`${td} ${o.values[c] ? 'text-ink-2' : 'text-muted'}`}>{o.values[c] || '–'}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  )
+}

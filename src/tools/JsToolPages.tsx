@@ -1,4 +1,5 @@
 import { AstExplainer, BuildSteps, BuiltOn, BundlerChooser, RuntimeChooser, Engines, LintMemory, LintSetups, TestChooser, TestRoles, TsRunners, VersionSwitching } from '../components/ToolConcepts.tsx'
+import { EslintPresets } from './EslintPresets.tsx'
 import { ToolsPage } from './ToolsPage.tsx'
 
 export function RuntimesPage() {
@@ -41,6 +42,7 @@ export function QualityPage() {
       concepts={[
         { title: 'Pick a setup', lead: 'Linting and formatting come as a pair of JS tools, a single Rust binary, or built into the runtime.', node: (s, p) => <LintSetups selected={s} onPick={p} /> },
         { title: 'Memory in the editor', lead: 'Typed linting in VS Code, same project: ESLint keeps a second TypeScript program in memory, Oxlint’s extension barely registers.', node: (s, p) => <LintMemory selected={s} onPick={p} /> },
+        { title: 'Which ESLint preset to start from?', lead: 'A preset is a config someone else wrote. Most projects stack a few base layers; a full style guide adds one team’s opinions on top. The popular ones, and where the style guides disagree.', node: () => <EslintPresets /> },
       ]}
       timelineNote="Oxlint and Oxfmt share the Oxc repo’s stars; tsc’s are the TypeScript repo’s."
     />
