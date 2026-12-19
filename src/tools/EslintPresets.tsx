@@ -3,6 +3,13 @@ import { FORMATTING, KINDS, OPINIONS, OPINION_COLS, PRESETS, PRESETS_AS_OF, type
 const fmt = (n: number) => (n >= 1e6 ? `${Math.round(n / 1e5) / 10}M` : `${Math.round(n / 1e3)}k`)
 const th = 'px-3 py-2.5 font-medium'
 const td = 'px-3 py-2.5 align-top'
+// One colour per kind, from the site palette (orange stays free for the stale warnings): a bar down the group's left edge and its title.
+const ACCENT: Record<PresetKind, { border: string; text: string }> = {
+  base: { border: 'border-gc', text: 'text-gc' },
+  framework: { border: 'border-ink-2', text: 'text-ink' },
+  extra: { border: 'border-own', text: 'text-own' },
+  style: { border: 'border-habits', text: 'text-habits' },
+}
 const link = 'underline decoration-axis underline-offset-4 hover:decoration-ink-2'
 
 export function EslintPresets() {
@@ -23,14 +30,16 @@ export function EslintPresets() {
           </thead>
           {(Object.keys(KINDS) as PresetKind[]).map((k) => (
             <tbody key={k}>
-              <tr className="border-b border-grid bg-raised/40">
-                <th scope="rowgroup" colSpan={7} className="px-3 py-2 text-xs font-normal text-muted">
-                  <span className="font-medium tracking-[0.14em] text-ink-2 uppercase">{KINDS[k].title}</span> · {KINDS[k].note}
+              {/* A thick band in the page colour opens each group, so the four kinds read as separate blocks. */}
+              <tr className="border-t-8 border-page bg-raised">
+                <th scope="rowgroup" colSpan={7} className={`border-l-4 px-3 py-3 text-left ${ACCENT[k].border}`}>
+                  <span className={`text-sm font-semibold ${ACCENT[k].text}`}>{KINDS[k].title}</span>
+                  <span className="ml-3 text-xs font-normal text-ink-2">{KINDS[k].note}</span>
                 </th>
               </tr>
               {PRESETS.filter((p) => p.kind === k).map((p) => (
                 <tr key={p.pkg} className="border-b border-grid last:border-0">
-                  <th scope="row" className={`${td} font-medium whitespace-nowrap text-ink`}>
+                  <th scope="row" className={`${td} border-l-4 font-medium whitespace-nowrap text-ink ${ACCENT[k].border}`}>
                     <a href={p.url} target="_blank" rel="noopener noreferrer" className={link}>
                       {p.name}<span className="sr-only"> (opens in a new tab)</span>
                     </a>
