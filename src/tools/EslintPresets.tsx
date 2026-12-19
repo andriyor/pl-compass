@@ -37,7 +37,7 @@ export function EslintPresets() {
                   <span className="ml-3 text-xs font-normal text-ink-2">{KINDS[k].note}</span>
                 </th>
               </tr>
-              {PRESETS.filter((p) => p.kind === k).map((p) => (
+              {PRESETS.filter((p) => p.kind === k).sort((a, b) => b.weekly - a.weekly).map((p) => (
                 <tr key={p.pkg} className="border-b border-grid last:border-0">
                   <th scope="row" className={`${td} border-l-4 font-medium whitespace-nowrap text-ink ${ACCENT[k].border}`}>
                     <a href={p.url} target="_blank" rel="noopener noreferrer" className={link}>

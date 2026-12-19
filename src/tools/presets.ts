@@ -1,11 +1,11 @@
 // ESLint presets worth starting from, hand-written. Versions, peer ranges and rules read from each npm package;
-// downloads are npm's weekly count. Snapshot taken 2026-12-19.
+// downloads are npm's weekly count. Snapshot taken 2026-12-19. The table sorts each group by downloads, so order here doesn't matter.
 export const PRESETS_AS_OF = '2026-12-19'
 
 export type PresetKind = 'base' | 'framework' | 'extra' | 'style'
 export const KINDS: Record<PresetKind, { title: string; note: string }> = {
   base: { title: 'Base layer', note: 'Correctness rules almost every project uses, with no opinions on style.' },
-  framework: { title: 'React', note: 'The official Hooks plugin first, then JSX, accessibility, Fast Refresh and Next.js, on top of the base.' },
+  framework: { title: 'React', note: 'Hooks, JSX, accessibility and Fast Refresh plugins, and Next.js, which bundles the first three.' },
   extra: { title: 'Extra rules', note: 'Plugins you add for more checks; each has its own recommended config.' },
   style: { title: 'Full style guides', note: 'One team’s opinions on everything, formatting included. Pick one at most.' },
 }
@@ -32,6 +32,7 @@ export const PRESETS: Preset[] = [
   { name: 'typescript-eslint', pkg: 'typescript-eslint', url: 'https://typescript-eslint.io/users/configs', kind: 'base', covers: 'TypeScript rules in tiers: recommended, strict and stylistic, each with a type-checked variant that reads your types.', formatting: 'none', ts: 'yes', flat: true, weekly: 129_556_423, version: '8.76.0', released: '2026-12-14' },
   { name: 'Prettier off-switch', pkg: 'eslint-config-prettier', url: 'https://github.com/prettier/eslint-config-prettier', kind: 'base', covers: 'No rules of its own: turns off every ESLint rule that would fight Prettier. Goes last in the config.', formatting: 'off', ts: 'yes', flat: true, weekly: 73_889_335, version: '10.2.0', released: '2026-12-08' },
   { name: 'React Hooks', pkg: 'eslint-plugin-react-hooks', url: 'https://react.dev/reference/eslint-plugin-react-hooks', kind: 'framework', covers: 'React’s official plugin: rules of hooks and effect dependencies, and now the React Compiler’s rules too (purity, refs, setState in effects), so the separate compiler plugin isn’t needed.', formatting: 'none', ts: 'yes', flat: true, weekly: 126_043_261, version: '7.1.1', released: '2026-04-17' },
+  { name: 'You Might Not Need an Effect', pkg: 'eslint-plugin-react-you-might-not-need-an-effect', url: 'https://github.com/nickjvandyke/eslint-plugin-react-you-might-not-need-an-effect', kind: 'framework', covers: 'React’s “You Might Not Need an Effect” guide as rules: derived state, chained updates and event logic kept in useEffect, each linking to its section of the guide. Also runs in Oxlint.', formatting: 'none', ts: 'yes', flat: true, weekly: 2_030_931, version: '1.4.0', released: '2026-12-03' },
   { name: 'eslint-plugin-react', pkg: 'eslint-plugin-react', url: 'https://github.com/jsx-eslint/eslint-plugin-react', kind: 'framework', covers: 'The classic JSX rules: missing keys, unknown props, dangerous HTML. Turn on jsx-runtime for the new JSX transform. Its peer range stops at ESLint 9.7.', formatting: 'none', ts: 'yes', flat: true, weekly: 83_798_531, version: '7.37.5', released: '2025-04-03' },
   { name: 'ESLint React', pkg: '@eslint-react/eslint-plugin', url: 'https://github.com/Rel1cx/eslint-react', kind: 'framework', covers: 'A newer rewrite of eslint-plugin-react, TypeScript-first and built for React 19, split into smaller plugins (react-x, react-dom, hooks-extra).', formatting: 'none', ts: 'yes, typed presets', flat: true, weekly: 2_938_298, version: '5.30.9', released: '2026-12-12' },
   { name: 'jsx-a11y', pkg: 'eslint-plugin-jsx-a11y', url: 'https://github.com/jsx-eslint/eslint-plugin-jsx-a11y', kind: 'framework', covers: 'Accessibility in JSX: alt text, labels, valid ARIA, click handlers on non-interactive elements. Next.js includes it.', formatting: 'none', ts: 'yes', flat: true, weekly: 67_191_397, version: '6.10.2', released: '2024-10-26' },
