@@ -57,7 +57,7 @@ export const FORMS: ImportForm[] = [
     from: { file: 'math.js', code: 'export function add(a, b) { return a + b }\nexport const PI = 3.14159' },
     to: { file: 'app.js', code: "import * as math from './math.js'\n\nmath.add(math.PI, 1)" },
     get: 'A frozen module namespace object with every named export as a property (and the default under .default).',
-    note: 'Reads well when the prefix adds meaning (path.join, math.add). Modern bundlers still tree-shake it when you only touch properties directly.',
+    note: 'Fine to use, and reads well when the prefix adds meaning (path.join, z.string) or two modules share names. Bundlers still tree-shake math.add, but keep every export once you use the object itself: math[name], Object.keys(math), { ...math }, or passing math to a function. It is frozen, so tests can’t spy on its functions; mock the module instead. To ban it, turn on import/no-namespace (eslint-plugin-import or Oxlint), with ignore for libraries like three that are meant to be used this way.',
     esm: true,
     cjs: false,
   },
