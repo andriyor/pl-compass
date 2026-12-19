@@ -45,6 +45,7 @@ export const TREE: Node[] = [
             level: 'Topic',
             children: [
               { label: 'Packaging', tab: 'py-packaging', icon: Package },
+              { label: 'Imports', tab: 'py-imports', icon: FileInput },
               { label: 'Lint & format', tab: 'py-quality', icon: WandSparkles },
               { label: 'Type checkers', tab: 'py-types', icon: ShieldCheck },
             ],

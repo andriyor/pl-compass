@@ -38,6 +38,7 @@ const RuntimesPage = tool('RuntimesPage')
 const BuildPage = tool('BuildPage')
 const QualityPage = tool('QualityPage')
 const TestingPage = tool('TestingPage')
+const PyImportsPage = lazy(() => import('./py-imports/PyImportsPage.tsx').then((m) => ({ default: m.PyImportsPage })))
 const ModulesPage = lazy(() => import('./js-modules/ModulesPage.tsx').then((m) => ({ default: m.ModulesPage })))
 const PackagesPage = lazy(() => import('./packages/PackagesPage.tsx').then((m) => ({ default: m.PackagesPage })))
 const LanguagesPage = lazy(() => import('./languages/LanguagesPage.tsx').then((m) => ({ default: m.LanguagesPage })))
@@ -94,6 +95,7 @@ export default function App() {
     'py-packaging': <PyPackagingPage />,
     'py-quality': <PyQualityPage />,
     'py-types': <PyTypesPage />,
+    'py-imports': <PyImportsPage />,
     editors: <EditorsPage />,
     terminals: <TerminalsPage />,
     browsers: <BrowsersPage />,

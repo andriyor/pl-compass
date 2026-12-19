@@ -104,11 +104,12 @@ A tab (`#browsers`) under Dev, built from every `type: browser` note and the `ty
 
 ### Python tabs
 
-Three pages under Dev → Languages → Python, built from the vault's `type: py-tool` notes, the Python package-manager notes, and any note tagged `py_tool` (uv, mise, asdf), all marked `compass: true`:
+Pages under Dev → Languages → Python. Packaging, Lint & format and Type checkers are built from the vault's `type: py-tool` notes, the Python package-manager notes, and any note tagged `py_tool` (uv, mise, asdf), all marked `compass: true`:
 
 1. **Packaging.** Package managers and Python version managers, a which-one guide, how many tools the same job takes (classic stack, Poetry + pyenv, uv, pixi), and a side-by-side table of the package managers: fit, language, lockfile, installing Python, building and publishing, task scripts, stars and age (from each note's `lockfile`, `python_install`, `publishing` and `task_runner`, written as "+ how" or "- instead").
 2. **Lint & format.** Linters and formatters, a which-one guide, and what Ruff replaced.
-3. **Type checkers.** mypy, Pyright, basedpyright, Pyre, Pyrefly, ty and Zuban, a which-one guide, and the four generations by implementation language.
+3. **Imports.** A hand-written learning page (`#py-imports`, `src/py-imports/imports.ts`): every import form from `import x` to 3.15's `lazy import`, how `sys.modules` and `sys.path` find a module, a checker for whether an import works when run as a script, with `-m` or installed (`importResult`, results checked on CPython 3.10 and 3.15), and Python against JavaScript.
+4. **Type checkers.** mypy, Pyright, basedpyright, Pyre, Pyrefly, ty and Zuban, a which-one guide, and the four generations by implementation language.
 
 Logos: Simple Icons where one exists, otherwise each project's own logo from its repo or site in `public/logos/py/` (basedpyright shares Pyright's). pyenv, asdf, pip-tools, mypy (only a wide wordmark), Flake8, YAPF and autopep8 have no usable logo and show a letter.
 

@@ -65,6 +65,10 @@ export const HEROES = {
     title: <>One tool where there used to be <span className="text-gc">five</span>.</>,
     lead: <>Python package managers and version managers: what each one replaces, and which to pick for an app, a library or a data-science stack.</>,
   },
+  'py-imports': {
+    title: <><span className="text-gc">import</span> looks on sys.path, not next to the <span className="text-manual">file</span>.</>,
+    lead: <>Every way to import in Python, how Python finds a module, why the same import works with python -m and fails as a script, and how it all differs from JavaScript.</>,
+  },
   'py-quality': {
     title: <>Lint and format, <span className="text-gc">mostly in one</span>.</>,
     lead: <>Python linters and formatters, from Pylint, Flake8 and Black to Ruff, which now does the work of most of them.</>,

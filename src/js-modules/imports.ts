@@ -1,17 +1,9 @@
-// Ways to import in JavaScript: what the exporting file writes, what the importing file writes, and what you get.
-export type ImportForm = {
-  id: string
-  title: string
-  from: { file: string; code: string }
-  to: { file: string; code: string }
-  get: string
-  note: string
-  esm: boolean
-  cjs: boolean
-  links: [label: string, url: string][]
-}
+import type { ImportForm } from '../components/ImportForms.tsx'
 
-export const FORMS: ImportForm[] = [
+// Ways to import in JavaScript: what the exporting file writes, what the importing file writes, and what you get.
+export type JsImportForm = ImportForm & { esm: boolean; cjs: boolean }
+
+export const FORMS: JsImportForm[] = [
   {
     id: 'named',
     links: [['MDN: import', 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import'], ['MDN: export', 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/export']],
