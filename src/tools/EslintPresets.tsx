@@ -1,6 +1,6 @@
 import { FORMATTING, KINDS, OPINIONS, OPINION_COLS, OXLINT, PRESETS, PRESETS_AS_OF, type PresetKind } from './presets.ts'
 
-const fmt = (n: number) => (n >= 1e6 ? `${Math.round(n / 1e5) / 10}M` : `${Math.round(n / 1e3)}k`)
+const fmt = (n: number) => (n >= 1e6 ? `${Math.round(n / 1e5) / 10}M` : n >= 1e3 ? `${Math.round(n / 1e3)}k` : String(n))
 const th = 'px-3 py-2.5 font-medium'
 const td = 'px-3 py-2.5 align-top'
 // One colour per kind, from the site palette (orange stays free for the stale warnings): a bar down the group's left edge and its title.
@@ -64,14 +64,14 @@ export function EslintPresets() {
       <div>
         <p className="mb-3 text-sm text-ink-2">Using Oxlint? It reuses ESLint’s rule names but takes its own config, so ESLint presets don’t load in it directly. What to start from instead:</p>
         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-          {OXLINT.map((o) => (
+          {[...OXLINT].sort((a, b) => (b.weekly ?? 0) - (a.weekly ?? 0)).map((o) => (
             <div key={o.pkg} className="rounded-lg bg-surface p-3 ring-1 ring-white/10">
               <a href={o.url} target="_blank" rel="noopener noreferrer" className={`text-sm font-medium text-ink ${link}`}>
                 {o.name}<span className="sr-only"> (opens in a new tab)</span>
               </a>
               <p className="font-mono text-xs text-muted">{o.pkg}</p>
               <p className="mt-2 text-sm text-ink-2">{o.covers}</p>
-              <p className="mt-2 font-mono text-xs text-muted">{o.weekly ? `${fmt(o.weekly)}/week · ` : ''}{o.released}</p>
+              <p className="mt-2 font-mono text-xs text-muted">{o.weekly ? `${fmt(o.weekly)}/week · ` : ''}{o.stars ? `${fmt(o.stars)} stars · ` : ''}{o.released}</p>
             </div>
           ))}
         </div>
