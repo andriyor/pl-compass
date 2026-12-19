@@ -61,6 +61,9 @@ export const LOGOS: Record<string, { path: string; color: string } | { img: stri
   // Python tools Simple Icons lacks: each project's own logo from its repo (basedpyright, a Pyright fork, shares Pyright's)
   ...Object.fromEntries(['pixi', 'hatch', 'mise', 'pylint', 'zuban'].map((id) => [id, { img: `logos/py/${id}.svg` }])),
   ...Object.fromEntries(['pipenv', 'pyright', 'isort'].map((id) => [id, { img: `logos/py/${id}.png` }])),
+  // web frameworks without a Simple Icons logo: the project's GitHub avatar (Axum shares Tokio's); Fiber and Starlette only have wordmarks
+  ...Object.fromEntries(['chi', 'echo', 'egg', 'elysia', 'encore', 'feathers', 'hapi', 'litestar', 'phalcon', 'tornado'].map((id) => [id, { img: `logos/fw/${id}.png` }])),
+  axum: { img: 'logos/fw/tokio.jpg' }, restify: { img: 'logos/fw/restify.svg' },
   basedpyright: { img: 'logos/py/pyright.png' },
   ty: of(siAstral, '#d7ff64'), pyrefly: of(siMeta, '#3b8ef0'), 'pyre-check': of(siMeta, '#3b8ef0'),
   // editors, keyed `ed-<id>`; Kate uses KDE's, GNOME Builder GNOME's, Fleet JetBrains'
