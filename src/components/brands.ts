@@ -4,7 +4,7 @@ import {
   siAstral, siBlack, siMeta, siPdm, siPoetry, siPypi, siRuff, siRye, siUv,
   siAvaloniaui, siElectron, siFlutter, siGtk, siIced, siJetpackcompose, siJuce, siLvgl, siNeutralinojs, siPython, siQt, siRatatui, siRaylib, siSlint, siTauri, siTextual, siWails, siZedindustries,
   siDrizzle, siHibernate, siKnexdotjs, siMongoose, siPrisma, siSequelize, siSqlalchemy, siTypeorm,
-  siActix, siAdonisjs, siAiohttp, siDjango, siDotnet, siExpress, siFalcon, siFastapi, siFastify, siFlask, siFresh, siGin, siHono, siKoa, siKtor, siLaravel, siNestjs, siPhoenixframework, siQuarkus, siRocket, siRubyonrails, siSanic, siSpringboot, siSymfony, siTrpc,
+  siActix, siAdonisjs, siAiohttp, siDjango, siDotnet, siExpress, siFalcon, siFastapi, siFastify, siFlask, siFresh, siGin, siHono, siKoa, siKtor, siLaravel, siNestjs, siPhoenixframework, siQuarkus, siRocket, siRubyonrails, siSanic, siSpringboot, siSymfony, siTrpc, siGraphql, siOpenapiinitiative,
   siAlpinedotjs, siAngular, siAstro, siAurelia, siEmberdotjs, siHtmx, siLit, siMarko, siNextdotjs, siNuxt, siPreact, siQwik, siReact, siReactrouter, siSolid, siStencil, siSvelte, siVuedotjs,
   siBabel, siBiome, siBun, siChai, siCloudflareworkers, siDeno, siEsbuild, siEslint, siJasmine, siJest, siMocha, siNodedotjs, siNpm, siNvm, siOxc,
   siArc, siBrave, siDuckduckgo, siEcosia, siGnuicecat, siMeizu, siFirefoxbrowser, siFloorp, siGooglechrome, siHelium, siLibrewolf, siMullvad, siOpera, siSafari, siSamsung, siTorbrowser, siVivaldi, siZenbrowser,
@@ -41,7 +41,7 @@ export const LOGOS: Record<string, { path: string; color: string } | { img: stri
   // back-end frameworks; black or very dark logos get ink or a lighter brand colour
   fastapi: of(siFastapi), django: of(siDjango, '#44b78b'), 'django-ninja': of(siDjango, '#44b78b'), flask: of(siFlask), sanic: of(siSanic), aiohttp: of(siAiohttp), falcon: of(siFalcon),
   gin: of(siGin), 'spring-boot': of(siSpringboot), quarkus: of(siQuarkus), ktor: of(siKtor), nest: of(siNestjs), express: of(siExpress, '#f0efec'), fastify: of(siFastify, '#f0efec'),
-  koa: of(siKoa, '#f0efec'), hono: of(siHono), adonisjs: of(siAdonisjs), trpc: of(siTrpc), fresh: of(siFresh), rails: of(siRubyonrails), laravel: of(siLaravel),
+  koa: of(siKoa, '#f0efec'), hono: of(siHono), adonisjs: of(siAdonisjs), trpc: of(siTrpc), graphql: of(siGraphql), openapi: of(siOpenapiinitiative), fresh: of(siFresh), rails: of(siRubyonrails), laravel: of(siLaravel),
   symfony: of(siSymfony, '#f0efec'), 'asp-net-core': of(siDotnet, '#8b6cf0'), rocket: of(siRocket), 'actix-web': of(siActix, '#f0efec'), phoenix: of(siPhoenixframework),
   // ORMs; Lucid is AdonisJS's ORM (Simple Icons' "Lucid" is lucid.co), EF Core uses .NET's logo.
   // The Go ORM named Bun is keyed 'bun-orm' by OrmsPage so it doesn't take the Bun runtime's logo; it has none, so it gets a badge.

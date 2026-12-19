@@ -163,6 +163,10 @@ export const HEROES = {
       </>
     ),
   },
+  'api-styles': {
+    title: <>Ask for a <span className="text-gc">resource</span>, a query, or a <span className="text-manual">function</span>?</>,
+    lead: <>REST, GraphQL, gRPC, tRPC, JSON-RPC, SOAP, WebSocket, server-sent events and webhooks: what each one looks like on the wire, what it is good at, and which to pick.</>,
+  },
   queues: {
     title: <>Delete it, <span className="text-gc">keep</span> it, or never <span className="text-manual">store</span> it?</>,
     lead: <>Queues, logs and pub/sub: what happens to a message after it is read, how Kafka splits a topic into partitions and survives a broker dying, and {QUEUES.length} tools from my notes side by side.</>,

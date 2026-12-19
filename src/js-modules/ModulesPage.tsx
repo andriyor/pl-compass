@@ -29,7 +29,7 @@ export function ModulesPage() {
   return (
     <>
       <Section n="01" title="Ways to import" lead="Every import form, with the file that exports and the file that imports side by side: what you get back, and when to reach for it.">
-        <ImportForms forms={FORMS} worksIn={(f) => `Works in: ${[f.esm && 'ES modules', f.cjs && 'CommonJS'].filter(Boolean).join(' and ')}`} />
+        <ImportForms forms={FORMS} lang="javascript" worksIn={(f) => `Works in: ${[f.esm && 'ES modules', f.cjs && 'CommonJS'].filter(Boolean).join(' and ')}`} />
       </Section>
       <Section n="02" title="ES modules or CommonJS?" lead="JavaScript has two module systems. ES modules are the standard, in browsers and Node; CommonJS is Node’s original, still in many packages. They differ in more than syntax.">
         <TwoColumns cols={['ES modules', 'CommonJS']} rows={COMPARE.map((r) => ({ topic: r.topic, cells: [r.esm, r.cjs] }))} />

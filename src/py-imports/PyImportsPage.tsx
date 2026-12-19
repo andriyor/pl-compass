@@ -49,7 +49,7 @@ export function PyImportsPage() {
   return (
     <>
       <Section n="01" title="Ways to import" lead="Every import form, with the module and the file that imports it side by side: what you get back, and when to reach for it.">
-        <ImportForms forms={FORMS} />
+        <ImportForms forms={FORMS} lang="python" />
       </Section>
       <Section n="02" title="How Python finds a module" lead="import x doesn’t look next to the current file. Python checks its cache, then walks sys.path in order, and the first match wins.">
         <Lookup />

@@ -36,6 +36,14 @@ Nuxt and Astro notes live with the vault's static-site generators and join throu
 
 Navigation is a tree with no menus: **Dev** (Languages → All languages, JavaScript, Python; Back end; Databases; GUI) and **Productivity**. Each level is a labelled row under the header.
 
+### API styles tab
+
+A hand-written tab (`#api-styles`) under Back end, in `src/api-styles/styles.ts`:
+
+1. **Each style, defined and called.** REST, GraphQL, gRPC, tRPC, JSON-RPC, SOAP, WebSocket, server-sent events and webhooks: what the server declares next to what a call looks like, what you get, and when to use it.
+2. **Side by side.** Transport, format, contract, who starts, streaming, HTTP caching and browser support per style.
+3. **Which one for my project?** Common situations and the style that fits each.
+
 ### Queues tab
 
 A tab (`#queues`) under Back end, on message queues, logs and pub/sub, with Kafka in depth:
@@ -250,7 +258,7 @@ pnpm sync      # re-read the vault notes and the Brewfile into the JSON files un
 
 ## Built with
 
-React, Vite, Tailwind CSS v4 and hand-written SVG, with no chart library, and a colour-blind-checked palette. On the Languages tab the three hues that stay distinguishable go to the memory models: blue for garbage collected, orange for manual, green for ownership. Reference counting is a grey outline. Logos come from [Simple Icons](https://simpleicons.org); the Obsidian setup page uses [Lucide](https://lucide.dev) line icons, the set Obsidian draws its own UI with.
+React, Vite, Tailwind CSS v4 and hand-written SVG, with no chart library, and a colour-blind-checked palette. On the Languages tab the three hues that stay distinguishable go to the memory models: blue for garbage collected, orange for manual, green for ownership. Reference counting is a grey outline. Logos come from [Simple Icons](https://simpleicons.org); the Obsidian setup page uses [Lucide](https://lucide.dev) line icons, the set Obsidian draws its own UI with. Code on the Modules, Python Imports and API styles pages is coloured by [Shiki](https://shiki.style) (`src/components/Highlight.tsx`), with only the grammars those pages use.
 
 ## Where things live
 

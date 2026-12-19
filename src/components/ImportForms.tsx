@@ -1,11 +1,13 @@
 import { useState } from 'react'
+import { Highlight, type Lang } from './Highlight.tsx'
 
 // Shared by the JavaScript Modules and Python Imports pages.
 export type ImportForm = {
   id: string
   title: string
-  from: { file: string; code: string }
-  to: { file: string; code: string }
+  // lang: when the file name has no telling extension ("request", "numpy").
+  from: { file: string; code: string; lang?: Lang }
+  to: { file: string; code: string; lang?: Lang }
   get: string
   note: string
   links: [label: string, url: string][]
@@ -25,17 +27,18 @@ export function Links({ links }: { links: [string, string][] }) {
   )
 }
 
-function Code({ file, code }: { file: string; code: string }) {
+function Code({ file, code, lang, fallback }: { file: string; code: string; lang?: Lang; fallback: Lang }) {
   return (
     <div className="rounded-xl bg-surface p-4 ring-1 ring-white/10">
       <p className="font-mono text-xs text-muted">{file}</p>
-      <pre className="mt-2 overflow-x-auto rounded-md bg-page px-4 py-3 font-mono text-[13.5px] leading-relaxed text-ink-2">{code}</pre>
+      <pre className="mt-2 overflow-x-auto rounded-md bg-page px-4 py-3 font-mono text-[13.5px] leading-relaxed text-ink-2"><Highlight code={code} file={file} lang={lang} fallback={fallback} /></pre>
     </div>
   )
 }
 
 // Pick a form: the exporting and importing file side by side, then what you get. `worksIn` adds a footnote line.
-export function ImportForms<F extends ImportForm>({ forms, worksIn }: { forms: F[]; worksIn?: (f: F) => string }) {
+// `lang` colours files whose name doesn't say.
+export function ImportForms<F extends ImportForm>({ forms, worksIn, lang = 'text' }: { forms: F[]; worksIn?: (f: F) => string; lang?: Lang }) {
   const [id, setId] = useState(forms[0].id)
   const f = forms.find((x) => x.id === id)!
   return (
@@ -48,8 +51,8 @@ export function ImportForms<F extends ImportForm>({ forms, worksIn }: { forms: F
         ))}
       </div>
       <div className="grid gap-4 md:grid-cols-2">
-        <Code {...f.from} />
-        <Code {...f.to} />
+        <Code {...f.from} fallback={lang} />
+        <Code {...f.to} fallback={lang} />
       </div>
       <div aria-live="polite" className="space-y-2 text-ink-2">
         <p><b className="font-medium text-ink">You get:</b> {f.get}</p>

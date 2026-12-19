@@ -38,6 +38,7 @@ const RuntimesPage = tool('RuntimesPage')
 const BuildPage = tool('BuildPage')
 const QualityPage = tool('QualityPage')
 const TestingPage = tool('TestingPage')
+const ApiStylesPage = lazy(() => import('./api-styles/ApiStylesPage.tsx').then((m) => ({ default: m.ApiStylesPage })))
 const PyImportsPage = lazy(() => import('./py-imports/PyImportsPage.tsx').then((m) => ({ default: m.PyImportsPage })))
 const ModulesPage = lazy(() => import('./js-modules/ModulesPage.tsx').then((m) => ({ default: m.ModulesPage })))
 const PackagesPage = lazy(() => import('./packages/PackagesPage.tsx').then((m) => ({ default: m.PackagesPage })))
@@ -111,6 +112,7 @@ export default function App() {
     'setup-ios': <IosSetupPage />,
     'setup-finance': <FinancePage />,
     databases: <DatabasesPage />,
+    'api-styles': <ApiStylesPage />,
     queues: <QueuesPage />,
     observability: <ObservabilityPage />,
     serverless: <ServerlessPage />,
